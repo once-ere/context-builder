@@ -667,7 +667,7 @@ vanishes on every listed weight $w$. Check 62 enumerates both lists. It gives $R
 
 **Checks 43, 65**  With $a^*$ denoting ordinary complex conjugation, $|a|^2=a^*a$ gives $|za|^2=|z|^2|a|^2$. Every phase $z$ with $|z|=1$ preserves this quantity. In contrast, $(ia)^2=-a^2$ term by term gives $Q(ix)=-Q(x)$. For $x=\mathbf1$ the two values are $-1$ and $1$. Thus $Q$ cannot be a Hermitian squared norm.
 
-**Application / Check 65**  **Goddard and Thorn verdict.** The norm constraint on the loop alone does not specify the physical-state constraints on string oscillators. A string state space, its constraints, the quotient by null states and a test of positivity there are **NOT COMPUTED**.
+**Application / Check 65**  **Goddard and Thorn verdict.** The norm constraint on the loop alone does not specify the physical-state constraints on string oscillators. A string state space derived from the loop alone, its constraints, the quotient by null states and a test of positivity there are **NOT COMPUTED**.
 
 ## 23  Maldacena and Núñez
 
@@ -905,18 +905,48 @@ $$
 
 The symbol $Q_o$ denotes an operator. The octonion norm is $Q$.
 
-**Checks 79, 80, 81**  The half-turn satisfies $W=W^\dagger=W^{-1}$. Both $X$ and $Q_o$ commute with transport. On a pair of disjoint translated packets $|a\rangle,|b\rangle=W|a\rangle$, $W$ is the exchange matrix. Thus $X^2=I$, and $e^{i\pi X/4}$ maps $|a\rangle|+\rangle$ to
+**Checks 79, 80, 81**  The half-turn satisfies $W=W^\dagger=W^{-1}$. Both $X$ and $Q_o$ commute with transport. On a pair of normalized, disjoint translated packets $|a\rangle,|b\rangle=W|a\rangle$, $W$ is the exchange matrix. Thus $X^2=I$, and $e^{i\pi X/4}$ maps $|a\rangle|+\rangle$ to
 $(|a\rangle|+\rangle+i|b\rangle|-\rangle)/\sqrt2$, with $|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2$. The coefficient determinant is $-i/2$ in the original label basis. The output cannot factor. Also
 
 $$
 Q_o^2=0,\qquad Q_oQ_o^\dagger+Q_o^\dagger Q_o=P_-\otimes I .
 $$
 
-**Deduction / Checks 80, 81**  In a separate bosonic interpretation of the two labels, take all symmetric particle sectors. In sector $m$ use the sum $H_0$ of the $m$ transport generators and add $\lambda m(m-1)/2$, $\lambda>0$. The direct sum defines $H_\lambda$. Acting by the same $e^{i\alpha X}$ on every particle commutes with both operators. So does the sum of one-body operators $Q_o$, as an ordinary conserved operator on each sector. The displayed graded relation is a one-particle relation only.
+**Deduction / Checks 80, 81**  In a separate bosonic interpretation of the two labels, take all symmetric particle sectors. In sector $m$ use the sum $H_0$ of the $m$ transport generators and add $\lambda m(m-1)/2$, $\lambda>0$. The direct sum defines $H_\lambda$. Acting by the same $e^{i\alpha X}$ on every particle commutes with both operators. So does the sum of one-body operators $Q_o$, as an ordinary conserved operator on each sector. The displayed graded relation here concerns just one particle.
 
-**Deduction / Checks 80, 81**  At time zero take the same Hermitian fields $a(v)+a^\dagger(v)$ in both theories for a test state $v$, using the usual bosonic annihilation and creation operators. The interaction picture is exactly $e^{itH_0}e^{-itH_\lambda}=e^{-it\lambda m(m-1)/2}$ on each sector. A pair gains energy $\lambda$ relative to two separate one-particle energies. This is a nonlocal interaction. Haag's relativistic vacuum assumptions fail. The even mixing and odd bracket supply neither the Coleman–Mandula scattering operator nor a Haag--Łopuszański–Sohnius extension of it. Both scattering realizations are **NOT COMPUTED**.
+**Deduction / Checks 80, 81**  At time zero take the same Hermitian fields $a(v)+a^\dagger(v)$ in both theories for a test state $v$, using the usual bosonic annihilation and creation operators. The interaction picture is exactly $e^{itH_0}e^{-itH_\lambda}=e^{-it\lambda m(m-1)/2}$ on each sector. A pair gains energy $\lambda$ relative to two separate one-particle energies. This is a nonlocal interaction. Haag's relativistic vacuum assumptions fail. The even mixing and odd bracket supply neither the Coleman–Mandula scattering operator nor a Haag--Łopuszański–Sohnius extension of it. Both relativistic scattering realizations are **NOT COMPUTED**.
 
-## 31  What ordering one circle can teach
+## 31  An exact scattering operator on Loom
+
+### For Advanced Placement students
+
+**Checks 80, 81, 87**  Run two copies of the pulse experiment, labeled left and right. Briefly turn on an interaction that exchanges their complete states. To measure only the effect of the interaction, undo the distance the pulses would have traveled freely. Use two normalized pulses with disjoint supports, each carrying the even label. At the chosen strength each of their two possible orders has probability one half. The two alternatives have different complex phases.
+
+![loom exchange](figures/loom-exchange.png)
+
+**Figure 9. Checks 80 and 87.** The two final configurations are orthogonal when $a,b$ are normalized even packets with disjoint supports. The labels at the arrows give amplitudes. The squared moduli give probabilities. Free motion has been removed.
+
+### For first-year graduate students
+
+**Assumption**  For cases 1 and 2 take two distinguishable copies of $V=\mathcal H\otimes\mathbb C^2$ with the even and odd labels above. Use $H_f=H\otimes I+I\otimes H$, extending $H$ trivially on labels. For parity eigenvectors $v,w$ with parity numbers $|v|,|w|$ define the graded exchange $F(v\otimes w)=(-1)^{|v||w|}w\otimes v$. Use $H_f+\nu(t)F$, where $\nu=\pi/4$ for $0<t<1$ and zero elsewhere. This switched interaction is a separate choice from the bosonic pair energy.
+
+**Deduction / Checks 80, 81, 87**  Exchange is a self-adjoint involution commuting with free transport. Write the state outside the switching interval as $e^{-itH_f}\psi_{\rm in}$ before it and $e^{-itH_f}\psi_{\rm out}$ after it. In the interaction picture the only generator is $\nu F$. Thus
+
+$$
+\psi_{\rm out}=S\psi_{\rm in},\qquad S=e^{-i\pi F/4}=(I-iF)/\sqrt2,\qquad S^\dagger S=I.
+$$
+
+This is scattering relative to free transport. It exists here because the interaction switches off, even on compact space.
+
+**Deduction / Checks 80, 87**  Let $Z_V=I\otimes Z$, $P_V=P_-\otimes I$ on $V$. The even generator $X_\Sigma=X\otimes I+I\otimes X$ and odd operator $q=Q_o\otimes I+Z_V\otimes Q_o$ commute with $S$. Exchange interchanges the two even terms. For odd terms, moving $Q_o$ past the first factor gives its parity sign, precisely the action of $Z_V$. Since $Z_VQ_o=-Q_oZ_V$, cross terms cancel,
+
+$$
+q^2=0,\qquad qq^\dagger+q^\dagger q=P_V\otimes I+I\otimes P_V .
+$$
+
+The finite check exhausts the two positions of a half-turn pair and both parities. The tensor identities give the general proof. This nonlocal model lacks the positive-energy Poincaré scattering setting. Its symmetries do not provide a relativistic exception to either classification.
+
+## 32  What ordering one circle can teach
 
 ### For Advanced Placement students
 
@@ -942,7 +972,7 @@ An infinitesimal rotation changes a local expectation. A single reversed spin at
 
 **Deduction / Check 82**  Relative to the all-up weight, all nonsymmetric states together contribute at most $2^Le^{-\beta JL}\to0$. Within the symmetric sector the weights for $r=0,\ldots,L$ reversed spins are proportional to $q^r$, $q=e^{-2\beta h}<1$. Their mean is bounded by $\sum_{r\ge0}rq^r=q/(1-q)^2$. Therefore the mean magnetization per site tends to one, then remains one as $h\downarrow0$. Reversing the limits gives zero by spin reversal at finite $L$. This changes the range assumption of Mermin and Wagner. Pair strengths are unscaled and the total exchange can grow quadratically.
 
-## 32  A long-range correlation at finite temperature
+## 33  A long-range correlation at finite temperature
 
 ### For Advanced Placement students
 
@@ -950,7 +980,7 @@ An infinitesimal rotation changes a local expectation. A single reversed spin at
 
 ![loom range](figures/loom-range.png)
 
-**Figure 9. Checks 82 and 83.** A six-site ring and the same sites with every pair coupled. The last panel gives the exact off-diagonal correlation for $\rho_0=1$ and $e^{\beta\Delta}=2$, namely $1-1/(L+2)$. The dashed line marks its limit.
+**Figure 10. Checks 82 and 83.** A six-site ring and the same sites with every pair coupled. The last panel gives the exact off-diagonal correlation for $\rho_0=1$ and $e^{\beta\Delta}=2$, namely $1-1/(L+2)$. The dashed line marks its limit.
 
 ### For first-year graduate students
 
@@ -966,7 +996,7 @@ The density tends to $\rho_0+1/(e^{\beta\Delta}-1)$. At any distinct sites the c
 
 **Deduction / Check 83**  Hohenberg's low-momentum argument for the stated fluid does not transfer to this dispersion. At every finite size all nonconstant Fourier modes, even the first mode with momentum $2\pi/L$, cost the full gap. The hopping matrix elements between distinct sites are $-\Delta/L$ regardless of distance. Neither the gap nor the gas follows from octonion multiplication.
 
-## 33  A charged helicity-two comparison
+## 34  A charged helicity-two comparison
 
 ### For Advanced Placement students
 
@@ -994,7 +1024,7 @@ $$
 
 For $p,p'=(1,0,0,\pm1)$ it vanishes. A common boost sends the pair to $(5/3,4/3,0,\pm1)$, giving $(16/25)^4$. Helicity phases cannot repair this change from zero. Both kernels fail Lorentz covariance, exactly where the Weinberg–Witten argument would require it. A local charged spin-two field on Loom is **NOT COMPUTED**.
 
-## 34  A single crossing and a positivity test
+## 35  A single crossing and a positivity test
 
 ### For Advanced Placement students
 
@@ -1002,7 +1032,7 @@ For $p,p'=(1,0,0,\pm1)$ it vanishes. A common boost sends the pair to $(5/3,4/3,
 
 ![loom seam](figures/loom-seam.png)
 
-**Figure 10. Checks 67, 84 and 85.** Left, the two null directions before and after the transverse boost, drawn as unit spatial directions. Right, the dimensionless linear momentum component $k/\pi$ jumps at the identified faces. The smooth comparison $\sin k$ has another zero at the join.
+**Figure 11. Checks 67, 84 and 85.** Left, the two null directions before and after the transverse boost, drawn as unit spatial directions. Right, the dimensionless linear momentum component $k/\pi$ jumps at the identified faces. The smooth comparison $\sin k$ has another zero at the join.
 
 ### For first-year graduate students
 
@@ -1018,9 +1048,39 @@ Thus locality and continuity at the seam fail. The flux cancellation proof of Ni
 
 ### Why a negative norm would be a problem
 
-**Deduction / Checks 65, 80, 81**  For case 11 the transport states have norm squared $\int\sum_{\alpha=0,1}|\psi_\alpha|^2\,dV\ge0$. Restriction to any subspace preserves the inequality. A zero-norm vector is already zero in this Hilbert space. Negative energies of transport do not imply negative norms. No string constraints have been imposed. A Goddard–Thorn physical state of negative norm is **NOT COMPUTED**. Requiring such a state and a positive physical inner product in the same space would be inconsistent.
+**Deduction / Checks 65, 80, 81**  For case 11 the original transport states have norm squared $\int\sum_{\alpha=0,1}|\psi_\alpha|^2\,dV\ge0$. Restriction to any subspace preserves the inequality. A zero-norm vector is already zero in this Hilbert space. Negative energies of transport do not imply negative norms. No string constraints have been imposed on transport states. Within the Goddard–Thorn hypotheses a physical state of negative squared norm is **NOT COMPUTED**. Requiring such a state and a positive physical inner product in the same space would be inconsistent.
 
-## 35  A warped compactification using the slice
+## 36  Crossing the string dimension bound
+
+### For Advanced Placement students
+
+**Checks 65, 88**  A positive physical norm is desirable. To see why a dimension bound matters, add independent oscillator directions to the four directions marked by a Loom observer. One combination passes the stated linear constraints. Its squared norm changes sign as the number of oscillator directions increases. A negative answer cannot be a probability. The extra directions are an explicit change of model.
+
+![loom norm](figures/loom-norm.png)
+
+**Figure 12. Check 88.** The constrained squared norm divided by the positive number $2(D-1)$, for integer oscillator dimensions. The value zero at 26 belongs to this particular vector. It is not a count of physical states.
+
+### For first-year graduate students
+
+**Assumption**  For case 11 take $D\ge4$, $d=D-1$. In the marked frame at a point use the opposite metric sign and append $D-4$ positive directions, giving $\eta_o=\operatorname{diag}(-1,1,\ldots,1)$. Use oscillators with $[\alpha_m^\mu,\alpha_n^\nu]=m\delta_{m+n,0}\eta_o^{\mu\nu}$, $(\alpha_m^\mu)^\dagger=\alpha_{-m}^\mu$. The unit vacuum $|p\rangle$ is annihilated by positive modes, with $\alpha_0=p=(\sqrt2,0,\ldots,0)$. Use the bosonic constraints $L_m|\Psi\rangle=0$ for $m>0$ and $L_0|\Psi\rangle=|\Psi\rangle$, where $L_m=\tfrac12\sum_r:\alpha_{m-r}\cdot\alpha_r:$. Colons place annihilators on the right. The dot uses $\eta_o$.
+
+**Deduction / Check 88**  The two factors in the sum give equal contributions to $[L_m,\alpha_{-r}^\mu]=r\alpha_{m-r}^\mu$. At level two take
+
+$$
+|\Psi\rangle=\left[d(\alpha_{-1}^0)^2+5\sum_{i=1}^d(\alpha_{-1}^i)^2-\sqrt2\,d\,\alpha_{-2}^0\right]|p\rangle .
+$$
+
+The $L_0$ eigenvalue is $p^2/2+2=1$. The coefficient of $\alpha_{-1}^0|p\rangle$ under $L_1$ is $2\sqrt2 d-2\sqrt2 d=0$. Under $L_2$ the vacuum coefficient is $-d+5d-4d=0$. Higher positive modes lower the level below zero, hence annihilate the vector.
+
+**Deduction / Checks 65, 88**  Distinct occupation patterns are orthogonal. Two pairings for identical first modes and the negative second-mode commutator give
+
+$$
+\langle\Psi|\Psi\rangle=2d^2+50d-4d^2=2d(26-D).
+$$
+
+At $D=27$ this is $-52$, so the state is outside the radical, the vectors orthogonal to every constrained vector. It survives quotient by that radical. This formal negative squared norm lies beyond the Goddard–Thorn bound. It supplies neither a positive quantum theory nor a string quantization of Loom.
+
+## 37  A warped compactification using the slice
 
 ### For Advanced Placement students
 
@@ -1028,7 +1088,7 @@ Thus locality and continuity at the seam fail. The flux cancellation proof of Ni
 
 ![loom warp](figures/loom-warp.png)
 
-**Figure 11. Checks 75, 76 and 86.** External length factor on one internal period. At the maximum the second derivative of the logarithm is negative. The model permits a source with an indefinite kinetic form.
+**Figure 13. Checks 75, 76 and 86.** External length factor on one internal period. At the maximum the second derivative of the logarithm is negative. The model permits a source with an indefinite kinetic form.
 
 ### For first-year graduate students
 
@@ -1044,7 +1104,7 @@ Primes here mean $x$ derivatives. These smooth target functions and tensors are 
 
 **Deduction / Check 86**  The external Einstein coefficient is proportional to $\int e^{2a}dV_h$, finite and positive by compactness. But $B_{22}=-2-4\pi^2$ at $x=0$, and $U$ changes sign. Indeed $(e^{4a})''=4Ue^{4a}$. The required matter signs are relaxed. This realizes a nonconstant Minkowski warp with engineered sources. Stability is **NOT COMPUTED**.
 
-## 36  Twelve tests of the Loom proposal
+## 38  Twelve tests of the Loom proposal
 
 ### For Advanced Placement students
 
@@ -1056,8 +1116,8 @@ Primes here mean $x$ derivatives. These smooth target functions and tensors are 
 
 | Case | Observable or construction | Scope or cost |
 |---|---|---|
-| 1 | **Coleman and Mandula**<br>Superposed shifts entangle position and label. | No scattering theory<br>Checks 79, 80 |
-| 2 | **Haag, Łopuszański and Sohnius**<br>Odd anticommutator gives a projector. | One particle only<br>Checks 79, 80 |
+| 1 | **Coleman and Mandula**<br>Superposed shifts entangle position and label. | Switched scattering<br>Checks 79, 80, 87 |
+| 2 | **Haag, Łopuszański and Sohnius**<br>Odd bracket gives a sum of projections. | No Poincaré spectrum<br>Checks 80, 87 |
 | 3 | **Weinberg and Witten**<br>Charge and momentum for helicity two. | Frame dependent<br>Checks 62, 84 |
 | 4 | **S. Coleman (1973)**<br>Ordered ground state on an infinite line. | Nonrelativistic<br>Check 82 |
 | 5 | **Mermin and Wagner**<br>Thermal magnetization tends to one. | Unscaled long range<br>Check 82 |
@@ -1066,16 +1126,16 @@ Primes here mean $x$ derivatives. These smooth target functions and tensors are 
 | 8 | **Hegerfeldt**<br>A dark interval precedes probability one. | Energy unbounded below<br>Checks 79, 81 |
 | 9 | **Malament**<br>Nonzero sharp projections on a slice. | No Minkowski covariance<br>Checks 76, 81 |
 | 10 | **Nielsen and Ninomiya**<br>One positive crossing in a tangent lattice. | Nonlocal hopping<br>Checks 67, 85 |
-| 11 | **Goddard and Thorn**<br>Positive norms retained. No string sector. | No ghost exhibited<br>Checks 65, 81 |
+| 11 | **Goddard and Thorn**<br>Negative constrained norm in 27 dimensions. | Extra oscillators<br>Checks 65, 81, 88 |
 | 12 | **Maldacena and Núñez**<br>Nonconstant warp with compact internal slice. | Matter signs relaxed<br>Checks 76, 86 |
 
 ### Answer to the joint question
 
-**Deduction / Checks 63, 65, 76, 77, 80, 81, 82, 83, 84, 85, 86**  **Loom does not establish all twelve evasions.** Cases 1, 2 and 7–9 use dynamics on the quotient. Cases 4–6 change the system size on a covering line. Cases 3 and 10 use a tangent space. Case 12 uses the slice as an internal factor. Case 11 is a positivity test. Even combining these calculations cannot turn their different premises into a single physical model.
+**Deduction / Checks 63, 65, 76, 77, 80, 81, 82, 83, 84, 85, 86, 87, 88**  **Loom does not establish all twelve evasions.** Cases 1, 2 and 7–9 use dynamics on the quotient. Cases 4–6 change the system size on a covering line. Cases 3 and 10 use a tangent space. Case 12 uses the slice as an internal factor. Case 11 enlarges the oscillator space and loses positivity. Even combining these calculations cannot turn their different premises into a single physical model.
 
 **Assumption**  A joint physical realization is **NOT COMPUTED**. The insufficiency of geometry alone does not prove that every possible extension fails. Neither priority nor empirical relevance is claimed.
 
-## 37  Two different completeness identities
+## 39  Two different completeness identities
 
 ### For Advanced Placement students
 
@@ -1099,7 +1159,7 @@ The trace $\operatorname{tr}$ sums diagonal entries. Test all 36 matrices $E_{ii
 
 **Check 6**  Triality involves three actions on a product. For the ordinary positive form a checked example is $A_1(xy)=(A_2x)(A_3y)$, with $A_1=-L_{u_1}$, $A_3=L_{u_1}$ and $A_2$ negating only the first two coordinates. Testing all 64 basis pairs proves this example by bilinearity. The trace identity concerns a contraction. A general theorem classifying triality automorphisms is **NOT COMPUTED** here.
 
-## 38  The six auxiliary directions
+## 40  The six auxiliary directions
 
 ### For Advanced Placement students
 
@@ -1139,7 +1199,7 @@ $$
 
 Here $M$ is any real four by four matrix. The identity applies also to skew-symmetric matrices. Taking $M=J$ gives $-3J$ on the right since $J^2=-I_4$ and $\operatorname{tr}J=0$.
 
-## 39  Local changes of spinor basis
+## 41  Local changes of spinor basis
 
 ### For Advanced Placement students
 
@@ -1163,7 +1223,7 @@ For $\mathcal A_a=(g_{\rm L}/2)\sum_{c,d} a_{acd}\lambda^{cd}$ with $a_{acd}=-a_
 $[\,\lambda^{cd},\lambda_b\,]=2(\delta_b^d\lambda^c-\delta_b^c\lambda^d)$
 gives $+2g_{\rm L}a_{ab}{}^e$ in addition to the derivative trace. Summing only $c<d$ at the same prefactor halves this contribution. The test uses $\lambda^b=B^{b6}$ in a real frame. A half instead of a quarter on the derivative trace doubles that coefficient.
 
-## 40  From a connection to a metric
+## 42  From a connection to a metric
 
 ### For Advanced Placement students
 
@@ -1195,7 +1255,7 @@ $$
 
 Simultaneous conjugation preserves the trace by cyclicity.
 
-## 41  The second array and the matter fields
+## 43  The second array and the matter fields
 
 ### For Advanced Placement students
 
@@ -1225,7 +1285,7 @@ $$
 
 The cyclic sum of $D_\mu F_{\nu\rho}$, with $D$ acting by commutator on matrices, is zero by the operator Jacobi identity.
 
-## 42  Which action is being varied?
+## 44  Which action is being varied?
 
 ### For Advanced Placement students
 
@@ -1256,7 +1316,7 @@ $$
 
 **Checks 12, 16**  Use pair density $(k_\Phi/2)\sqrt{|\det G|}G^{\mu\nu}\langle D_\mu\Phi,D_\nu\Phi\rangle$ with real coefficient $k_\Phi$, inverse metric $G^{\mu\nu}$ and repeated indices summed. The pairing multiplies the spin trace of a product by the quaternion trace of the first transpose times the second. On this branch the bracket is $64\Phi_0^2(e^{\mathsf T}g_f e)_{\mu\nu}$. Contraction gives $-256\Phi_0^2/\ell^2$, and $\sqrt{|\det G|}=-\ell^4\det e$.
 
-## 43  Vacuum equations and curvature signs
+## 45  Vacuum equations and curvature signs
 
 ### For Advanced Placement students
 
@@ -1274,7 +1334,7 @@ $$
 
 **Check 34**  The coordinate calculation gives $3(\dot a/a)^2$ for the time component of the Einstein tensor of $\operatorname{diag}(1,-a^2,-a^2,-a^2)$ with scale factor $a(t)>0$ and time derivative $\dot a$. It verifies $R_{\mu\nu}=-oG_{\mu\nu}$, $R=-4o$ for $\operatorname{diag}(F,-1/F,-r^2,-r^2\sin^2\vartheta)$, $F=1-2m/r-or^2/3$, radius $r>0$, polar angle $\vartheta$, length $m$ and a regular static chart with $F>0$.
 
-## 44  The classical spinor test
+## 46  The classical spinor test
 
 ### For Advanced Placement students
 
@@ -1314,7 +1374,7 @@ $$
 
 The symmetric matrix of antisymmetric pairs has 21 independent entries before one cyclic constraint. The check contracts all 20 basis tensors. A coupled spinor solution, a torsion-induced interaction coefficient and a quantum spectrum are **NOT COMPUTED**.
 
-## 45  Counting the two tensor waves
+## 47  Counting the two tensor waves
 
 ### For Advanced Placement students
 
@@ -1348,7 +1408,7 @@ The program evaluates unit coframe gradients and pairwise sums. Converting each 
 
 **Checks 25, 40**  Variation gives $(\partial_0^2-\partial_3^2)p=(\partial_0^2-\partial_3^2)c=0$. Multiplying each velocity by its conjugate momentum and subtracting the density changes both minus signs inside the parentheses to plus signs. The energy of these polarizations is positive for $k_R<0$ and nonzero derivatives. Positivity for the whole theory is **NOT COMPUTED**.
 
-## 46  Handedness and the mass question
+## 48  Handedness and the mass question
 
 ### For Advanced Placement students
 
@@ -1378,7 +1438,7 @@ $$
 
 up to a divergence. Set only $h_{01}=h_{10}$ time dependent, then only $h_{11}$ time dependent. These isolate $A$ and $B$, respectively. The variation coefficients are $(-4,0)$ and $(0,-4)$ before integration by parts. Invariance for all compactly supported variations forces $A=B=0$. Quantum corrections and theories with extra compensating fields are **NOT COMPUTED**.
 
-## 47  A rotation through half a right angle
+## 49  A rotation through half a right angle
 
 ### For Advanced Placement students
 
@@ -1386,7 +1446,7 @@ up to a divergence. Set only $h_{01}=h_{10}$ time dependent, then only $h_{11}$ 
 
 ![polarizations](figures/polarizations.png)
 
-**Figure 12. Checks 23, 41 and 50.** Green marks the expanding axis and orange the contracting axis. The arrow shows the rotation of the expanding axis. This is a schematic of the matrices, with arbitrary amplitude.
+**Figure 14. Checks 23, 41 and 50.** Green marks the expanding axis and orange the contracting axis. The arrow shows the rotation of the expanding axis. This is a schematic of the matrices, with arbitrary amplitude.
 
 ### For first-year graduate students
 
@@ -1400,7 +1460,7 @@ $$
 
 Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenvectors of both matrices and verifies this rotation directly. At $\theta=\pi/8$ both patterns still have nonzero coefficients. That angle cannot take one pattern to the other.
 
-## 48  Corrections after independent review
+## 50  Corrections after independent review
 
 ### For Advanced Placement students
 
@@ -1428,7 +1488,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Source**  The original input consisted of a six-page guide and ten research papers totaling 267 pages, together with the five pages of project rules and the original manuscript. The review used full-page text extraction, optical character recognition for scanned text and visual inspection of selected equations. This is not a character-by-character verification of every scan.
 
-## 49  Corrections to the research argument
+## 51  Corrections to the research argument
 
 ### For Advanced Placement students
 
@@ -1450,7 +1510,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Lines 598--755 / Checks 2, 3, 10, 32**  Retain the two completeness identities. The split formula assumes self-adjointness for a specified indefinite form. The four-dimensional lemma accepts an arbitrary matrix and transposes two occurrences. Checks 2, 3 and 10 test the distinction. At line 731 the phrase about disjoint linear spans omits their common zero. Check 32 verifies that zero is their only common element.
 
-## 50  Corrections to the physical interpretation
+## 52  Corrections to the physical interpretation
 
 ### For Advanced Placement students
 
@@ -1472,7 +1532,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Lines 1441--1602**  Retire unused symbols for a separate quantized pair model, hidden potentials and neutral matter. Replace the description of 28 historical tests with actual numbered programs and explicit domains. The historical identifiers are not reused as evidence.
 
-## 51  Source conventions for products and spinors
+## 53  Source conventions for products and spinors
 
 ### For Advanced Placement students
 
@@ -1494,7 +1554,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Source / Checks 18, 19**  *Nash, A new spin-half wave equation* (pages 1363–1367). The internal real spinor argument in the infinite-component equation labels a wavefunction. Here $\Upsilon$ denotes a classical column with anticommuting entries. The inverse-length result is specific to the displayed operator. It is not a transferred eigenvalue from the earlier equation.
 
-## 52  Source conventions for gravitation
+## 54  Source conventions for gravitation
 
 ### For Advanced Placement students
 
@@ -1514,7 +1574,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Lines 1147--1249**  Use $h_{\mu\nu}$ for the metric perturbation and $h_{\rm tr}$ for its trace. $H_+,H_\times$ are fixed matrices. Their metric coefficients are $p,c$. $J_\perp$ rotates transverse axes. $J$ acts on a spinor block. Circle angle, spatial rotation angle and phase must be specified by their actions.
 
-## 53  Lord, Section 4, equations 1 through 25
+## 55  Lord, Section 4, equations 1 through 25
 
 ### For Advanced Placement students
 
@@ -1553,7 +1613,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 | 4-24 | Skew frame coefficients | NOT COMPUTED |
 | 4-25 | Derivative of the volume symbol | NOT COMPUTED |
 
-## 54  Lord, Section 4, equations 26 through 51
+## 56  Lord, Section 4, equations 26 through 51
 
 ### For Advanced Placement students
 
@@ -1592,7 +1652,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 | 4-50 | Differential curvature identity | NOT COMPUTED |
 | 4-51 | Cyclic curvature identity | NOT COMPUTED |
 
-## 55  Calculation record, checks 1 through 28
+## 57  Calculation record, checks 1 through 28
 
 ### For Advanced Placement students
 
@@ -1633,7 +1693,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 | 27 | Circle expansion in real components | 12 |
 | 28 | Central sign pairs | 8 |
 
-## 56  Calculation record, checks 29 through 56
+## 58  Calculation record, checks 29 through 56
 
 ### For Advanced Placement students
 
@@ -1674,7 +1734,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 | 55 | Reduced vacuum coefficient sign | 3 |
 | 56 | Division on the finite example | 1088 |
 
-## 57  Calculation record, checks 57 through 67
+## 59  Calculation record, checks 57 through 67
 
 ### For Advanced Placement students
 
@@ -1704,7 +1764,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Source**  The theorem statements have separate publication and page references. The comparisons use the guide as a list of questions. Later precise formulations are identified for Haag, Hegerfeldt and Malament. The terminology reviewer is /root/terminology. The two text and ledger reviewers are /root/record_audit and /root/master_audit. Match their assignments and reports to the project activity.
 
-## 58  Which group can act on particles?
+## 60  Which group can act on particles?
 
 ### For Advanced Placement students
 
@@ -1732,13 +1792,13 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Deduction / Checks 68, 69, 70, 71, 72, 73, 74**  The matrix identities support the reflection, rank, ideal and conjugation arguments. Nonnegative energy is an assumption. Group equality, simplicity and the conclusion $H=0$ under that assumption are deductions. The result for an embedded Poincaré algebra needs only the specified positive-energy unitary extension. The result for a larger symmetry group also uses the Coleman–Mandula hypotheses. We assume ordinary continuous group actions throughout the scattering discussion.
 
-**Assumption**  For a proposed interacting theory the spectrum, elastic amplitudes, occurrence of scattering and generator kernels are **NOT COMPUTED**. The calculation supplies no interacting scattering operator. Discarding a hypothesis would require a new physical construction and a separate analysis.
+**Assumption**  For a proposed interacting theory the spectrum, elastic amplitudes, occurrence of scattering and generator kernels are **NOT COMPUTED**. The multiplication-group calculation supplies no relativistic scattering operator. Discarding a hypothesis would require a new physical construction and a separate analysis.
 
 **Source**  The word “kills” was acceptable in context. Stopping over that word was an editorial mistake. For clarity we spell out both images, the group identity and the zero of the Lie algebra. The revised rule requires review and correction while work continues.
 
 **Source**  The terminology reviewer is /root/terminology. The independent text and ledger reviewers are /root/record_audit and /root/master_audit. Check those names against their separate assignments and returned findings in the activity record.
 
-## 59  Loom construction and calculation record
+## 61  Loom construction and calculation record
 
 ### For Advanced Placement students
 
@@ -1762,8 +1822,10 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 | 84 | Boosted polarization and conservation | 24 |
 | 85 | Pauli derivatives and seam jumps | 196 |
 | 86 | Warped Ricci tensor and matter source | 1350 |
+| 87 | Graded exchange and scattering amplitudes | 2832 |
+| 88 | Level-two oscillator constraints and norm | 543 |
 
-**Source**  Each implementation completed **174,079 integer comparisons across 86 checks**. All six execute the same arithmetic instructions. The separate Wolfram derivation uses the full coordinate metric in four and seven dimensions, differentiates the geodesic Lagrangian and evaluates the polarization, interval, thermal and Fourier identities symbolically. The additional symbolic tests are outside the counts.
+**Source**  Each implementation completed **177,454 integer comparisons across 88 checks**. All six execute the same arithmetic instructions. The separate Wolfram derivation uses the full coordinate metric in four and seven dimensions, differentiates the geodesic Lagrangian and tests polarization, interval, thermal and Fourier identities. It exponentiates exchange and checks the oscillator constraints by polynomial differentiation. The additional symbolic tests are outside the counts.
 
 **Deduction / Checks 76, 77, 78, 81, 82, 83, 86**  The information in the finite tests varies. Curvature is fixed by polynomial coefficients. A finite chain illustrates the exchange identities. Infinite-volume limits, extension of curves and implications of diffeomorphism invariance require the arguments in the text. No numerical integration, simulation of scattering or experimental input is involved.
 
@@ -1771,13 +1833,15 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Source**  Review distinguished three rulers from one clock, spatial periods from unbounded time, fixed-time shifts from general transport and a superposition from a single translation. The revised measurement specifies its ambiguity modulo four. The Loom metric now has a distinct subscript from Lord's coupling. The lattice multiplier is a Hamiltonian.
 
-## 60  Reproducing the evidence
+**Source**  The first comparison left scattering and a constrained oscillator example open. The extension specifies a switched interaction and a separate oscillator space. Review replaced mere distinctness of the two incident packets with disjoint supports and unit norms, so the two final orders are orthogonal. Neither change enlarges the four-dimensional manifold itself.
+
+## 62  Reproducing the evidence
 
 ### For Advanced Placement students
 
 **Source**  The calculation version is identified by the following Git commit. Each implementation reads the same integer instructions. This tests agreement in arithmetic and evaluation. Separate matrix and polynomial calculations check selected formulas by another route.
 
-**Source**  `78b9bf2ab301d5d055bd1789a7c4f56b3850b74b`
+**Source**  `237f59fdd8aa26132c1af435bc070f6c552dddc3`
 
 **Source**  In the project directory on the specified Mac, run `make verify` outside the sandbox. It uses the local Python environment, builds and runs Rust through Cargo, builds C with CMake, and also runs C++, Python, Ruby and the local Wolfram kernel. Rule D3 names four languages and requires six. C++ and Ruby complete the six. This is exact algebra. No differential equation integrator is needed.
 

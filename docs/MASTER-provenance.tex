@@ -665,7 +665,7 @@ vanishes on every listed weight \(w\). Check 62 enumerates both lists. It gives 
 \entry{Application / Check 67}{\textbf{Nielsen and Ninomiya verdict.} For a model derived from the loop, the Hamiltonian, its exact charge sectors and a nonzero net chirality in one such sector are \textbf{NOT COMPUTED}. Continuum spinor components alone do not count crossings.}
 \entry{Cited theorem}{\emph{Goddard and Thorn, Physics Letters B 40 (1972)}, pages 235--238, abstract on page 235. \href{https://doi.org/10.1016/0370-2693(72)90420-0}{10.1016/0370-2693(72)90420-0}.\par \textbf{Absence of negative norms.} This is a positivity result for constrained states in specific dual resonance models. Their counting yields absence of negative-norm physical states in the Veneziano case for spacetime dimension at most 26 and the Neveu--Schwarz case at most 10 under the respective model assumptions. Those bounds alone do not determine every condition for a consistent string theory.}
 \entry{Checks 43, 65}{With \(a^*\) denoting ordinary complex conjugation, \(|a|^2=a^*a\) gives \(|za|^2=|z|^2|a|^2\). Every phase \(z\) with \(|z|=1\) preserves this quantity. In contrast, \((ia)^2=-a^2\) term by term gives \(Q(ix)=-Q(x)\). For \(x=\mathbf1\) the two values are \(-1\) and \(1\). Thus \(Q\) cannot be a Hermitian squared norm.}
-\entry{Application / Check 65}{\textbf{Goddard and Thorn verdict.} The norm constraint on the loop alone does not specify the physical-state constraints on string oscillators. A string state space, its constraints, the quotient by null states and a test of positivity there are \textbf{NOT COMPUTED}.}
+\entry{Application / Check 65}{\textbf{Goddard and Thorn verdict.} The norm constraint on the loop alone does not specify the physical-state constraints on string oscillators. A string state space derived from the loop alone, its constraints, the quotient by null states and a test of positivity there are \textbf{NOT COMPUTED}.}
 \clearpage
 \topic{28}{Maldacena and Núñez}
 \level{For Advanced Placement students}
@@ -859,15 +859,45 @@ This realizes the Hegerfeldt diagnostic by violating the lower bound. Keeping a 
  X=W\otimes Z,\qquad Q_o=P_-\otimes |1\rangle\langle0| .
 \]
 The symbol \(Q_o\) denotes an operator. The octonion norm is \(Q\).}
-\entry{Checks 79, 80, 81}{The half-turn satisfies \(W=W^\dagger=W^{-1}\). Both \(X\) and \(Q_o\) commute with transport. On a pair of disjoint translated packets \(|a\rangle,|b\rangle=W|a\rangle\), \(W\) is the exchange matrix. Thus \(X^2=I\), and \(e^{i\pi X/4}\) maps \(|a\rangle|+\rangle\) to
+\entry{Checks 79, 80, 81}{The half-turn satisfies \(W=W^\dagger=W^{-1}\). Both \(X\) and \(Q_o\) commute with transport. On a pair of normalized, disjoint translated packets \(|a\rangle,|b\rangle=W|a\rangle\), \(W\) is the exchange matrix. Thus \(X^2=I\), and \(e^{i\pi X/4}\) maps \(|a\rangle|+\rangle\) to
 \((|a\rangle|+\rangle+i|b\rangle|-\rangle)/\sqrt2\), with \(|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2\). The coefficient determinant is \(-i/2\) in the original label basis. The output cannot factor. Also
 \[
  Q_o^2=0,\qquad Q_oQ_o^\dagger+Q_o^\dagger Q_o=P_-\otimes I .
 \]}
-\entry{Deduction / Checks 80, 81}{In a separate bosonic interpretation of the two labels, take all symmetric particle sectors. In sector \(m\) use the sum \(H_0\) of the \(m\) transport generators and add \(\lambda m(m-1)/2\), \(\lambda>0\). The direct sum defines \(H_\lambda\). Acting by the same \(e^{i\alpha X}\) on every particle commutes with both operators. So does the sum of one-body operators \(Q_o\), as an ordinary conserved operator on each sector. The displayed graded relation is a one-particle relation only.}
-\entry{Deduction / Checks 80, 81}{At time zero take the same Hermitian fields \(a(v)+a^\dagger(v)\) in both theories for a test state \(v\), using the usual bosonic annihilation and creation operators. The interaction picture is exactly \(e^{itH_0}e^{-itH_\lambda}=e^{-it\lambda m(m-1)/2}\) on each sector. A pair gains energy \(\lambda\) relative to two separate one-particle energies. This is a nonlocal interaction. Haag's relativistic vacuum assumptions fail. The even mixing and odd bracket supply neither the Coleman--Mandula scattering operator nor a Haag--Łopuszański--Sohnius extension of it. Both scattering realizations are \textbf{NOT COMPUTED}.}
+\entry{Deduction / Checks 80, 81}{In a separate bosonic interpretation of the two labels, take all symmetric particle sectors. In sector \(m\) use the sum \(H_0\) of the \(m\) transport generators and add \(\lambda m(m-1)/2\), \(\lambda>0\). The direct sum defines \(H_\lambda\). Acting by the same \(e^{i\alpha X}\) on every particle commutes with both operators. So does the sum of one-body operators \(Q_o\), as an ordinary conserved operator on each sector. The displayed graded relation here concerns just one particle.}
+\entry{Deduction / Checks 80, 81}{At time zero take the same Hermitian fields \(a(v)+a^\dagger(v)\) in both theories for a test state \(v\), using the usual bosonic annihilation and creation operators. The interaction picture is exactly \(e^{itH_0}e^{-itH_\lambda}=e^{-it\lambda m(m-1)/2}\) on each sector. A pair gains energy \(\lambda\) relative to two separate one-particle energies. This is a nonlocal interaction. Haag's relativistic vacuum assumptions fail. The even mixing and odd bracket supply neither the Coleman--Mandula scattering operator nor a Haag--Łopuszański--Sohnius extension of it. Both relativistic scattering realizations are \textbf{NOT COMPUTED}.}
 \clearpage
-\topic{36}{What ordering one circle can teach}
+\topic{36}{An exact scattering operator on Loom}
+\level{For Advanced Placement students}
+\entry{Checks 80, 81, 87}{Run two copies of the pulse experiment, labeled left and right. Briefly turn on an interaction that exchanges their complete states. To measure only the effect of the interaction, undo the distance the pulses would have traveled freely. Use two normalized pulses with disjoint supports, each carrying the even label. At the chosen strength each of their two possible orders has probability one half. The two alternatives have different complex phases.}
+\begin{center}
+\begin{tikzpicture}[>=Stealth,font=\small\sffamily,text=ink]
+\node[fill=mist,rounded corners,minimum width=2.2cm,minimum height=.85cm] (input) at (0,0) {\(\lvert a,b\rangle\)};
+\node[draw=slate,rounded corners,minimum width=2.4cm,minimum height=.85cm] (op) at (3.6,0) {Interaction};
+\node[fill=mist,rounded corners,minimum width=2.2cm,minimum height=.8cm] (out1) at (8.7,.94) {\(\lvert a,b\rangle\)};
+\node[fill=sand,rounded corners,minimum width=2.2cm,minimum height=.8cm] (out2) at (8.7,-.94) {\(\lvert b,a\rangle\)};
+\draw[->,thick,slate] (input)--(op);
+\draw[->,thick,sea] (op.east)--(out1.west) node[midway,above=4pt] {\(1/\sqrt2\)};
+\draw[->,thick,rust] (op.east)--(out2.west) node[midway,below=4pt] {\(-i/\sqrt2\)};
+\node[right=6pt] at (out1.east) {\(P=1/2\)};
+\node[right=6pt] at (out2.east) {\(P=1/2\)};
+\end{tikzpicture}
+\end{center}
+{\small\sffamily\color{slate}\textbf{Figure 9. Checks 80 and 87.} The two final configurations are orthogonal when \(a,b\) are normalized even packets with disjoint supports. The labels at the arrows give amplitudes. The squared moduli give probabilities. Free motion has been removed.\par}
+\level{For first-year graduate students}
+\entry{Assumption}{For cases 1 and 2 take two distinguishable copies of \(V=\mathcal H\otimes\mathbb C^2\) with the even and odd labels above. Use \(H_f=H\otimes I+I\otimes H\), extending \(H\) trivially on labels. For parity eigenvectors \(v,w\) with parity numbers \(|v|,|w|\) define the graded exchange \(F(v\otimes w)=(-1)^{|v||w|}w\otimes v\). Use \(H_f+\nu(t)F\), where \(\nu=\pi/4\) for \(0<t<1\) and zero elsewhere. This switched interaction is a separate choice from the bosonic pair energy.}
+\entry{Deduction / Checks 80, 81, 87}{Exchange is a self-adjoint involution commuting with free transport. Write the state outside the switching interval as \(e^{-itH_f}\psi_{\rm in}\) before it and \(e^{-itH_f}\psi_{\rm out}\) after it. In the interaction picture the only generator is \(\nu F\). Thus
+\[
+ \psi_{\rm out}=S\psi_{\rm in},\qquad S=e^{-i\pi F/4}=(I-iF)/\sqrt2,\qquad S^\dagger S=I.
+\]
+This is scattering relative to free transport. It exists here because the interaction switches off, even on compact space.}
+\entry{Deduction / Checks 80, 87}{Let \(Z_V=I\otimes Z\), \(P_V=P_-\otimes I\) on \(V\). The even generator \(X_\Sigma=X\otimes I+I\otimes X\) and odd operator \(q=Q_o\otimes I+Z_V\otimes Q_o\) commute with \(S\). Exchange interchanges the two even terms. For odd terms, moving \(Q_o\) past the first factor gives its parity sign, precisely the action of \(Z_V\). Since \(Z_VQ_o=-Q_oZ_V\), cross terms cancel,
+\[
+ q^2=0,\qquad qq^\dagger+q^\dagger q=P_V\otimes I+I\otimes P_V .
+\]
+The finite check exhausts the two positions of a half-turn pair and both parities. The tensor identities give the general proof. This nonlocal model lacks the positive-energy Poincaré scattering setting. Its symmetries do not provide a relativistic exception to either classification.}
+\clearpage
+\topic{37}{What ordering one circle can teach}
 \level{For Advanced Placement students}
 \entry{Checks 76, 82}{A finite circle has no infinitely distant sites. To ask about order at arbitrarily large separation, unwind one circle and put a spin at each integer on the resulting line. Two experiments have different answers to different questions. In the first, neighbors prefer to agree at zero temperature. In the second, every spin exchanges with every other spin, no matter how far apart they are.}
 \level{For first-year graduate students}
@@ -882,7 +912,7 @@ An infinitesimal rotation changes a local expectation. A single reversed spin at
 \entry{Deduction / Check 82}{Use \(H_{\rm all}=J\sum_{i<j}(I-P_{ij})-h\sum_j\sigma_z^{(j)}\), with \(h>0\) and inverse temperature \(\beta>0\) satisfying \(\beta J>\log 2\). Write \(\mathbf S=\sum_j\boldsymbol\sigma^{(j)}/2\). Since \(2P_{ij}=I+\boldsymbol\sigma^{(i)}\cdot\boldsymbol\sigma^{(j)}\), the exchange term is \(J[(L/2)(L/2+1)-\mathbf S^2]\). The symmetric spin \(L/2\) occurs once, generated by lowering the unique all-up vector. All lower spins are at most \(L/2-1\), so the gap in exchange energy is at least \(JL\).}
 \entry{Deduction / Check 82}{Relative to the all-up weight, all nonsymmetric states together contribute at most \(2^Le^{-\beta JL}\to0\). Within the symmetric sector the weights for \(r=0,\ldots,L\) reversed spins are proportional to \(q^r\), \(q=e^{-2\beta h}<1\). Their mean is bounded by \(\sum_{r\ge0}rq^r=q/(1-q)^2\). Therefore the mean magnetization per site tends to one, then remains one as \(h\downarrow0\). Reversing the limits gives zero by spin reversal at finite \(L\). This changes the range assumption of Mermin and Wagner. Pair strengths are unscaled and the total exchange can grow quadratically.}
 \clearpage
-\topic{37}{A long-range correlation at finite temperature}
+\topic{38}{A long-range correlation at finite temperature}
 \level{For Advanced Placement students}
 \entry{Checks 82, 83}{Imagine that a particle can jump directly between every pair of sites. The wave that has equal amplitude everywhere has lower energy than all other waves. Put enough bosons into that wave and the correlation between faraway sites remains positive. The distance-independent jumps are essential to this example.}
 \begin{center}
@@ -906,7 +936,7 @@ An infinitesimal rotation changes a local expectation. A single reversed spin at
 \end{scope}
 \end{tikzpicture}
 \end{center}
-{\small\sffamily\color{slate}\textbf{Figure 9. Checks 82 and 83.} A six-site ring and the same sites with every pair coupled. The last panel gives the exact off-diagonal correlation for \(\rho_0=1\) and \(e^{\beta\Delta}=2\), namely \(1-1/(L+2)\). The dashed line marks its limit.\par}
+{\small\sffamily\color{slate}\textbf{Figure 10. Checks 82 and 83.} A six-site ring and the same sites with every pair coupled. The last panel gives the exact off-diagonal correlation for \(\rho_0=1\) and \(e^{\beta\Delta}=2\), namely \(1-1/(L+2)\). The dashed line marks its limit.\par}
 \level{For first-year graduate students}
 \entry{Assumption}{For case 6 use a separate ideal Bose gas on the same sequence of chains. Let \(u=L^{-1/2}(1,\ldots,1)\). Take one-particle Hamiltonian \(\Delta(I-|u\rangle\langle u|)\), with gap \(\Delta>0\). At inverse temperature \(\beta>0\) choose grand canonical fugacity \(z_L=(1+1/(\rho_0 L))^{-1}\), where \(\rho_0>0\).}
 \entry{Deduction / Check 83}{At energy \(E\) successive occupation weights have ratio \(z_Le^{-\beta E}\), so the mean occupation is \(1/(z_L^{-1}e^{\beta E}-1)\). Thus \(u\) has mean occupation \(\rho_0 L\) while the \(L-1\) orthogonal modes each have \(b_L=(z_L^{-1}e^{\beta\Delta}-1)^{-1}\). In the site basis the correlation matrix is
@@ -916,7 +946,7 @@ An infinitesimal rotation changes a local expectation. A single reversed spin at
 The density tends to \(\rho_0+1/(e^{\beta\Delta}-1)\). At any distinct sites the correlation tends to \(\rho_0\), independently of separation. Taking separation to infinity after this limit gives long-range order.}
 \entry{Deduction / Check 83}{Hohenberg's low-momentum argument for the stated fluid does not transfer to this dispersion. At every finite size all nonconstant Fourier modes, even the first mode with momentum \(2\pi/L\), cost the full gap. The hopping matrix elements between distinct sites are \(-\Delta/L\) regardless of distance. Neither the gap nor the gas follows from octonion multiplication.}
 \clearpage
-\topic{38}{A charged helicity-two comparison}
+\topic{39}{A charged helicity-two comparison}
 \level{For Advanced Placement students}
 \entry{Checks 62, 84}{Can a wave carry charge and momentum if the formulas for its densities use a preferred observer? Compare two rays moving in opposite directions. Their polarization overlap is zero. An observer moving sideways sees a different angle between them. Applying the same preferred-frame recipe there gives nonzero overlap. A Lorentz transformation cannot turn a zero vector into a nonzero vector. That is the price paid by this recipe.}
 \level{For first-year graduate students}
@@ -933,7 +963,7 @@ These kernels can be smeared between smooth wave packets of compact momentum sup
 \]
 For \(p,p'=(1,0,0,\pm1)\) it vanishes. A common boost sends the pair to \((5/3,4/3,0,\pm1)\), giving \((16/25)^4\). Helicity phases cannot repair this change from zero. Both kernels fail Lorentz covariance, exactly where the Weinberg--Witten argument would require it. A local charged spin-two field on Loom is \textbf{NOT COMPUTED}.}
 \clearpage
-\topic{39}{A single crossing and a positivity test}
+\topic{40}{A single crossing and a positivity test}
 \level{For Advanced Placement students}
 \entry{Checks 67, 85}{Cut open the cube of lattice momenta. A straight line through the center has one zero. To wrap that straight line around the cube one must jump at the join. Keeping the jump makes one crossing possible. It also forces very long jumps in the corresponding lattice of sites.}
 \begin{center}
@@ -957,7 +987,7 @@ For \(p,p'=(1,0,0,\pm1)\) it vanishes. A common boost sends the pair to \((5/3,4
 \end{scope}
 \end{tikzpicture}
 \end{center}
-{\small\sffamily\color{slate}\textbf{Figure 10. Checks 67, 84 and 85.} Left, the two null directions before and after the transverse boost, drawn as unit spatial directions. Right, the dimensionless linear momentum component \(k/\pi\) jumps at the identified faces. The smooth comparison \(\sin k\) has another zero at the join.\par}
+{\small\sffamily\color{slate}\textbf{Figure 11. Checks 67, 84 and 85.} Left, the two null directions before and after the transverse boost, drawn as unit spatial directions. Right, the dimensionless linear momentum component \(k/\pi\) jumps at the identified faces. The smooth comparison \(\sin k\) has another zero at the join.\par}
 \level{For first-year graduate students}
 \entry{Assumption}{For case 10 put sites at the integer span of the three spatial basis vectors in one tangent space. Use an infinite translation-invariant lattice with one two-component charge-one sector. Its Hamiltonian acts in momentum space by the bounded Hermitian multiplier \(H(k)=\sum_{j=1}^3 k_j\sigma_j\) on the half-open cube \([-\pi,\pi)^3\) with opposite faces identified measurably.}
 \entry{Deduction / Checks 67, 85}{The Pauli relations give \(H(k)^2=|k|^2 I\). The only crossing is at the origin. Its coefficient derivative is \(I_3\), so the chirality is \(+1\). The two limits at face \(j\) differ by \(2\pi\sigma_j\). For nonzero integer separation \(r\) along this axis, integration by parts gives
@@ -966,9 +996,45 @@ For \(p,p'=(1,0,0,\pm1)\) it vanishes. A common boost sends the pair to \((5/3,4
 \]
 Thus locality and continuity at the seam fail. The flux cancellation proof of Nielsen and Ninomiya cannot discard this boundary. This lattice has no claim to be a periodic lattice of the full curved spacetime.}
 \level{Why a negative norm would be a problem}
-\entry{Deduction / Checks 65, 80, 81}{For case 11 the transport states have norm squared \(\int\sum_{\alpha=0,1}|\psi_\alpha|^2\,dV\ge0\). Restriction to any subspace preserves the inequality. A zero-norm vector is already zero in this Hilbert space. Negative energies of transport do not imply negative norms. No string constraints have been imposed. A Goddard--Thorn physical state of negative norm is \textbf{NOT COMPUTED}. Requiring such a state and a positive physical inner product in the same space would be inconsistent.}
+\entry{Deduction / Checks 65, 80, 81}{For case 11 the original transport states have norm squared \(\int\sum_{\alpha=0,1}|\psi_\alpha|^2\,dV\ge0\). Restriction to any subspace preserves the inequality. A zero-norm vector is already zero in this Hilbert space. Negative energies of transport do not imply negative norms. No string constraints have been imposed on transport states. Within the Goddard--Thorn hypotheses a physical state of negative squared norm is \textbf{NOT COMPUTED}. Requiring such a state and a positive physical inner product in the same space would be inconsistent.}
 \clearpage
-\topic{40}{A warped compactification using the slice}
+\topic{41}{Crossing the string dimension bound}
+\level{For Advanced Placement students}
+\entry{Checks 65, 88}{A positive physical norm is desirable. To see why a dimension bound matters, add independent oscillator directions to the four directions marked by a Loom observer. One combination passes the stated linear constraints. Its squared norm changes sign as the number of oscillator directions increases. A negative answer cannot be a probability. The extra directions are an explicit change of model.}
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small\sffamily,text=ink]
+\fill[mist] (0,0) rectangle (5.5,1.38);
+\fill[sand] (5.5,0) rectangle (11,-1.38);
+\draw[->,slate] (0,0)--(11.55,0) node[right] {\(D\)};
+\draw[slate,->] (0,-1.4)--(0,1.55);
+\foreach \d in {22,...,30}{
+ \pgfmathsetmacro{\ptx}{1.2*(\d-22)+.7}
+ \pgfmathsetmacro{\pty}{.31*(26-\d)}
+ \draw[slate!55] (\ptx,0)--(\ptx,\pty);
+ \ifnum\d<26\fill[sea] (\ptx,\pty) circle (2.3pt);
+ \else\ifnum\d=26\fill[ink] (\ptx,0) circle (2.3pt);
+ \else\fill[rust] (\ptx,\pty) circle (2.3pt);\fi\fi
+ \node[below] at (\ptx,-1.4) {\(\d\)};}
+\foreach \s in {-4,0,4}\node[left] at (0,{.31*\s}) {\(\s\)};
+\node[sea] at (2.6,-.55) {Positive};
+\node[rust] at (8.4,.6) {Negative};
+\end{tikzpicture}
+\end{center}
+{\small\sffamily\color{slate}\textbf{Figure 12. Check 88.} The constrained squared norm divided by the positive number \(2(D-1)\), for integer oscillator dimensions. The value zero at 26 belongs to this particular vector. It is not a count of physical states.\par}
+\level{For first-year graduate students}
+\entry{Assumption}{For case 11 take \(D\ge4\), \(d=D-1\). In the marked frame at a point use the opposite metric sign and append \(D-4\) positive directions, giving \(\eta_o=\operatorname{diag}(-1,1,\ldots,1)\). Use oscillators with \([\alpha_m^\mu,\alpha_n^\nu]=m\delta_{m+n,0}\eta_o^{\mu\nu}\), \((\alpha_m^\mu)^\dagger=\alpha_{-m}^\mu\). The unit vacuum \(|p\rangle\) is annihilated by positive modes, with \(\alpha_0=p=(\sqrt2,0,\ldots,0)\). Use the bosonic constraints \(L_m|\Psi\rangle=0\) for \(m>0\) and \(L_0|\Psi\rangle=|\Psi\rangle\), where \(L_m=\tfrac12\sum_r:\alpha_{m-r}\cdot\alpha_r:\). Colons place annihilators on the right. The dot uses \(\eta_o\).}
+\entry{Deduction / Check 88}{The two factors in the sum give equal contributions to \([L_m,\alpha_{-r}^\mu]=r\alpha_{m-r}^\mu\). At level two take
+\[
+ |\Psi\rangle=\left[d(\alpha_{-1}^0)^2+5\sum_{i=1}^d(\alpha_{-1}^i)^2-\sqrt2\,d\,\alpha_{-2}^0\right]|p\rangle .
+\]
+The \(L_0\) eigenvalue is \(p^2/2+2=1\). The coefficient of \(\alpha_{-1}^0|p\rangle\) under \(L_1\) is \(2\sqrt2 d-2\sqrt2 d=0\). Under \(L_2\) the vacuum coefficient is \(-d+5d-4d=0\). Higher positive modes lower the level below zero, hence annihilate the vector.}
+\entry{Deduction / Checks 65, 88}{Distinct occupation patterns are orthogonal. Two pairings for identical first modes and the negative second-mode commutator give
+\[
+ \langle\Psi|\Psi\rangle=2d^2+50d-4d^2=2d(26-D).
+\]
+At \(D=27\) this is \(-52\), so the state is outside the radical, the vectors orthogonal to every constrained vector. It survives quotient by that radical. This formal negative squared norm lies beyond the Goddard--Thorn bound. It supplies neither a positive quantum theory nor a string quantization of Loom.}
+\clearpage
+\topic{42}{A warped compactification using the slice}
 \level{For Advanced Placement students}
 \entry{Checks 76, 86}{Here the three compact directions play a different role. They become hidden directions attached to a flat four-dimensional world. The size of an external ruler now varies as one goes around a hidden circle. An explicit source makes this possible, but its kinetic coefficients can have the wrong sign. This seven-dimensional example does not turn Loom into de Sitter space.}
 \begin{center}
@@ -982,7 +1048,7 @@ Thus locality and continuity at the seam fail. The flux cancellation proof of Ni
 \fill[rust] (\x,\y) circle (2pt);\node[below] at (\x,0) {\(\v\)};}
 \end{tikzpicture}
 \end{center}
-{\small\sffamily\color{slate}\textbf{Figure 11. Checks 75, 76 and 86.} External length factor on one internal period. At the maximum the second derivative of the logarithm is negative. The model permits a source with an indefinite kinetic form.\par}
+{\small\sffamily\color{slate}\textbf{Figure 13. Checks 75, 76 and 86.} External length factor on one internal period. At the maximum the second derivative of the logarithm is negative. The model permits a source with an indefinite kinetic form.\par}
 \level{For first-year graduate students}
 \entry{Assumption}{For case 12 freeze the positive spatial metric \(h=dx^2+dy^2+(dz-nx\,dy)^2\) on \(\Sigma_2\) at \(t=0\). Take a different metric \(G_7=e^{2a}\eta-h\) on \(\mathbb R^{1,3}\times\Sigma_2\), with \(a=\cos(2\pi x)\). Let \(\phi\) map to \(\Sigma_2\) by projection. Prescribe target scalar \(U=a''+4a'^2\) and symmetric target tensor
 \[
@@ -992,15 +1058,15 @@ Primes here mean \(x\) derivatives. These smooth target functions and tensors ar
 \entry{Deduction / Check 86}{Use the action density \(\sqrt{|\det G_7|}\,[R_7-\operatorname{tr}_{G_7}(\phi^*B)-5U(\phi)]\), with \(\phi^*\) denoting pullback. Taking the trace of the metric equation gives \(R_7=\operatorname{tr}_{G_7}(\phi^*B)+7U\). Substitution leaves \(\operatorname{Ric}_{G_7}=\phi^*B+UG_7\). In the \(h\)-orthonormal coframe the internal Ricci tensor of \(h\) is \(\tfrac12 n^2\operatorname{diag}(-1,-1,1)\). The Hessian entries are \(a''\) at \(11\) and \(-na'/2\) at \(23,32\), zero elsewhere. The computed seven-dimensional Ricci blocks are \(Ue^{2a}\eta,0,B-Uh\), solving the equation. Diffeomorphism invariance on a metric solution makes the scalar Euler expressions contracted with \(d\phi\) vanish by variation along arbitrary compactly supported vector fields. Surjectivity of \(d\phi\) forces each expression to vanish.}
 \entry{Deduction / Check 86}{The external Einstein coefficient is proportional to \(\int e^{2a}dV_h\), finite and positive by compactness. But \(B_{22}=-2-4\pi^2\) at \(x=0\), and \(U\) changes sign. Indeed \((e^{4a})''=4Ue^{4a}\). The required matter signs are relaxed. This realizes a nonconstant Minkowski warp with engineered sources. Stability is \textbf{NOT COMPUTED}.}
 \clearpage
-\topic{41}{Twelve tests of the Loom proposal}
+\topic{43}{Twelve tests of the Loom proposal}
 \level{For Advanced Placement students}
 \entry{Deduction / Checks 63, 75, 79, 81}{The octonions fix a measurable half-turn once we choose the rule for transport. They do not choose a Hamiltonian. For example the same detector can be given either the shift evolution or the identity evolution. With the latter the disjoint pulse never arrives. Thus the metric cannot determine even this one answer by itself.}
 \level{For first-year graduate students}
 \level{Where each calculation lives}
 {\small\sffamily\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}p{.115\linewidth}p{.545\linewidth}p{.27\linewidth}@{}}\toprule
 Case & Observable or construction & Scope or cost\\\midrule
-1 & \textbf{Coleman and Mandula}\newline Superposed shifts entangle position and label. & No scattering theory\newline Checks 79, 80\\
-2 & \textbf{Haag, Łopuszański and Sohnius}\newline Odd anticommutator gives a projector. & One particle only\newline Checks 79, 80\\
+1 & \textbf{Coleman and Mandula}\newline Superposed shifts entangle position and label. & Switched scattering\newline Checks 79, 80, 87\\
+2 & \textbf{Haag, Łopuszański and Sohnius}\newline Odd bracket gives a sum of projections. & No Poincaré spectrum\newline Checks 80, 87\\
 3 & \textbf{Weinberg and Witten}\newline Charge and momentum for helicity two. & Frame dependent\newline Checks 62, 84\\
 4 & \textbf{S. Coleman (1973)}\newline Ordered ground state on an infinite line. & Nonrelativistic\newline Check 82\\
 5 & \textbf{Mermin and Wagner}\newline Thermal magnetization tends to one. & Unscaled long range\newline Check 82\\
@@ -1009,14 +1075,14 @@ Case & Observable or construction & Scope or cost\\\midrule
 8 & \textbf{Hegerfeldt}\newline A dark interval precedes probability one. & Energy unbounded below\newline Checks 79, 81\\
 9 & \textbf{Malament}\newline Nonzero sharp projections on a slice. & No Minkowski covariance\newline Checks 76, 81\\
 10 & \textbf{Nielsen and Ninomiya}\newline One positive crossing in a tangent lattice. & Nonlocal hopping\newline Checks 67, 85\\
-11 & \textbf{Goddard and Thorn}\newline Positive norms retained. No string sector. & No ghost exhibited\newline Checks 65, 81\\
+11 & \textbf{Goddard and Thorn}\newline Negative constrained norm in 27 dimensions. & Extra oscillators\newline Checks 65, 81, 88\\
 12 & \textbf{Maldacena and Núñez}\newline Nonconstant warp with compact internal slice. & Matter signs relaxed\newline Checks 76, 86\\
 \bottomrule\end{tabular}\par}
 \level{Answer to the joint question}
-\entry{Deduction / Checks 63, 65, 76, 77, 80, 81, 82, 83, 84, 85, 86}{\textbf{Loom does not establish all twelve evasions.} Cases 1, 2 and 7--9 use dynamics on the quotient. Cases 4--6 change the system size on a covering line. Cases 3 and 10 use a tangent space. Case 12 uses the slice as an internal factor. Case 11 is a positivity test. Even combining these calculations cannot turn their different premises into a single physical model.}
+\entry{Deduction / Checks 63, 65, 76, 77, 80, 81, 82, 83, 84, 85, 86, 87, 88}{\textbf{Loom does not establish all twelve evasions.} Cases 1, 2 and 7--9 use dynamics on the quotient. Cases 4--6 change the system size on a covering line. Cases 3 and 10 use a tangent space. Case 12 uses the slice as an internal factor. Case 11 enlarges the oscillator space and loses positivity. Even combining these calculations cannot turn their different premises into a single physical model.}
 \entry{Assumption}{A joint physical realization is \textbf{NOT COMPUTED}. The insufficiency of geometry alone does not prove that every possible extension fails. Neither priority nor empirical relevance is claimed.}
 \clearpage
-\topic{42}{Two different completeness identities}
+\topic{44}{Two different completeness identities}
 \level{For Advanced Placement students}
 \entry{Checks 2, 3, 10}{A matrix unit \(E_{ij}\) has one entry equal to one in row \(i\), column \(j\), and all other entries zero. Knowing a linear formula on every matrix unit determines it on every matrix. A symmetry condition changes which tests suffice. A four by four matrix here is unrestricted. In eight dimensions the form used for measuring lengths restricts the allowed matrices.}
 \entry{Check 3}{There are also two real octonion products. Change the minus before \(\bar d b\) to a plus. The resulting split product gives \(u_4^2=1\), so \((1+u_4)(1-u_4)=0\). Both factors are nonzero. Their square lengths are zero for the form with four plus and four minus signs.}
@@ -1031,7 +1097,7 @@ The trace \(\operatorname{tr}\) sums diagonal entries. Test all 36 matrices \(E_
 \entry{Checks 1, 2}{For a column \(v\), set \(M=vv^{\mathsf T}q_{\rm s}\). The map with columns \(T_jv\) multiplies the form by \(v^{\mathsf T}q_{\rm s}v\) by the first identity. For nonzero multiplier it is invertible, and reversing the order of the map and its adjoint gives the same multiplier. The result extends to null \(v\) by polynomial continuity. Combinations of these outer products give precisely the test space above.}
 \entry{Check 6}{Triality involves three actions on a product. For the ordinary positive form a checked example is \(A_1(xy)=(A_2x)(A_3y)\), with \(A_1=-L_{u_1}\), \(A_3=L_{u_1}\) and \(A_2\) negating only the first two coordinates. Testing all 64 basis pairs proves this example by bilinearity. The trace identity concerns a contraction. A general theorem classifying triality automorphisms is \textbf{NOT COMPUTED} here.}
 \clearpage
-\topic{43}{The six auxiliary directions}
+\topic{45}{The six auxiliary directions}
 \level{For Advanced Placement students}
 \entry{Definition}{A matrix represents a linear operation. A block is a smaller rectangular array inside a matrix. Use capital indices \(A,B=1,\ldots,6\) for auxiliary directions. The first three have positive square and the last three negative square. Write \(g=\operatorname{diag}(1,1,1,-1,-1,-1)\), \(g_A=g_{AA}\). Use off-diagonal blocks so that a product of two generators preserves each half of an eight-entry column. Keep its upper four by four block and call it \(B^{AB}\).}
 \entry{Checks 8, 9}{For distinct labels, exchanging the generators reverses the sign. The fifteen ordered choices \(A<B\) give fifteen independent trace-zero blocks. Their trace products make this easy to see. Every off-diagonal pairing is zero and every diagonal pairing is either \(4\) or \(-4\).}
@@ -1058,7 +1124,7 @@ JMJ+KM^{\mathsf T}K+NM^{\mathsf T}N=M-I_4\operatorname{tr} M+J\operatorname{tr}(
 \]
 Here \(M\) is any real four by four matrix. The identity applies also to skew-symmetric matrices. Taking \(M=J\) gives \(-3J\) on the right since \(J^2=-I_4\) and \(\operatorname{tr}J=0\).}
 \clearpage
-\topic{44}{Local changes of spinor basis}
+\topic{46}{Local changes of spinor basis}
 \level{For Advanced Placement students}
 \entry{Check 13}{A moving basis contributes a derivative of its own. Suppose a column \(\psi\) changes to \(S\psi\), where \(S\) is an invertible matrix depending on position. Differentiating gives \((dS)\psi+S\,d\psi\). A compensating term must cancel the first summand. Its sign depends on whether the connection is added or subtracted.}
 \entry{Check 13}{For the convention \(D=d+\Omega\), set \(\Omega'=S\Omega S^{-1}-(dS)S^{-1}\). Multiplying by \(S\psi\) supplies the needed negative term. For \(D=d-\mathcal A\), the same operation requires \(\mathcal A' = S\mathcal A S^{-1}+(dS)S^{-1}\). The check compares the coefficients of the three independent products after expansion.}
@@ -1073,7 +1139,7 @@ For \(\mathcal A_a=(g_{\rm L}/2)\sum_{c,d} a_{acd}\lambda^{cd}\) with \(a_{acd}=
 \([\,\lambda^{cd},\lambda_b\,]=2(\delta_b^d\lambda^c-\delta_b^c\lambda^d)\)
 gives \(+2g_{\rm L}a_{ab}{}^e\) in addition to the derivative trace. Summing only \(c<d\) at the same prefactor halves this contribution. The test uses \(\lambda^b=B^{b6}\) in a real frame. A half instead of a quarter on the derivative trace doubles that coefficient.}
 \clearpage
-\topic{45}{From a connection to a metric}
+\topic{47}{From a connection to a metric}
 \level{For Advanced Placement students}
 \entry{Definition}{A coframe consists of four independent linear measurements on a displacement. Its dual vectors form a frame. Let \(\mu,\nu=0,1,2,3\) label coordinates, time first. Let \(a,b=1,\ldots,4\) label the frame, time last. Set \(g_f=\operatorname{diag}(1,1,1,-1)\) and \(\eta=\operatorname{diag}(1,-1,-1,-1)\). For a length \(\ell>0\) use the rows of \(\ell e\) as coframe when \(e=(e_{a\mu})\) is invertible.}
 \entry{Checks 12, 33}{For displacement \(v\), take the time reading squared minus the three space readings squared in \(\ell ev\). The metric is \(G=-\ell^2 e^{\mathsf T}g_f e\). If a nonzero displacement gives all readings zero, the form is degenerate. In that case do not use an inverse metric.}
@@ -1093,7 +1159,7 @@ G_{\mu\nu}=-\tfrac18\operatorname{tr}(E_\mu E_\nu).
 \]
 Simultaneous conjugation preserves the trace by cyclicity.}
 \clearpage
-\topic{46}{The second array and the matter fields}
+\topic{48}{The second array and the matter fields}
 \level{For Advanced Placement students}
 \entry{Checks 12, 27, 54}{Replace \(Y\) by \(-\ell(\cos\phi\,\Gamma^6+\sin\phi\,\Gamma^5)\) for angle \(\phi\). The selected array becomes \(e\cos\phi-f\sin\phi\). Squaring gives a constant part and two terms with twice the angle. This is a decomposition of one metric.}
 \entry{Checks 6, 28}{Left multiplication by a quaternion of norm one and right multiplication by another quaternion commute. This permits a prescribed right multiplication in a pair field without choosing a preferred direction for the left action. The existence of a physical paired state is \textbf{NOT COMPUTED}.}
@@ -1111,7 +1177,7 @@ F_{\mu\nu}=\partial_\mu\Omega_\nu-\partial_\nu\Omega_\mu+[\Omega_\mu,\Omega_\nu]
 \]
 The cyclic sum of \(D_\mu F_{\nu\rho}\), with \(D\) acting by commutator on matrices, is zero by the operator Jacobi identity.}
 \clearpage
-\topic{47}{Which action is being varied?}
+\topic{49}{Which action is being varied?}
 \level{For Advanced Placement students}
 \entry{Assumption}{An action is an integral of a density. Seek fields for which small variations have zero first-order effect on the integral. Set the spinor, compact connection, \(f\) and \(b_\mu\) to zero, keep \(q\) constant and choose \(\det e<0\). Vary \(e,w\) independently away from the boundary. Stationarity against every omitted field is \textbf{NOT COMPUTED} here.}
 \entry{Checks 15, 29, 38}{Call the total coefficient of the oriented volume \(\det e\) in the reduced density \(\Lambda_v\). Even for a constant frame, changing one nonzero entry can change the determinant. Check \(\Lambda_v\) before discarding this term.}
@@ -1132,7 +1198,7 @@ k_R&=4k_1+k_2\ell^2,\\
 \]}
 \entry{Checks 12, 16}{Use pair density \((k_\Phi/2)\sqrt{|\det G|}G^{\mu\nu}\langle D_\mu\Phi,D_\nu\Phi\rangle\) with real coefficient \(k_\Phi\), inverse metric \(G^{\mu\nu}\) and repeated indices summed. The pairing multiplies the spin trace of a product by the quaternion trace of the first transpose times the second. On this branch the bracket is \(64\Phi_0^2(e^{\mathsf T}g_f e)_{\mu\nu}\). Contraction gives \(-256\Phi_0^2/\ell^2\), and \(\sqrt{|\det G|}=-\ell^4\det e\).}
 \clearpage
-\topic{48}{Vacuum equations and curvature signs}
+\topic{50}{Vacuum equations and curvature signs}
 \level{For Advanced Placement students}
 \entry{Checks 33, 38}{Define \(\pi\) by the ordered list of values \((1,2,3,0)\) on frame labels \(1,2,3,4\). Put \(\Pi_{a\mu}=\delta_{\pi(a)\mu}\). At \(e=z\Pi\), \(z>0\), with \(w=0\), the determinant is \(-z^4\) and \(G=\ell^2 z^2\eta\). Differentiating the volume density gives \(-4\Lambda_v z^3\). Tune \(\Lambda_v=0\) for this flat branch and take \(\ell z=1\) for proper coordinates.}
 \level{For first-year graduate students}
@@ -1142,7 +1208,7 @@ k_R&=4k_1+k_2\ell^2,\\
 \entry{Check 55}{Assume the usual metric variation up to a divergence, \(\delta R=R_{\mu\nu}\delta G^{\mu\nu}\) and \(\delta\sqrt{|\det G|}=-\sqrt{|\det G|}G_{\mu\nu}\delta G^{\mu\nu}/2\). The resulting reduced vacuum equation is \(R_{\mu\nu}-G_{\mu\nu}R/2=oG_{\mu\nu}\) with \(o=-\Lambda_v/(16k_R\ell^2)\). Variation of the omitted fields is \textbf{NOT COMPUTED}.}
 \entry{Check 34}{The coordinate calculation gives \(3(\dot a/a)^2\) for the time component of the Einstein tensor of \(\operatorname{diag}(1,-a^2,-a^2,-a^2)\) with scale factor \(a(t)>0\) and time derivative \(\dot a\). It verifies \(R_{\mu\nu}=-oG_{\mu\nu}\), \(R=-4o\) for \(\operatorname{diag}(F,-1/F,-r^2,-r^2\sin^2\vartheta)\), \(F=1-2m/r-or^2/3\), radius \(r>0\), polar angle \(\vartheta\), length \(m\) and a regular static chart with \(F>0\).}
 \clearpage
-\topic{49}{The classical spinor test}
+\topic{51}{The classical spinor test}
 \level{For Advanced Placement students}
 \entry{Checks 18, 19}{A constant coframe has zero ordinary derivative. The connection still contains its frame coefficients. These produce a constant matrix term even when the direct coupling to a prescribed pair is turned off. Its inverse-length scale is \(4/\ell\). A many-particle excitation gap would require comparing energies in a specified state. \textbf{NOT COMPUTED} for this pair field.}
 \level{For first-year graduate students}
@@ -1169,7 +1235,7 @@ After integration by parts and exchanging anticommuting variations, the symmetri
 \]
 The symmetric matrix of antisymmetric pairs has 21 independent entries before one cyclic constraint. The check contracts all 20 basis tensors. A coupled spinor solution, a torsion-induced interaction coefficient and a quantum spectrum are \textbf{NOT COMPUTED}.}
 \clearpage
-\topic{50}{Counting the two tensor waves}
+\topic{52}{Counting the two tensor waves}
 \level{For Advanced Placement students}
 \entry{Checks 33, 37}{A plane wave moving along the third axis can stretch the first two axes oppositely or shear them. The two transverse blocks are
 \[
@@ -1191,7 +1257,7 @@ The images of symmetric units at \(00,01,02,11\) are independent. The displaceme
 The program evaluates unit coframe gradients and pairwise sums. Converting each squared gradient to metric variables introduces \(1/(4\ell^2)\).}
 \entry{Checks 25, 40}{Variation gives \((\partial_0^2-\partial_3^2)p=(\partial_0^2-\partial_3^2)c=0\). Multiplying each velocity by its conjugate momentum and subtracting the density changes both minus signs inside the parentheses to plus signs. The energy of these polarizations is positive for \(k_R<0\) and nonzero derivatives. Positivity for the whole theory is \textbf{NOT COMPUTED}.}
 \clearpage
-\topic{51}{Handedness and the mass question}
+\topic{53}{Handedness and the mass question}
 \level{For Advanced Placement students}
 \entry{Checks 23, 41}{Rotate both transverse axes. A vector turns through the angle of rotation. The two shape patterns mix through twice that angle. The circle rotating the auxiliary directions is a different operation.}
 \entry{Check 24}{A formula claimed to be invariant for every small coordinate change must pass every example. Two independent examples suffice to rule out two candidate coefficients here. These examples test a universal invariance claim. They do not establish a nonzero variation for every field.}
@@ -1210,7 +1276,7 @@ Its eigenvalues are \(+i,-i\) in the displayed circular order. For frame labels 
 \]
 up to a divergence. Set only \(h_{01}=h_{10}\) time dependent, then only \(h_{11}\) time dependent. These isolate \(A\) and \(B\), respectively. The variation coefficients are \((-4,0)\) and \((0,-4)\) before integration by parts. Invariance for all compactly supported variations forces \(A=B=0\). Quantum corrections and theories with extra compensating fields are \textbf{NOT COMPUTED}.}
 \clearpage
-\topic{52}{A rotation through half a right angle}
+\topic{54}{A rotation through half a right angle}
 \level{For Advanced Placement students}
 \entry{Checks 23, 41, 50}{The first pattern stretches a circle along its horizontal diameter while contracting it along the vertical. Its rotated copy stretches along the rising diagonal and contracts along the falling one. The dashed circle marks the unperturbed shape. The deformation is exaggerated to show the axes.}
 \begin{center}
@@ -1232,7 +1298,7 @@ up to a divergence. Set only \(h_{01}=h_{10}\) time dependent, then only \(h_{11
 \node at (9.63,.84) {$45^\circ$};
 \end{tikzpicture}
 \end{center}
-{\small\sffamily\color{slate}\textbf{Figure 12. Checks 23, 41 and 50.} Green marks the expanding axis and orange the contracting axis. The arrow shows the rotation of the expanding axis. This is a schematic of the matrices, with arbitrary amplitude.\par}
+{\small\sffamily\color{slate}\textbf{Figure 14. Checks 23, 41 and 50.} Green marks the expanding axis and orange the contracting axis. The arrow shows the rotation of the expanding axis. This is a schematic of the matrices, with arbitrary amplitude.\par}
 \level{For first-year graduate students}
 \entry{Checks 23, 41, 50}{Put \(S=\left(\begin{smallmatrix}1&-1\\1&1\end{smallmatrix}\right)\). The rotation \(S/\sqrt{2}\) takes the first axis to the upward diagonal. Since \(S H_+ S^{\mathsf T}=2H_\times\), the required angle is \(45^\circ\). The angle in the space of patterns is twice the physical rotation angle.}
 \entry{Checks 23, 41}{Writing \(R(\theta)=\exp(\theta J_\perp)\) on the transverse plane, the two commutators integrate to
@@ -1241,7 +1307,7 @@ up to a divergence. Set only \(h_{01}=h_{10}\) time dependent, then only \(h_{11
 \]
 Setting \(2\theta=\pi/2\) gives \(\theta=\pi/4\). The finite test checks the eigenvectors of both matrices and verifies this rotation directly. At \(\theta=\pi/8\) both patterns still have nonzero coefficients. That angle cannot take one pattern to the other.}
 \clearpage
-\topic{53}{Lord, Section 4, equations 1 through 25}
+\topic{55}{Lord, Section 4, equations 1 through 25}
 \level{For Advanced Placement students}
 \entry{Source}{\emph{Lord, General relativity from gauge invariance (1971), Section 4} (pages 433--435). A printed equation number locates an item. \textbf{NOT COMPUTED} means this work makes no claim to have derived and tested that equation. A check number covers only the operation described in its row.}
 \level{For first-year graduate students}
@@ -1276,7 +1342,7 @@ Equation & Object or tested correction & Evidence\\\midrule
 4-25 & Derivative of the volume symbol & NOT COMPUTED\\
 \bottomrule\end{tabular}\par}
 \clearpage
-\topic{54}{Lord, Section 4, equations 26 through 51}
+\topic{56}{Lord, Section 4, equations 26 through 51}
 \level{For Advanced Placement students}
 \entry{Source}{\emph{Lord, General relativity from gauge invariance (1971), Section 4} (pages 436--438). A printed equation number locates an item. \textbf{NOT COMPUTED} means this work makes no claim to have derived and tested that equation. A check number covers only the operation described in its row.}
 \level{For first-year graduate students}
@@ -1311,7 +1377,7 @@ Equation & Object or tested correction & Evidence\\\midrule
 4-51 & Cyclic curvature identity & NOT COMPUTED\\
 \bottomrule\end{tabular}\par}
 \clearpage
-\topic{55}{Calculation record, checks 1 through 28}
+\topic{57}{Calculation record, checks 1 through 28}
 \level{For Advanced Placement students}
 \entry{Source}{A comparison checks equality of one pair of integers. The last column counts those comparisons per implementation. It does not measure the number of independent proofs.}
 \level{For first-year graduate students}
@@ -1348,7 +1414,7 @@ Check & Quantity tested & Comparisons\\\midrule
 28 & Central sign pairs & 8\\
 \bottomrule\end{tabular}\par}
 \clearpage
-\topic{56}{Calculation record, checks 29 through 56}
+\topic{58}{Calculation record, checks 29 through 56}
 \level{For Advanced Placement students}
 \entry{Source}{A comparison checks equality of one pair of integers. The last column counts those comparisons per implementation. It does not measure the number of independent proofs.}
 \level{For first-year graduate students}
@@ -1385,7 +1451,7 @@ Check & Quantity tested & Comparisons\\\midrule
 56 & Division on the finite example & 1088\\
 \bottomrule\end{tabular}\par}
 \clearpage
-\topic{57}{Calculation record, checks 57 through 67}
+\topic{59}{Calculation record, checks 57 through 67}
 \level{For Advanced Placement students}
 \entry{Source}{These are the new checks used in comparing the algebra with theorems about physics. Each number counts exact integer comparisons by one implementation. A proof explains how a finite identity can apply to infinitely many inputs. A count of successful comparisons alone cannot do that.}
 {\small\sffamily\renewcommand{\arraystretch}{1.12}\begin{tabular}{@{}p{.115\linewidth}p{.545\linewidth}p{.27\linewidth}@{}}\toprule
@@ -1408,7 +1474,7 @@ Check & Quantity tested & Comparisons\\\midrule
 \level{Source and review record}
 \entry{Source}{The theorem statements have separate publication and page references. The comparisons use the guide as a list of questions. Later precise formulations are identified for Haag, Hegerfeldt and Malament. The terminology reviewer is /root/terminology. The two text and ledger reviewers are /root/record\_audit and /root/master\_audit. Match their assignments and reports to the project activity.}
 \clearpage
-\topic{58}{Which group can act on particles?}
+\topic{60}{Which group can act on particles?}
 \level{For Advanced Placement students}
 \entry{Source}{The earlier edition explained why a map preserving every loop product loses all information. It left open what happens when transformations are composed freely. The present question concerns exactly that second construction. Changing parentheses in a loop product and composing a list of matrices are different operations.}
 \entry{Checks 68, 69, 72, 73, 74}{The larger group contains a copy of the transformations of spacetime. A physical symmetry would also have to act on quantum states. The obstruction concerns extending such an action to the whole group. It places no such restriction on a representation of the Poincaré subgroup alone.}
@@ -1427,11 +1493,11 @@ Check & Quantity tested & Comparisons\\\midrule
 \entry{Source}{Each of the six implementations completed \textbf{165,516 comparisons across 74 checks}. The local Wolfram program also constructed both translation families from the product, differentiated the spin action, checked the symbolic finite translations and exponentiated the boost matrices. These additional operations are outside the counts.}
 \level{Scope of the proof}
 \entry{Deduction / Checks 68, 69, 70, 71, 72, 73, 74}{The matrix identities support the reflection, rank, ideal and conjugation arguments. Nonnegative energy is an assumption. Group equality, simplicity and the conclusion \(H=0\) under that assumption are deductions. The result for an embedded Poincaré algebra needs only the specified positive-energy unitary extension. The result for a larger symmetry group also uses the Coleman--Mandula hypotheses. We assume ordinary continuous group actions throughout the scattering discussion.}
-\entry{Assumption}{For a proposed interacting theory the spectrum, elastic amplitudes, occurrence of scattering and generator kernels are \textbf{NOT COMPUTED}. The calculation supplies no interacting scattering operator. Discarding a hypothesis would require a new physical construction and a separate analysis.}
+\entry{Assumption}{For a proposed interacting theory the spectrum, elastic amplitudes, occurrence of scattering and generator kernels are \textbf{NOT COMPUTED}. The multiplication-group calculation supplies no relativistic scattering operator. Discarding a hypothesis would require a new physical construction and a separate analysis.}
 \entry{Source}{The word “kills” was acceptable in context. Stopping over that word was an editorial mistake. For clarity we spell out both images, the group identity and the zero of the Lie algebra. The revised rule requires review and correction while work continues.}
 \entry{Source}{The terminology reviewer is /root/terminology. The independent text and ledger reviewers are /root/record\_audit and /root/master\_audit. Check those names against their separate assignments and returned findings in the activity record.}
 \clearpage
-\topic{59}{Loom construction and calculation record}
+\topic{61}{Loom construction and calculation record}
 \level{For Advanced Placement students}
 \entry{Source}{The request supplied the dimension, signature, octonions and twelve questions. The rotating triple, two projections, gluing, metric, name and model choices were developed for this exercise. The author used no external search for this construction. The name identifies this proposal. Historical priority has not been checked.}
 \entry{Checks 75, 76, 79}{The ingredients play different roles. The symbol \(A(t)\) is an octonion difference, \(n\) counts the winding, \(f(t)\) changes the horizontal direction and \(\theta\) measures vertical displacement. None denotes the earlier gravitational connection or a particle amplitude. The square gives \(n/4\) modulo one, determining \(n\) only modulo four.}
@@ -1450,16 +1516,19 @@ Check & Quantity tested & Comparisons\\\midrule
 84 & Boosted polarization and conservation & 24\\
 85 & Pauli derivatives and seam jumps & 196\\
 86 & Warped Ricci tensor and matter source & 1350\\
+87 & Graded exchange and scattering amplitudes & 2832\\
+88 & Level-two oscillator constraints and norm & 543\\
 \bottomrule\end{tabular}\par}
-\entry{Source}{Each implementation completed \textbf{174,079 integer comparisons across 86 checks}. All six execute the same arithmetic instructions. The separate Wolfram derivation uses the full coordinate metric in four and seven dimensions, differentiates the geodesic Lagrangian and evaluates the polarization, interval, thermal and Fourier identities symbolically. The additional symbolic tests are outside the counts.}
+\entry{Source}{Each implementation completed \textbf{177,454 integer comparisons across 88 checks}. All six execute the same arithmetic instructions. The separate Wolfram derivation uses the full coordinate metric in four and seven dimensions, differentiates the geodesic Lagrangian and tests polarization, interval, thermal and Fourier identities. It exponentiates exchange and checks the oscillator constraints by polynomial differentiation. The additional symbolic tests are outside the counts.}
 \entry{Deduction / Checks 76, 77, 78, 81, 82, 83, 86}{The information in the finite tests varies. Curvature is fixed by polynomial coefficients. A finite chain illustrates the exchange identities. Infinite-volume limits, extension of curves and implications of diffeomorphism invariance require the arguments in the text. No numerical integration, simulation of scattering or experimental input is involved.}
 \entry{Source}{Verification first caught a bracket mismatch and then an unsimplified symbolic limit. The correction fixes the bracket, simplifies the difference under positive density and a positive gap, and reports a failing symbolic test before exiting. The reviewers are /root/terminology, /root/record\_audit and /root/master\_audit. Their assignments and replies can be checked in the project activity.}
 \entry{Source}{Review distinguished three rulers from one clock, spatial periods from unbounded time, fixed-time shifts from general transport and a superposition from a single translation. The revised measurement specifies its ambiguity modulo four. The Loom metric now has a distinct subscript from Lord's coupling. The lattice multiplier is a Hamiltonian.}
+\entry{Source}{The first comparison left scattering and a constrained oscillator example open. The extension specifies a switched interaction and a separate oscillator space. Review replaced mere distinctness of the two incident packets with disjoint supports and unit norms, so the two final orders are orthogonal. Neither change enlarges the four-dimensional manifold itself.}
 \clearpage
-\topic{60}{Reproducing the evidence}
+\topic{62}{Reproducing the evidence}
 \level{For Advanced Placement students}
 \entry{Source}{The calculation version is identified by the following Git commit. Each implementation reads the same integer instructions. This tests agreement in arithmetic and evaluation. Separate matrix and polynomial calculations check selected formulas by another route.}
-\entry{Source}{\texttt{78b9bf2ab301d5d055bd1789a7c4f56b3850b74b}}
+\entry{Source}{\texttt{237f59fdd8aa26132c1af435bc070f6c552dddc3}}
 \entry{Source}{In the project directory on the specified Mac, run \texttt{make verify} outside the sandbox. It uses the local Python environment, builds and runs Rust through Cargo, builds C with CMake, and also runs C++, Python, Ruby and the local Wolfram kernel. Rule D3 names four languages and requires six. C++ and Ruby complete the six. This is exact algebra. No differential equation integrator is needed.}
 \level{For first-year graduate students}
 \entry{Source}{Each implementation evaluates \texttt{verify(path)} with one file path. A record has three integers. Operation zero appends a literal. Operations one and two append the sum and product of two numbered entries. A negative operation compares two entries and assigns that comparison to the absolute value of the operation. The first stored entry is numbered one. Failure aborts verification. The six outputs are retained separately within the run record.}

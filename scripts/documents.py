@@ -7,7 +7,7 @@ from guide import render_guide
 from policy import render_policy, RULEBOOK
 import re, sys, json, hashlib
 
-commit='78b9bf2ab301d5d055bd1789a7c4f56b3850b74b'
+commit='237f59fdd8aa26132c1af435bc070f6c552dddc3'
 names=EDITIONS
 evidence=Path('checks/evidence/run.txt').read_text().splitlines()
 counts={}
@@ -224,7 +224,8 @@ def validate_definitions(records):
                          (r'n=2,\qquad f(t)=\tfrac12\sin t',75),
                          (r'g_{\mathrm{Loom}}=dt^2-dx^2-dy^2-\theta^2',76),
                          (r'R=\tfrac12(n^2-f',77),
-                         ('Loom does not establish all twelve evasions.',63)]:
+                         (r'S=e^{-i\pi F/4}=(I-iF)/\sqrt2',87),
+                         (r'2d(26-D)',88),('Loom does not establish all twelve evasions.',63)]:
         if not any(phrase in r['text'] and check in r.get('checks',[]) for r in records):
             raise SystemExit('Missing checked result: '+phrase)
     if re.search(r'squared (?:quantum )?probability amplitude',text,re.I):
@@ -236,7 +237,7 @@ def validate_definitions(records):
     for row,question in zip(comparisons,questions):
         assert all(row[k]==question[k] for k in ('reference','source_page'))
     assert {r['figure'] for r in records if 'figure' in r}==set(FIGURES)
-    assert set(range(1,87))=={k for r in records for k in r.get('checks',[])}
+    assert set(range(1,89))=={k for r in records for k in r.get('checks',[])}
 
 def finish(versions):
     paths=CALCULATIONS
@@ -817,7 +818,7 @@ tested('67',r"""Take \(d_j(k)=\sin k_j\), with \(k_j\) modulo \(2\pi\). Each zer
 application('67',r"""\textbf{Nielsen and Ninomiya verdict.} For a model derived from the loop, the Hamiltonian, its exact charge sectors and a nonzero net chirality in one such sector are \textbf{NOT COMPUTED}. Continuum spinor components alone do not count crossings.""")
 paper('Goddard and Thorn, Physics Letters B 40 (1972)','pages 235--238, abstract on page 235','10.1016/0370-2693(72)90420-0',r"""\textbf{Absence of negative norms.} This is a positivity result for constrained states in specific dual resonance models. Their counting yields absence of negative-norm physical states in the Veneziano case for spacetime dimension at most 26 and the Neveu--Schwarz case at most 10 under the respective model assumptions. Those bounds alone do not determine every condition for a consistent string theory.""")
 tested('43 65',r"""With \(a^*\) denoting ordinary complex conjugation, \(|a|^2=a^*a\) gives \(|za|^2=|z|^2|a|^2\). Every phase \(z\) with \(|z|=1\) preserves this quantity. In contrast, \((ia)^2=-a^2\) term by term gives \(Q(ix)=-Q(x)\). For \(x=\mathbf1\) the two values are \(-1\) and \(1\). Thus \(Q\) cannot be a Hermitian squared norm.""")
-application('65',r"""\textbf{Goddard and Thorn verdict.} The norm constraint on the loop alone does not specify the physical-state constraints on string oscillators. A string state space, its constraints, the quotient by null states and a test of positivity there are \textbf{NOT COMPUTED}.""")
+application('65',r"""\textbf{Goddard and Thorn verdict.} The norm constraint on the loop alone does not specify the physical-state constraints on string oscillators. A string state space derived from the loop alone, its constraints, the quotient by null states and a test of positivity there are \textbf{NOT COMPUTED}.""")
 
 section('Maldacena and Núñez')
 school()
@@ -1015,13 +1016,41 @@ define(r"""For cases 1, 2 and 7 extend \(\mathcal H\) by a two-state factor with
  X=W\otimes Z,\qquad Q_o=P_-\otimes |1\rangle\langle0| .
 \]
 The symbol \(Q_o\) denotes an operator. The octonion norm is \(Q\).""")
-tested('79 80 81',r"""The half-turn satisfies \(W=W^\dagger=W^{-1}\). Both \(X\) and \(Q_o\) commute with transport. On a pair of disjoint translated packets \(|a\rangle,|b\rangle=W|a\rangle\), \(W\) is the exchange matrix. Thus \(X^2=I\), and \(e^{i\pi X/4}\) maps \(|a\rangle|+\rangle\) to
+tested('79 80 81',r"""The half-turn satisfies \(W=W^\dagger=W^{-1}\). Both \(X\) and \(Q_o\) commute with transport. On a pair of normalized, disjoint translated packets \(|a\rangle,|b\rangle=W|a\rangle\), \(W\) is the exchange matrix. Thus \(X^2=I\), and \(e^{i\pi X/4}\) maps \(|a\rangle|+\rangle\) to
 \((|a\rangle|+\rangle+i|b\rangle|-\rangle)/\sqrt2\), with \(|\pm\rangle=(|0\rangle\pm|1\rangle)/\sqrt2\). The coefficient determinant is \(-i/2\) in the original label basis. The output cannot factor. Also
 \[
  Q_o^2=0,\qquad Q_oQ_o^\dagger+Q_o^\dagger Q_o=P_-\otimes I .
 \]""")
-consequence('80 81',r"""In a separate bosonic interpretation of the two labels, take all symmetric particle sectors. In sector \(m\) use the sum \(H_0\) of the \(m\) transport generators and add \(\lambda m(m-1)/2\), \(\lambda>0\). The direct sum defines \(H_\lambda\). Acting by the same \(e^{i\alpha X}\) on every particle commutes with both operators. So does the sum of one-body operators \(Q_o\), as an ordinary conserved operator on each sector. The displayed graded relation is a one-particle relation only.""")
-consequence('80 81',r"""At time zero take the same Hermitian fields \(a(v)+a^\dagger(v)\) in both theories for a test state \(v\), using the usual bosonic annihilation and creation operators. The interaction picture is exactly \(e^{itH_0}e^{-itH_\lambda}=e^{-it\lambda m(m-1)/2}\) on each sector. A pair gains energy \(\lambda\) relative to two separate one-particle energies. This is a nonlocal interaction. Haag's relativistic vacuum assumptions fail. The even mixing and odd bracket supply neither the Coleman--Mandula scattering operator nor a Haag--Łopuszański--Sohnius extension of it. Both scattering realizations are \textbf{NOT COMPUTED}.""")
+consequence('80 81',r"""In a separate bosonic interpretation of the two labels, take all symmetric particle sectors. In sector \(m\) use the sum \(H_0\) of the \(m\) transport generators and add \(\lambda m(m-1)/2\), \(\lambda>0\). The direct sum defines \(H_\lambda\). Acting by the same \(e^{i\alpha X}\) on every particle commutes with both operators. So does the sum of one-body operators \(Q_o\), as an ordinary conserved operator on each sector. The displayed graded relation here concerns just one particle.""")
+consequence('80 81',r"""At time zero take the same Hermitian fields \(a(v)+a^\dagger(v)\) in both theories for a test state \(v\), using the usual bosonic annihilation and creation operators. The interaction picture is exactly \(e^{itH_0}e^{-itH_\lambda}=e^{-it\lambda m(m-1)/2}\) on each sector. A pair gains energy \(\lambda\) relative to two separate one-particle energies. This is a nonlocal interaction. Haag's relativistic vacuum assumptions fail. The even mixing and odd bracket supply neither the Coleman--Mandula scattering operator nor a Haag--Łopuszański--Sohnius extension of it. Both relativistic scattering realizations are \textbf{NOT COMPUTED}.""")
+
+section('An exact scattering operator on Loom')
+school()
+tested('80 81 87',r"""Run two copies of the pulse experiment, labeled left and right. Briefly turn on an interaction that exchanges their complete states. To measure only the effect of the interaction, undo the distance the pulses would have traveled freely. Use two normalized pulses with disjoint supports, each carrying the even label. At the chosen strength each of their two possible orders has probability one half. The two alternatives have different complex phases.""")
+figure('loom-exchange','80 87',r"""\textbf{Figure 9. Checks 80 and 87.} The two final configurations are orthogonal when \(a,b\) are normalized even packets with disjoint supports. The labels at the arrows give amplitudes. The squared moduli give probabilities. Free motion has been removed.""",r"""
+\begin{tikzpicture}[>=Stealth,font=\small\sffamily,text=ink]
+\node[fill=mist,rounded corners,minimum width=2.2cm,minimum height=.85cm] (input) at (0,0) {\(\lvert a,b\rangle\)};
+\node[draw=slate,rounded corners,minimum width=2.4cm,minimum height=.85cm] (op) at (3.6,0) {Interaction};
+\node[fill=mist,rounded corners,minimum width=2.2cm,minimum height=.8cm] (out1) at (8.7,.94) {\(\lvert a,b\rangle\)};
+\node[fill=sand,rounded corners,minimum width=2.2cm,minimum height=.8cm] (out2) at (8.7,-.94) {\(\lvert b,a\rangle\)};
+\draw[->,thick,slate] (input)--(op);
+\draw[->,thick,sea] (op.east)--(out1.west) node[midway,above=4pt] {\(1/\sqrt2\)};
+\draw[->,thick,rust] (op.east)--(out2.west) node[midway,below=4pt] {\(-i/\sqrt2\)};
+\node[right=6pt] at (out1.east) {\(P=1/2\)};
+\node[right=6pt] at (out2.east) {\(P=1/2\)};
+\end{tikzpicture}""")
+graduate()
+assume(r"""For cases 1 and 2 take two distinguishable copies of \(V=\mathcal H\otimes\mathbb C^2\) with the even and odd labels above. Use \(H_f=H\otimes I+I\otimes H\), extending \(H\) trivially on labels. For parity eigenvectors \(v,w\) with parity numbers \(|v|,|w|\) define the graded exchange \(F(v\otimes w)=(-1)^{|v||w|}w\otimes v\). Use \(H_f+\nu(t)F\), where \(\nu=\pi/4\) for \(0<t<1\) and zero elsewhere. This switched interaction is a separate choice from the bosonic pair energy.""")
+consequence('80 81 87',r"""Exchange is a self-adjoint involution commuting with free transport. Write the state outside the switching interval as \(e^{-itH_f}\psi_{\rm in}\) before it and \(e^{-itH_f}\psi_{\rm out}\) after it. In the interaction picture the only generator is \(\nu F\). Thus
+\[
+ \psi_{\rm out}=S\psi_{\rm in},\qquad S=e^{-i\pi F/4}=(I-iF)/\sqrt2,\qquad S^\dagger S=I.
+\]
+This is scattering relative to free transport. It exists here because the interaction switches off, even on compact space.""")
+consequence('80 87',r"""Let \(Z_V=I\otimes Z\), \(P_V=P_-\otimes I\) on \(V\). The even generator \(X_\Sigma=X\otimes I+I\otimes X\) and odd operator \(q=Q_o\otimes I+Z_V\otimes Q_o\) commute with \(S\). Exchange interchanges the two even terms. For odd terms, moving \(Q_o\) past the first factor gives its parity sign, precisely the action of \(Z_V\). Since \(Z_VQ_o=-Q_oZ_V\), cross terms cancel,
+\[
+ q^2=0,\qquad qq^\dagger+q^\dagger q=P_V\otimes I+I\otimes P_V .
+\]
+The finite check exhausts the two positions of a half-turn pair and both parities. The tensor identities give the general proof. This nonlocal model lacks the positive-energy Poincaré scattering setting. Its symmetries do not provide a relativistic exception to either classification.""")
 
 section('What ordering one circle can teach')
 school()
@@ -1041,7 +1070,7 @@ consequence('82',r"""Relative to the all-up weight, all nonsymmetric states toge
 section('A long-range correlation at finite temperature')
 school()
 tested('82 83',r"""Imagine that a particle can jump directly between every pair of sites. The wave that has equal amplitude everywhere has lower energy than all other waves. Put enough bosons into that wave and the correlation between faraway sites remains positive. The distance-independent jumps are essential to this example.""")
-figure('loom-range','82 83',r"""\textbf{Figure 9. Checks 82 and 83.} A six-site ring and the same sites with every pair coupled. The last panel gives the exact off-diagonal correlation for \(\rho_0=1\) and \(e^{\beta\Delta}=2\), namely \(1-1/(L+2)\). The dashed line marks its limit.""",r"""
+figure('loom-range','82 83',r"""\textbf{Figure 10. Checks 82 and 83.} A six-site ring and the same sites with every pair coupled. The last panel gives the exact off-diagonal correlation for \(\rho_0=1\) and \(e^{\beta\Delta}=2\), namely \(1-1/(L+2)\). The dashed line marks its limit.""",r"""
 \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small\sffamily,text=ink]
 \foreach \c/\n in {0/Neighbors,3.8/All pairs}{
 \begin{scope}[shift={(\c,0)}]
@@ -1090,7 +1119,7 @@ For \(p,p'=(1,0,0,\pm1)\) it vanishes. A common boost sends the pair to \((5/3,4
 section('A single crossing and a positivity test')
 school()
 tested('67 85',r"""Cut open the cube of lattice momenta. A straight line through the center has one zero. To wrap that straight line around the cube one must jump at the join. Keeping the jump makes one crossing possible. It also forces very long jumps in the corresponding lattice of sites.""")
-figure('loom-seam','67 84 85',r"""\textbf{Figure 10. Checks 67, 84 and 85.} Left, the two null directions before and after the transverse boost, drawn as unit spatial directions. Right, the dimensionless linear momentum component \(k/\pi\) jumps at the identified faces. The smooth comparison \(\sin k\) has another zero at the join.""",r"""
+figure('loom-seam','67 84 85',r"""\textbf{Figure 11. Checks 67, 84 and 85.} Left, the two null directions before and after the transverse boost, drawn as unit spatial directions. Right, the dimensionless linear momentum component \(k/\pi\) jumps at the identified faces. The smooth comparison \(\sin k\) has another zero at the join.""",r"""
 \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small\sffamily,text=ink]
 \draw[slate!45] (0,0) circle (1.18);
 \draw[slate!45] (3,0) circle (1.18);
@@ -1118,12 +1147,46 @@ consequence('67 85',r"""The Pauli relations give \(H(k)^2=|k|^2 I\). The only cr
 \]
 Thus locality and continuity at the seam fail. The flux cancellation proof of Nielsen and Ninomiya cannot discard this boundary. This lattice has no claim to be a periodic lattice of the full curved spacetime.""")
 level('Why a negative norm would be a problem')
-consequence('65 80 81',r"""For case 11 the transport states have norm squared \(\int\sum_{\alpha=0,1}|\psi_\alpha|^2\,dV\ge0\). Restriction to any subspace preserves the inequality. A zero-norm vector is already zero in this Hilbert space. Negative energies of transport do not imply negative norms. No string constraints have been imposed. A Goddard--Thorn physical state of negative norm is \textbf{NOT COMPUTED}. Requiring such a state and a positive physical inner product in the same space would be inconsistent.""")
+consequence('65 80 81',r"""For case 11 the original transport states have norm squared \(\int\sum_{\alpha=0,1}|\psi_\alpha|^2\,dV\ge0\). Restriction to any subspace preserves the inequality. A zero-norm vector is already zero in this Hilbert space. Negative energies of transport do not imply negative norms. No string constraints have been imposed on transport states. Within the Goddard--Thorn hypotheses a physical state of negative squared norm is \textbf{NOT COMPUTED}. Requiring such a state and a positive physical inner product in the same space would be inconsistent.""")
+
+section('Crossing the string dimension bound')
+school()
+tested('65 88',r"""A positive physical norm is desirable. To see why a dimension bound matters, add independent oscillator directions to the four directions marked by a Loom observer. One combination passes the stated linear constraints. Its squared norm changes sign as the number of oscillator directions increases. A negative answer cannot be a probability. The extra directions are an explicit change of model.""")
+figure('loom-norm','88',r"""\textbf{Figure 12. Check 88.} The constrained squared norm divided by the positive number \(2(D-1)\), for integer oscillator dimensions. The value zero at 26 belongs to this particular vector. It is not a count of physical states.""",r"""
+\begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small\sffamily,text=ink]
+\fill[mist] (0,0) rectangle (5.5,1.38);
+\fill[sand] (5.5,0) rectangle (11,-1.38);
+\draw[->,slate] (0,0)--(11.55,0) node[right] {\(D\)};
+\draw[slate,->] (0,-1.4)--(0,1.55);
+\foreach \d in {22,...,30}{
+ \pgfmathsetmacro{\ptx}{1.2*(\d-22)+.7}
+ \pgfmathsetmacro{\pty}{.31*(26-\d)}
+ \draw[slate!55] (\ptx,0)--(\ptx,\pty);
+ \ifnum\d<26\fill[sea] (\ptx,\pty) circle (2.3pt);
+ \else\ifnum\d=26\fill[ink] (\ptx,0) circle (2.3pt);
+ \else\fill[rust] (\ptx,\pty) circle (2.3pt);\fi\fi
+ \node[below] at (\ptx,-1.4) {\(\d\)};}
+\foreach \s in {-4,0,4}\node[left] at (0,{.31*\s}) {\(\s\)};
+\node[sea] at (2.6,-.55) {Positive};
+\node[rust] at (8.4,.6) {Negative};
+\end{tikzpicture}""")
+graduate()
+assume(r"""For case 11 take \(D\ge4\), \(d=D-1\). In the marked frame at a point use the opposite metric sign and append \(D-4\) positive directions, giving \(\eta_o=\operatorname{diag}(-1,1,\ldots,1)\). Use oscillators with \([\alpha_m^\mu,\alpha_n^\nu]=m\delta_{m+n,0}\eta_o^{\mu\nu}\), \((\alpha_m^\mu)^\dagger=\alpha_{-m}^\mu\). The unit vacuum \(|p\rangle\) is annihilated by positive modes, with \(\alpha_0=p=(\sqrt2,0,\ldots,0)\). Use the bosonic constraints \(L_m|\Psi\rangle=0\) for \(m>0\) and \(L_0|\Psi\rangle=|\Psi\rangle\), where \(L_m=\tfrac12\sum_r:\alpha_{m-r}\cdot\alpha_r:\). Colons place annihilators on the right. The dot uses \(\eta_o\).""")
+consequence('88',r"""The two factors in the sum give equal contributions to \([L_m,\alpha_{-r}^\mu]=r\alpha_{m-r}^\mu\). At level two take
+\[
+ |\Psi\rangle=\left[d(\alpha_{-1}^0)^2+5\sum_{i=1}^d(\alpha_{-1}^i)^2-\sqrt2\,d\,\alpha_{-2}^0\right]|p\rangle .
+\]
+The \(L_0\) eigenvalue is \(p^2/2+2=1\). The coefficient of \(\alpha_{-1}^0|p\rangle\) under \(L_1\) is \(2\sqrt2 d-2\sqrt2 d=0\). Under \(L_2\) the vacuum coefficient is \(-d+5d-4d=0\). Higher positive modes lower the level below zero, hence annihilate the vector.""")
+consequence('65 88',r"""Distinct occupation patterns are orthogonal. Two pairings for identical first modes and the negative second-mode commutator give
+\[
+ \langle\Psi|\Psi\rangle=2d^2+50d-4d^2=2d(26-D).
+\]
+At \(D=27\) this is \(-52\), so the state is outside the radical, the vectors orthogonal to every constrained vector. It survives quotient by that radical. This formal negative squared norm lies beyond the Goddard--Thorn bound. It supplies neither a positive quantum theory nor a string quantization of Loom.""")
 
 section('A warped compactification using the slice')
 school()
 tested('76 86',r"""Here the three compact directions play a different role. They become hidden directions attached to a flat four-dimensional world. The size of an external ruler now varies as one goes around a hidden circle. An explicit source makes this possible, but its kinetic coefficients can have the wrong sign. This seven-dimensional example does not turn Loom into de Sitter space.""")
-figure('loom-warp','75 76 86',r"""\textbf{Figure 11. Checks 75, 76 and 86.} External length factor on one internal period. At the maximum the second derivative of the logarithm is negative. The model permits a source with an indefinite kinetic form.""",r"""
+figure('loom-warp','75 76 86',r"""\textbf{Figure 13. Checks 75, 76 and 86.} External length factor on one internal period. At the maximum the second derivative of the logarithm is negative. The model permits a source with an indefinite kinetic form.""",r"""
 \begin{tikzpicture}[x=1cm,y=1cm,>=Stealth,font=\small\sffamily,text=ink]
 \draw[->,slate] (0,0)--(11.65,0) node[right] {\(x\)};
 \draw[->,slate] (0,0)--(0,2.7) node[left] {\(e^a\)};
@@ -1149,8 +1212,8 @@ graduate()
 level('Where each calculation lives')
 # Keep theorem locators tied to their original entries, including the erratum.
 loom_cases=[
- ('79 80','Superposed shifts entangle position and label.','No scattering theory'),
- ('79 80','Odd anticommutator gives a projector.','One particle only'),
+ ('79 80 87','Superposed shifts entangle position and label.','Switched scattering'),
+ ('80 87','Odd bracket gives a sum of projections.','No Poincaré spectrum'),
  ('62 84','Charge and momentum for helicity two.','Frame dependent'),
  ('82','Ordered ground state on an infinite line.','Nonrelativistic'),
  ('82','Thermal magnetization tends to one.','Unscaled long range'),
@@ -1159,7 +1222,7 @@ loom_cases=[
  ('79 81','A dark interval precedes probability one.','Energy unbounded below'),
  ('76 81','Nonzero sharp projections on a slice.','No Minkowski covariance'),
  ('67 85','One positive crossing in a tangent lattice.','Nonlocal hopping'),
- ('65 81','Positive norms retained. No string sector.','No ghost exhibited'),
+ ('65 81 88','Negative constrained norm in 27 dimensions.','Extra oscillators'),
  ('76 86','Nonconstant warp with compact internal slice.','Matter signs relaxed')]
 rows=[('Case','Observable or construction','Scope or cost')]
 entries=[]
@@ -1170,7 +1233,7 @@ for i,((author,_),(ids,result,scope),ref) in enumerate(zip(catalog,loom_cases,ap
 assert len(entries)==len(catalog)==len(loom_cases)
 table(rows,entries)
 level('Answer to the joint question')
-consequence('63 65 76 77 80 81 82 83 84 85 86',r"""\textbf{Loom does not establish all twelve evasions.} Cases 1, 2 and 7--9 use dynamics on the quotient. Cases 4--6 change the system size on a covering line. Cases 3 and 10 use a tangent space. Case 12 uses the slice as an internal factor. Case 11 is a positivity test. Even combining these calculations cannot turn their different premises into a single physical model.""")
+consequence('63 65 76 77 80 81 82 83 84 85 86 87 88',r"""\textbf{Loom does not establish all twelve evasions.} Cases 1, 2 and 7--9 use dynamics on the quotient. Cases 4--6 change the system size on a covering line. Cases 3 and 10 use a tangent space. Case 12 uses the slice as an internal factor. Case 11 enlarges the oscillator space and loses positivity. Even combining these calculations cannot turn their different premises into a single physical model.""")
 assume(r"""A joint physical realization is \textbf{NOT COMPUTED}. The insufficiency of geometry alone does not prove that every possible extension fails. Neither priority nor empirical relevance is claimed.""")
 
 section('Two different completeness identities')
@@ -1373,7 +1436,7 @@ up to a divergence. Set only \(h_{01}=h_{10}\) time dependent, then only \(h_{11
 section('A rotation through half a right angle')
 school()
 tested('23 41 50',r'''The first pattern stretches a circle along its horizontal diameter while contracting it along the vertical. Its rotated copy stretches along the rising diagonal and contracts along the falling one. The dashed circle marks the unperturbed shape. The deformation is exaggerated to show the axes.''')
-figure('polarizations','23 41 50',r'''\textbf{Figure 12. Checks 23, 41 and 50.} Green marks the expanding axis and orange the contracting axis. The arrow shows the rotation of the expanding axis. This is a schematic of the matrices, with arbitrary amplitude.''',r'''
+figure('polarizations','23 41 50',r'''\textbf{Figure 14. Checks 23, 41 and 50.} Green marks the expanding axis and orange the contracting axis. The arrow shows the rotation of the expanding axis. This is a schematic of the matrices, with arbitrary amplitude.''',r'''
 \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small\sffamily,text=ink}]
 \foreach \offset/\anglevalue in {0/0,7.35/45}{
 \begin{scope}[shift={(\offset,0)}]
@@ -1536,8 +1599,9 @@ topics=[
 'Transport around a square','Half-turn, graded bracket and pair energy',
 'Projection and detector overlap','Spin exchange and graph Laplacians',
 'Uniform mode and correlation matrix','Boosted polarization and conservation',
-'Pauli derivatives and seam jumps','Warped Ricci tensor and matter source']
-assert len(topics)==86
+'Pauli derivatives and seam jumps','Warped Ricci tensor and matter source',
+'Graded exchange and scattering amplitudes','Level-two oscillator constraints and norm']
+assert len(topics)==88
 for start in (1,29):
     section('Calculation record, checks '+str(start)+' through '+str(start+27))
     school()
@@ -1573,7 +1637,7 @@ table([('Check','Quantity tested','Comparisons')]+[(str(n),topics[n-1],str(count
 source('Program sources and recorded verification at '+commit,'Checks 1 through 74 and independent symbolic calculations',r"""Each of the six implementations completed \textbf{"""+format(sum(counts['rust'][n] for n in range(1,75)),',')+r""" comparisons across 74 checks}. The local Wolfram program also constructed both translation families from the product, differentiated the spin action, checked the symbolic finite translations and exponentiated the boost matrices. These additional operations are outside the counts.""")
 level('Scope of the proof')
 consequence('68 69 70 71 72 73 74',r"""The matrix identities support the reflection, rank, ideal and conjugation arguments. Nonnegative energy is an assumption. Group equality, simplicity and the conclusion \(H=0\) under that assumption are deductions. The result for an embedded Poincaré algebra needs only the specified positive-energy unitary extension. The result for a larger symmetry group also uses the Coleman--Mandula hypotheses. We assume ordinary continuous group actions throughout the scattering discussion.""")
-assume(r"""For a proposed interacting theory the spectrum, elastic amplitudes, occurrence of scattering and generator kernels are \textbf{NOT COMPUTED}. The calculation supplies no interacting scattering operator. Discarding a hypothesis would require a new physical construction and a separate analysis.""")
+assume(r"""For a proposed interacting theory the spectrum, elastic amplitudes, occurrence of scattering and generator kernels are \textbf{NOT COMPUTED}. The multiplication-group calculation supplies no relativistic scattering operator. Discarding a hypothesis would require a new physical construction and a separate analysis.""")
 source('Owner correction of the interpretation of B4, 24 December 2026','Stop at 42c147b, proposal page 17 and corresponding master text',r'''The word “kills” was acceptable in context. Stopping over that word was an editorial mistake. For clarity we spell out both images, the group identity and the zero of the Lie algebra. The revised rule requires review and correction while work continues.''')
 source('Project review activity for the multiplication group study','Independent assignments and reviews on 24 December 2026',r"""The terminology reviewer is /root/terminology. The independent text and ledger reviewers are /root/record\_audit and /root/master\_audit. Check those names against their separate assignments and returned findings in the activity record.""")
 section('Loom construction and calculation record')
@@ -1581,13 +1645,14 @@ school()
 source('Owner request after the B4 correction, author declaration and project activity, 24 December 2026','Construction request and instruction against external lookup',r"""The request supplied the dimension, signature, octonions and twelve questions. The rotating triple, two projections, gluing, metric, name and model choices were developed for this exercise. The author used no external search for this construction. The name identifies this proposal. Historical priority has not been checked.""")
 tested('75 76 79',r"""The ingredients play different roles. The symbol \(A(t)\) is an octonion difference, \(n\) counts the winding, \(f(t)\) changes the horizontal direction and \(\theta\) measures vertical displacement. None denotes the earlier gravitational connection or a particle amplitude. The square gives \(n/4\) modulo one, determining \(n\) only modulo four.""")
 graduate()
-table([('Check','Quantity tested','Comparisons')]+[(str(n),topics[n-1],str(counts['rust'][n])) for n in range(75,87)],
-      [computed([n]) for n in range(75,87)])
-source('Calculation and run record at '+commit,'Six local executions, checks 1 through 86, with separate Wolfram derivations',r"""Each implementation completed \textbf{"""+format(sum(counts['rust'][n] for n in range(1,87)),',')+r""" integer comparisons across 86 checks}. All six execute the same arithmetic instructions. The separate Wolfram derivation uses the full coordinate metric in four and seven dimensions, differentiates the geodesic Lagrangian and evaluates the polarization, interval, thermal and Fourier identities symbolically. The additional symbolic tests are outside the counts.""")
+table([('Check','Quantity tested','Comparisons')]+[(str(n),topics[n-1],str(counts['rust'][n])) for n in range(75,89)],
+      [computed([n]) for n in range(75,89)])
+source('Calculation and run record at '+commit,'Six local executions, checks 1 through 88, with separate Wolfram derivations',r"""Each implementation completed \textbf{"""+format(sum(counts['rust'].values()),',')+r""" integer comparisons across 88 checks}. All six execute the same arithmetic instructions. The separate Wolfram derivation uses the full coordinate metric in four and seven dimensions, differentiates the geodesic Lagrangian and tests polarization, interval, thermal and Fourier identities. It exponentiates exchange and checks the oscillator constraints by polynomial differentiation. The additional symbolic tests are outside the counts.""")
 consequence('76 77 78 81 82 83 86',r"""The information in the finite tests varies. Curvature is fixed by polynomial coefficients. A finite chain illustrates the exchange identities. Infinite-volume limits, extension of curves and implications of diffeomorphism invariance require the arguments in the text. No numerical integration, simulation of scattering or experimental input is involved.""")
 source('Project activity, construction, compilation and review on 24 December 2026','Verification diagnostics and independent reviewer assignments',r"""Verification first caught a bracket mismatch and then an unsimplified symbolic limit. The correction fixes the bracket, simplifies the difference under positive density and a positive gap, and reports a failing symbolic test before exiting. The reviewers are /root/terminology, /root/record\_audit and /root/master\_audit. Their assignments and replies can be checked in the project activity.""")
 
 source('Independent reviews of the Loom draft and owner-authorized B4 procedure','Review activity on 24 December 2026, geometry, comparison table and construction record',r'''Review distinguished three rulers from one clock, spatial periods from unbounded time, fixed-time shifts from general transport and a superposition from a single translation. The revised measurement specifies its ambiguity modulo four. The Loom metric now has a distinct subscript from Lord's coupling. The lattice multiplier is a Hamiltonian.''')
+source('Extension of the first Loom edition at 7e9c7fa and verification at '+commit,'Cases 1, 2 and 11, checks 87 and 88',r'''The first comparison left scattering and a constrained oscillator example open. The extension specifies a switched interaction and a separate oscillator space. Review replaced mere distinctness of the two incident packets with disjoint supports and unit norms, so the two final orders are orthogonal. Neither change enlarges the four-dimensional manifold itself.''')
 checks=body[:]
 
 body=[]
