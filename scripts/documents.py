@@ -17,7 +17,7 @@ for line in evidence:
         number,count=map(int,line.split())
         counts[engine][number]=count
 assert set(counts)=={'rust','c','cpp','python','ruby','mathematica'}
-assert all(r==counts['rust'] and set(r)==set(range(1,89)) and min(r.values())>0 for r in counts.values())
+assert all(r==counts['rust'] and set(r)==set(range(1,96)) and min(r.values())>0 for r in counts.values())
 # Only a short fixed set of markup commands is needed in the shared prose.
 def markdown(s):
     s=re.sub(r'\\href\{([^{}]+)\}\{([^{}]+)\}',lambda m:'['+m[2]+']('+m[1].replace('(','%28').replace(')','%29')+')',s)
@@ -1647,7 +1647,7 @@ tested('75 76 79',r"""The ingredients play different roles. The symbol \(A(t)\) 
 graduate()
 table([('Check','Quantity tested','Comparisons')]+[(str(n),topics[n-1],str(counts['rust'][n])) for n in range(75,89)],
       [computed([n]) for n in range(75,89)])
-source('Calculation and run record at '+commit,'Six local executions, checks 1 through 88, with separate Wolfram derivations',r"""Each implementation completed \textbf{"""+format(sum(counts['rust'].values()),',')+r""" integer comparisons across 88 checks}. All six execute the same arithmetic instructions. The separate Wolfram derivation uses the full coordinate metric in four and seven dimensions, differentiates the geodesic Lagrangian and tests polarization, interval, thermal and Fourier identities. It exponentiates exchange and checks the oscillator constraints by polynomial differentiation. The additional symbolic tests are outside the counts.""")
+source('Calculation and run record at '+commit,'Six local executions, checks 1 through 88, with separate Wolfram derivations',r"""Each implementation completed \textbf{"""+format(sum(counts['rust'][n] for n in range(1,89)),',')+r""" integer comparisons across 88 checks}. All six execute the same arithmetic instructions. The separate Wolfram derivation uses the full coordinate metric in four and seven dimensions, differentiates the geodesic Lagrangian and tests polarization, interval, thermal and Fourier identities. It exponentiates exchange and checks the oscillator constraints by polynomial differentiation. The additional symbolic tests are outside the counts.""")
 consequence('76 77 78 81 82 83 86',r"""The information in the finite tests varies. Curvature is fixed by polynomial coefficients. A finite chain illustrates the exchange identities. Infinite-volume limits, extension of curves and implications of diffeomorphism invariance require the arguments in the text. No numerical integration, simulation of scattering or experimental input is involved.""")
 source('Project activity, construction, compilation and review on 24 December 2026','Verification diagnostics and independent reviewer assignments',r"""Verification first caught a bracket mismatch and then an unsimplified symbolic limit. The correction fixes the bracket, simplifies the difference under positive density and a positive gap, and reports a failing symbolic test before exiting. The reviewers are /root/terminology, /root/record\_audit and /root/master\_audit. Their assignments and replies can be checked in the project activity.""")
 

@@ -432,4 +432,86 @@ Module[{u0,v0,yy,vars,lap,ell1,ell2,model,dd,aa,bb,cc,form,trial},
     require[(form/.trial)==2 dd (25-dd)],{dd,3,29}];
  require[Factor[2 dd^2+50 dd-4 dd^2-2 dd (25-dd)]===0]];
 
+(* 89. The exclusion uses the same physical form after constraints.
+   Derive the operator sign and check satisfiability independently. *)
+Module[{j0,a0,adj0,bits,realnorm},
+ j0=DiagonalMatrix[{1,-1}]; a0={{0,0},{1,0}};
+ adj0=Inverse[j0].ConjugateTranspose[a0].j0;
+ require[adj0.a0==DiagonalMatrix[{-1,0}]];
+ require[ConjugateTranspose[a0].a0==DiagonalMatrix[{1,0}]];
+ require[2 (27-1) (26-27)==-52];
+ bits=Table[Unique["witness"],{12}];
+ require[!SatisfiableQ[(And@@bits)&&!bits[[11]]]];
+ require[SatisfiabilityCount[!bits[[11]],bits]==2048];
+ require[Reduce[realnorm>=0&&realnorm<0,realnorm,Reals]===False]];
+(* 90--92. Use an orthonormal local basis in the order empty,
+   even and odd for each channel. Compute the exact time dependence
+   directly, including the nonnegative numerical spectrum. *)
+Module[{locations,half,tt,xx,zz,rr,profile,area,clock,aa,bb,num,vv,
+        mat,inp,port,detp,state,gram,uu,reading,
+        eye3,mode,omega,comp,phi},
+ locations=Tuples[{0,1/2},3];
+ half[pt_]:=Mod[pt+{0,0,1/2},1];
+ require[Sort[half/@locations]==locations&&And@@((half[half[#]]==#&&half[#]!=#)&/@locations)];
+ require[9^Length[locations]==43046721];
+ rr=2-Cos[tt]^2/8;
+ profile=512 (2-rr) (rr-15/8);
+ require[TrigReduce[profile-2 Sin[2 tt]^2]==0];
+ area=Integrate[profile,{tt,0,clock}];
+ require[FullSimplify[area==clock-Sin[4 clock]/4]];
+ require[(area/.clock->Pi)==Pi && (area/.clock->Pi/2)==Pi/2];
+ require[FullSimplify[0<=2 Sin[2 tt]^2<=2,Element[tt,Reals]]];
+ eye3=id[3]; mode=DiagonalMatrix[{0,1,1}];
+ aa=KroneckerProduct[mode,eye3]; bb=KroneckerProduct[eye3,mode];
+ num=aa+bb; vv=bb+aa.bb; mat=omega num+2 Sin[2 tt]^2 vv;
+ require[comm[num,vv]==0 id[9]];
+ require[And@@(FullSimplify[0<=#<=2 omega+4,omega>0&&Element[tt,Reals]]& /@ Diagonal[mat])];
+ require[Tr[DiagonalMatrix[MapThread[xx^#1 zz^#2&,{Diagonal[num],Diagonal[vv]}]]]-
+     (1+2 xx (1+zz)+4 xx^2 zz^2)//Expand//(#===0&)];
+ uu=MatrixExp[-I phi vv];
+ require[FullSimplify[ConjugateTranspose[uu].uu,Element[phi,Reals]]==id[9]];
+ require[FullSimplify[I D[uu,phi]-vv.uu]==0 id[9]];
+ require[uu/.phi->Pi//(#==DiagonalMatrix[{1,-1,-1,1,1,1,1,1,1}]&)];
+ inp=Flatten[Outer[Times,{1,1,0},{1,1,0}]]/2;
+ port=(id[9][[4]]-id[9][[2]])/Sqrt[2];
+ detp=Outer[Times,port,port];
+ require[detp.detp==detp&&comm[num,detp]==0 id[9]];
+ state=uu.inp;
+ reading=Conjugate[state].detp.state;
+ require[FullSimplify[reading-Sin[phi/2]^2/2,Element[phi,Reals]]==0];
+ require[Table[FullSimplify[reading/.phi->ang],{ang,{0,Pi/2,Pi}}]=={0,1/4,1/2}];
+ comp=Partition[state[[{1,2,4,5}]],2];
+ require[FullSimplify[Det[comp]-(Exp[-2 I phi]-Exp[-I phi])/4]==0];
+ gram=comp.ConjugateTranspose[comp];
+ require[FullSimplify[Det[gram]-Sin[phi/2]^2/4,Element[phi,Reals]]==0];
+ require[FullSimplify[gram/.phi->Pi]==id[2]/2];
+ require[FullSimplify[Tr[gram.gram]-(1-Sin[phi/2]^2/2),Element[phi,Reals]]==0]];
+(* 93--95. Distinguish local conserved quantities, graded permutation
+   and the physical even observable algebra. *)
+Module[{q0,z0,r0,y0,pr0,swap0,n0,n1,h0,
+        pair0,comp0,aa0,bb0,pp0,qq0,d0},
+ n0=DiagonalMatrix[{0,1,1}]; z0=DiagonalMatrix[{1,1,-1}];
+ q0=Outer[Times,id[3][[3]],id[3][[2]]];
+ r0=KroneckerProduct[q0,id[3]]+KroneckerProduct[z0,q0];
+ n1=KroneckerProduct[n0,id[3]]+KroneckerProduct[id[3],n0];
+ d0=KroneckerProduct[id[3],n0]; h0=d0+KroneckerProduct[n0,n0];
+ require[r0.r0==0 id[9]&&r0.Transpose[r0]+Transpose[r0].r0==n1];
+ require[comm[r0,h0]==0 id[9]&&comm[r0,d0]==0 id[9]];
+ (* Exchange two entire laboratories, with the sign on two odd factors. *)
+ pr0=Diagonal[KroneckerProduct[z0,z0]];
+ swap0=Join@@Table[If[pr0[[j]]==pr0[[k]]==-1,-1,1] id[81][[9 (k-1)+j]],{j,9},{k,9}];
+ pair0[m_]:=KroneckerProduct[m,id[9]]+KroneckerProduct[id[9],m];
+ qq0=KroneckerProduct[r0,id[9]]+KroneckerProduct[DiagonalMatrix[pr0],r0];
+ require[swap0.swap0==id[81] && comm[swap0,pair0[h0]]==0 id[81]];
+ require[comm[swap0,qq0]==0 id[81]&&qq0.qq0==0 id[81]];
+ require[qq0.Transpose[qq0]+Transpose[qq0].qq0==pair0[n1]];
+ y0=KroneckerProduct[d0,id[9]]-KroneckerProduct[id[9],d0];
+ require[swap0.y0.swap0==-y0 && comm[y0,qq0]==0 id[81]];
+ comp0=Partition[MatrixExp[I Pi DiagonalMatrix[{0,1,0,-1}]/2].{1,1,1,1}/2,2];
+ require[comp0.ConjugateTranspose[comp0]==id[2]/2];
+ aa0=Array[Unique["a"]&,{3,3}]; bb0=Array[Unique["b"]&,{3,3}];
+ require[polyZero[comm[KroneckerProduct[aa0,id[3]],KroneckerProduct[id[3],bb0]]]];
+ pp0=Outer[Times,#,#]& /@ id[8];
+ require[Total[pp0]==id[8]&&And@@Flatten[Table[pp0[[j]].pp0[[k]]==KroneckerDelta[j,k] pp0[[j]],{j,8},{k,8}]]]];
+
 verify[Last[$ScriptCommandLine]];

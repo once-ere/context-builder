@@ -1093,4 +1093,149 @@ for dim in range(4,31):
     if dim in (25,26,27):
         check(88,norm2,{25:48,26:0,27:-52}[dim])
 
+# 89. Case 11 refers to the FINAL probability form. In a mixed
+# two-plane the adjoint for J differs from the Hilbert adjoint.
+# Test the matrix-unit transition, the radical test for the D=27
+# example, and every possible subset of the twelve witness requests.
+indef=diag([input_value(1),input_value(-1)])
+transition=unit(2,1,0)
+badadj=mul(indef,transpose(transition),indef)
+check(89,mul(badadj,transition),scale(-1,unit(2,0,0)))
+check(89,mul(transpose(transition),transition),unit(2,0,0))
+check(89,mul(transpose(transition),indef,transition),scale(-1,unit(2,0,0)))
+check(89,mul(indef,indef),two)
+check(89,2*input_value(26)*(26-input_value(27)),-52)
+check(89,det4(tensor(indef,two)),1)
+# A truth-table test of the implication, not a search over theories.
+# Admissible here means compatible with the single positivity condition.
+compatible=joint=0
+for assignment in product((0,1),repeat=12):
+    bits=[input_value(b) for b in assignment]
+    admissible=1-bits[10]
+    all_witnesses=input_value(1)
+    for bit in bits: all_witnesses*=bit
+    compatible+=admissible
+    joint+=admissible*all_witnesses
+    check(89,admissible*all_witnesses,0)
+check(89,[compatible,joint],[2048,0])
+
+# 90. A finite apparatus on the actual quotient. Locations are
+# represented in half units. A deck shift adds 2n*p*y to the last
+# integer coordinate in these units, where 2y is a bit and n=2.
+sites=list(product((0,1),repeat=3))
+site_step=matrix(8,lambda i,j:input_value(int(sites[i]==(*sites[j][:2],1-sites[j][2]))))
+check(90,mul(site_step,site_step),eye)
+check(90,trace(site_step),0)
+for x2,y2,z2 in sites:
+    for p,q,r in product((-1,0,1),repeat=3):
+        check(90,[input_value(x2)+2*input_value(p),input_value(y2)+2*input_value(q),
+                  input_value(z2)+2*input_value(r)+twist*p*y2],
+              [x2+2*p,y2+2*q,z2+2*(r+p*y2)])
+    check(90,twist+2*input_value(z2),2*(1-z2)+4*z2)
+size_labs=input_value(1)
+for j in sites: size_labs*=input_value(3)*3
+check(90,size_labs,43046721)
+
+# 91. Each channel has the basis vacuum, even excitation, odd
+# excitation. Local Hamiltonian = omega*N + k(t)*V. The two
+# coefficients commute, with spectra in {0,1,2}. V counts the
+# minus channel and adds one when both are occupied.
+i3=diag([1]*3)
+exc3=diag([0,input_value(1),input_value(1)])
+grading3=diag([1,1,-1])
+i9=tensor(i3,i3)
+plus9=tensor(exc3,i3)
+minus9=tensor(i3,exc3)
+number9=add(plus9,minus9)
+pair9=mul(plus9,minus9)
+pulse9=add(minus9,pair9)
+nil9=scale(0,i9)
+for proj in (plus9,minus9,pair9):
+    check(91,mul(proj,proj),proj)
+check(91,bracket(number9,pulse9),nil9)
+check(91,number9,diag([0,1,1,1,2,2,1,2,2]))
+check(91,pulse9,diag([0,1,1,0,2,2,0,2,2]))
+check(91,[len(sites)*number9[4][4],2*len(sites)*pulse9[4][4]],[16,32])
+# exp(-i*pi*V) = I-2V(2I-V) on this spectrum.
+out9=add(i9,scale(-2,mul(pulse9,add(scale(2,i9),scale(-1,pulse9)))))
+check(91,out9,diag([1,-1,-1,1,1,1,1,1,1]))
+check(91,mul(transpose(out9),out9),i9)
+# If r=cos^2(t), 8R=16-r and k=2r(1-r)*4. Sample a
+# degree-two polynomial at three nodes with denominator 4.
+for r4 in [input_value(i) for i in (0,2,4)]:
+    R32=64-r4
+    check(91,(64-R32)*(R32-60),r4*(4-r4))
+    check(91,512*(64-R32)*(R32-60),256*(8-2*(r4-2)*(r4-2)))
+
+# 92. Evolve the SAME product input in the two even subspaces.
+# Remove free local rotations. Store twice its amplitude matrix.
+# The detector is the projection on the antisymmetric one-excitation
+# state. Also check that pair and single phases cannot factor.
+even_idx=[0,1,3,4]
+out4=[[out9[i][j] for j in even_idx] for i in even_idx]
+seed=[input_value(1)]*4
+fin=evaluate(out4,seed)
+check(92,fin,[1,-1,1,1])
+fg=[fin[:2],fin[2:]]
+check(92,mul(fg,transpose(fg)),scale(2,two))
+check(92,fg[0][0]*fg[1][1]-fg[0][1]*fg[1][0],2)
+port=[0,-1,1,0]
+detector2=[[input_value(i)*j for j in port] for i in port]
+check(92,mul(detector2,detector2),scale(2,detector2))
+for v,expected in ((seed,0),(fin,4)):
+    check(92,sum(a*b for a,b in zip(v,evaluate(detector2,v))),expected)
+    check(92,sum(a*a for a in v),4)
+check(92,bracket(detector2,diag([0,1,1,2])),scale(0,one))
+check(92,[out4[0][0]*out4[3][3],out4[1][1]*out4[2][2]],[1,-1])
+
+# 93. Odd symmetry in a graded tensor product. Verify a single
+# channel, both channels together and the identities for induction
+# to any number of sites. Only even observables are local probes.
+odd3=unit(3,2,1)
+odd9=add(tensor(odd3,i3),tensor(grading3,odd3))
+grade9=tensor(grading3,grading3)
+for q,par,num,ident in [(odd3,grading3,exc3,i3),(odd9,grade9,number9,i9)]:
+    check(93,mul(q,q),scale(0,ident))
+    check(93,mul(par,par),ident)
+    check(93,bracket(q,transpose(q),1),num)
+    check(93,bracket(q,par,1),scale(0,ident))
+    check(93,bracket(q,num),scale(0,ident))
+for op in (pulse9,out9,minus9):
+    check(93,bracket(odd9,op),nil9)
+    check(93,bracket(grade9,op),nil9)
+
+# 94. On one half-turn orbit the signed minus-channel occupation
+# changes sign under the geometric symmetry. Its pi-rotation
+# with opposite signs would coincide, so use pi/2. Store real
+# and imaginary parts of the relative phases +i,-i.
+shift4=tensor(swap,two)
+signed4=diag([0,1,0,-1])
+read4=diag([1,-1,1,-1])
+check(94,mul(shift4,signed4,shift4),scale(-1,signed4))
+check(94,bracket(shift4,read4),scale(0,one))
+check(94,bracket(signed4,read4),scale(0,one))
+phase4=realify(add(one,scale(-1,mul(signed4,signed4))),signed4)
+check(94,mul(transpose(phase4),phase4),eye)
+check(94,evaluate(phase4,seed+[0]*4),[1,0,1,0,0,1,0,-1])
+# Row Gram of twice the position-by-channel coefficient matrix.
+aa4=realify([[1,0],[1,0]],[[0,1],[0,-1]])
+check(94,mul(aa4,transpose(aa4)),scale(2,one))
+
+# 95. Locality, sharp position and stability. Different worldlines
+# commute on the even observable algebra. Test all matrix units on
+# two channels, and every single-site projector on the site register.
+for a,b,c,d in product(range(3),repeat=4):
+    check(95,bracket(tensor(unit(3,a,b),i3),tensor(i3,unit(3,c,d))),nil9)
+for i,j in product(O,repeat=2):
+    check(95,mul(unit(8,i,i),unit(8,j,j)),unit(8,i,i) if i==j else zero)
+    if i==j:
+        check(95,mul(site_step,unit(8,i,i),site_step),unit(8,i^1,i^1))
+check(95,add(*(unit(8,i,i) for i in O)),eye)
+# Local Gibbs weights with free fugacity x and pulse factor y,
+# including both kinds of single excitation.
+for xg,yg in product(map(input_value,(1,2,3)),repeat=2):
+    weights=[input_value(1),xg*yg,xg*yg,xg,xg*xg*yg*yg,xg*xg*yg*yg,
+             xg,xg*xg*yg*yg,xg*xg*yg*yg]
+    check(95,sum(weights),1+2*xg*(1+yg)+4*xg*xg*yg*yg)
+
 stream.close()
