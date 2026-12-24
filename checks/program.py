@@ -643,4 +643,75 @@ for a in O:
         check(56,product_vector(x,product_vector(evaluate(bar8,x),y)),y)
         check(56,product_vector(product_vector(y,evaluate(bar8,x)),x),y)
         check(56,sum(z*z for z in product_vector(x,y)),1)
+# 57. The two bracketings for x=s+t*u_j, b and c have the form
+# s*d +/- t*h. Check all seven certificates and each quadratic coefficient
+# of the first product times the conjugate of the second. Indices start at 0.
+octbasis=[[input_value(v) for v in vector(8,i)] for i in O]
+def times(x,y): return product_vector(x,y)
+def conjugate(x): return evaluate(bar8,x)
+def vadd(*rows): return list(map(sum,zip(*rows)))
+def vscale(n,x): return [n*v for v in x]
+def commutator(x,y): return vadd(times(x,y),vscale(-1,times(y,x)))
+for j,b,c in [(1,2,4),(2,1,4),(3,1,4)]+[(k,1,2) for k in range(4,8)]:
+    a,y,z=(octbasis[p] for p in (j,b,c))
+    d=times(y,z)
+    h=times(times(a,y),z)
+    r=times(a,d)
+    check(57,r,vscale(-1,h))
+    check(57,times(d,h),vscale(-1,a))
+    check(57,times(d,conjugate(d)),octbasis[0])
+    check(57,times(h,conjugate(r)),vscale(-1,octbasis[0]))
+    check(57,vadd(times(d,conjugate(r)),times(h,conjugate(d))),vscale(-2,a))
+# 58. The differential of the ordered product of the seven rational
+# curves at the origin is found by differentiating each factor in turn.
+for j in range(1,8):
+    tangent=octbasis[0]
+    for k in range(1,8):
+        tangent=times(tangent,vscale(2,octbasis[k]) if j==k else octbasis[0])
+    check(58,tangent,vector(8,j,2))
+# 59. Ordinary Jacobi in the tangent commutator bracket, with left nesting.
+x,y,z=[octbasis[k] for k in (1,2,4)]
+terms=[commutator(commutator(a,b),c) for a,b,c in [(x,y,z),(y,z,x),(z,x,y)]]
+for row in terms: check(59,row,vector(8,7,4))
+check(59,vadd(*terms),vector(8,7,12))
+# 60. Odd-odd symmetry and the scalar part of the candidate supercommutator.
+for j,k in product(range(4,8),repeat=2):
+    x,y=octbasis[j],octbasis[k]
+    check(60,vadd(times(x,y),times(y,x)),vector(8,0,-2*int(j==k)))
+check(60,commutator(octbasis[4],octbasis[5]),vector(8,1,2))
+check(60,commutator(octbasis[5],octbasis[4]),vector(8,1,-2))
+# 61. A tangent vector fixed by the central sign and the rotations induced
+# by u1 and u2 must have all seven coefficients zero. All three operators
+# fix the event time axis. Use the diagonals of the stacked Gram matrix.
+fixers=[automorphism(vector(4,j,sg),1) for j,sg in [(0,-1),(1,1),(2,1)]]
+diffs=[add(mat,scale(-1,eye)) for mat in fixers]
+check(61,add(*(mul(transpose(d),d) for d in diffs)),diag([0,4,4,8,8,8,8,8]))
+for i in (0,1,2):
+    check(61,mul(M[i],transpose(M[i])),one)
+# 62. Rotation weights for a four-vector (0,0,+1,-1) and its tensor
+# square. The product polynomials vanish for every allowed weight,
+# but not at the indicated helicity differences 2 and 4.
+def annihilator(w,rank):
+    result=input_value(1)
+    for k in range(-rank,rank+1): result=result*(input_value(w)-k)
+    return result
+for rank,forbidden,expected in [(1,2,6),(2,4,720)]:
+    for indices in product([0,0,1,-1],repeat=rank):
+        check(62,annihilator(sum(indices),rank),0)
+    check(62,annihilator(forbidden,rank),expected)
+# 63. A necessary premise H and a conclusion C. A counterexample
+# witnesses H and not C. Leaving the domain also requires a witness
+# of the physical outcome; a failed premise by itself is insufficient.
+for h,c,goal in product(range(2),repeat=3):
+    H,C,W=map(input_value,(h,c,goal))
+    check(63,H*(1-C),int(h==1 and c==0))
+    check(63,(1-H)*W,int(h==0 and goal==1))
+# 64. Parameterize Q=1 by real and imaginary parts u,v.
+# For the radial contraction ((1+r^2 t^2)/(1+r^2)) |u|^2 - t^2 r^2,
+# clear the denominator and compare coefficients of 1,t^2.
+for tdeg in (0,2):
+    for rdeg in (0,2,4):
+        def coeff(a,b): return input_value(int((tdeg,rdeg)==(a,b)))
+        check(64,coeff(0,0)+coeff(0,2)+coeff(2,2)+coeff(2,4)-coeff(2,2)-coeff(2,4),
+              int(tdeg==0 and rdeg in (0,2)))
 stream.close()

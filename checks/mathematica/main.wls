@@ -183,4 +183,30 @@ require[polyZero[qnorm[ocbar[ox]]-qnorm[ox]]];
 require[polyZero[oc[ox,oc[ox,oy]]-oc[oc[ox,ox],oy]]];
 require[polyZero[oc[oc[oy,ox],ox]-oc[oy,oc[ox,ox]]]];
 require[polyZero[Det[mq[group]]-group.group]];
+(* 57-64. Independent symbolic and matrix checks of the no-go analysis. *)
+Do[
+  {j,b,c}=triple;
+  vector=ss e[[1]]+tt e[[j+1]];
+  lhs=oc[oc[vector,e[[b+1]]],e[[c+1]]];
+  rhs=oc[vector,oc[e[[b+1]],e[[c+1]]]];
+  require[polyZero[oc[lhs,ocbar[rhs]]-((ss^2-tt^2) e[[1]]-2 ss tt e[[j+1]])]],
+  {triple,{{1,2,4},{2,1,4},{3,1,4},{4,1,2},{5,1,2},{6,1,2},{7,1,2}}}];
+require[polyZero[(ss^2-tt^2)^2+(2 ss tt)^2-(ss^2+tt^2)^2]];
+Do[require[Fold[oc,e[[1]],Table[If[k==j,2 e[[k+1]],e[[1]]],{k,7}]]==2 e[[j+1]]],{j,7}];
+br[x_,y_]:=oc[x,y]-oc[y,x];
+require[Total[br[br[#[[1]],#[[2]]],#[[3]]]& /@ Table[RotateLeft[e[[{2,3,5}]],i],{i,3}]]==12 e[[8]]];
+require[br[e[[5]],e[[6]]]==2 e[[2]] && br[e[[6]],e[[5]]]==-2 e[[2]]];
+Do[require[oc[e[[j]],e[[k]]]+oc[e[[k]],e[[j]]]==-2 KroneckerDelta[j,k] e[[1]]],{j,5,8},{k,5,8}];
+actions=Table[Transpose[autom[q,#]& /@ e],{q,{-id[4][[1]],id[4][[2]],id[4][[3]]}}];
+require[MatrixRank[Join@@((#-id[8])& /@ actions)]==7];
+require[Total[(Transpose[#-id[8]].(#-id[8]))& /@ actions]==DiagonalMatrix[{0,4,4,8,8,8,8,8}]];
+Do[require[mq[q].ConjugateTranspose[mq[q]]==id[2]],{q,Take[id[4],3]}];
+rot4={{0,0,0,0},{0,0,-I,0},{0,I,0,0},{0,0,0,0}};
+rot16=KroneckerProduct[rot4,id[4]]+KroneckerProduct[id[4],rot4];
+require[Sort[Eigenvalues[rot4]]=={-1,0,0,1}];
+require[Union[Eigenvalues[rot16]]=={-2,-1,0,1,2}];
+require[Times@@(2-Range[-1,1])==6 && Times@@(4-Range[-2,2])==720];
+Do[require[Boole[h && !c]==Boole[h](1-Boole[c]) && Boole[!h && w]==(1-Boole[h])Boole[w]],
+   {h,{True,False}},{c,{True,False}},{w,{True,False}}];
+require[FullSimplify[((1+t^2 rad)/(1+rad))(1+rad)-t^2 rad]==1];
 verify[Last[$ScriptCommandLine]];
