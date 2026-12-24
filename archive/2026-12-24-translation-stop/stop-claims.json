@@ -1,0 +1,44 @@
+[
+  {
+    "heading": "Reason for the stop",
+    "status": "cited",
+    "reference": "HARD-RULES.pdf B4, independent /root/terminology final report and author declaration of stop on 24 December 2026",
+    "page": "Rule on page 2. Reviewer message on proposal page 17 and master page 22 and the following author declaration.",
+    "text": "I stopped work on the multiplication group and the Coleman--Mandula question when the independent reviewer /root/terminology reported imprecise wording. I used the same verb for a statement about a group representation and a statement about a Lie algebra differential. The research drafts are withheld. The activity record contains the review assignment and the finding under that name."
+  },
+  {
+    "heading": "For Advanced Placement students",
+    "status": "cited",
+    "reference": "Independent /root/terminology report, clarification of two meanings",
+    "page": "Local proposal page 17, lines 529 and 532. Local master provenance page 22, lines 591 and 594.",
+    "text": "The reported phrases were “a representation kills” and “is killed.” An identity operation leaves each state as it was. A zero infinitesimal change describes the absence of change to first order. The draft should specify which mathematical object is being mapped and whether its image is the identity operator or zero."
+  },
+  {
+    "heading": "For first-year graduate students",
+    "status": "cited",
+    "reference": "Independent /root/terminology finding and withheld generator on parent 880d474e6dbd42aecfddab49c5aeae2b417caa89",
+    "page": "Generator lines 733 and 736. Proposal page 17 and master provenance page 22.",
+    "text": "The reviewer distinguished two assertions. A group representation sends the transformation obtained by exponentiating a real multiple of a time-translation generator to the identity operator. The differential of a Lie group homomorphism sends a particular Lie algebra element to the zero element in the target algebra. The real linear span in the argument concerns conjugates of the generator itself. Its wording must distinguish them from the exponentials of those conjugates. These are descriptions of intended statements in the withheld draft."
+  },
+  {
+    "heading": "Other audit findings",
+    "status": "cited",
+    "reference": "Independent /root/record_audit message on 24 December 2026 and withheld generator lines 285 and 698 and project activity records for the two reviewer interruptions",
+    "page": "Proposal pages 1 and 16, lines 43 and 508. Master pages 6 and 21, lines 105 and 570. Draft ledger entry energy-reflection. Following the B4 report on 24 December 2026 the two interrupt_agent results for /root/record_audit and /root/master_audit both showed previous_status running. The following author declaration withheld publication of both drafts.",
+    "text": "The independent text and ledger reviewer identified two additional issues. Figure 5 cites check 74 in its caption while the ledger lists checks 73 and 74. The opening summary should distinguish the analytic deduction from the matrix tests, specify an ordinary strongly continuous unitary representation and identify the Coleman--Mandula premise. The reviews of the proposed editions were interrupted. No approval of those editions is claimed."
+  },
+  {
+    "heading": "Publication boundary",
+    "status": "cited",
+    "reference": "Git main history, hosted validation https://github.com/once-ere/context-builder/actions/runs/51629326318/job/159584427535, program outputs and author stop declaration",
+    "page": "Commit 880d474e6dbd42aecfddab49c5aeae2b417caa89, checks/evidence/run.txt entries 68 through 74 in all six blocks. Local status at the stop.",
+    "text": "The calculation programs and their six output records for checks 68 through 74 reached main in commit \\texttt{880d474e6dbd42aecfddab49c5aeae2b417caa89}. The new research editions and diagram remained local at the stop. Validation of the calculation commit gives no approval of the withheld prose."
+  },
+  {
+    "heading": "Reproducing this record",
+    "status": "cited",
+    "reference": "Archived record generator and ledger",
+    "page": "archive/2026-12-24-translation-stop/stop-record.py and stop-claims.json",
+    "text": "From the project root with the local environment active, run \\texttt{python archive/2026-12-24-translation-stop/stop-record.py}. It checks the Markdown and LaTeX against the ledger before each typesetting pass and compiles only this record."
+  }
+]

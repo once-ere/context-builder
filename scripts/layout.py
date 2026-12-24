@@ -35,7 +35,7 @@ FILES = CALCULATIONS | ROOT_FILES | {
     'scripts/push_to_main.sh', 'scripts/auto_push_every_60s.sh',
     *(f'docs/{name}.{ext}' for name in EDITIONS for ext in ('tex', 'md', 'pdf')),
     *(f'docs/figures/{name}.png' for name in FIGURES),
-    *('archive/2026-12-24-amplitude-stop/'+name for name in
+    *(f'archive/2026-12-24-{event}-stop/{name}' for event in ('amplitude','translation') for name in
       ('STOP-provenance.md','STOP-provenance.tex','STOP-provenance.pdf','stop-claims.json','stop-record.py')),
     *(f'{ARCHIVE}/STOP-provenance.{ext}' for ext in ('tex', 'md', 'pdf')),
     *(f'{ARCHIVE}/stop-{name}' for name in ('check.py', 'record.py', 'run.txt', 'claims.json'))
