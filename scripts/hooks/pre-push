@@ -4,7 +4,9 @@ set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 source scripts/environment.sh
 while read -r local_ref local_id remote_ref remote_id; do
-    if [ "$remote_ref" != refs/heads/main ] || [[ "$local_id" =~ ^0+$ ]]; then
+    if [[ "$remote_ref" == "refs/tags/hard-rules/$local_id-"* ]] && [[ "$remote_id" =~ ^0+$ ]]; then
+        echo 'Checking temporary validation tag.'
+    elif [ "$remote_ref" != refs/heads/main ] || [[ "$local_id" =~ ^0+$ ]]; then
         echo 'Rules J1 and J3 require publication to main without deletion.' >&2
         exit 1
     fi

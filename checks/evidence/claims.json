@@ -67,7 +67,7 @@
     "checks/rust/Cargo.toml": "8e5f9648ed13ad78367e4ba95ee10a848f870b220c10cca532ff65dcb0777a68",
     "checks/rust/src/main.rs": "0fa4d3125b94a673dad9609699e97781037187e8e2de63e4492d60229108d2af",
     "scripts/verify.sh": "4149597f6dbb0d4e99e7f7ae52af9770b448e046fe267f878c607dd253e60bd3",
-    "docs/guide/HARD-RULES.tex": "3243bbf4aad7b5575a9b8cf1f4a492ddd8f623934f1a7751cae627cb9da54062"
+    "docs/guide/HARD-RULES.tex": "2e218c75059ee6aebfc3234dd71317145f1502ba052998fcf3752eb1acbf1620"
   },
   "results": {
     "1": 16384,
@@ -4836,23 +4836,23 @@
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Owner request, rules K1 through K8 and scripts/layout.py",
+        "source_page": "Owner authorization for required checks, K1–K8, scripts/layout.py, .github/workflows/hard-rules.yml, scripts/push_to_main.sh and scripts/validate-commit.sh",
         "section": "Mandatory repository framework",
         "page": 1,
-        "text": "Read the [hard rules](docs/guide/HARD-RULES.pdf) before editing. [Section K](docs/guide/agent-instructions.pdf) is mandatory. The root files [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) carry identical instructions. Run `make install-hooks` once in each new checkout."
+        "text": "Read the [hard rules](docs/guide/HARD-RULES.pdf) before editing. [Section K](docs/guide/agent-instructions.pdf) is mandatory. The root files [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) carry identical instructions. Rule K5 requires GitHub to validate the exact commit before updating main. The publisher uses a temporary tag and waits for the result on the exact commit. The local hook is additional."
       },
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Owner request, rules K1 through K8 and scripts/layout.py",
+        "source_page": "Owner authorization for required checks, K1–K8, scripts/layout.py, .github/workflows/hard-rules.yml, scripts/push_to_main.sh and scripts/validate-commit.sh",
         "section": "Mandatory repository framework",
         "page": 1,
-        "text": "**docs/** holds the current editions, illustrations and printable guide. **checks/** contains the calculation programs and their evidence. **scripts/** contains the build, review and publication tools. **archive/** holds the [earlier stop record](archive/2026-12-24-stop/STOP-provenance.md) and its supporting files."
+        "text": "**.github/workflows/** is reserved for validation. **docs/** holds the current editions, illustrations and printable guide. **checks/** contains the calculation programs and their evidence. **scripts/** contains the build, review and publication tools. **archive/** holds the [earlier stop record](archive/2026-12-24-stop/STOP-provenance.md) and its supporting files."
       },
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Owner request, rules K1 through K8 and scripts/layout.py",
+        "source_page": "Owner authorization for required checks, K1–K8, scripts/layout.py, .github/workflows/hard-rules.yml, scripts/push_to_main.sh and scripts/validate-commit.sh",
         "section": "Mandatory repository framework",
         "page": 1,
         "text": "Register new published paths in [the file inventory](scripts/layout.py). Edit the document sources in [the edition generator](scripts/documents.py) or [the guide generator](scripts/guide.py). After review, activate the project environment and run `python scripts/documents.py --write`, then `make build` and `make check`. Keep private inputs, local environments and temporary files outside the published inventory."
@@ -5153,56 +5153,56 @@
         "text": "K1. Scope. Every contributor and every OpenAI or Anthropic agent must follow these rules for every task in this repository. Before editing, enter \\path{/Users/nsh/Developer/github/context-builder} with \\texttt{cd} and read \\path{docs/guide/HARD-RULES.pdf} in full. If you cannot read it, stop and report the problem. Apply the review, calculation, documentation and publication requirements to delegated work as well.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       },
       {
         "rule": "K2",
-        "text": "K2. Root directory. The only tracked files at the root are \\path{.gitignore}, \\path{LICENSE}, \\path{Makefile}, \\path{README.md}, \\path{AGENTS.md} and \\path{CLAUDE.md}. The two agent instruction files must have identical text derived from this section. Do not add another root file or directory, change these rules or weaken their enforcement without an explicit instruction from the owner.",
+        "text": "K2. Root directory. The only tracked files at the root are \\path{.gitignore}, \\path{LICENSE}, \\path{Makefile}, \\path{README.md}, \\path{AGENTS.md} and \\path{CLAUDE.md}. The two agent instruction files must have identical text derived from this section. The sole infrastructure exception is specified in K3. Do not add another root file or directory, change these rules or weaken their enforcement without an explicit instruction from the owner.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       },
       {
         "rule": "K3",
-        "text": "K3. File placement. Use exactly four tracked top-level directories. Place current editions and provenance in \\path{docs/}, illustrations in \\path{docs/figures/} and guides and rules in \\path{docs/guide/}. Place calculation programs in \\path{checks/} and the ledger and results in \\path{checks/evidence/}. Place maintenance and publication tools in \\path{scripts/}. Preserve superseded records with their evidence in dated directories under \\path{archive/}.",
+        "text": "K3. File placement. Use four project directories and one exception for validation. Only \\path{.github/workflows/hard-rules.yml} may be tracked under \\path{.github/}. Place current editions and provenance in \\path{docs/}, illustrations in \\path{docs/figures/} and guides and rules in \\path{docs/guide/}. Place calculation programs in \\path{checks/} and the ledger and results in \\path{checks/evidence/}. Place maintenance and publication tools in \\path{scripts/}. Preserve superseded records with their evidence in dated directories under \\path{archive/}.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       },
       {
         "rule": "K4",
         "text": "K4. Inventory. Register each intended published path in \\path{scripts/layout.py}. Validation and publication must use the same inventory. Keep private inputs, prompts, local environments, caches, temporary files and unrelated changes out of Git. Do not publish symbolic links, duplicate drafts or unexplained deletions.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       },
       {
         "rule": "K5",
-        "text": "K5. Before work. On the configured Mac, run \\texttt{make install-hooks} in each new checkout to enable the local Git check before a push. Preserve existing hooks. Run \\texttt{make check} before editing and again before publication. Investigate any failure, correct it within scope and repeat the check. Never skip a failed check.",
+        "text": "K5. Automatic enforcement. GitHub must require the \\texttt{HARD RULES} check from GitHub Actions on the exact commit before updating \\texttt{main}, including from a fresh checkout. Allow no bypass actors. The publisher creates a temporary tag whose name begins with \\path{hard-rules/} for validation and removes it afterwards. A tag is not a working branch. Run \\texttt{make check} before editing and publication. Use \\texttt{make install-hooks} on the configured Mac for an additional local check. Preserve existing hooks. Correct failures and repeat validation.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       },
       {
         "rule": "K6",
         "text": "K6. Source and review. Edit \\path{docs/guide/HARD-RULES.tex} for an authorized rule change. For the current research editions and guide edit \\path{scripts/documents.py} and \\path{scripts/guide.py}, respectively. Run \\texttt{make verify} for calculation changes before writing results. In the activated project environment run \\texttt{python scripts/documents.py -{}-write} for reviewed source changes. Obtain the required independent reviews. Run \\texttt{make build} and inspect the compiled pages. Use \\texttt{make archive} only for the historical stop record.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       },
       {
         "rule": "K7",
         "text": "K7. Publication. Inspect the exact changes. Publish completed work directly to \\texttt{main} at \\url{https://github.com/once-ere/context-builder.git} under J1 through J3. Use \\texttt{make publish} for one publication or \\texttt{make watch} for repeated publication. Never force a push or bypass validation. Confirm the remote commit and report the checks performed and any unresolved limitations.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       },
       {
         "rule": "K8",
         "text": "K8. Examples. For Advanced Placement students, a new diagram belongs in \\path{docs/figures/} with its source and a registered filename. For graduate students, a revised calculation requires the program, its verified output, the matching ledger entries and the regenerated editions in their designated directories.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       }
     ],
     "agent-instructions": [
@@ -5211,56 +5211,56 @@
         "text": "K1. Scope. Every contributor and every OpenAI or Anthropic agent must follow these rules for every task in this repository. Before editing, enter \\path{/Users/nsh/Developer/github/context-builder} with \\texttt{cd} and read \\path{docs/guide/HARD-RULES.pdf} in full. If you cannot read it, stop and report the problem. Apply the review, calculation, documentation and publication requirements to delegated work as well.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       },
       {
         "rule": "K2",
-        "text": "K2. Root directory. The only tracked files at the root are \\path{.gitignore}, \\path{LICENSE}, \\path{Makefile}, \\path{README.md}, \\path{AGENTS.md} and \\path{CLAUDE.md}. The two agent instruction files must have identical text derived from this section. Do not add another root file or directory, change these rules or weaken their enforcement without an explicit instruction from the owner.",
+        "text": "K2. Root directory. The only tracked files at the root are \\path{.gitignore}, \\path{LICENSE}, \\path{Makefile}, \\path{README.md}, \\path{AGENTS.md} and \\path{CLAUDE.md}. The two agent instruction files must have identical text derived from this section. The sole infrastructure exception is specified in K3. Do not add another root file or directory, change these rules or weaken their enforcement without an explicit instruction from the owner.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       },
       {
         "rule": "K3",
-        "text": "K3. File placement. Use exactly four tracked top-level directories. Place current editions and provenance in \\path{docs/}, illustrations in \\path{docs/figures/} and guides and rules in \\path{docs/guide/}. Place calculation programs in \\path{checks/} and the ledger and results in \\path{checks/evidence/}. Place maintenance and publication tools in \\path{scripts/}. Preserve superseded records with their evidence in dated directories under \\path{archive/}.",
+        "text": "K3. File placement. Use four project directories and one exception for validation. Only \\path{.github/workflows/hard-rules.yml} may be tracked under \\path{.github/}. Place current editions and provenance in \\path{docs/}, illustrations in \\path{docs/figures/} and guides and rules in \\path{docs/guide/}. Place calculation programs in \\path{checks/} and the ledger and results in \\path{checks/evidence/}. Place maintenance and publication tools in \\path{scripts/}. Preserve superseded records with their evidence in dated directories under \\path{archive/}.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       },
       {
         "rule": "K4",
         "text": "K4. Inventory. Register each intended published path in \\path{scripts/layout.py}. Validation and publication must use the same inventory. Keep private inputs, prompts, local environments, caches, temporary files and unrelated changes out of Git. Do not publish symbolic links, duplicate drafts or unexplained deletions.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       },
       {
         "rule": "K5",
-        "text": "K5. Before work. On the configured Mac, run \\texttt{make install-hooks} in each new checkout to enable the local Git check before a push. Preserve existing hooks. Run \\texttt{make check} before editing and again before publication. Investigate any failure, correct it within scope and repeat the check. Never skip a failed check.",
+        "text": "K5. Automatic enforcement. GitHub must require the \\texttt{HARD RULES} check from GitHub Actions on the exact commit before updating \\texttt{main}, including from a fresh checkout. Allow no bypass actors. The publisher creates a temporary tag whose name begins with \\path{hard-rules/} for validation and removes it afterwards. A tag is not a working branch. Run \\texttt{make check} before editing and publication. Use \\texttt{make install-hooks} on the configured Mac for an additional local check. Preserve existing hooks. Correct failures and repeat validation.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       },
       {
         "rule": "K6",
         "text": "K6. Source and review. Edit \\path{docs/guide/HARD-RULES.tex} for an authorized rule change. For the current research editions and guide edit \\path{scripts/documents.py} and \\path{scripts/guide.py}, respectively. Run \\texttt{make verify} for calculation changes before writing results. In the activated project environment run \\texttt{python scripts/documents.py -{}-write} for reviewed source changes. Obtain the required independent reviews. Run \\texttt{make build} and inspect the compiled pages. Use \\texttt{make archive} only for the historical stop record.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       },
       {
         "rule": "K7",
         "text": "K7. Publication. Inspect the exact changes. Publish completed work directly to \\texttt{main} at \\url{https://github.com/once-ere/context-builder.git} under J1 through J3. Use \\texttt{make publish} for one publication or \\texttt{make watch} for repeated publication. Never force a push or bypass validation. Confirm the remote commit and report the checks performed and any unresolved limitations.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       },
       {
         "rule": "K8",
         "text": "K8. Examples. For Advanced Placement students, a new diagram belongs in \\path{docs/figures/} with its source and a registered filename. For graduate students, a revised calculation requires the program, its verified output, the matching ledger entries and the regenerated editions in their designated directories.",
         "status": "cited",
         "reference": "Owner instructions for the repository framework",
-        "source_page": "Framework request and main tree bc13e79"
+        "source_page": "Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags"
       }
     ]
   }

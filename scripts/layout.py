@@ -22,7 +22,9 @@ ARCHIVE = 'archive/2026-12-24-stop'
 # K2 and K3 constrain even paths deliberately added to the inventory.
 ROOT_FILES = {'.gitignore', 'LICENSE', 'Makefile', 'README.md', 'AGENTS.md', 'CLAUDE.md'}
 DIRECTORIES = {'docs', 'checks', 'scripts', 'archive'}
+WORKFLOW = '.github/workflows/hard-rules.yml'
 FILES = CALCULATIONS | ROOT_FILES | {
+    WORKFLOW, 'scripts/validate-commit.sh',
     'scripts/policy.py', 'scripts/hooks/pre-push', 'scripts/install-hooks.sh',
     'docs/guide/HARD-RULES.md', 'docs/guide/HARD-RULES.tex', 'docs/guide/HARD-RULES.pdf',
     'docs/guide/agent-instructions.tex', 'docs/guide/agent-instructions.pdf',
@@ -44,7 +46,7 @@ def validate():
     for name in FILES:
         parts = Path(name).parts
         if (not parts or '..' in parts or str(Path(name)) != name or
-            (name not in ROOT_FILES and (len(parts) < 2 or parts[0] not in DIRECTORIES))):
+            (name != WORKFLOW and name not in ROOT_FILES and (len(parts) < 2 or parts[0] not in DIRECTORIES))):
             errors.append(f'Path violates K2 or K3: {name}')
         if len(parts)>1 and parts[-1] in ('AGENTS.md','CLAUDE.md','AGENTS.override.md','CLAUDE.local.md'):
             errors.append(f'Nested agent instructions are forbidden: {name}')

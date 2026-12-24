@@ -52,7 +52,7 @@ def render_policy(preamble, commit):
             else:
                 row = dict(status='cited',reference='Owner instructions for the repository framework'
                            if heading==TITLE else 'Original HARD-RULES.pdf supplied by the owner',
-                           source_page='Framework request and main tree bc13e79' if heading==TITLE
+                           source_page='Framework request, main tree bc13e79 and explicit authorization of workflow directory, rule changes and temporary validation tags' if heading==TITLE
                            else 'Pages 1–5, provision '+code)
             records.append(dict(rule=code,text=para,**row))
     instructions = '\n\n'.join(short)+'\n'

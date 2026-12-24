@@ -28,9 +28,9 @@ Run commands from the repository root on the configured Mac. The checks use a lo
 
 ## Mandatory repository framework
 
-Read the [hard rules](docs/guide/HARD-RULES.pdf) before editing. [Section K](docs/guide/agent-instructions.pdf) is mandatory. The root files [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) carry identical instructions. Run `make install-hooks` once in each new checkout.
+Read the [hard rules](docs/guide/HARD-RULES.pdf) before editing. [Section K](docs/guide/agent-instructions.pdf) is mandatory. The root files [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) carry identical instructions. Rule K5 requires GitHub to validate the exact commit before updating main. The publisher uses a temporary tag and waits for the result on the exact commit. The local hook is additional.
 
-**docs/** holds the current editions, illustrations and printable guide. **checks/** contains the calculation programs and their evidence. **scripts/** contains the build, review and publication tools. **archive/** holds the [earlier stop record](archive/2026-12-24-stop/STOP-provenance.md) and its supporting files.
+**.github/workflows/** is reserved for validation. **docs/** holds the current editions, illustrations and printable guide. **checks/** contains the calculation programs and their evidence. **scripts/** contains the build, review and publication tools. **archive/** holds the [earlier stop record](archive/2026-12-24-stop/STOP-provenance.md) and its supporting files.
 
 Register new published paths in [the file inventory](scripts/layout.py). Edit the document sources in [the edition generator](scripts/documents.py) or [the guide generator](scripts/guide.py). After review, activate the project environment and run `python scripts/documents.py --write`, then `make build` and `make check`. Keep private inputs, local environments and temporary files outside the published inventory.
 

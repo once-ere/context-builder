@@ -1,0 +1,36 @@
+name: Hard rules
+on:
+  push:
+    tags:
+      - 'hard-rules/**'
+permissions:
+  contents: read
+jobs:
+  validate:
+    name: HARD RULES
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Verify the candidate and its single parent
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == "refs/tags/hard-rules/$GITHUB_SHA-"* ]]
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          base=$(git ls-remote origin refs/heads/main | cut -f1)
+          test -n "$base"
+          test "$(git show -s --format=%P HEAD)" = "$base"
+      - name: Validate the inventory, instructions, ledger and archived evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Validate committed evidence only. Scientific calculations run on the owner's Mac.
+          python3 -m venv --without-pip my-venv
+          source my-venv/bin/activate
+          python scripts/layout.py --tree "$GITHUB_SHA"
+          make check
+          git diff --exit-code HEAD --

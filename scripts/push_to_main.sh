@@ -28,8 +28,11 @@ publish() (
     git -C "$stage/main" diff --cached --check
     (cd "$stage/main" && make install-hooks && make check)
     git -C "$stage/main" commit -m "${PUBLISH_MESSAGE:-Update verified context and supporting material}"
+    (cd "$stage/main" && bash scripts/validate-commit.sh)
     git -C "$stage/main" push "$url" HEAD:refs/heads/main
-    git -C "$stage/main" rev-parse HEAD
+    tip=$(git -C "$stage/main" rev-parse HEAD)
+    test "$(git ls-remote "$url" refs/heads/main | cut -f1)" = "$tip"
+    echo "$tip"
 )
 if [ "${1-}" = --once ]; then publish; exit; fi
 while true; do
