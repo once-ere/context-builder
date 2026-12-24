@@ -19,7 +19,8 @@ CALCULATIONS = {
 EDITIONS = ('context-proposed', 'MASTER-provenance')
 FIGURES = ('division-table', 'norm-sections', 'bracketings', 'spin-actions', 'energy-reflection',
            'loom-lift', 'loom-curvature', 'loom-detector', 'loom-exchange', 'loom-range', 'loom-seam',
-           'loom-norm', 'loom-warp', 'polarizations')
+           'loom-norm', 'loom-warp', 'loom-physical-form', 'loom-array', 'loom-pulse',
+           'polarizations')
 ARCHIVE = 'archive/2026-12-24-stop'
 # K2 and K3 constrain even paths deliberately added to the inventory.
 ROOT_FILES = {'.gitignore', 'LICENSE', 'Makefile', 'README.md', 'AGENTS.md', 'CLAUDE.md'}

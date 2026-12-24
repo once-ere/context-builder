@@ -20,13 +20,15 @@
 
 ### A spacetime built from the associator
 
-**Deduction / Checks 75, 76, 77, 78, 79, 81**  Loom spacetime has three spatial directions, one time direction and complete geodesics. A square of area one quarter shifts a circle coordinate by one half. A transport model on this geometry gives a detector that stays dark and then fires. Its energy is unbounded below. The twelve tests explain why the construction cannot establish a joint evasion.
+**Deduction / Checks 75, 76, 77, 78, 79, 81, 91**  Loom spacetime has three spatial directions, one time direction and complete geodesics. A square of area one quarter shifts a circle coordinate by one half. A transport model on this geometry gives a detector that stays dark and then fires. Its energy is unbounded below. A separate driven model below has nonnegative instantaneous energy.
+
+**Deduction / Checks 63, 65, 88, 89, 91, 92, 95**  The Loom detector array combines a delayed internal response with sharp site projections in one system. A joint realization of all twelve outcomes is impossible with positive physical norms. The eleventh test explicitly asks for a negative physical squared norm. The distinction between leaving a theorem's scope and realizing an excluded outcome determines this answer.
 
 ### How to use the evidence
 
 **Assumption**  For a new calculation, state the scalar field, dimension, metric signs, index order, transformation law and varied fields. Carry a check forward only within its tested domain. Preserve the distinction between a formula adopted as a definition and an equation obtained by variation. Do not treat the name of the loop as a supersymmetry hypothesis.
 
-**Lines 12--18**  **The original loop alone establishes no physical evasion.** The abstract overstates the result. The comparison treats the loop, its multiplication group and candidate graded brackets separately. A physical example achieving any of the excluded outcomes is **NOT COMPUTED**.
+**Lines 12--18**  **The original loop alone establishes no physical evasion.** The abstract overstates the result. The comparison treats the loop, its multiplication group and candidate graded brackets separately. For the original loop alone, a physical example achieving any of the excluded outcomes is **NOT COMPUTED**.
 
 ## 02  What makes a product a loop?
 
@@ -1133,9 +1135,203 @@ Primes here mean $x$ derivatives. These smooth target functions and tensors are 
 
 **Deduction / Checks 63, 65, 76, 77, 80, 81, 82, 83, 84, 85, 86, 87, 88**  **Loom does not establish all twelve evasions.** Cases 1, 2 and 7–9 use dynamics on the quotient. Cases 4–6 change the system size on a covering line. Cases 3 and 10 use a tangent space. Case 12 uses the slice as an internal factor. Case 11 enlarges the oscillator space and loses positivity. Even combining these calculations cannot turn their different premises into a single physical model.
 
-**Assumption**  A joint physical realization is **NOT COMPUTED**. The insufficiency of geometry alone does not prove that every possible extension fails. Neither priority nor empirical relevance is claimed.
+**Assumption**  The preceding examples alone leave a joint realization **NOT COMPUTED**. To decide the stronger question we now specify the physical probability rule explicitly. Neither priority nor empirical relevance is claimed.
 
-## 39  Two different completeness identities
+## 39  Can one theory pass all twelve tests?
+
+### For Advanced Placement students
+
+**Deduction / Checks 63, 65, 88, 89**  **No, under the stated physical tests.** Suppose you have done everything required to turn a calculation into a physical state. Its squared length is used to assign probabilities. Test 11 asks for a state whose squared length is still negative at this last step. This contradicts the probability rule. It takes only one incompatible requirement to rule out the full list. This conclusion does not depend on the shape of space.
+
+![loom physical form](figures/loom-physical-form.png)
+
+**Figure 14. Checks 65, 88 and 89.** Follow the candidate of oscillator dimension 27. A different positive form can give a valid probability rule, but then the original negative sign is no longer the sign of its physical squared norm.
+
+### For first-year graduate students
+
+**Assumption**  Use ordinary probabilistic quantum mechanics. Let $\mathcal H_{\rm phys}$ denote the state space after all constraints, identifications and choices of physical inner product. Require $h(v,v)\ge0$ for every physical vector, with null directions removed. The same form $h$ defines the adjoint and the Born rule. No assumption about the signs of energies, a preferred basis or a particular quantum field equation enters this requirement.
+
+**Definition**  For theory $\mathcal T$, let $W_j(\mathcal T)$ mean that the requested outcome in row $j$ of the original twelve questions is realized physically. Distinct states, phases or controlled limits of that theory may supply different witnesses. With the published row 11,
+
+$$
+W_{11}(\mathcal T)\ \Longrightarrow\
+ \exists v\in\mathcal H_{\rm phys}\colon h(v,v)<0 .
+$$
+
+**Deduction / Checks 63, 65, 88, 89**  **Joint obstruction.** Positivity gives $\neg W_{11}(\mathcal T)$. Consequently
+
+$$
+\boxed{\quad\bigwedge_{j=1}^{12} W_j(\mathcal T)\ \text{is false}\quad}
+$$
+
+for every such theory, even if every other outcome is granted. Since a constructive evasion additionally requires leaving a hypothesis, that stronger conjunction also fails. This is a proof about the chosen physical target, independent of whether the dimension assumptions of Goddard and Thorn hold.
+
+**Deduction / Checks 88, 89**  A concrete check uses $J_o=\operatorname{diag}(1,-1)$, $B_o=|2\rangle\langle1|$ in that basis. With $B_o^\sharp=J_o^{-1}B_o^\dagger J_o$, one gets $B_o^\sharp B_o=-|1\rangle\langle1|$, whereas $B_o^\dagger B_o=|1\rangle\langle1|$. The first has expectation $-1$ on the positive unit vector. This illustrates the sign conflict if that transition is allowed. The proof above needs no assumption that every transition is allowed.
+
+**Deduction / Checks 65, 88, 89**  Neither adding an independent positive system nor changing coordinates cures a surviving negative direction. Tensoring with a positive unit vector preserves its sign. An invertible basis change still represents that vector. Removing it by a further physical constraint or assigning a different positive inner product instead removes the requested witness. An indefinite auxiliary space alone therefore gives no exception.
+
+## 40  One theory on Loom
+
+### For Advanced Placement students
+
+**Deduction / Checks 75, 76, 78, 79, 90, 91, 95**  Choose four points on the square map. At each one place two laboratories half a turn apart on its circle. Inside each laboratory put two channels. An excitation in one channel changes the phase picked up by an excitation in the other. All eight laboratories use one law, the same clock setting and the same rule for reading probabilities. The prescribed local drive transmits no signal between them.
+
+![loom array](figures/loom-array.png)
+
+**Figure 15. Checks 76, 79, 90 and 91.** Each pair of dots represents two stationary laboratories over one base point. The separation is the shift produced by the square in Figure 6. Only channels inside a single laboratory interact.
+
+### For first-year graduate students
+
+**Definition**  The **Loom detector array** is quantum matter supported on eight worldlines in the fixed spacetime $(\mathcal M_{\rm L},g_{\mathrm{Loom}})$. Take the marked representatives $j=(x_j,y_j,z_j)\in\{0,1/2\}^3$. Each worldline keeps its three coordinates fixed. The laboratory placement is additional structure. The geometric half-turn $w:z\mapsto z+1/2$ exchanges the two members of each pair.
+
+**Deduction / Checks 76, 78, 79, 90**  No two listed representatives are identified. The first two coordinates force the corresponding deck shifts to vanish, leaving only an integer vertical shift. The half-turn preserves $\theta$, commutes with deck transformations and acts without fixed sites. The curves are timelike geodesics with proper time $t$. The array uses the actual compact quotient, with no unwinding or auxiliary spatial dimensions.
+
+**Definition**  At each site $j$ take two channels $s=+,-$. A single channel has orthonormal basis $|0\rangle,|b\rangle,|f\rangle$ for vacancy, an even excitation and an odd excitation. Its number projection is $n_c=\operatorname{diag}(0,1,1)$, distinct from the winding integer $n$. Its parity is $Z_c=\operatorname{diag}(1,1,-1)$. Take the graded tensor product of all 16 channels with the ordinary positive product inner product. Parity is superselected. Coherent combinations of vacancy and the even excitation are allowed.
+
+**Checks 90, 91, 93**  The dimension is $3^{16}=43{,}046{,}721$. Write $n_{j,s}$ for the local number projections, $N_j=n_{j,+}+n_{j,-}$, $K_j=n_{j,+}n_{j,-}$ and $V_j=n_{j,-}+K_j$. The interaction $K_j$ distinguishes double occupation from a sum of independent one-channel phases.
+
+## 41  A nonnegative Hamiltonian with a clock
+
+### For Advanced Placement students
+
+**Deduction / Checks 77, 78, 91, 92**  The clock opens a window for one cycle of the scalar curvature. Each laboratory uses its own curvature reading to set the strength of the interaction during that window. The coupling starts and ends at zero. The detector itself is fixed. Changing the dynamics in time makes an exactly dark interval possible even though no instantaneous energy is negative.
+
+### For first-year graduate students
+
+**Assumption**  Use the dimensionless Loom units and set $\hbar=1$. Prescribe a local switch enabled for $0<t<\pi$ by the synchronized proper clocks. Use $R(t)=2-\cos^2(t)/8$ with the curvature convention already fixed. Choose $\omega>0$, $N=\sum_jN_j$, $V=\sum_jV_j$ and
+
+$$
+H_{\rm array}(t)=\omega N+\kappa(t)V,\qquad
+ \kappa(t)=512\,\mathbf1_{(0,\pi)}(t)(2-R(t))(R(t)-15/8).
+$$
+
+This is an externally driven test system. Its Hamiltonian and switch are postulates. The metric alone does not select them. Gravitational backreaction and a quantum description of the clock source are **NOT COMPUTED**.
+
+**Deduction / Checks 77, 90, 91**  Inside the window $\kappa=8\cos^2t\sin^2t=2\sin^2(2t)$. Both it and its first derivative join zero at the ends. At a site, the four occupations $(0,0),(1,0),(0,1),(1,1)$ give $(N_j,V_j)=(0,0),(1,0),(1,1),(2,2)$. The commuting diagonal operators give
+
+$$
+0\le H_{\rm array}(t)\le(16\omega+32)I .
+$$
+
+Every nonempty basis vector costs at least $\omega$. The empty array is the unique ground state at all times. It stays fixed. The bound is on each instantaneous generator. There is no requirement of conservation of energy during an external drive.
+
+### Evolution and the interaction
+
+**Deduction / Checks 91, 92**  Define the accumulated phase by
+
+$$
+\Phi(t)=\begin{cases}0&t\le0,\\ t-\sin(4t)/4&0<t<\pi,\\ \pi&t\ge\pi.\end{cases}
+$$
+
+It has derivative $\kappa$. Since $N,V$ commute, the exact two-time propagator is
+
+$$
+U_{\rm array}(t,s)=e^{-i\omega(t-s)N}\,e^{-i(\Phi(t)-\Phi(s))V}.
+$$
+
+Differentiation gives the Schrödinger equation. Its real phases imply unitarity and add under composition. In the interaction picture the in and out comparison is $S_{\rm array}=e^{-i\pi V}$. It exists because the switch is off outside a compact interval.
+
+**Deduction / Checks 91, 92**  At one site the four phases in the occupation order above are $1,1,-1,1$. Independent channels would require the double-occupation phase times the empty phase to equal the product of the two single phases. Here $1\ne-1$. Thus a common one-body evolution cannot explain the result. This in and out comparison describes pulses applied to stationary systems, with no asymptotic particle collisions.
+
+## 42  One preparation, two observable effects
+
+### For Advanced Placement students
+
+**Checks 91, 92**  Prepare a single laboratory. Each channel is in an equal superposition of empty and excited. A detector compares the two ways of having just one excitation. Before the switch, they cancel in the detector. As their relative phase changes, the detector begins to respond. Simultaneously the two channels become entangled. The graph follows this one preparation throughout.
+
+![loom pulse](figures/loom-pulse.png)
+
+**Figure 16. Checks 77, 91 and 92.** Probability of the fixed detector in green and purity of one channel in orange. Purity one means a pure local state. Its fall to one half records maximal entanglement within the two even levels used here.
+
+### For first-year graduate students
+
+**Definition**  All other laboratories are empty. Take the state $(|0\rangle+|b\rangle)/\sqrt2$ in each of the two channels at the chosen site before switching, with phases specified at $t=0$. Here $|b0\rangle$ means excitation in the plus channel only. Use the fixed local projection $P_\delta=|\delta\rangle\langle\delta|$ with $|\delta\rangle=(|b0\rangle-|0b\rangle)/\sqrt2$.
+
+**Deduction / Checks 91, 92, 93**  Both detector basis vectors have local number one and even parity, so $P_\delta$ commutes with $N$ and preserves parity. Set $u=e^{-i\Phi(t)}$. In the interaction picture, with rows and columns indexed by $0,b$, the normalized coefficient matrix and detector probability are
+
+$$
+C(t)=\tfrac12\begin{pmatrix}1&u\\1&u^2\end{pmatrix},\qquad
+ p_\delta(t)=\frac{|1-u|^2}{8}=\tfrac12\sin^2(\Phi(t)/2).
+$$
+
+Free phases do not affect this projection or the entanglement. At $t=0,\pi/2,\pi$ the probabilities are $0,1/4,1/2$. They are exactly zero for all earlier times and one half thereafter.
+
+**Deduction / Check 92**  The reduced state $\rho_+=CC^\dagger$ has trace one and determinant $|u^2-u|^2/16=p_\delta/2$ on the even two-level subspace. Hence
+
+$$
+\boxed{\operatorname{tr}(\rho_+^2)=1-p_\delta(t)} .
+$$
+
+This identity ties two independently measurable quantities to the same switch. At the end the two nonzero eigenvalues are both $1/2$. With a time-independent lower-bounded generator the Hegerfeldt result would forbid the delay. Here $U_{\rm array}(t,s)$ depends on both times. The detector registers a local change of phase.
+
+## 43  Symmetry, localization and stability
+
+### For Advanced Placement students
+
+**Deduction / Checks 90, 91, 93, 94, 95**  The laboratories come in pairs. Exchanging the names of the two sites in every pair leaves the law unchanged. We can also shift the internal phase in opposite directions at the two sites. Exchanging the sites reverses the sign of that shift. The exchange is a symmetry of the law. Physically swapping entire states is not an available local intervention. The drive acts separately at each site.
+
+### For first-year graduate students
+
+### Two symmetries of the same evolution
+
+**Deduction / Checks 76, 90, 91, 94**  Let $W_{\rm a}$ implement $w$ by permuting entire laboratories, including a minus sign when two odd factors cross. Set $\epsilon_j=1-4z_j$ on the chosen representatives and $Y_{\rm a}=\sum_j\epsilon_j n_{j,-}$. Both $W_{\rm a}$ and $e^{i\alpha Y_{\rm a}}$ commute with $N,V$, hence with the full dynamics. The first permutes equal terms and the second is diagonal. Since $w$ exchanges the signs,
+
+$$
+W_{\rm a}Y_{\rm a}W_{\rm a}^{-1}=-Y_{\rm a}.
+$$
+
+On one pair of sites, start with one even excitation equally spread over both sites and both channels. At $\alpha=\pi/2$ the site-by-channel coefficient matrix becomes
+$\frac12\left(\begin{smallmatrix}1&i\\1&-i\end{smallmatrix}\right)$. Its row Gram matrix is $I_2/2$. Thus site and channel are entangled. The geometric operation is discrete and the phase rotation is position dependent.
+
+**Deduction / Checks 91, 93, 94**  Choose an ordering of channels and write $q_c=|f\rangle\langle b|$ on one channel. Define the odd operator $Q_{\rm a}=\sum_\ell(\prod_{k<\ell} Z_{c,k})q_{c,\ell}$. Locally $q_c^2=0$, $Z_cq_c=-q_c Z_c$ and $\{q_c,q_c^\dagger\}=n_c$, the channel occupancy. The strings of parities make different summands anticommute, also with each other's adjoints. Therefore
+
+$$
+Q_{\rm a}^2=0,\qquad \{Q_{\rm a},Q_{\rm a}^\dagger\}=N,\qquad
+ [Q_{\rm a},H_{\rm array}(t)]=0 .
+$$
+
+Changing $b$ to $f$ preserves occupation. The odd map relates parity sectors algebraically. It is not an allowed even measurement or a relativistic supercharge.
+
+### Local observables and equilibrium
+
+**Deduction / Checks 76, 90, 91, 93, 95**  On the one-excitation sector use $P_B=\sum_{j\in B}|j\rangle\langle j|\otimes I_4$ for spatial regions $B$. These are nonzero for regions containing a site, orthogonal for disjoint regions and covariant under $w$. The propagator factors over laboratories. An even observable on one worldline remains there, commuting with all even operations on another, including at different times. Thus the drive cannot transmit information between laboratories.
+
+**Deduction / Checks 91, 95**  Freeze the drive for an equilibrium comparison only. At inverse temperature $\beta>0$ set $x=e^{-\beta\omega}$ and $y=e^{-\beta\kappa}$. Counting the four occupations gives partition function $[1+2x(1+y)+4x^2y^2]^8$. The finite product Gibbs state has factorized correlations between sites. No infinite-volume limit enters this theory.
+
+**Deduction / Checks 91, 92, 95**  For the very same pulse experiment, extend the site projections by zero outside the one-excitation sector. They commute with $P_\delta$, which preserves the total occupation at each site. The two single-excitation amplitudes have modulus $1/2$ each, so the probability of exactly one excitation at the prepared site and none elsewhere is $1/2$. Every click in this state lies in that sector. At the end of the pulse the conditional probability of a click given this site outcome is one.
+
+## 44  One model against the twelve results
+
+### For Advanced Placement students
+
+**Deduction / Checks 63, 89, 91, 92, 95**  The pulse experiment answers a real question. A detector can stay completely dark for a time and later respond in a stable, driven system. It tells us nothing about the existence of a charged massless particle. Each row asks a different question about the same apparatus. Earlier examples are excluded from this tally.
+
+### For first-year graduate students
+
+### What the single theory supplies
+
+| Case | Result in the array | Scope and checks |
+|---|---|---|
+| 1 | **Coleman and Mandula**<br>A spatial exchange reverses an internal phase. | Discrete symmetry<br>Checks 90, 91, 94 |
+| 2 | **Haag, Łopuszański and Sohnius**<br>An odd charge closes on occupancy. | No particle scattering<br>Checks 91, 93 |
+| 3 | **Weinberg and Witten**<br>No massless particle representation is assigned. | No helicity witness<br>Checks 90, 91, 95 |
+| 4 | **S. Coleman (1973)**<br>The empty ground state is unique and invariant. | No broken vacuum<br>Checks 90, 91 |
+| 5 | **Mermin and Wagner**<br>Finite equilibrium with independent sites. | No bulk magnetization limit<br>Checks 90, 95 |
+| 6 | **Hohenberg**<br>Distinct laboratories have factorized Gibbs states. | No fluid limit<br>Checks 90, 95 |
+| 7 | **Haag**<br>The in and out map has an interacting phase. | No Wightman fields<br>Checks 91, 92 |
+| 8 | **Hegerfeldt**<br>A fixed positive detector responds after a dark interval. | Driven Hamiltonian<br>Checks 91, 92 |
+| 9 | **Malament**<br>Single-excitation position projections are nonzero. | Discrete sites<br>Checks 90, 95 |
+| 10 | **Nielsen and Ninomiya**<br>Stationary levels have no hopping dispersion. | No Weyl crossing<br>Checks 90, 91, 95 |
+| 11 | **Goddard and Thorn**<br>The physical probability form stays positive. | Incompatible target<br>Checks 65, 88, 89 |
+| 12 | **Maldacena and Núñez**<br>The background is the given curved four-manifold. | No compactification<br>Checks 76, 77, 90 |
+
+### Two meanings of avoidance
+
+**Deduction / Checks 63, 89, 90, 91, 92, 93, 94, 95**  **Outside the hypotheses.** The array falls outside the specified settings in all twelve rows. In particular it lacks relativistic asymptotic scattering, a low-dimensional thermodynamic or field limit, a translation-covariant Minkowski localization law, string constraints and a dynamical higher-dimensional metric. The state evolves under a time-dependent Hamiltonian while the detector projection stays fixed.
+
+**Deduction / Checks 63, 89, 92, 95**  **Realizing the requested outcomes.** The delay in row 8 and sharp projections in row 9 coexist. The other rows supply partial analogues or absent sectors. The row 11 obstruction is decisive even for a future interacting field theory. Preserving positive probabilities while avoiding the string assumptions is consistent. Counting that choice as a negative physical squared norm would reverse the test.
+
+## 45  Two different completeness identities
 
 ### For Advanced Placement students
 
@@ -1159,7 +1355,7 @@ The trace $\operatorname{tr}$ sums diagonal entries. Test all 36 matrices $E_{ii
 
 **Check 6**  Triality involves three actions on a product. For the ordinary positive form a checked example is $A_1(xy)=(A_2x)(A_3y)$, with $A_1=-L_{u_1}$, $A_3=L_{u_1}$ and $A_2$ negating only the first two coordinates. Testing all 64 basis pairs proves this example by bilinearity. The trace identity concerns a contraction. A general theorem classifying triality automorphisms is **NOT COMPUTED** here.
 
-## 40  The six auxiliary directions
+## 46  The six auxiliary directions
 
 ### For Advanced Placement students
 
@@ -1199,7 +1395,7 @@ $$
 
 Here $M$ is any real four by four matrix. The identity applies also to skew-symmetric matrices. Taking $M=J$ gives $-3J$ on the right since $J^2=-I_4$ and $\operatorname{tr}J=0$.
 
-## 41  Local changes of spinor basis
+## 47  Local changes of spinor basis
 
 ### For Advanced Placement students
 
@@ -1223,7 +1419,7 @@ For $\mathcal A_a=(g_{\rm L}/2)\sum_{c,d} a_{acd}\lambda^{cd}$ with $a_{acd}=-a_
 $[\,\lambda^{cd},\lambda_b\,]=2(\delta_b^d\lambda^c-\delta_b^c\lambda^d)$
 gives $+2g_{\rm L}a_{ab}{}^e$ in addition to the derivative trace. Summing only $c<d$ at the same prefactor halves this contribution. The test uses $\lambda^b=B^{b6}$ in a real frame. A half instead of a quarter on the derivative trace doubles that coefficient.
 
-## 42  From a connection to a metric
+## 48  From a connection to a metric
 
 ### For Advanced Placement students
 
@@ -1255,7 +1451,7 @@ $$
 
 Simultaneous conjugation preserves the trace by cyclicity.
 
-## 43  The second array and the matter fields
+## 49  The second array and the matter fields
 
 ### For Advanced Placement students
 
@@ -1285,7 +1481,7 @@ $$
 
 The cyclic sum of $D_\mu F_{\nu\rho}$, with $D$ acting by commutator on matrices, is zero by the operator Jacobi identity.
 
-## 44  Which action is being varied?
+## 50  Which action is being varied?
 
 ### For Advanced Placement students
 
@@ -1316,7 +1512,7 @@ $$
 
 **Checks 12, 16**  Use pair density $(k_\Phi/2)\sqrt{|\det G|}G^{\mu\nu}\langle D_\mu\Phi,D_\nu\Phi\rangle$ with real coefficient $k_\Phi$, inverse metric $G^{\mu\nu}$ and repeated indices summed. The pairing multiplies the spin trace of a product by the quaternion trace of the first transpose times the second. On this branch the bracket is $64\Phi_0^2(e^{\mathsf T}g_f e)_{\mu\nu}$. Contraction gives $-256\Phi_0^2/\ell^2$, and $\sqrt{|\det G|}=-\ell^4\det e$.
 
-## 45  Vacuum equations and curvature signs
+## 51  Vacuum equations and curvature signs
 
 ### For Advanced Placement students
 
@@ -1334,7 +1530,7 @@ $$
 
 **Check 34**  The coordinate calculation gives $3(\dot a/a)^2$ for the time component of the Einstein tensor of $\operatorname{diag}(1,-a^2,-a^2,-a^2)$ with scale factor $a(t)>0$ and time derivative $\dot a$. It verifies $R_{\mu\nu}=-oG_{\mu\nu}$, $R=-4o$ for $\operatorname{diag}(F,-1/F,-r^2,-r^2\sin^2\vartheta)$, $F=1-2m/r-or^2/3$, radius $r>0$, polar angle $\vartheta$, length $m$ and a regular static chart with $F>0$.
 
-## 46  The classical spinor test
+## 52  The classical spinor test
 
 ### For Advanced Placement students
 
@@ -1374,7 +1570,7 @@ $$
 
 The symmetric matrix of antisymmetric pairs has 21 independent entries before one cyclic constraint. The check contracts all 20 basis tensors. A coupled spinor solution, a torsion-induced interaction coefficient and a quantum spectrum are **NOT COMPUTED**.
 
-## 47  Counting the two tensor waves
+## 53  Counting the two tensor waves
 
 ### For Advanced Placement students
 
@@ -1408,7 +1604,7 @@ The program evaluates unit coframe gradients and pairwise sums. Converting each 
 
 **Checks 25, 40**  Variation gives $(\partial_0^2-\partial_3^2)p=(\partial_0^2-\partial_3^2)c=0$. Multiplying each velocity by its conjugate momentum and subtracting the density changes both minus signs inside the parentheses to plus signs. The energy of these polarizations is positive for $k_R<0$ and nonzero derivatives. Positivity for the whole theory is **NOT COMPUTED**.
 
-## 48  Handedness and the mass question
+## 54  Handedness and the mass question
 
 ### For Advanced Placement students
 
@@ -1438,7 +1634,7 @@ $$
 
 up to a divergence. Set only $h_{01}=h_{10}$ time dependent, then only $h_{11}$ time dependent. These isolate $A$ and $B$, respectively. The variation coefficients are $(-4,0)$ and $(0,-4)$ before integration by parts. Invariance for all compactly supported variations forces $A=B=0$. Quantum corrections and theories with extra compensating fields are **NOT COMPUTED**.
 
-## 49  A rotation through half a right angle
+## 55  A rotation through half a right angle
 
 ### For Advanced Placement students
 
@@ -1446,7 +1642,7 @@ up to a divergence. Set only $h_{01}=h_{10}$ time dependent, then only $h_{11}$ 
 
 ![polarizations](figures/polarizations.png)
 
-**Figure 14. Checks 23, 41 and 50.** Green marks the expanding axis and orange the contracting axis. The arrow shows the rotation of the expanding axis. This is a schematic of the matrices, with arbitrary amplitude.
+**Figure 17. Checks 23, 41 and 50.** Green marks the expanding axis and orange the contracting axis. The arrow shows the rotation of the expanding axis. This is a schematic of the matrices, with arbitrary amplitude.
 
 ### For first-year graduate students
 
@@ -1460,7 +1656,7 @@ $$
 
 Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenvectors of both matrices and verifies this rotation directly. At $\theta=\pi/8$ both patterns still have nonzero coefficients. That angle cannot take one pattern to the other.
 
-## 50  Corrections after independent review
+## 56  Corrections after independent review
 
 ### For Advanced Placement students
 
@@ -1488,7 +1684,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Source**  The original input consisted of a six-page guide and ten research papers totaling 267 pages, together with the five pages of project rules and the original manuscript. The review used full-page text extraction, optical character recognition for scanned text and visual inspection of selected equations. This is not a character-by-character verification of every scan.
 
-## 51  Corrections to the research argument
+## 57  Corrections to the research argument
 
 ### For Advanced Placement students
 
@@ -1510,7 +1706,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Lines 598--755 / Checks 2, 3, 10, 32**  Retain the two completeness identities. The split formula assumes self-adjointness for a specified indefinite form. The four-dimensional lemma accepts an arbitrary matrix and transposes two occurrences. Checks 2, 3 and 10 test the distinction. At line 731 the phrase about disjoint linear spans omits their common zero. Check 32 verifies that zero is their only common element.
 
-## 52  Corrections to the physical interpretation
+## 58  Corrections to the physical interpretation
 
 ### For Advanced Placement students
 
@@ -1532,7 +1728,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Lines 1441--1602**  Retire unused symbols for a separate quantized pair model, hidden potentials and neutral matter. Replace the description of 28 historical tests with actual numbered programs and explicit domains. The historical identifiers are not reused as evidence.
 
-## 53  Source conventions for products and spinors
+## 59  Source conventions for products and spinors
 
 ### For Advanced Placement students
 
@@ -1554,7 +1750,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Source / Checks 18, 19**  *Nash, A new spin-half wave equation* (pages 1363–1367). The internal real spinor argument in the infinite-component equation labels a wavefunction. Here $\Upsilon$ denotes a classical column with anticommuting entries. The inverse-length result is specific to the displayed operator. It is not a transferred eigenvalue from the earlier equation.
 
-## 54  Source conventions for gravitation
+## 60  Source conventions for gravitation
 
 ### For Advanced Placement students
 
@@ -1574,7 +1770,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Lines 1147--1249**  Use $h_{\mu\nu}$ for the metric perturbation and $h_{\rm tr}$ for its trace. $H_+,H_\times$ are fixed matrices. Their metric coefficients are $p,c$. $J_\perp$ rotates transverse axes. $J$ acts on a spinor block. Circle angle, spatial rotation angle and phase must be specified by their actions.
 
-## 55  Lord, Section 4, equations 1 through 25
+## 61  Lord, Section 4, equations 1 through 25
 
 ### For Advanced Placement students
 
@@ -1613,7 +1809,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 | 4-24 | Skew frame coefficients | NOT COMPUTED |
 | 4-25 | Derivative of the volume symbol | NOT COMPUTED |
 
-## 56  Lord, Section 4, equations 26 through 51
+## 62  Lord, Section 4, equations 26 through 51
 
 ### For Advanced Placement students
 
@@ -1652,7 +1848,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 | 4-50 | Differential curvature identity | NOT COMPUTED |
 | 4-51 | Cyclic curvature identity | NOT COMPUTED |
 
-## 57  Calculation record, checks 1 through 28
+## 63  Calculation record, checks 1 through 28
 
 ### For Advanced Placement students
 
@@ -1693,7 +1889,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 | 27 | Circle expansion in real components | 12 |
 | 28 | Central sign pairs | 8 |
 
-## 58  Calculation record, checks 29 through 56
+## 64  Calculation record, checks 29 through 56
 
 ### For Advanced Placement students
 
@@ -1734,7 +1930,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 | 55 | Reduced vacuum coefficient sign | 3 |
 | 56 | Division on the finite example | 1088 |
 
-## 59  Calculation record, checks 57 through 67
+## 65  Calculation record, checks 57 through 67
 
 ### For Advanced Placement students
 
@@ -1764,7 +1960,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Source**  The theorem statements have separate publication and page references. The comparisons use the guide as a list of questions. Later precise formulations are identified for Haag, Hegerfeldt and Malament. The terminology reviewer is /root/terminology. The two text and ledger reviewers are /root/record_audit and /root/master_audit. Match their assignments and reports to the project activity.
 
-## 60  Which group can act on particles?
+## 66  Which group can act on particles?
 
 ### For Advanced Placement students
 
@@ -1798,7 +1994,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Source**  The terminology reviewer is /root/terminology. The independent text and ledger reviewers are /root/record_audit and /root/master_audit. Check those names against their separate assignments and returned findings in the activity record.
 
-## 61  Loom construction and calculation record
+## 67  Loom construction and calculation record
 
 ### For Advanced Placement students
 
@@ -1835,13 +2031,45 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Source**  The first comparison left scattering and a constrained oscillator example open. The extension specifies a switched interaction and a separate oscillator space. Review replaced mere distinctness of the two incident packets with disjoint supports and unit norms, so the two final orders are orthogonal. Neither change enlarges the four-dimensional manifold itself.
 
-## 62  Reproducing the evidence
+## 68  Joint theory and verification record
+
+### For Advanced Placement students
+
+**Source**  The earlier study tested several different systems. The new question requires one theory. We kept its twelve requested outcomes, including a physical negative squared norm after the constraints. The earlier study left the joint construction open.
+
+**Deduction / Checks 63, 88, 89**  The proof needs only one row. A program also considered all $2^{12}=4096$ assignments of yes or no to the twelve outcomes. Exactly 2048 obey the single restriction that row 11 be false. Zero of these have twelve yes answers. This counts logical assignments, not possible theories. The reason for setting row 11 false is the positive physical form. It excludes the joint physical realization.
+
+### For first-year graduate students
+
+| Check | Quantity tested | Comparisons |
+|---|---|---|
+| 89 | Physical form and joint truth table | 4116 |
+| 90 | Quotient sites and half-turn permutation | 722 |
+| 91 | Local spectra, switch and outgoing phases | 656 |
+| 92 | Detector, joint phase and reduced state | 47 |
+| 93 | Graded charge and occupation algebra | 936 |
+| 94 | Site exchange and signed channel phase | 136 |
+| 95 | Local commutation, projections and thermal weights | 11242 |
+
+**Source**  Each implementation completed **195,309 integer comparisons across 95 checks**. Checks 89–95 add 17,855 per implementation. Separate symbolic checks include satisfiability, curvature substitution, exact integration, the matrix exponential, time-dependent detector and purity identities, and exchange of graded laboratories. The finite matrix tests use local factors. The proof extends them by the tensor product law.
+
+### Design choices and correction
+
+**Source**  The fixed geometry, product convention and cases are inherited. The eight placements, channel states, parity, pulse, switch and prepared state are new choices for this investigation. No external search was used. The earlier transport, oscillator and compactification models supply no sectors of this one. The independent reviewers are /root/terminology, /root/record_audit and /root/master_audit. Compare their separate assignments and replies in the project activity.
+
+**Deduction / Checks 77, 91, 92**  The first symbolic test used coefficient 128 in the curvature product. That gives $\sin^2(2t)/2$, a quarter of the intended coupling. The corrected coefficient 512 gives pulse area $\pi$. The six implementations and the independent symbolic test were rerun before reporting the detector probability. No numerical time integrator was used.
+
+**Source**  Review clarified that the site exchange is a symmetry and the prescribed drive acts locally. The detector stays fixed as the state changes. Its two defining vectors agree in both occupation number and parity. Each property is stated separately. The revised account assigns the commutation and positivity conclusions to the checked deductions and separates the numerical identity from the history of the correction.
+
+**Assumption**  No empirical validation or fundamental theory of the apparatus is claimed. A different meaning of physical probability would require its own axioms and tests.
+
+## 69  Reproducing the evidence
 
 ### For Advanced Placement students
 
 **Source**  The calculation version is identified by the following Git commit. Each implementation reads the same integer instructions. This tests agreement in arithmetic and evaluation. Separate matrix and polynomial calculations check selected formulas by another route.
 
-**Source**  `237f59fdd8aa26132c1af435bc070f6c552dddc3`
+**Source**  `9125e8d65d6815e3de4ffae6f30e938918c31840`
 
 **Source**  In the project directory on the specified Mac, run `make verify` outside the sandbox. It uses the local Python environment, builds and runs Rust through Cargo, builds C with CMake, and also runs C++, Python, Ruby and the local Wolfram kernel. Rule D3 names four languages and requires six. C++ and Ruby complete the six. This is exact algebra. No differential equation integrator is needed.
 
