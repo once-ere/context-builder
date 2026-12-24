@@ -227,4 +227,68 @@ Module[{k=Array[kcoord,3],d,jac,points,signs},
   require[And@@Table[(d/.Thread[k->pt])=={0,0,0},{pt,points}]];
   signs=Table[Det[jac/.Thread[k->pt]],{pt,points}];
   require[Sort[signs]=={-1,-1,-1,-1,1,1,1,1} && Total[signs]==0]];
+(* 68-69. Construct both actions directly on a symbolic column. Test
+   the span of the flows and the homogeneous two-reflection formula. *)
+Module[{l,r,fam,gens28,rows,sv,se},
+ l[p_]:=Transpose[oc[p,#]& /@ e]; r[p_]:=Transpose[oc[#,p]& /@ e];
+ Do[
+   Do[require[Transpose[a]==-a && a.a==-e],{a,fam}];
+   Do[With[{a=pair0[[1]],b=pair0[[2]]},
+     require[(e+a).b.(e-a)==2 a.b && a.b==-b.a]],{pair0,Subsets[fam,{2}]}];
+   gens28=Join[fam,Dot@@@Subsets[fam,{2}]];
+   rows=Flatten /@ gens28;
+   require[MatrixRank[rows]==28 && rows.Transpose[rows]==8 id[28]],
+   {fam,{l /@ Rest[e],r /@ Rest[e]}}];
+ sv=qnorm[ox] e-2 Outer[Times,ox,ox]; se=DiagonalMatrix[{-1,1,1,1,1,1,1,1}];
+ require[polyZero[l[ox].r[ox]-sv.se]];
+ require[polyZero[sv.sv-qnorm[ox]^2 e]];
+ require[polyZero[Transpose[l[ox]].l[ox]-qnorm[ox] e]];
+ require[polyZero[Transpose[r[ox]].r[ox]-qnorm[ox] e]];
+ require[Sort[Eigenvalues[l[(5 e[[1]]+3 I e[[2]])/4]]]=={1/2,1/2,1/2,1/2,2,2,2,2}]];
+(* 70-71. Character projection, propagation by brackets, and a real
+   adjoint eigenvalue obstructing any faithful compact representation. *)
+Module[{f,patterns,chars,xx,yy},
+ f[a_,b_]:=Outer[Times,e[[a]],e[[b]]]-Outer[Times,e[[b]],e[[a]]];
+ patterns=Select[Tuples[{1,-1},8],(Times@@#)==1&];
+ chars=Table[Times@@s[[pair0]],{pair0,Subsets[Range[8],{2}]},{s,patterns}];
+ require[chars.Transpose[chars]==128 id[28]];
+ Do[With[{a=t0[[1]],b=t0[[2]],c=t0[[3]]},
+    require[comm[f[a,b],f[b,c]]==f[a,c]]],{t0,Permutations[Range[8],{3}]}];
+ xx=I f[1,2]; yy=f[1,3]-I f[2,3]; require[comm[xx,yy]==yy && MatrixRank[yy]>0]];
+(* 72. Compute both infinitesimal maps by differentiation in the spin
+   group. For a rotation and its boost compare their action on I_2. *)
+Module[{v0,j0,k0,alpha0,grad,rot,bst,k},
+ alpha0[p_]:=Transpose[autom[p,#]& /@ e];
+ grad[p_]:=D[alpha0[id[4][[1]]+v0 p],v0]/.v0->0;
+ Do[j0=id[4][[k+1]]/2; k0=I j0;
+    rot=grad[j0]; bst=grad[k0];
+    require[Transpose[rot]==-rot && bst==I rot];
+    require[mq[j0]+ConjugateTranspose[mq[j0]]==0 id[2]];
+    require[mq[k0]+ConjugateTranspose[mq[k0]]==PauliMatrix[k]];
+    require[mq[k0].PauliMatrix[k]+PauliMatrix[k].ConjugateTranspose[mq[k0]]==id[2]],{k,3}]];
+(* 73-74. In a null basis use symbolic finite translations, checking their
+   composition, metric and determinant. Compare finite and infinitesimal
+   changes of sign under exp(i*pi*K) for each normalized boost. *)
+Module[{met,h,v,w,shift,n0,k,j,diag0,embed,gen},
+ met=DiagonalMatrix[{1,-1,-1,-1}]; h=DiagonalMatrix[{0,1,-1,-1,-1,0}];
+ h[[1,6]]=h[[6,1]]=1;
+ v=Array[vpar,4]; w=Array[wpar,4];
+ shift[p_]:=Module[{m=id[6]},m[[1,2;;5]]=-met.p; m[[2;;5,6]]=p;
+    m[[1,6]]=-p.met.p/2; m];
+ n0[p_]:=shift[p]-id[6]+(p.met.p/2) Outer[Times,id[6][[1]],id[6][[6]]];
+ require[polyZero[shift[v].shift[w]-shift[v+w]]];
+ require[polyZero[Transpose[shift[v]].h.shift[v]-h] && Det[shift[v]]==1];
+ require[polyZero[comm[n0[v],n0[w]]]];
+ embed=Join[{(e[[1]]+I e[[2]])/Sqrt[2],e[[3]]},I e[[4;;6]],
+            {(e[[1]]-I e[[2]])/Sqrt[2]},e[[7;;8]]];
+ require[embed.Transpose[embed]==ArrayFlatten[{{h,0},{0,id[2]}}]];
+ Do[gen=ConstantArray[0,{6,6}]; gen[[a+1,b+1]]=met[[b,b]]; gen[[b+1,a+1]]=-met[[a,a]];
+    require[polyZero[comm[gen,n0[v]]-n0[gen[[2;;5,2;;5]].v]]],{a,3},{b,a+1,4}];
+ Do[k=ConstantArray[0,{6,6}]; k[[2,j+1]]=k[[j+1,2]]=1;
+    diag0=MatrixExp[I Pi k];
+    require[comm[k,n0[id[4][[1]]]]==n0[id[4][[j]]]];
+    require[comm[k,n0[id[4][[j]]]]==n0[id[4][[1]]]];
+    require[diag0.n0[id[4][[1]]].diag0==-n0[id[4][[1]]] && diag0.diag0==id[6]],{j,2,4}];
+ require[MatrixExp[I Pi {{0,1},{1,0}}]==-id[2]]];
+
 verify[Last[$ScriptCommandLine]];

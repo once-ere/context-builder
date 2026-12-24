@@ -17,7 +17,7 @@ for line in evidence:
         number,count=map(int,line.split())
         counts[engine][number]=count
 assert set(counts)=={'rust','c','cpp','python','ruby','mathematica'}
-assert all(r==counts['rust'] and set(r)==set(range(1,68)) and min(r.values())>0 for r in counts.values())
+assert all(r==counts['rust'] and set(r)==set(range(1,75)) and min(r.values())>0 for r in counts.values())
 # Only a short fixed set of markup commands is needed in the shared prose.
 def markdown(s):
     s=re.sub(r'\\href\{([^{}]+)\}\{([^{}]+)\}',lambda m:'['+m[2]+']('+m[1].replace('(','%28').replace(')','%29')+')',s)
@@ -1083,7 +1083,7 @@ for n in range(57,68):
     rows.append((str(n),topics[n-1],str(counts['rust'][n])))
 table(rows,[computed([n]) for n in range(57,68)])
 graduate()
-source('Local verification programs and execution at '+commit,'Entries 1 through 67 in each of six implementations, separate symbolic assertions in the Wolfram program',r"""Each of the six implementations completed \textbf{"""+format(sum(counts['rust'].values()),',')+r""" comparisons} across 67 checks. A common arithmetic specification generates the integer instructions. Independently, the Wolfram program multiplies symbolic octonions, verifies the coefficient identity and tangent directions, computes the fixed-space rank and finds the eigenvalues of the rotation generators. It also verifies phase multiplication, the inverse parametrization and the eight Jacobian signs independently.""")
+source('Local verification programs and execution at '+commit,'Entries 1 through 67 in each of six implementations, separate symbolic assertions in the Wolfram program',r"""Each of the six implementations completed \textbf{"""+format(sum(counts['rust'][n] for n in range(1,68)),',')+r""" comparisons} across 67 checks. A common arithmetic specification generates the integer instructions. Independently, the Wolfram program multiplies symbolic octonions, verifies the coefficient identity and tangent directions, computes the fixed-space rank and finds the eigenvalues of the rotation generators. It also verifies phase multiplication, the inverse parametrization and the eight Jacobian signs independently.""")
 tested('57 58 59 60 61 62 63 64 65 66 67',r"""Checks 65--67 add phase multiplication, the inverse parametrization and an explicit lattice example. The topological steps and the arguments about applicability are deductions from stated premises. Check 63 certifies the truth table alone. It does not decide the premises of any physics theorem. A physical realization of an exception is \textbf{NOT COMPUTED}.""")
 level('Source and review record')
 source('Owner instruction on no-go theorems, local guide, verification commit and independent review assignments','Study guide pages 4--6, checks 57--67 and project review activity on 24 December 2026',r"""The theorem statements have separate publication and page references. The comparisons use the guide as a list of questions. Later precise formulations are identified for Haag, Hegerfeldt and Malament. The terminology reviewer is /root/terminology. The two text and ledger reviewers are /root/record\_audit and /root/master\_audit. Match their assignments and reports to the project activity.""")

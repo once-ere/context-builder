@@ -758,4 +758,126 @@ for corner in product(range(2),repeat=3):
     check(67,orientation,(-1)**sum(corner))
     orientations.append(orientation)
 check(67,sum(orientations),0)
+# 68. Use the two families separately. For A_j equal to left or right
+# multiplication by u_j, check the Clifford relations and the conjugation
+# that realizes each bivector flow. Keep the factor of two integral.
+axes=range(1,8)
+for family in (L,right):
+    frame=family[1:]
+    for i in axes:
+        A=family[i]
+        check(68,transpose(A),scale(-1,A))
+        check(68,mul(A,A),scale(-1,eye))
+    for i,j in combinations(axes,2):
+        A,B=family[i],family[j]
+        AB=mul(A,B)
+        check(68,mul(B,A),scale(-1,AB))
+        check(68,mul(add(eye,A),B,add(eye,scale(-1,A))),scale(2,AB))
+        frame.append(AB)
+    for i,A in enumerate(frame):
+        for j,B in enumerate(frame):
+            check(68,trace(mul(transpose(A),B)),8*int(i==j))
+
+# 69. For a norm-one column v, the reflection S_v=I-2vv^T satisfies
+# S_v S_e = L_v R_v, where e=u_0. Homogenize with Q(v) in place of 1
+# and verify every diagonal and mixed coefficient, before restricting Q.
+def plane(n,a,b): return add(unit(n,a,b),scale(-1,unit(n,b,a)))
+Se=diag([-1]+[1]*7)
+for j in O:
+    check(69,mul(L[j],right[j]),mul(add(eye,scale(-2,unit(8,j,j))),Se))
+    for k in range(j+1,8):
+        lhs=add(mul(L[j],right[k]),mul(L[k],right[j]))
+        check(69,lhs,mul(scale(-2,add(unit(8,j,k),unit(8,k,j))),Se))
+
+# 70. Project a real ideal onto an individual complex coordinate line by
+# conjugating by all even sign changes. Distinct pairs have orthogonal
+# characters. The triangle brackets spread an isolated coefficient.
+edges=list(combinations(O,2))
+signrows=[[input_value(x) for x in row] for row in product([-1,1],repeat=8)
+          if row.count(-1)%2==0]
+characters=[[s[a]*s[b] for s in signrows] for a,b in edges]
+check(70,mul(characters,transpose(characters)),scale(128,diag([1]*28)))
+for a,b,c in permutations(O,3):
+    check(70,bracket(plane(8,a,b),plane(8,b,c)),plane(8,a,c))
+
+# 71. The real Lie algebra contains X=iF_01 and Y=F_02-iF_12 with
+# [X,Y]=Y. Use real block matrices to check both complex components.
+z8=scale(0,eye)
+XX=realify(z8,plane(8,0,1))
+YY=realify(plane(8,0,2),scale(-1,plane(8,1,2)))
+check(71,bracket(XX,YY),YY)
+check(71,YY[0][2],1)
+# The defining complex representation is not unitary in the standard
+# Hermitian metric. Clear denominators in x=(5+3i u_1)/4.
+test_action=realify(scale(5,eye),scale(3,L[1]))
+for sg,eigen in [(1,8),(-1,2)]:
+    v=vector(8,0)+vector(8,1,sg)
+    check(71,evaluate(test_action,v),vscale(eigen,v))
+check(71,sum(q*q for q in column(test_action,0)),34)
+check(71,input_value(5)*5-input_value(3)*3,16)
+
+# 72. Under alpha, rotations have infinitesimal matrices J_j/2 and
+# boosts i J_j/2. Differentiate both quaternion blocks. For an event,
+# a boost maps the time axis into the corresponding spatial axis.
+for j in range(1,4):
+    J=add(block(L[j]),scale(-1,block(right[j])))
+    rot=[row+[0]*4 for row in J]+[[0]*4+row for row in scale(-1,block(right[j]))]
+    check(72,transpose(rot),scale(-1,rot))
+    # The polynomial extension of alpha has degree two in the parameter,
+    # so the difference at 1 and -1 is exactly twice its derivative at 0.
+    plus=automorphism(vadd(vector(4,0),vector(4,j)),1)
+    minus=automorphism(vadd(vector(4,0),vector(4,j,-1)),1)
+    check(72,add(plus,scale(-1,minus)),scale(2,rot))
+    # Multiplication by i on matrices commutes with bracketing on the left.
+    for a,b in edges:
+        F=plane(8,a,b)
+        check(72,bracket(realify(z8,rot),realify(F,z8)),realify(z8,bracket(rot,F)))
+    ii=realify(scale(0,two),two)
+    boost=mul(ii,M[j])
+    check(72,add(M[j],transpose(M[j])),scale(0,one))
+    check(72,add(boost,transpose(boost)),scale(2,boost))
+    check(72,mul(boost,boost),one)
+    check(72,trace(boost),0)
+
+# 73. Null coordinates ordered as (+,time,x,y,z,-). The elementary
+# translation matrices N(v) are linear in v. Verify translation products and the action
+# of all three rotations and all three boosts in this six-dimensional block.
+mink=[1,-1,-1,-1]
+eta4=diag(mink)
+form6=matrix(6,lambda r,s: input_value(mink[r-1] if 1<=r<=4 and r==s
+                                      else int((r,s) in [(0,5),(5,0)])))
+def translation_mu(mu):
+    return add(unit(6,mu+1,5),scale(-mink[mu],unit(6,0,mu+1)))
+N4=[translation_mu(i) for i in D]
+Z6=scale(0,form6)
+for i,j in product(D,repeat=2):
+    check(73,mul(N4[i],N4[j]),scale(-eta4[i][j],unit(6,0,5)))
+    check(73,bracket(N4[i],N4[j]),Z6)
+    check(73,mul(unit(6,0,5),N4[j]),Z6)
+for index,N in enumerate(N4):
+    check(73,add(mul(transpose(N),form6),mul(form6,N)),Z6)
+    check(73,column(N,5)[1:5],vector(4,index))
+for a,b in combinations(D,2):
+    J=mul(skew_unit(a,b),eta4)
+    H=matrix(6,lambda r,s:J[r-1][s-1] if 1<=r<=4 and 1<=s<=4 else 0)
+    check(73,add(mul(transpose(H),form6),mul(form6,H)),Z6)
+    for i in D:
+        check(73,bracket(H,N4[i]),add(*(scale(J[j][i],N4[j]) for j in D)))
+
+# 74. In any embedded Poincare algebra a normalized boost exchanges
+# time and a spatial generator under its adjoint action. On this plane
+# (ad K)^2=I, so the adjoint exponential at i*pi is -I. Check this in the
+# null embedding as well by conjugating with the two sign changes.
+for j in range(1,4):
+    K=add(unit(6,1,j+1),unit(6,j+1,1))
+    check(74,bracket(K,N4[0]),N4[j])
+    check(74,bracket(K,N4[j]),N4[0])
+    flip2=diag([1,-1]+[-1 if k==j else 1 for k in range(1,4)]+[1])
+    check(74,mul(flip2,form6,flip2),form6)
+    for m in (0,j):
+        check(74,mul(flip2,N4[m],flip2),scale(-1,N4[m]))
+check(74,mul(swap,swap),two)
+for eigen in (-1,1):
+    check(74,evaluate(swap,[1,eigen]),[eigen,1])
+
 stream.close()

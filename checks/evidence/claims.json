@@ -58,9 +58,9 @@
     "checks/c/CMakeLists.txt": "ae78c9ac873314a2288f48f3a86158bbfe7deb97a7132b7191a48dcec77951b5",
     "checks/c/main.c": "8c87dce294b9b2ccc1d894ed2a2fcac949cf6fc5c14f9a4cb56f70d123d35902",
     "checks/cpp/main.cpp": "12d1e312fecf1a197e70b86d3d94e5c2d251333b18e13d2517c5d33fc289f9f6",
-    "checks/evidence/run.txt": "77da35e8e370aea41d42315af67a3be69cb33fe59a2de5ccd7d8c25d1c861c12",
-    "checks/mathematica/main.wls": "377cba60976d9cccfc776d0cb19598ea585a4483dc4affbfd480338a96a9ad68",
-    "checks/program.py": "64df42849a206b3eca1cc25540d91a32794b664aea5b53cac344ac8ab2061b5b",
+    "checks/evidence/run.txt": "2a7142cb2dd32213aa4e74420081b6c5a54ee571794628141dd0afc869daec94",
+    "checks/mathematica/main.wls": "3040e1d9e689a40e7a2a1d887460213b805046c9cf9d89bacefcdd07bf77f194",
+    "checks/program.py": "bb93a746cd4e5ed4c208e3fa478cb735a15ae25cc9b98241b1c8e1893bd7d655",
     "checks/python/main.py": "3f4211b130abaed42f353e9eb76ad977487c231d29fe44d8c2e47e11a140c028",
     "checks/ruby/main.rb": "695c77d49a06080a7a6c6683841a0821095ecb9481810887577d0e9dca67db98",
     "checks/rust/Cargo.lock": "da31357580b782f0a0ab790e5621ad5abcba26d63f27d953d4c1c928a1af728e",
@@ -136,7 +136,14 @@
     "64": 6,
     "65": 56,
     "66": 18,
-    "67": 9
+    "67": 9,
+    "68": 8736,
+    "69": 2304,
+    "70": 22288,
+    "71": 291,
+    "72": 22035,
+    "73": 2968,
+    "74": 548
   },
   "documents": {
     "context-proposed": [
