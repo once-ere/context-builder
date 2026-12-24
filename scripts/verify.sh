@@ -21,7 +21,7 @@ ruby checks/ruby/main.rb "$tmp/program" > "$tmp/ruby"
 python checks/python/main.py "$tmp/program" > "$tmp/python"
 /Applications/WolframScript.app/Contents/MacOS/wolframscript \
   -local /Applications/Wolfram.app/Contents/MacOS/WolframKernel \
-  -file checks/mathematica/main.wls "$tmp/program" > "$tmp/mathematica"
+  -file checks/mathematica/main.wls "$tmp/program" > "$tmp/mathematica" || { cat "$tmp/mathematica" >&2; exit 4; }
 for name in c cpp python ruby mathematica; do diff -u "$tmp/rust" "$tmp/$name"; done
 # Retain each implementation's own output, including Cargo's standard output.
 for name in rust c cpp python ruby mathematica; do

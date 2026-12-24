@@ -58,15 +58,15 @@
     "checks/c/CMakeLists.txt": "ae78c9ac873314a2288f48f3a86158bbfe7deb97a7132b7191a48dcec77951b5",
     "checks/c/main.c": "8c87dce294b9b2ccc1d894ed2a2fcac949cf6fc5c14f9a4cb56f70d123d35902",
     "checks/cpp/main.cpp": "12d1e312fecf1a197e70b86d3d94e5c2d251333b18e13d2517c5d33fc289f9f6",
-    "checks/evidence/run.txt": "2a7142cb2dd32213aa4e74420081b6c5a54ee571794628141dd0afc869daec94",
-    "checks/mathematica/main.wls": "3040e1d9e689a40e7a2a1d887460213b805046c9cf9d89bacefcdd07bf77f194",
-    "checks/program.py": "bb93a746cd4e5ed4c208e3fa478cb735a15ae25cc9b98241b1c8e1893bd7d655",
+    "checks/evidence/run.txt": "e35dd07306cd7d6be39ce894e458a90c51abab66ac461ce3ead0680fd4231d87",
+    "checks/mathematica/main.wls": "30cccdff9951e49a2c3b9875502bb8e0007384eaa82887d031a29b2ceaac3aba",
+    "checks/program.py": "bff367cacc43d1820780e749f31d4c760a1a7ab237d826bf71b052dcfeab6dae",
     "checks/python/main.py": "3f4211b130abaed42f353e9eb76ad977487c231d29fe44d8c2e47e11a140c028",
     "checks/ruby/main.rb": "695c77d49a06080a7a6c6683841a0821095ecb9481810887577d0e9dca67db98",
     "checks/rust/Cargo.lock": "da31357580b782f0a0ab790e5621ad5abcba26d63f27d953d4c1c928a1af728e",
     "checks/rust/Cargo.toml": "8e5f9648ed13ad78367e4ba95ee10a848f870b220c10cca532ff65dcb0777a68",
     "checks/rust/src/main.rs": "0fa4d3125b94a673dad9609699e97781037187e8e2de63e4492d60229108d2af",
-    "scripts/verify.sh": "4149597f6dbb0d4e99e7f7ae52af9770b448e046fe267f878c607dd253e60bd3",
+    "scripts/verify.sh": "62a89a274be880a366d57875be9906a3a7f8bed4fed84761c92d0a2b75946a62",
     "docs/guide/HARD-RULES.tex": "a04c2980e8a26a25ce568f066fa4cd0095e7caa861cda641e71ee5ef78bb54bb"
   },
   "results": {
@@ -143,7 +143,19 @@
     "71": 291,
     "72": 22035,
     "73": 2968,
-    "74": 548
+    "74": 548,
+    "75": 24,
+    "76": 1931,
+    "77": 462,
+    "78": 486,
+    "79": 10,
+    "80": 77,
+    "81": 69,
+    "82": 666,
+    "83": 3268,
+    "84": 24,
+    "85": 196,
+    "86": 1350
   },
   "documents": {
     "context-proposed": [

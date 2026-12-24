@@ -880,4 +880,174 @@ check(74,mul(swap,swap),two)
 for eigen in (-1,1):
     check(74,evaluate(swap,[1,eigen]),[eigen,1])
 
+# 75. Coefficients of the rotating additive associator in the REAL algebra.
+def loom_component(index):
+    a,b,c=(octbasis[j] for j in (1,2,index))
+    return vadd(times(times(a,b),c),vscale(-1,times(a,times(b,c))))
+check(75,loom_component(4),vector(8,7,2))
+check(75,loom_component(5),vector(8,6,-2))
+check(75,loom_component(3),[0]*8)
+twist=loom_component(4)[7]
+
+# 76. Affine deck transformations on (x,y,z,1). Their derivatives act
+# on coframe columns in the coordinate order (time,x,y,z).
+def deck(p,q,r):
+    return add(one,scale(p,unit(4,0,3)),scale(q,unit(4,1,3)),
+               scale(r,unit(4,2,3)),scale(twist*p,unit(4,2,1)))
+dx1,dy1=deck(1,0,0),deck(0,1,0)
+check(76,mul(dx1,dy1,deck(-1,0,0),deck(0,-1,0)),deck(0,0,2))
+for p,q,r,u,v,w in product((0,1),repeat=6):
+    check(76,mul(deck(p,q,r),deck(u,v,w)),deck(p+u,q+v,r+w+twist*p*v))
+def loom_rows(x,f):
+    return add(one,scale(f,unit(4,3,1)),scale(-twist*x,unit(4,3,2)))
+for x,f,p in product(map(input_value,[-1,0,1]),repeat=3):
+    frame=loom_rows(x,f)
+    jac=add(one,scale(twist*p,unit(4,3,2)))
+    check(76,mul(loom_rows(x+p,f),jac),frame)
+    check(76,mul(frame,loom_rows(-x,-f)),one)
+    check(76,det4(mul(transpose(frame),eta4,frame)),-1)
+
+# 77 and 86. Compute four times the frame Ricci tensor by Koszul's
+# formula. A triple (a,b,c) in structure denotes [E_a,E_b]^c.
+# Only direction 'axis' differentiates nonconstant coefficients.
+def frame_ricci4(signature,structure,derivatives,axis):
+    dim=len(signature)
+    idx=range(dim)
+    def coeff(s,a,b,c):
+        return s.get((a,b,c),0)-s.get((b,a,c),0)
+    def twice(s,a):
+        return matrix(dim,lambda c,b:coeff(s,a,b,c)+signature[c]*(
+            signature[b]*coeff(s,c,a,b)-signature[a]*coeff(s,b,c,a)))
+    gamma=[twice(structure,a) for a in idx]
+    dg=[twice(derivatives,a) for a in idx]
+    ric=matrix(dim,lambda i,j:0)
+    for a,b in product(idx,repeat=2):
+        cur=add(bracket(gamma[a],gamma[b]),scale(2*int(a==axis),dg[b]),
+                scale(-2*int(b==axis),dg[a]),
+                *(scale(-2*coeff(structure,a,b,c),gamma[c]) for c in idx))
+        ric[b]=vadd(ric[b],cur[a])
+    return ric
+# Quadratic in n and f', linear in f''. Three nodes per variable suffice.
+nodes=list(map(input_value,[-1,0,1]))
+for n,d,h in product(nodes,repeat=3):
+    ric=frame_ricci4(mink,{(0,1,3):-d,(1,2,3):n},{(0,1,3):-h},0)
+    check(77,trace(mul(eta4,ric)),2*(n*n-d*d))
+    check(77,ric,transpose(ric))
+for cosine in nodes:
+    check(77,4*twist*twist-cosine*cosine,16-cosine*cosine)
+
+# 78. Geodesic system for (t',x',y') with conserved vertical momentum.
+# Test the Euler equations and the quadratic first integral.
+for n,d,p in product(nodes,repeat=3):
+    generator=scale(p,[[0,-d,0],[-d,0,-n],[0,n,0]])
+    eta3=diag([1,-1,-1])
+    check(78,add(mul(transpose(generator),eta3),mul(eta3,generator)),scale(0,eta3))
+    for j in range(3):
+        a,b,c=column(generator,j)
+        t,x,y=vector(3,j)
+        check(78,[a+p*d*x,b+p*d*t+p*n*y,c-p*n*x],[0]*3)
+
+# 79. Horizontal lift in quarter units, time fixed. Twice the shift
+# around a half-by-half rectangle is one complete period for n=2.
+for f4 in range(-2,3):
+    z16=input_value(0)
+    for x4,dx4,dy4 in [(0,2,0),(2,0,2),(2,-2,0),(0,0,-2)]:
+        z16+=twist*x4*dy4-input_value(f4)*dx4
+    check(79,[z16,2*z16],[8,16])
+
+# 80. The fibre involution W exchanges two half-period translates.
+# The odd operator is stored as 2Q. The even coupling is W times parity.
+def tensor(a,b):
+    return [[s*t for s in r for t in u] for r in a for u in b]
+odd2=tensor(add(two,scale(-1,swap)),unit(2,1,0))
+even=tensor(swap,diag([1,-1]))
+check(80,mul(even,even),one)
+check(80,mul(odd2,odd2),scale(0,one))
+check(80,bracket(odd2,transpose(odd2),1),scale(2,tensor(add(two,scale(-1,swap)),two)))
+check(80,evaluate(even,[1,1,0,0]),[0,0,1,-1])
+check(80,bracket(even,tensor(two,swap)),scale(2,tensor(swap,[[0,1],[-1,0]])))
+# A number-pair interaction is zero at numbers 0 and 1 and shifts a pair.
+for particles in range(9):
+    m=input_value(particles)
+    check(80,m*(m-1),2*len(list(combinations(range(particles),2))))
+
+# 81. Translate an interval of width eight cells on a circle of
+# 64 cells. The exact overlap is linear between consecutive grid times.
+for j in range(65):
+    overlap=sum(input_value(int(32<=(k+j)%64<40)) for k in range(8))
+    check(81,overlap,max(0,8-abs(j-32)))
+for bit in range(2):
+    b=input_value(bit)
+    check(81,[b*b,b*(1-b)],[b,0])
+
+# 82. Spin exchange: swap = (I+sum sigma tensor sigma)/2.
+# Use i*sigma_y in the real arithmetic. Compare the ring one-flip
+# Laplacian and the complete graph, including their constant mode.
+exchange=matrix(4,lambda i,j:input_value(int(i==2*(j%2)+j//2)))
+zspin=diag([1,-1])
+iy=[[0,1],[-1,0]]
+check(82,scale(2,exchange),add(one,tensor(swap,swap),scale(-1,tensor(iy,iy)),tensor(zspin,zspin)))
+check(82,bracket(swap,iy),scale(-2,zspin))
+check(82,mul(exchange,exchange),one)
+for size in range(3,9):
+    def edge_lap(i,j):
+        return add(unit(size,i,i),unit(size,j,j),scale(-1,unit(size,i,j)),scale(-1,unit(size,j,i)))
+    ring=add(*(edge_lap(i,(i+1)%size) for i in range(size)))
+    full=add(*(edge_lap(i,j) for i,j in combinations(range(size),2)))
+    check(82,ring,matrix(size,lambda i,j:2*int(i==j)-int((i-j)%size in (1,size-1))))
+    check(82,full,matrix(size,lambda i,j:size*int(i==j)-1))
+    check(82,evaluate(ring,[1]*size),[0]*size)
+    check(82,mul(full,full),scale(size,full))
+
+# 83. Flat excited band on a fibre chain. Work with L times the
+# uniform projector and covariance, so no rounding or division occurs.
+for size in range(2,10):
+    unif=matrix(size,lambda i,j:input_value(1))
+    exc=add(diag([size]*size),scale(-1,unif))
+    check(83,mul(unif,unif),scale(size,unif))
+    check(83,mul(exc,unif),scale(0,unif))
+    for occ,thermal in product(nodes,repeat=2):
+        covar=add(scale(size*occ,unif),scale(thermal,exc))
+        check(83,[covar[0][0],covar[0][1]],[size*occ+(size-1)*thermal,size*occ-thermal])
+        check(83,mul(covar,unif),scale(size*size*occ,unif))
+
+# 84. Spin-two polarization overlap. Opposite null rays become
+# nonopposite after the boost with cosh=5/3 and sinh=4/3.
+def lor_dot(x,y):
+    return sum(s*a*b for s,a,b in zip(mink,x,y))
+boost3=[[5,4,0,0],[4,5,0,0],[0,0,3,0],[0,0,0,3]]
+boost3=[[input_value(i) for i in row] for row in boost3]
+check(84,mul(transpose(boost3),eta4,boost3),scale(9,eta4))
+for mat,num,den in [(one,0,1),(boost3,16,25)]:
+    a,b=[evaluate(mat,[1,0,0,s]) for s in (1,-1)]
+    check(84,[lor_dot(a,a),lor_dot(b,b),lor_dot(vadd(a,b),vadd(a,vscale(-1,b)))],[0]*3)
+    check(84,den*(2*a[0]*b[0]-lor_dot(a,b)),2*num*a[0]*b[0])
+
+# 85. A nonperiodic linear symbol on a chosen half-open momentum cube.
+# The input is k/pi. The two one-sided face values differ by 2 sigma_j.
+pauli_real=[realify(swap,scale(0,two)),realify(scale(0,two),scale(-1,iy)),realify(zspin,scale(0,two))]
+for j,a in enumerate(pauli_real):
+    check(85,transpose(a),a)
+    for i,b in enumerate(pauli_real):
+        check(85,bracket(a,b,1),scale(2*int(i==j),one))
+    check(85,trace(mul(a,add(a,a))),8)
+# Four times the Jacobian of the Pauli coefficients in real form,
+# with a fourth row and column appended for the determinant routine.
+jac4=matrix(4,lambda i,j:trace(mul(pauli_real[i],pauli_real[j]))
+            if max(i,j)<3 else int(i==j))
+check(85,det4(jac4),64)
+
+# 86. Seven-dimensional warped product on flat spacetime times a
+# frozen Loom slice. d=A', h=A'' in the first internal direction.
+for n,d,h in product(nodes,repeat=3):
+    structure={(4,5,6):n,**{(4,j,j):-d for j in D}}
+    ric=frame_ricci4(mink+[-1]*3,structure,{(4,j,j):-h for j in D},4)
+    u=h+4*d*d
+    matter=diag([0]*4+[-2*n*n-16*(h+d*d)+4*u,-2*n*n+4*u,2*n*n+4*u])
+    matter[5][6]=matter[6][5]=8*n*d
+    metric7=diag(mink+[-1]*3)
+    check(86,ric,add(matter,scale(4*u,metric7)))
+    # Algebraic reversal of the Einstein trace in dimension seven.
+    check(86,trace(mul(metric7,ric)),trace(mul(metric7,matter))+28*u)
+
 stream.close()

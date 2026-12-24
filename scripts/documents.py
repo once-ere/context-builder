@@ -17,7 +17,7 @@ for line in evidence:
         number,count=map(int,line.split())
         counts[engine][number]=count
 assert set(counts)=={'rust','c','cpp','python','ruby','mathematica'}
-assert all(r==counts['rust'] and set(r)==set(range(1,75)) and min(r.values())>0 for r in counts.values())
+assert all(r==counts['rust'] and set(r)==set(range(1,87)) and min(r.values())>0 for r in counts.values())
 # Only a short fixed set of markup commands is needed in the shared prose.
 def markdown(s):
     s=re.sub(r'\\href\{([^{}]+)\}\{([^{}]+)\}',lambda m:'['+m[2]+']('+m[1].replace('(','%28').replace(')','%29')+')',s)
@@ -1248,7 +1248,7 @@ graduate()
 source('Verification at '+commit,'Six execution records, comparisons 68 through 74',r"""The last column gives the number of integer comparisons in each implementation. Check 69 compares the coefficients of a quadratic polynomial. Check 70 uses all even sign changes. Neither test relies on numerical tolerances.""")
 table([('Check','Quantity tested','Comparisons')]+[(str(n),topics[n-1],str(counts['rust'][n])) for n in range(68,75)],
       [computed([n]) for n in range(68,75)])
-source('Program sources and recorded verification at '+commit,'Checks 1 through 74 and independent symbolic calculations',r"""Each of the six implementations completed \textbf{"""+format(sum(counts['rust'].values()),',')+r""" comparisons across 74 checks}. The local Wolfram program also constructed both translation families from the product, differentiated the spin action, checked the symbolic finite translations and exponentiated the boost matrices. These additional operations are outside the counts.""")
+source('Program sources and recorded verification at '+commit,'Checks 1 through 74 and independent symbolic calculations',r"""Each of the six implementations completed \textbf{"""+format(sum(counts['rust'][n] for n in range(1,75)),',')+r""" comparisons across 74 checks}. The local Wolfram program also constructed both translation families from the product, differentiated the spin action, checked the symbolic finite translations and exponentiated the boost matrices. These additional operations are outside the counts.""")
 level('Scope of the proof')
 consequence('68 69 70 71 72 73 74',r"""The matrix identities support the reflection, rank, ideal and conjugation arguments. Nonnegative energy is an assumption. Group equality, simplicity and the conclusion \(H=0\) under that assumption are deductions. The result for an embedded Poincaré algebra needs only the specified positive-energy unitary extension. The result for a larger symmetry group also uses the Coleman--Mandula hypotheses. We assume ordinary continuous group actions throughout the scattering discussion.""")
 assume(r"""For a proposed interacting theory the spectrum, elastic amplitudes, occurrence of scattering and generator kernels are \textbf{NOT COMPUTED}. The calculation supplies no interacting scattering operator. Discarding a hypothesis would require a new physical construction and a separate analysis.""")

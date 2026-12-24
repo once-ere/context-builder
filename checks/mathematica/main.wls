@@ -13,7 +13,8 @@ verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
-require[expr_] := If[!TrueQ[expr],Print["Independent matrix test failed: ",expr];Exit[4]];
+SetAttributes[require,HoldFirst];
+require[expr_] := If[!TrueQ[expr],Print["Independent test failed on ",HoldForm[expr]];Exit[4]];
 id=IdentityMatrix;
 flip={{0,1},{1,0}}; skew={{0,1},{-1,0}}; parity=DiagonalMatrix[{1,-1}];
 tensor=KroneckerProduct;
@@ -290,5 +291,111 @@ Module[{met,h,v,w,shift,n0,k,j,diag0,embed,gen},
     require[comm[k,n0[id[4][[j]]]]==n0[id[4][[1]]]];
     require[diag0.n0[id[4][[1]]].diag0==-n0[id[4][[1]]] && diag0.diag0==id[6]],{j,2,4}];
  require[MatrixExp[I Pi {{0,1},{1,0}}]==-id[2]]];
+
+(* 75--79 and 86. Independent coordinate calculation. Form Christoffel
+   symbols from the full metric and differentiate before taking traces.
+   No orthonormal-frame connection from the integer program is used. *)
+Module[{aa,bb,cc,dd,xx0,yy0,zz0,tt0,ff,nn,pp,qq,rr,uu,vv,ww,co,jac,deck,
+        g4,met,curvature,ri,coords,vel,acc,mom,lag,eq,force,az,ds,
+        amp,co3,co7,g7,k7,grad,sec,rs,warp,source,rf,hess,atime},
+ aa=e[[2]]; bb=e[[3]]; cc=Cos[tt0] e[[5]]+Sin[tt0] e[[6]];
+ dd=oc[oc[aa,bb],cc]-oc[aa,oc[bb,cc]];
+ require[polyZero[dd-2 Cos[tt0] e[[8]]+2 Sin[tt0] e[[7]]]];
+ require[oc[oc[aa,bb],e[[4]]]==oc[aa,oc[bb,e[[4]]]]];
+ deck[{p_,q_,r_},{x_,y_,z_}]:={x+p,y+q,z+r+nn p y};
+ require[polyZero[deck[{pp,qq,rr},deck[{uu,vv,ww},{xx0,yy0,zz0}]]-
+    deck[{pp+uu,qq+vv,rr+ww+nn pp vv},{xx0,yy0,zz0}]]];
+ coords={tt0,xx0,yy0,zz0}; met=DiagonalMatrix[{1,-1,-1,-1}];
+ co=id[4]; co[[4]]={0,ff[tt0],-nn xx0,1};
+ jac=id[4]; jac[[4,3]]=nn pp;
+ require[polyZero[(co/.xx0->xx0+pp).jac-co]];
+ g4=Transpose[co].met.co;
+ require[Det[g4]==-1 && Det[co]==1];
+ curvature[g_,vars_]:=Module[{m=Length[vars],iv,dr,chr,at,ct},
+   iv=Simplify[Inverse[g]];
+   dr=Table[D[g,vars[[i]]],{i,m}];
+   chr=Table[Expand[iv.(dr[[b,All,c]]+dr[[c,All,b]]-dr[[All,b,c]])/2],{b,m},{c,m}];
+   at=Table[Sum[chr[[b,i,i]],{i,m}],{b,m}];
+   ct=Table[Sum[D[chr[[b,c,i]],vars[[i]]],{i,m}]-D[at[[b]],vars[[c]]]+
+      chr[[b,c]].at-Tr[chr[[b]].chr[[c]]],{b,m},{c,m}];
+   Simplify[ct]];
+ ri=curvature[g4,coords];
+ require[Simplify[Tr[Inverse[g4].ri]-(nn^2-ff'[tt0]^2)/2]==0];
+ require[Simplify[ri/.{nn->0,ff->Function[{s},0]}]==0 id[4]];
+ require[Table[2-Cos[atime]^2/8,{atime,0,2 Pi,Pi/2}]=={15/8,2,15/8,2,15/8}];
+ (* Euler equations with arbitrary first derivatives and a conserved
+    vertical component. Express z'' by differentiating that component. *)
+ vel=Array[Unique["vel"]&,4]; acc=Array[Unique["acc"]&,4];
+ mom=co[[4]].vel; lag=vel.g4.vel/2;
+ ds[w_]:=Sum[D[w,coords[[i]]] vel[[i]]+D[w,vel[[i]]] acc[[i]],{i,4}];
+ eq=Table[ds[D[lag,vel[[i]]]]-D[lag,coords[[i]]],{i,4}];
+ force={-mom ff'[tt0] vel[[2]],-mom (ff'[tt0] vel[[1]]+nn vel[[3]]),mom nn vel[[2]]};
+ az=acc[[4]]-ds[mom]/.Thread[Take[acc,3]->force];
+ require[polyZero[Join[eq,{ds[mom],ds[lag]}]/.Thread[acc->Append[force,az]]]];
+ require[Integrate[2,{xx0,0,1/2},{yy0,0,1/2}]==1/2];
+ (* A conformal factor on external lengths only. The internal
+    coordinates are the actual compact Heisenberg slice, not a flat torus. *)
+ co3=co[[2;;4,2;;4]]/.ff->Function[{s},0];
+ warp=amp[xx0]; grad=amp'[xx0]; sec=amp''[xx0];
+ co7=ArrayFlatten[{{Exp[warp] id[4],0},{0,co3}}];
+ k7=DiagonalMatrix[{1,-1,-1,-1,-1,-1,-1}];
+ g7=Transpose[co7].k7.co7;
+ rs=curvature[g7,Join[{tt0,uu,vv,ww},{xx0,yy0,zz0}]];
+ rf=DiagonalMatrix[{-1,-1,1}] nn^2/2;
+ hess={{sec,0,0},{0,0,-nn grad/2},{0,-nn grad/2,0}};
+ source=rf-4 (hess+DiagonalMatrix[{grad^2,0,0}])+(sec+4 grad^2) id[3];
+ require[Simplify[rs-(sec+4 grad^2) g7-
+   Transpose[co7].ArrayFlatten[{{0 id[4],0},{0,source}}].co7]==0 id[7]];
+ require[Simplify[D[Exp[4 warp],{xx0,2}]-4 Exp[4 warp](sec+4 grad^2)]==0];
+ require[(source[[2,2]]/.{nn->2,grad->0,sec->-4 Pi^2})<0]];
+(* 80--83. Spectral and statistical checks of the auxiliary dynamics. *)
+Module[{w,proj,odd,even,number,rate,kk,zz1,en,mm,
+        len,exc,rho,zinv,gen,unitary,pairgate,dt0,trial},
+ w={{0,1},{1,0}}; proj=(id[2]-w)/2;
+ odd=KroneckerProduct[proj,{{0,0},{1,0}}]; even=KroneckerProduct[w,DiagonalMatrix[{1,-1}]];
+ require[odd.odd==0 id[4] && odd.Transpose[odd]+Transpose[odd].odd==KroneckerProduct[proj,id[2]]];
+ require[even.even==id[4] && Tr[proj]==1];
+ unitary=(id[4]+I even)/Sqrt[2];
+ require[ConjugateTranspose[unitary].unitary==id[4]];
+ require[Det[Partition[unitary.{1,1,0,0}/Sqrt[2],2]]==-I/2];
+ pairgate[number_]:=number (number-1)/2;
+ require[Expand[pairgate[mm+1]-pairgate[mm]]==mm && pairgate[2]==1];
+ require[FullSimplify[D[Exp[2 Pi I kk zz1],zz1]/I-2 Pi kk Exp[2 Pi I kk zz1]]==0];
+ (* Positive part of the intersection length for 0<=time<=7/8. *)
+ trial=8 Max[0,Min[dt0+1/8,5/8]-Max[dt0,1/2]];
+ require[FullSimplify[trial==0,0<=dt0<=3/8] && (trial/.dt0->1/2)==1];
+ require[FullSimplify[trial==1-8 Abs[dt0-1/2],3/8<=dt0<=5/8]];
+ require[FullSimplify[trial==0,5/8<=dt0<=7/8]];
+ gen=Sum[KroneckerProduct[s,s],{s,pauli}];
+ require[Sort[Eigenvalues[(id[4]-gen)/2]]=={0,0,0,2}];
+ require[Expand[TrigToExp[2-2 Cos[kk]-(2-Exp[I kk]-Exp[-I kk])]]===0];
+ require[Limit[(2-2 Cos[kk])/kk^2,kk->0]==1];
+ require[Expand[len/2 (len/2+1)-(len/2-1) len/2]==len];
+ require[FullSimplify[Sum[mm rate^mm,{mm,0,Infinity}]==rate/(1-rate)^2,0<rate<1]];
+ require[Limit[(2/Exp[2])^len,len->Infinity]==0];
+ zinv=1+1/(rho len); exc=1/(en zinv-1);
+ require[Simplify[1/(zinv-1)-rho len]==0];
+ require[FullSimplify[Limit[{rho+(1-1/len) exc,rho-exc/len},len->Infinity]-
+    {rho+1/(en-1),rho},en>1 && rho>0]=={0,0}]];
+(* 84--85. Test both noncovariant currents and all three jumps in the
+   lattice multiplier. Use the actual complex Pauli representation. *)
+Module[{eta,p,q,b,ol,j0,t0,k0,sym,r0,vari,lab,pp,qq,proj},
+ eta=DiagonalMatrix[{1,-1,-1,-1}]; p={1,0,0,1}; q={1,0,0,-1};
+ b={{5,4,0,0},{4,5,0,0},{0,0,3,0},{0,0,0,3}}/3;
+ require[Transpose[b].eta.b==eta];
+ proj[v_]:=(id[2]+Rest[v].pauli/First[v])/2;
+ Do[pp=lab.p; qq=lab.q; ol=Tr[proj[pp].proj[qq]]^4;
+   require[ol==If[lab==id[4],0,(16/25)^4]];
+   j0=pp+qq; t0=Outer[Times,j0,j0]/2;
+   require[(pp-qq).eta.j0==0 && (pp-qq).eta.t0=={0,0,0,0}],{lab,{id[4],b}}];
+ require[First[2 p] p==Take[2 Outer[Times,p,p],1][[1]]];
+ require[Tr[proj[p].proj[p]]==1 && Tr[proj[q].proj[q]]==1];
+ k0=Array[Unique["k"]&,3]; sym=k0.pauli;
+ require[polyZero[sym.sym-(k0.k0) id[2]]];
+ require[Det[Table[D[Tr[sym.pauli[[j]]]/2,k0[[i]]],{j,3},{i,3}]]==1];
+ Do[require[Expand[(sym/.k0[[j]]->Pi)-(sym/.k0[[j]]->-Pi)]==2 Pi pauli[[j]]],{j,3}];
+ require[FullSimplify[Integrate[vari Exp[I r0 vari],{vari,-Pi,Pi},
+    Assumptions->Element[r0,Integers]&&r0!=0]/(2 Pi)==(-1)^r0/(I r0),
+    Element[r0,Integers]&&r0!=0]]];
 
 verify[Last[$ScriptCommandLine]];
