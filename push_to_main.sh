@@ -14,6 +14,7 @@ publish() (
         checks/{run.txt,program.py,implementations.py,source-review.py} \
         checks/rust/{Cargo.toml,Cargo.lock,src/main.rs} checks/c/{CMakeLists.txt,main.c} \
         checks/{cpp/main.cpp,python/main.py,mathematica/main.wls,ruby/main.rb} \
+        figures/{division-table,norm-sections,bracketings,spin-actions,polarizations}.png \
         stop-check.py documents.py claims.json context-proposed.{md,tex,pdf} MASTER-provenance.{md,tex,pdf}; do
         [ -f "$file" ] && [ ! -L "$file" ] || continue
         # Reject symbolic links in either path before copying into the isolated checkout.
