@@ -2,11 +2,13 @@
 Only --write creates a ledger. The build uses --gate, which cannot bless edited text.
 """
 from pathlib import Path
+from layout import CALCULATIONS, EDITIONS, FIGURES
+from guide import render_guide
 import re, sys, json, hashlib
 
 commit='d59c1685d4d2024bd09bca3b9ac7e1a443835d5e'
-names=['context-proposed','MASTER-provenance']
-evidence=Path('checks/run.txt').read_text().splitlines()
+names=EDITIONS
+evidence=Path('checks/evidence/run.txt').read_text().splitlines()
 counts={}
 for line in evidence:
     if line.isalpha(): engine=line; counts[engine]={}
@@ -26,6 +28,8 @@ def markdown(s):
     return s.replace(r'\[','\n\n$$\n').replace(r'\]','\n$$\n\n').replace(r'\(','$').replace(r'\)','$').replace('~',' ').replace(r'\&','&')
 def digest(path): return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 preamble=r'''\documentclass[11pt,a4paper]{article}
+% Keep the build directory out of the PDF identifier.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \usepackage[T1]{fontenc}
 \usepackage{upquote}
 \usepackage{amsmath,amssymb,newtxtext,newtxmath}
@@ -212,11 +216,11 @@ def validate_definitions(records):
     for statement in essentials:
         if statement not in text: raise SystemExit('Missing definition or correction: '+statement)
     if re.search(r'22\.5 degrees|unit elements',text,re.I): raise SystemExit('Superseded wording')
-    assert {r['figure'] for r in records if 'figure' in r}=={'division-table','norm-sections','bracketings','spin-actions','polarizations'}
+    assert {r['figure'] for r in records if 'figure' in r}==set(FIGURES)
     assert set(range(1,57))=={k for r in records for k in r.get('checks',[])}
 
 def finish(versions):
-    paths=['checks/program.py','checks/run.txt','verify.sh']+[str(p) for p in Path('checks').glob('*/*') if p.is_file()]+['checks/rust/src/main.rs']
+    paths=CALCULATIONS
     for path,record in inputs.items():
         if Path(path).exists() and digest(path)!=record['sha256']:
             raise SystemExit('Input version changed. Review the comparison with '+path)
@@ -224,8 +228,8 @@ def finish(versions):
     outputs={}
     for name,blocks in zip(names,versions):
         tex,md,records=render(name,blocks)
-        outputs[name+'.tex']=tex
-        outputs[name+'.md']=re.sub(r'\n{3,}','\n\n',md)
+        outputs['docs/'+name+'.tex']=tex
+        outputs['docs/'+name+'.md']=re.sub(r'\n{3,}','\n\n',md)
         for r in records:
             assert r['text'] and r['status'] in ('computed','cited','assumed')
             if r['status']=='computed':
@@ -233,12 +237,14 @@ def finish(versions):
             elif r['status']=='cited': assert r['reference'] and r['source_page']
         validate_definitions(records)
         ledger['documents'][name]=records
+    guide, ledger['documents']['README'] = render_guide(preamble)
+    outputs.update(guide)
     serialized=json.dumps(ledger,indent=2,ensure_ascii=False)+'\n'
     if sys.argv[1:]==['--write']:
         for path,s in outputs.items(): Path(path).write_text(s)
-        Path('claims.json').write_text(serialized)
+        Path('checks/evidence/claims.json').write_text(serialized)
     elif sys.argv[1:]==['--gate'] or sys.argv[1:2]==['--art']:
-        if Path('claims.json').read_text()!=serialized: raise SystemExit('Ledger mismatch. Review claims, check sources and results.')
+        if Path('checks/evidence/claims.json').read_text()!=serialized: raise SystemExit('Ledger mismatch. Review claims, check sources and results.')
         for path,s in outputs.items():
             if Path(path).read_bytes()!=s.encode(): raise SystemExit('Unregistered change in '+path)
         if sys.argv[1]=='--art':
@@ -249,7 +255,7 @@ def finish(versions):
                     head=preamble.split(r'\usepackage[left=')[0].replace('11pt,a4paper]{article}','11pt,border=5pt]{standalone}')
                     head+=preamble[preamble.index(r'\definecolor{ink}'):preamble.index(r'\pagestyle')]
                     (folder/(row['figure']+'.tex')).write_text(head+r'\begin{document}'+'\n'+row['tikz']+'\n'+r'\end{document}')
-        print('Ledger and both complete editions match the verified calculation sources.')
+        print('Guide, editions, ledger and calculation sources agree.')
     else: raise SystemExit('Use --gate or --write')
 
 body=[]
@@ -871,15 +877,16 @@ section('Reproducing the evidence')
 school()
 source('Local execution record at '+commit,'All six output blocks',r"""The calculation version is identified by the following Git commit. Each implementation reads the same integer instructions. This tests agreement in arithmetic and evaluation. Separate matrix and polynomial calculations check selected formulas by another route.""")
 source('Git commit of the verification programs','Root tree',r"""\texttt{d59c1685d4d2024bd09bca3b9ac7e1a443835d5e}""")
-source('Project execution procedure','Verification commands',r"""In the project directory on the specified Mac, run \texttt{./verify.sh} outside the sandbox. It uses the local Python environment, builds and runs Rust through Cargo, builds C with CMake, and also runs C++, Python, Ruby and the local Wolfram kernel. Rule D3 names four languages and requires six. C++ and Ruby complete the six. This is exact algebra. No differential equation integrator is needed.""")
+source('Project execution procedure','Verification commands',r"""In the project directory on the specified Mac, run \texttt{make verify} outside the sandbox. It uses the local Python environment, builds and runs Rust through Cargo, builds C with CMake, and also runs C++, Python, Ruby and the local Wolfram kernel. Rule D3 names four languages and requires six. C++ and Ruby complete the six. This is exact algebra. No differential equation integrator is needed.""")
 graduate()
 source('Project execution procedure','Program compilation and argument contract',r"""Each implementation evaluates \texttt{verify(path)} with one file path. A record has three integers. Operation zero appends a literal. Operations one and two append the sum and product of two numbered entries. A negative operation compares two entries and assigns that comparison to the absolute value of the operation. The first stored entry is numbered one. Failure aborts verification. The six outputs are retained separately within the run record.""")
 source('Project execution procedure','Individual Rust commands',r"""For an individual Rust run use the following commands from the project root, in order. The argument after the double hyphen is the generated instruction file. The verification script uses a temporary directory for the same steps.""")
 
 for command in ['source my-venv/bin/activate','python checks/program.py /tmp/context-instructions','cd checks/rust','/Users/nsh/.cargo/bin/cargo build --offline','/Users/nsh/.cargo/bin/cargo run --offline -- /tmp/context-instructions','cd ../..']:
     body.append(('Run',r'\texttt{'+command+'}',citation('Project execution procedure','Shell command')))
-source('Build and publication procedure','Registered editions',r'''Run \texttt{./build.sh} to compare the complete sources and the calculation digests with the claims ledger before each typesetting pass. After an intentional reviewed edit, \texttt{python documents.py --write} regenerates the registered editions. Never use regeneration to bypass review.''')
-source('Project publication procedure','Publisher entry points',r'''The command \texttt{./push\_to\_main.sh --once} publishes the named deliverables directly to main without force. Without that option the launcher repeats every 60 seconds. It uses a separate checkout and excludes unrelated local files and deletions.''')
+source('Build and publication procedure','Registered editions',r'''Run \texttt{make build} to compare the complete sources and the calculation digests with the claims ledger before each typesetting pass. After an intentional reviewed edit, \texttt{python scripts/documents.py --write} regenerates the registered editions. Never use regeneration to bypass review.''')
+source('Project publication procedure','Publisher entry points',r'''The command \texttt{make publish} publishes the named deliverables directly to main without force. Use \texttt{make watch} to repeat every 60 seconds. It uses a separate checkout and excludes unrelated local files and deletions.''')
+source('Repository organization, main tree at 7f9f3e4e07504f7d03da28f30711e77e148bcfbe and current file inventory, plus the independent reviewer creation and repository review records','Repository root, registered paths and /root/terminology assignment and responses for the reorganization',r"""The repository guide records the transition from the earlier root directory. The current editions and guide belong in \texttt{docs/}, the evidence in \texttt{checks/evidence/}, the maintenance tools in \texttt{scripts/} and the previous stop record in \texttt{archive/}. Use \texttt{make check} to validate the layout, links and texts. The independent terminology reviewer for this transition is /root/terminology.""")
 operations=body[:]
 
 

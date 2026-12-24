@@ -1,4 +1,6 @@
 \documentclass[11pt,a4paper]{article}
+% Keep the build directory out of the PDF identifier.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
 \usepackage[T1]{fontenc}
 \usepackage{upquote}
 \usepackage{amsmath,amssymb,newtxtext,newtxmath}
@@ -763,7 +765,7 @@ Check & Quantity tested & Comparisons\\\midrule
 \level{For Advanced Placement students}
 \entry{Source}{The calculation version is identified by the following Git commit. Each implementation reads the same integer instructions. This tests agreement in arithmetic and evaluation. Separate matrix and polynomial calculations check selected formulas by another route.}
 \entry{Source}{\texttt{d59c1685d4d2024bd09bca3b9ac7e1a443835d5e}}
-\entry{Source}{In the project directory on the specified Mac, run \texttt{./verify.sh} outside the sandbox. It uses the local Python environment, builds and runs Rust through Cargo, builds C with CMake, and also runs C++, Python, Ruby and the local Wolfram kernel. Rule D3 names four languages and requires six. C++ and Ruby complete the six. This is exact algebra. No differential equation integrator is needed.}
+\entry{Source}{In the project directory on the specified Mac, run \texttt{make verify} outside the sandbox. It uses the local Python environment, builds and runs Rust through Cargo, builds C with CMake, and also runs C++, Python, Ruby and the local Wolfram kernel. Rule D3 names four languages and requires six. C++ and Ruby complete the six. This is exact algebra. No differential equation integrator is needed.}
 \level{For first-year graduate students}
 \entry{Source}{Each implementation evaluates \texttt{verify(path)} with one file path. A record has three integers. Operation zero appends a literal. Operations one and two append the sum and product of two numbered entries. A negative operation compares two entries and assigns that comparison to the absolute value of the operation. The first stored entry is numbered one. Failure aborts verification. The six outputs are retained separately within the run record.}
 \entry{Source}{For an individual Rust run use the following commands from the project root, in order. The argument after the double hyphen is the generated instruction file. The verification script uses a temporary directory for the same steps.}
@@ -773,6 +775,7 @@ Check & Quantity tested & Comparisons\\\midrule
 \entry{Run}{\texttt{/Users/nsh/.cargo/bin/cargo build -{}-offline}}
 \entry{Run}{\texttt{/Users/nsh/.cargo/bin/cargo run -{}-offline -{}- /tmp/context-instructions}}
 \entry{Run}{\texttt{cd ../..}}
-\entry{Source}{Run \texttt{./build.sh} to compare the complete sources and the calculation digests with the claims ledger before each typesetting pass. After an intentional reviewed edit, \texttt{python documents.py -{}-write} regenerates the registered editions. Never use regeneration to bypass review.}
-\entry{Source}{The command \texttt{./push\_to\_main.sh -{}-once} publishes the named deliverables directly to main without force. Without that option the launcher repeats every 60 seconds. It uses a separate checkout and excludes unrelated local files and deletions.}
+\entry{Source}{Run \texttt{make build} to compare the complete sources and the calculation digests with the claims ledger before each typesetting pass. After an intentional reviewed edit, \texttt{python scripts/documents.py -{}-write} regenerates the registered editions. Never use regeneration to bypass review.}
+\entry{Source}{The command \texttt{make publish} publishes the named deliverables directly to main without force. Use \texttt{make watch} to repeat every 60 seconds. It uses a separate checkout and excludes unrelated local files and deletions.}
+\entry{Source}{The repository guide records the transition from the earlier root directory. The current editions and guide belong in \texttt{docs/}, the evidence in \texttt{checks/evidence/}, the maintenance tools in \texttt{scripts/} and the previous stop record in \texttt{archive/}. Use \texttt{make check} to validate the layout, links and texts. The independent terminology reviewer for this transition is /root/terminology.}
 \end{document}

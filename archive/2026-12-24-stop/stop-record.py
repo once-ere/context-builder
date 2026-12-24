@@ -7,7 +7,7 @@ stem="STOP-provenance"
 title="Why the proposed context was withheld"
 def versions():
     # A published run must include each cited comparison in all six outputs.
-    evidence=(base/'checks/run.txt').read_text().splitlines()
+    evidence=(base.parents[1]/'checks/evidence/run.txt').read_text().splitlines()
     assert evidence.count('23 32')==6
     assert (base/'stop-run.txt').read_text().splitlines().count('41 22')==6
     ledger=json.loads((base/'stop-claims.json').read_text())
@@ -54,6 +54,9 @@ with TemporaryDirectory() as tmp:
         # No unregistered statement or manual change to the rendered files is allowed.
         for ext,text in versions().items():
             if (base/(stem+ext)).read_text()!=text: raise SystemExit('Unregistered statement or source edit')
+        if sys.argv[1:]==['--gate']:
+            print('Archived stop record and ledger agree.')
+            sys.exit(0)
         subprocess.run(['pdflatex','-no-shell-escape','-halt-on-error','-interaction=nonstopmode',
                         '-output-directory='+tmp,stem+'.tex'],cwd=base,check=True,stdout=subprocess.DEVNULL)
     log=(Path(tmp)/(stem+'.log')).read_text()

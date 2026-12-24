@@ -2,9 +2,8 @@
 # From the project root, run outside the sandbox using the owner's local applications.
 # Use one private temporary directory per run. No third-party packages are needed.
 set -euo pipefail
-cd "$(dirname "$0")"
-if [ ! -f my-venv/bin/activate ]; then /Users/nsh/.local/bin/uv venv --offline my-venv; fi
-source my-venv/bin/activate
+cd "$(dirname "$0")/.."
+source scripts/environment.sh
 tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 export CARGO_TARGET_DIR="$tmp/target" RUSTC=/Users/nsh/.cargo/bin/rustc
@@ -29,5 +28,5 @@ for name in rust c cpp python ruby mathematica; do
     echo "$name"
     cat "$tmp/$name"
 done > "$tmp/run.txt"
-cp "$tmp/run.txt" checks/run.txt
+cp "$tmp/run.txt" checks/evidence/run.txt
 cat "$tmp/rust"

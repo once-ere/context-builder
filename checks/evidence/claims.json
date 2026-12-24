@@ -58,15 +58,15 @@
     "checks/c/CMakeLists.txt": "ae78c9ac873314a2288f48f3a86158bbfe7deb97a7132b7191a48dcec77951b5",
     "checks/c/main.c": "8c87dce294b9b2ccc1d894ed2a2fcac949cf6fc5c14f9a4cb56f70d123d35902",
     "checks/cpp/main.cpp": "12d1e312fecf1a197e70b86d3d94e5c2d251333b18e13d2517c5d33fc289f9f6",
+    "checks/evidence/run.txt": "6ea8aa81dea273e03e4f55bc390be6c9b8d831371a6b402fc5cc8a5ba2208610",
     "checks/mathematica/main.wls": "26471e38c15336eba1e601a9901d9f453f7586d21b9c2a091a2db441bbe83b70",
     "checks/program.py": "f9e9ee0adce425ab31f9b3250c30e81e9414472ee1c4a11c48bfabe542f21b43",
     "checks/python/main.py": "3f4211b130abaed42f353e9eb76ad977487c231d29fe44d8c2e47e11a140c028",
     "checks/ruby/main.rb": "695c77d49a06080a7a6c6683841a0821095ecb9481810887577d0e9dca67db98",
-    "checks/run.txt": "6ea8aa81dea273e03e4f55bc390be6c9b8d831371a6b402fc5cc8a5ba2208610",
     "checks/rust/Cargo.lock": "da31357580b782f0a0ab790e5621ad5abcba26d63f27d953d4c1c928a1af728e",
     "checks/rust/Cargo.toml": "8e5f9648ed13ad78367e4ba95ee10a848f870b220c10cca532ff65dcb0777a68",
     "checks/rust/src/main.rs": "0fa4d3125b94a673dad9609699e97781037187e8e2de63e4492d60229108d2af",
-    "verify.sh": "64a721f0d565f40a19e80ca237c1277a959c201c78b80e74f6895333fae7f769"
+    "scripts/verify.sh": "4149597f6dbb0d4e99e7f7ae52af9770b448e046fe267f878c607dd253e60bd3"
   },
   "results": {
     "1": 16384,
@@ -2333,7 +2333,7 @@
       },
       {
         "page": 29,
-        "text": "In the project directory on the specified Mac, run \\texttt{./verify.sh} outside the sandbox. It uses the local Python environment, builds and runs Rust through Cargo, builds C with CMake, and also runs C++, Python, Ruby and the local Wolfram kernel. Rule D3 names four languages and requires six. C++ and Ruby complete the six. This is exact algebra. No differential equation integrator is needed.",
+        "text": "In the project directory on the specified Mac, run \\texttt{make verify} outside the sandbox. It uses the local Python environment, builds and runs Rust through Cargo, builds C with CMake, and also runs C++, Python, Ruby and the local Wolfram kernel. Rule D3 names four languages and requires six. C++ and Ruby complete the six. This is exact algebra. No differential equation integrator is needed.",
         "status": "cited",
         "reference": "Project execution procedure",
         "source_page": "Verification commands"
@@ -2396,17 +2396,24 @@
       },
       {
         "page": 29,
-        "text": "Run \\texttt{./build.sh} to compare the complete sources and the calculation digests with the claims ledger before each typesetting pass. After an intentional reviewed edit, \\texttt{python documents.py --write} regenerates the registered editions. Never use regeneration to bypass review.",
+        "text": "Run \\texttt{make build} to compare the complete sources and the calculation digests with the claims ledger before each typesetting pass. After an intentional reviewed edit, \\texttt{python scripts/documents.py --write} regenerates the registered editions. Never use regeneration to bypass review.",
         "status": "cited",
         "reference": "Build and publication procedure",
         "source_page": "Registered editions"
       },
       {
         "page": 29,
-        "text": "The command \\texttt{./push\\_to\\_main.sh --once} publishes the named deliverables directly to main without force. Without that option the launcher repeats every 60 seconds. It uses a separate checkout and excludes unrelated local files and deletions.",
+        "text": "The command \\texttt{make publish} publishes the named deliverables directly to main without force. Use \\texttt{make watch} to repeat every 60 seconds. It uses a separate checkout and excludes unrelated local files and deletions.",
         "status": "cited",
         "reference": "Project publication procedure",
         "source_page": "Publisher entry points"
+      },
+      {
+        "page": 29,
+        "text": "The repository guide records the transition from the earlier root directory. The current editions and guide belong in \\texttt{docs/}, the evidence in \\texttt{checks/evidence/}, the maintenance tools in \\texttt{scripts/} and the previous stop record in \\texttt{archive/}. Use \\texttt{make check} to validate the layout, links and texts. The independent terminology reviewer for this transition is /root/terminology.",
+        "status": "cited",
+        "reference": "Repository organization, main tree at 7f9f3e4e07504f7d03da28f30711e77e148bcfbe and current file inventory, plus the independent reviewer creation and repository review records",
+        "source_page": "Repository root, registered paths and /root/terminology assignment and responses for the reorganization"
       }
     ],
     "MASTER-provenance": [
@@ -4615,7 +4622,7 @@
       },
       {
         "page": 29,
-        "text": "In the project directory on the specified Mac, run \\texttt{./verify.sh} outside the sandbox. It uses the local Python environment, builds and runs Rust through Cargo, builds C with CMake, and also runs C++, Python, Ruby and the local Wolfram kernel. Rule D3 names four languages and requires six. C++ and Ruby complete the six. This is exact algebra. No differential equation integrator is needed.",
+        "text": "In the project directory on the specified Mac, run \\texttt{make verify} outside the sandbox. It uses the local Python environment, builds and runs Rust through Cargo, builds C with CMake, and also runs C++, Python, Ruby and the local Wolfram kernel. Rule D3 names four languages and requires six. C++ and Ruby complete the six. This is exact algebra. No differential equation integrator is needed.",
         "status": "cited",
         "reference": "Project execution procedure",
         "source_page": "Verification commands"
@@ -4678,17 +4685,146 @@
       },
       {
         "page": 29,
-        "text": "Run \\texttt{./build.sh} to compare the complete sources and the calculation digests with the claims ledger before each typesetting pass. After an intentional reviewed edit, \\texttt{python documents.py --write} regenerates the registered editions. Never use regeneration to bypass review.",
+        "text": "Run \\texttt{make build} to compare the complete sources and the calculation digests with the claims ledger before each typesetting pass. After an intentional reviewed edit, \\texttt{python scripts/documents.py --write} regenerates the registered editions. Never use regeneration to bypass review.",
         "status": "cited",
         "reference": "Build and publication procedure",
         "source_page": "Registered editions"
       },
       {
         "page": 29,
-        "text": "The command \\texttt{./push\\_to\\_main.sh --once} publishes the named deliverables directly to main without force. Without that option the launcher repeats every 60 seconds. It uses a separate checkout and excludes unrelated local files and deletions.",
+        "text": "The command \\texttt{make publish} publishes the named deliverables directly to main without force. Use \\texttt{make watch} to repeat every 60 seconds. It uses a separate checkout and excludes unrelated local files and deletions.",
         "status": "cited",
         "reference": "Project publication procedure",
         "source_page": "Publisher entry points"
+      },
+      {
+        "page": 29,
+        "text": "The repository guide records the transition from the earlier root directory. The current editions and guide belong in \\texttt{docs/}, the evidence in \\texttt{checks/evidence/}, the maintenance tools in \\texttt{scripts/} and the previous stop record in \\texttt{archive/}. Use \\texttt{make check} to validate the layout, links and texts. The independent terminology reviewer for this transition is /root/terminology.",
+        "status": "cited",
+        "reference": "Repository organization, main tree at 7f9f3e4e07504f7d03da28f30711e77e148bcfbe and current file inventory, plus the independent reviewer creation and repository review records",
+        "source_page": "Repository root, registered paths and /root/terminology assignment and responses for the reorganization"
+      }
+    ],
+    "README": [
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "Repository organization",
+        "section": "Context Builder",
+        "page": 1,
+        "text": "A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. The definitions, assumptions and tested results are labeled separately."
+      },
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "Repository organization",
+        "section": "Context Builder",
+        "page": 1,
+        "text": "[Read the proposal](docs/context-proposed.md)  ·  [Open the PDF](docs/context-proposed.pdf)  ·  [LaTeX source](docs/context-proposed.tex)"
+      },
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "Current editions, pages 1–29",
+        "section": "Reading paths",
+        "page": 1,
+        "text": "**For Advanced Placement students.** Start with the multiplication table on page 2. The graphs on page 4 illustrate the norm condition. The two trees on page 5 show where parentheses enter a product."
+      },
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "Current editions, pages 1–29",
+        "section": "Reading paths",
+        "page": 1,
+        "text": "**For graduate students.** Pages 3–7 give the algebra and the Lorentz action. Pages 8–19 cover the physical assumptions and calculations. Pages 20–29 record corrections, conventions and verification."
+      },
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "Current editions, pages 1–29",
+        "section": "Reading paths",
+        "page": 1,
+        "text": "[Master provenance](docs/MASTER-provenance.md)  ·  [PDF](docs/MASTER-provenance.pdf)  ·  [LaTeX source](docs/MASTER-provenance.tex)  ·  [Claims ledger](checks/evidence/claims.json)  ·  [Recorded results](checks/evidence/run.txt)"
+      },
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "Makefile, command targets and scripts/environment.sh",
+        "section": "Reproduce the work",
+        "page": 1,
+        "text": "Run commands from the repository root on the configured Mac. The checks use a local Python environment. The document build uses TeX Live and Poppler. The calculation uses Rust with Cargo, C with CMake, C++, Python, Ruby and a local Wolfram kernel outside the sandbox."
+      },
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "Makefile, command targets and scripts/environment.sh",
+        "section": "Reproduce the work",
+        "page": 1,
+        "text": "make check|Validate registered paths, links, text and evidence without rebuilding."
+      },
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "Makefile, command targets and scripts/environment.sh",
+        "section": "Reproduce the work",
+        "page": 1,
+        "text": "make verify|Run all six implementations and compare their results."
+      },
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "Makefile, command targets and scripts/environment.sh",
+        "section": "Reproduce the work",
+        "page": 1,
+        "text": "make build|Compile the current editions, guide and figures."
+      },
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "Makefile, command targets and scripts/environment.sh",
+        "section": "Reproduce the work",
+        "page": 1,
+        "text": "make archive|Reproduce the historical stop record separately."
+      },
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "Makefile, command targets and scripts/environment.sh",
+        "section": "Reproduce the work",
+        "page": 1,
+        "text": "make publish|Check and publish registered files once to main."
+      },
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "Makefile, command targets and scripts/environment.sh",
+        "section": "Reproduce the work",
+        "page": 1,
+        "text": "make watch|Publish immediately and repeat every 60 seconds."
+      },
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "scripts/layout.py, FILES and validate",
+        "section": "Repository conventions",
+        "page": 1,
+        "text": "**docs/** holds the current editions, illustrations and printable guide. **checks/** contains the calculation programs and their evidence. **scripts/** contains the build, review and publication tools. **archive/** holds the [earlier stop record](archive/2026-12-24-stop/STOP-provenance.md) and its supporting files."
+      },
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "scripts/layout.py, FILES and validate",
+        "section": "Repository conventions",
+        "page": 1,
+        "text": "Register new published paths in [the file inventory](scripts/layout.py). Edit the document sources in [the edition generator](scripts/documents.py) or [the guide generator](scripts/guide.py). After review, activate the project environment and run `python scripts/documents.py --write`, then `make build` and `make check`. Keep private inputs, local environments and temporary files outside the published inventory."
+      },
+      {
+        "status": "cited",
+        "reference": "Context Builder repository",
+        "source_page": "Main tree at 7f9f3e4e07504f7d03da28f30711e77e148bcfbe, current scripts/layout.py inventory and scripts/push_to_main.sh publication procedure",
+        "section": "Organization history",
+        "page": 1,
+        "text": "The reorganization preserves the research from commit `7f9f3e4`. It separates current work from the archived decision and uses one file inventory for validation and publication."
       }
     ]
   }

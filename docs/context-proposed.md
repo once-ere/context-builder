@@ -1,114 +1,6 @@
-# Master provenance — Loops, spinors and gravitation
+# Proposed research context — Loops, spinors and gravitation
 
-## 01  The two corrections on resumption
-
-### For Advanced Placement students
-
-**Source**  The first draft gave half the required angle in the introduction. It also described three octonions with an ambiguous expression that could refer to the multiplicative identity. The user authorized resumption after the review stopped the first draft. Both replacements are now part of the opening explanation.
-
-**Checks 23, 41, 50**  The axes of the two tensor patterns differ by **45 degrees**. A diagonal of a square bisects its vertex angle. The rotation generator mixes the two patterns with twice the angle of the physical axes. The finite rotation verifies the actual axes independently of that explanation.
-
-**Checks 4, 43, 49**  The three factors are **elements of norm one**. In the basis used here they are $u_1,u_2,u_4$. Each has one coefficient equal to one and the rest zero. The identity is $u_0$. Naming the norm condition removes the ambiguity.
-
-### For first-year graduate students
-
-**Checks 1, 5, 32, 42, 43, 56**  The finite example tests every table entry, every row and every column. The infinite construction requires a different argument. The entries of both translation-inverse products are quadratic polynomials. The diagonal coefficients and all pairwise mixed coefficients give equality for arbitrary complex inputs. Norm composition places every quotient back in the level set. Polarization also proves the Moufang law, which is extra structure beyond the definition of a loop.
-
-**Checks 44, 45, 46, 47, 48**  The marked points test both real sections of the same complex quadric. The rank calculation concerns the derivative of the subgroup action on Hermitian matrices. The checked automorphism identity is polynomial in quaternion coordinates. Its residual for an unrestricted quaternion is divisible by the quadratic norm minus one. The argument uses no inference from a finite sample to the entire level set.
-
-### How to verify the review history
-
-**Source**  The independent terminology reviewer was created as /root/terminology. Match that name in the creation record, the separate findings and the follow-up reviews of the corrections, diagrams and provenance. Review of wording and review of the claims ledger have separate roles. Neither replaces an execution result.
-
-**Source**  The input consisted of a six-page guide and ten research papers totaling 267 pages, together with the five pages of project rules and the original manuscript. The review used full-page text extraction, optical character recognition for scanned text and visual inspection of selected equations. This is not a character-by-character verification of every scan.
-
-## 02  Corrections to the research argument
-
-### For Advanced Placement students
-
-**Source**  The line numbers identify the statements being assessed. A correction can repair an error, add a missing condition or remove a claim whose supporting calculation is absent. A correct formula retained with a narrower scope is identified as such.
-
-**Lines 8--23**  The title and abstract present a tentative exception as an established result. The opening promises two questions but develops only the metric question explicitly. The new opening asks about a representation of the entire loop and the independent metric calculation. A theorem-level exception remains **NOT COMPUTED**. The proposal does not attribute these revisions to the original author.
-
-**Lines 25--54**  The metric construction needs independent coframe readings, and a classical perturbation does not supply a quantum state. State the invertibility assumption before using the inverse. Keep the graviton interpretation conditional. Quantization is **NOT COMPUTED**.
-
-**Lines 58--178 / Checks 1, 5, 32, 42, 43, 44, 56**  The original loop definition already included both divisions. Keep it. Replace $\mathbf e_j,\mathbb B_{\rm LL},N_{\rm LL}(x),\mathbb L_{\rm LL}$ by $u_j,\mathbb O_{\mathbb C},Q(x),\mathcal L$, respectively. Write $x^{\mathsf T}y$ for the polarized form. Supply the quantifiers, both operators, their inverse equations and a finite table. Specify the central scalar $i$, distinguish the quadratic norm from a Hermitian length and retain the full norm-one set. Checks 1, 5, 32, 42–44 and 56 give the algebraic tests.
-
-**Lines 179--280 / Checks 7, 31, 45, 46, 47, 48**  Write $M$ for $M_{\rm LL}$. The term spinor direction needs an action. Separate the event action, the action on the quaternion subalgebra and the dual action on the second component. Give the tangent-space dimension and the sign obstruction explicitly. Checks 7, 31 and 45–48 make the distinction reproducible.
-
-### For first-year graduate students
-
-**Lines 281--432**  Keep independent quaternion factors for the real Euclidean action. Restrict the triality example to its actual three maps. Distinguish a checked product identity from the classification of all triples and the global automorphism statement. These broader classifications are **NOT COMPUTED** here.
-
-**Lines 433--597 / Checks 8, 13**  A bivector can denote an eight-dimensional product or its upper block. Give the two separate symbols $P^{AB}$ and $B^{AB}$. Distinguish group and infinitesimal lifts. The positive connection convention in the input passes check 13. Reversing its derivative sign to match a different convention would spoil covariance. Separate the two spinor blocks from their quaternion multiplicities.
-
-**Lines 598--755 / Checks 2, 3, 10, 32**  Retain the two completeness identities. The split formula assumes self-adjointness for a specified indefinite form. The four-dimensional lemma accepts an arbitrary matrix and transposes two occurrences. Checks 2, 3 and 10 test the distinction. At line 731 the phrase about disjoint linear spans omits their common zero. Check 32 verifies that zero is their only common element.
-
-## 03  Corrections to the physical interpretation
-
-### For Advanced Placement students
-
-**Lines 756--878**  The text sometimes calls a space of generators a stabilizer. Give dimensions for its Lie algebra inside the split factor, separate the compact action and restrict the basis choice to a local patch. A choice of reference fields is an assumption. Label the rotated coefficients as parts of one metric. Independent charged tensor particles are **NOT COMPUTED**.
-
-**Lines 879--990 / Checks 12, 15, 16, 51**  The normalization depends on whether antisymmetric pairs occur in both orders. Show the factors of four and two before multiplying the traces. Distinguish the frame-induced test-field mass from a pairing gap. Supply the action and its field restrictions before quoting a result. Global stability and a paired ground state are **NOT COMPUTED**.
-
-**Lines 991--1038**  Make the orientation and zero-volume-coefficient condition explicit. Setting a field to zero before variation does not test its own equation. The proposal treats the reduced variational problem as its domain. Consistency of the entire truncation is **NOT COMPUTED**.
-
-### For first-year graduate students
-
-**Lines 1039--1146 / Checks 17, 34, 36**  Distinguish the torsion equation from uniqueness of its solution. Specify the curvature order and both metric signs. Check 34 evaluates the two example metrics using coordinate derivatives. The input's claim of two independent geometric derivations is withdrawn. Keep the algebraic spinor contraction separate from an unsolved sourced connection and contact interaction.
-
-**Lines 1147--1196 / Checks 25, 33, 37**  Transversality alone leaves an incomplete count. The null Ricci map and the displacement space determine the two-dimensional quotient in check 37. The coframe amplitudes at lines 1176–1180 differ from metric amplitudes by the factor $-\ell$ in check 33. The original coefficient applies to its coframe convention. Metric variables require the factor $1/\ell^2$ in check 25.
-
-**Lines 1197--1249 / Checks 21, 22, 23, 24, 26**  Fix the propagation direction, orientation and both frame conversions before comparing dualities. Keep helicity separate from the circle action. Replace the universal nonzero variation assertion at line 1245 by a test of whether invariance holds for every field. Two independent test variations in check 24 exclude a nontrivial invariant within the stated two-parameter family.
-
-**Lines 1256--1440**  Remove the unfilled supplementary reference, unconnected observational citation, missing pairing-matrix example and unsupported claim of agreement of three finite-density methods. The statistical distribution, a criterion for superfluidity and the omitted applications are **NOT COMPUTED**.
-
-**Lines 1441--1602**  Retire unused symbols for a separate quantized pair model, hidden potentials and neutral matter. Replace the description of 28 historical tests with actual numbered programs and explicit domains. The historical identifiers are not reused as evidence.
-
-## 04  Source conventions for products and spinors
-
-### For Advanced Placement students
-
-**Assumption**  Read a symbol with its domain. For instance, a bar on a quaternion reverses the signs of its three imaginary basis components. Taking the adjoint of a matrix also changes its row and column positions. Use the operation specified for that input.
-
-**Source**  *Super-loop avoids No-Go Theorems in High-Energy Physics* (pages 1–6). The six-page study guide uses the same printed norm symbol for a quadratic form and its polarization. Reserve $Q$ for the former, $x^{\mathsf T}y$ for the bilinear form, $\mathbb O_{\mathbb C}$ for the ambient algebra and $\mathcal L$ for the loop. Pages 4–6 list possible theorem comparisons. They supply questions, with no calculated exception imported.
-
-**Source**  *Bryant, Submanifolds and special structures on the octonians* (pages 188–193 and 227–228). Bryant writes the doubling element as $e$ and uses right multiplication for complex structures. Call the doubling direction $u_4$ and scalar complex multiplication $i$. Right multiplication by $u_4$ is a separate operation. Use the convention of the displayed pair product throughout.
-
-**Source**  *Harvey and Lawson, Calibrated geometries* (pages 112–123 and 140–145). The Euclidean real octonions and their calibrated planes use a positive inner product. Restrict that interpretation to the positive real form. The Cayley–Dickson construction and the Moufang identities motivate the product tests. Use $Q$ with explicit scalar domain, and $q_{\rm s}$ for the split metric.
-
-**Source**  *Brown and Gray, Vector cross products* (pages 222–228 and 233–236). Their $X$ for a vector cross product has a specified number of vector arguments. The product of two octonions here includes a scalar part. Reserve $X$ in the Lorentz action for a Hermitian event matrix. Do not insert a cross product in the division rule.
-
-### For first-year graduate students
-
-**Source**  *Lord, The Dirac spinor in six dimensions* (pages 765–770 and 774–777). The six-direction example in Lord's introduction uses five positive squares and one negative square. Its four-component spinors do not fix a real form merely by their size. For the present six directions specify $g$ with three signs of each kind. Use $\lambda_b$ only in the four-component connection comparison.
-
-**Source**  *Dirac, A remarkable representation of the 3 + 2 de Sitter group* (pages 901–909). Dirac's infinitesimal operators acting on wavefunctions and their group restrictions are different objects from the real matrices $B^{AB}$ acting on columns. Keep the matrices finite dimensional. No spectrum of the former is assigned to the latter.
-
-**Source / Checks 18, 19**  *Nash, A new spin-half wave equation* (pages 1363–1367). The internal real spinor argument in the infinite-component equation labels a wavefunction. Here $\Upsilon$ denotes a classical column with anticommuting entries. The inverse-length result is specific to the displayed operator. It is not a transferred eigenvalue from the earlier equation.
-
-## 05  Source conventions for gravitation
-
-### For Advanced Placement students
-
-**Source / Checks 10**  *Nash, Identities satisfied by the generators of the Dirac algebra* (pages 204–209). Nash uses a tilde for transpose, a four by four identity and two-index generators. Use $\mathsf T,I_4,B^{AB}$, respectively. The singled-out generator $J=B^{56}$ differs from the fifth eight-dimensional matrix $\Gamma^5$. Check 10 implements equation (45) on page 207 with both transposes.
-
-**Source**  *Nash, On the structure of the split octonion algebra* (pages 33–38). The paired spin spaces, the vector space and the identity spinor are different inputs. Equations (2.14)--(2.19) restrict the matrices entering the trace formulas. Here $T_j$ goes from one spin space to the other and $T_j^\sharp$ returns. A specified diagonal realization avoids treating the ordinary transpose as an indefinite adjoint.
-
-**Source / Checks 2**  *Nash, Second gravity* (pages 042501-5–13 and 042501-20–25). The paper uses $\sigma$ for the spinor form, also used elsewhere for Pauli matrices. In the split realization choose diagonal bases with form $q_{\rm s}$. Reserve $\sigma_j$ for Pauli matrices. Its equations (35)--(37) on page 11 motivate check 2. The gravitational model at the end of that paper is separate from the reduced action assumed here.
-
-### For first-year graduate students
-
-**Source / Checks 13, 14**  *Lord, General relativity from gauge invariance* (pages 433–438). Reserve $\mathcal A_a$ for Lord's subtracted connection, $\Omega_\mu$ for the added connection, and three-index $\Gamma^\rho_{\mu\nu}$ for coordinate connection coefficients. $C$ exchanges spinor blocks. $C_{ba}{}^e$ is a frame coefficient. They carry different index types. Checks 13 and 14 fix the derivative sign and the projection factor under explicitly stated conventions.
-
-**Lines 442--508**  Use $g$ with auxiliary indices only in the six-dimensional matrix construction. The letter $g$ as a complex quaternion occurs locally in the automorphism formula. Reserve $g_f$ for the first four auxiliary directions and $G$ for the coordinate metric. Use $\Pi$ for the frame permutation, $P^{AB}$ for the Clifford product and $\mathcal P$ for the double alternating contraction.
-
-**Lines 623--755**  A generic matrix in a completeness formula has the size prescribed by its formula. $M(a)$ with an argument is the quaternion matrix map. $M^\mu$ is a spinor density. The split form $q_{\rm s}$ and the quaternion orientation $q$ must never be substituted for each other. The local letters of a definition are bound to that definition.
-
-**Lines 1147--1249**  Use $h_{\mu\nu}$ for the metric perturbation and $h_{\rm tr}$ for its trace. $H_+,H_\times$ are fixed matrices. Their metric coefficients are $p,c$. $J_\perp$ rotates transverse axes. $J$ acts on a spinor block. Circle angle, spatial rotation angle and phase must be specified by their actions.
-
-## 06  What the construction establishes
+## 01  What the construction establishes
 
 **Assumption**  Use this proposed context with an OpenAI or Anthropic model as a set of definitions, hypotheses and reproducible results. Keep each result attached to its assumptions. A check number identifies a program test. A definition fixes a convention. A source label records what was printed. **NOT COMPUTED** identifies a question left open. Line numbers locate the original wording in the 1,602-line input.
 
@@ -130,7 +22,7 @@
 
 **Lines 12--18**  **NOT COMPUTED.** The abstract announces avoidance of high-energy no-go theorems. A physical scattering theory realizing such an exception is an open task. The two mathematical questions above replace that announcement.
 
-## 07  What makes a product a loop?
+## 02  What makes a product a loop?
 
 ### For Advanced Placement students
 
@@ -152,7 +44,7 @@ must have exactly one solution in $D$. The solutions can differ. These requireme
 
 **Definition**  Equivalently, for each $a\in D$ the translations $L_a(x)=a\cdot x$ and $R_a(x)=x\cdot a$ are bijections and a common two-sided identity exists. Surjectivity gives existence, injectivity uniqueness. Define left division $a\backslash b=L_a^{-1}(b)$ and right division $b/a=R_a^{-1}(b)$. Two identities would satisfy $e=e\cdot e'=e'$. Neither associativity nor a common left and right inverse is required as an axiom. An associative loop is a group. A Moufang loop additionally satisfies $(zx)(yz)=(z(xy))z$ for every triple. Juxtaposition denotes the stated product.
 
-## 08  Defining the Lorentz super-loop
+## 03  Defining the Lorentz super-loop
 
 ### For Advanced Placement students
 
@@ -199,7 +91,7 @@ $$
 
 Each candidate belongs to the set by closure. In particular $w(\bar w y)=y$ and $(y\bar w)w=y$. Both operator orders give the identity, so each division has exactly one solution. This proves all the loop axioms without moving parentheses.
 
-## 09  What the norm constraint selects
+## 04  What the norm constraint selects
 
 ### For Advanced Placement students
 
@@ -223,7 +115,7 @@ $$
 
 Each basis direction has an explicit curve through the identity. For $1\le j\le7$, $((1-t^2)\mathbf1+2t u_j)/(1+t^2)$ has norm one near $t=0$ and derivative $2u_j$.
 
-## 10  Why the parentheses matter
+## 05  Why the parentheses matter
 
 ### For Advanced Placement students
 
@@ -251,7 +143,7 @@ $$
 
 Right cancellation forces $f(-1)=1_H=f(1)$. Thus an injective multiplicative representation by ordinary invertible operators is impossible. This argument concerns a map on the entire loop. It places no such demand on maps defined only on an associative subgroup.
 
-## 11  Where the Lorentz action enters
+## 06  Where the Lorentz action enters
 
 ### For Advanced Placement students
 
@@ -274,7 +166,7 @@ The four images form a complex basis and their products reproduce the quaternion
 
 **Checks 7, 45, 48**  The kernel fixes $I_2$, so $A^\dagger=A^{-1}$. Commutation with all three Pauli matrices makes $A$ scalar, hence $A=\pm I_2$. The differential has rank six from the three Pauli matrices and their multiples by $i$. This is the full Lorentz Lie algebra dimension, one generator for each of six index pairs. *Global deduction from this rank.* Polar decomposition connects every such $A$ to the identity through determinant-one matrices. The image lies in the identity component. Full rank makes the image open by the inverse function theorem. Its cosets are also open, so connectedness gives surjectivity onto that component. Thus the subgroup realizes $\mathrm{Spin}_0(3,1)$, the double cover of $\mathrm{SO}_0(3,1)$. A subscript zero selects the identity component. Replacing the event metric by its negative gives three positive and one negative square without changing the isometries.
 
-## 12  The extra spinor directions
+## 07  The extra spinor directions
 
 ### For Advanced Placement students
 
@@ -309,7 +201,7 @@ Thus $\alpha_g$ preserves multiplication and the norm. It fixes the identity and
 
 **Checks 6, 31, 32**  The Euclidean quaternion action $c\mapsto a c\bar b$ uses independent real quaternions $a,b$ of norm one. The six imaginary left and right multiplications have trace inner product matrix $4I_6$, so their spans intersect in the zero matrix. Left maps commute with right maps on quaternions. The triple $u_1,u_2,u_4$ shows why this commutation fails in general on octonions.
 
-## 13  Boundaries of the physical claims
+## 08  Boundaries of the physical claims
 
 ### For Advanced Placement students
 
@@ -325,7 +217,7 @@ Thus $\alpha_g$ preserves multiplication and the norm. It fixes the identity and
 
 **Source**  For Haag, Lopuszanski and Sohnius, pages 257–260, specify graded charges and their brackets on states. For Weinberg and Witten, page 388, distinguish a covariant conserved current carrying charge from a covariant energy-momentum tensor. **NOT COMPUTED** for both applications.
 
-## 14  Two different completeness identities
+## 09  Two different completeness identities
 
 ### For Advanced Placement students
 
@@ -349,7 +241,7 @@ The trace $\operatorname{tr}$ sums diagonal entries. Test all 36 matrices $E_{ii
 
 **Check 6**  Triality involves three actions on a product. For the ordinary positive form a checked example is $A_1(xy)=(A_2x)(A_3y)$, with $A_1=-L_{u_1}$, $A_3=L_{u_1}$ and $A_2$ negating only the first two coordinates. Testing all 64 basis pairs proves this example by bilinearity. The trace identity concerns a contraction. A general theorem classifying triality automorphisms is **NOT COMPUTED** here.
 
-## 15  The six auxiliary directions
+## 10  The six auxiliary directions
 
 ### For Advanced Placement students
 
@@ -389,7 +281,7 @@ $$
 
 Here $M$ is any real four by four matrix. The identity applies also to skew-symmetric matrices. Taking $M=J$ gives $-3J$ on the right since $J^2=-I_4$ and $\operatorname{tr}J=0$.
 
-## 16  Local changes of spinor basis
+## 11  Local changes of spinor basis
 
 ### For Advanced Placement students
 
@@ -413,7 +305,7 @@ For $\mathcal A_a=(g_{\rm L}/2)\sum_{c,d} a_{acd}\lambda^{cd}$ with $a_{acd}=-a_
 $[\,\lambda^{cd},\lambda_b\,]=2(\delta_b^d\lambda^c-\delta_b^c\lambda^d)$
 gives $+2g_{\rm L}a_{ab}{}^e$ in addition to the derivative trace. Summing only $c<d$ at the same prefactor halves this contribution. The test uses $\lambda^b=B^{b6}$ in a real frame. A half instead of a quarter on the derivative trace doubles that coefficient.
 
-## 17  From a connection to a metric
+## 12  From a connection to a metric
 
 ### For Advanced Placement students
 
@@ -445,7 +337,7 @@ $$
 
 Simultaneous conjugation preserves the trace by cyclicity.
 
-## 18  The second array and the matter fields
+## 13  The second array and the matter fields
 
 ### For Advanced Placement students
 
@@ -475,7 +367,7 @@ $$
 
 The cyclic sum of $D_\mu F_{\nu\rho}$, with $D$ acting by commutator on matrices, is zero by the operator Jacobi identity.
 
-## 19  Which action is being varied?
+## 14  Which action is being varied?
 
 ### For Advanced Placement students
 
@@ -506,7 +398,7 @@ $$
 
 **Checks 12, 16**  Use pair density $(k_\Phi/2)\sqrt{|\det G|}G^{\mu\nu}\langle D_\mu\Phi,D_\nu\Phi\rangle$ with real coefficient $k_\Phi$, inverse metric $G^{\mu\nu}$ and repeated indices summed. The pairing multiplies the spin trace of a product by the quaternion trace of the first transpose times the second. On this branch the bracket is $64\Phi_0^2(e^{\mathsf T}g_f e)_{\mu\nu}$. Contraction gives $-256\Phi_0^2/\ell^2$, and $\sqrt{|\det G|}=-\ell^4\det e$.
 
-## 20  Vacuum equations and curvature signs
+## 15  Vacuum equations and curvature signs
 
 ### For Advanced Placement students
 
@@ -524,7 +416,7 @@ $$
 
 **Check 34**  The coordinate calculation gives $3(\dot a/a)^2$ for the time component of the Einstein tensor of $\operatorname{diag}(1,-a^2,-a^2,-a^2)$ with scale factor $a(t)>0$ and time derivative $\dot a$. It verifies $R_{\mu\nu}=-oG_{\mu\nu}$, $R=-4o$ for $\operatorname{diag}(F,-1/F,-r^2,-r^2\sin^2\vartheta)$, $F=1-2m/r-or^2/3$, radius $r>0$, polar angle $\vartheta$, length $m$ and a regular static chart with $F>0$.
 
-## 21  The classical spinor test
+## 16  The classical spinor test
 
 ### For Advanced Placement students
 
@@ -564,7 +456,7 @@ $$
 
 The symmetric matrix of antisymmetric pairs has 21 independent entries before one cyclic constraint. The check contracts all 20 basis tensors. A coupled spinor solution, a torsion-induced interaction coefficient and a quantum spectrum are **NOT COMPUTED**.
 
-## 22  Counting the two tensor waves
+## 17  Counting the two tensor waves
 
 ### For Advanced Placement students
 
@@ -598,7 +490,7 @@ The program evaluates unit coframe gradients and pairwise sums. Converting each 
 
 **Checks 25, 40**  Variation gives $(\partial_0^2-\partial_3^2)p=(\partial_0^2-\partial_3^2)c=0$. Multiplying each velocity by its conjugate momentum and subtracting the density changes both minus signs inside the parentheses to plus signs. The energy of these polarizations is positive for $k_R<0$ and nonzero derivatives. Positivity for the whole theory is **NOT COMPUTED**.
 
-## 23  Handedness and the mass question
+## 18  Handedness and the mass question
 
 ### For Advanced Placement students
 
@@ -628,7 +520,7 @@ $$
 
 up to a divergence. Set only $h_{01}=h_{10}$ time dependent, then only $h_{11}$ time dependent. These isolate $A$ and $B$, respectively. The variation coefficients are $(-4,0)$ and $(0,-4)$ before integration by parts. Invariance for all compactly supported variations forces $A=B=0$. Quantum corrections and theories with extra compensating fields are **NOT COMPUTED**.
 
-## 24  A rotation through half a right angle
+## 19  A rotation through half a right angle
 
 ### For Advanced Placement students
 
@@ -649,6 +541,114 @@ R(\theta) H_+R(\theta)^{\mathsf T}=\cos(2\theta)H_++\sin(2\theta)H_\times.
 $$
 
 Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenvectors of both matrices and verifies this rotation directly. At $\theta=\pi/8$ both patterns still have nonzero coefficients. That angle cannot take one pattern to the other.
+
+## 20  The two corrections on resumption
+
+### For Advanced Placement students
+
+**Source**  The first draft gave half the required angle in the introduction. It also described three octonions with an ambiguous expression that could refer to the multiplicative identity. The user authorized resumption after the review stopped the first draft. Both replacements are now part of the opening explanation.
+
+**Checks 23, 41, 50**  The axes of the two tensor patterns differ by **45 degrees**. A diagonal of a square bisects its vertex angle. The rotation generator mixes the two patterns with twice the angle of the physical axes. The finite rotation verifies the actual axes independently of that explanation.
+
+**Checks 4, 43, 49**  The three factors are **elements of norm one**. In the basis used here they are $u_1,u_2,u_4$. Each has one coefficient equal to one and the rest zero. The identity is $u_0$. Naming the norm condition removes the ambiguity.
+
+### For first-year graduate students
+
+**Checks 1, 5, 32, 42, 43, 56**  The finite example tests every table entry, every row and every column. The infinite construction requires a different argument. The entries of both translation-inverse products are quadratic polynomials. The diagonal coefficients and all pairwise mixed coefficients give equality for arbitrary complex inputs. Norm composition places every quotient back in the level set. Polarization also proves the Moufang law, which is extra structure beyond the definition of a loop.
+
+**Checks 44, 45, 46, 47, 48**  The marked points test both real sections of the same complex quadric. The rank calculation concerns the derivative of the subgroup action on Hermitian matrices. The checked automorphism identity is polynomial in quaternion coordinates. Its residual for an unrestricted quaternion is divisible by the quadratic norm minus one. The argument uses no inference from a finite sample to the entire level set.
+
+### How to verify the review history
+
+**Source**  The independent terminology reviewer was created as /root/terminology. Match that name in the creation record, the separate findings and the follow-up reviews of the corrections, diagrams and provenance. Review of wording and review of the claims ledger have separate roles. Neither replaces an execution result.
+
+**Source**  The input consisted of a six-page guide and ten research papers totaling 267 pages, together with the five pages of project rules and the original manuscript. The review used full-page text extraction, optical character recognition for scanned text and visual inspection of selected equations. This is not a character-by-character verification of every scan.
+
+## 21  Corrections to the research argument
+
+### For Advanced Placement students
+
+**Source**  The line numbers identify the statements being assessed. A correction can repair an error, add a missing condition or remove a claim whose supporting calculation is absent. A correct formula retained with a narrower scope is identified as such.
+
+**Lines 8--23**  The title and abstract present a tentative exception as an established result. The opening promises two questions but develops only the metric question explicitly. The new opening asks about a representation of the entire loop and the independent metric calculation. A theorem-level exception remains **NOT COMPUTED**. The proposal does not attribute these revisions to the original author.
+
+**Lines 25--54**  The metric construction needs independent coframe readings, and a classical perturbation does not supply a quantum state. State the invertibility assumption before using the inverse. Keep the graviton interpretation conditional. Quantization is **NOT COMPUTED**.
+
+**Lines 58--178 / Checks 1, 5, 32, 42, 43, 44, 56**  The original loop definition already included both divisions. Keep it. Replace $\mathbf e_j,\mathbb B_{\rm LL},N_{\rm LL}(x),\mathbb L_{\rm LL}$ by $u_j,\mathbb O_{\mathbb C},Q(x),\mathcal L$, respectively. Write $x^{\mathsf T}y$ for the polarized form. Supply the quantifiers, both operators, their inverse equations and a finite table. Specify the central scalar $i$, distinguish the quadratic norm from a Hermitian length and retain the full norm-one set. Checks 1, 5, 32, 42–44 and 56 give the algebraic tests.
+
+**Lines 179--280 / Checks 7, 31, 45, 46, 47, 48**  Write $M$ for $M_{\rm LL}$. The term spinor direction needs an action. Separate the event action, the action on the quaternion subalgebra and the dual action on the second component. Give the tangent-space dimension and the sign obstruction explicitly. Checks 7, 31 and 45–48 make the distinction reproducible.
+
+### For first-year graduate students
+
+**Lines 281--432**  Keep independent quaternion factors for the real Euclidean action. Restrict the triality example to its actual three maps. Distinguish a checked product identity from the classification of all triples and the global automorphism statement. These broader classifications are **NOT COMPUTED** here.
+
+**Lines 433--597 / Checks 8, 13**  A bivector can denote an eight-dimensional product or its upper block. Give the two separate symbols $P^{AB}$ and $B^{AB}$. Distinguish group and infinitesimal lifts. The positive connection convention in the input passes check 13. Reversing its derivative sign to match a different convention would spoil covariance. Separate the two spinor blocks from their quaternion multiplicities.
+
+**Lines 598--755 / Checks 2, 3, 10, 32**  Retain the two completeness identities. The split formula assumes self-adjointness for a specified indefinite form. The four-dimensional lemma accepts an arbitrary matrix and transposes two occurrences. Checks 2, 3 and 10 test the distinction. At line 731 the phrase about disjoint linear spans omits their common zero. Check 32 verifies that zero is their only common element.
+
+## 22  Corrections to the physical interpretation
+
+### For Advanced Placement students
+
+**Lines 756--878**  The text sometimes calls a space of generators a stabilizer. Give dimensions for its Lie algebra inside the split factor, separate the compact action and restrict the basis choice to a local patch. A choice of reference fields is an assumption. Label the rotated coefficients as parts of one metric. Independent charged tensor particles are **NOT COMPUTED**.
+
+**Lines 879--990 / Checks 12, 15, 16, 51**  The normalization depends on whether antisymmetric pairs occur in both orders. Show the factors of four and two before multiplying the traces. Distinguish the frame-induced test-field mass from a pairing gap. Supply the action and its field restrictions before quoting a result. Global stability and a paired ground state are **NOT COMPUTED**.
+
+**Lines 991--1038**  Make the orientation and zero-volume-coefficient condition explicit. Setting a field to zero before variation does not test its own equation. The proposal treats the reduced variational problem as its domain. Consistency of the entire truncation is **NOT COMPUTED**.
+
+### For first-year graduate students
+
+**Lines 1039--1146 / Checks 17, 34, 36**  Distinguish the torsion equation from uniqueness of its solution. Specify the curvature order and both metric signs. Check 34 evaluates the two example metrics using coordinate derivatives. The input's claim of two independent geometric derivations is withdrawn. Keep the algebraic spinor contraction separate from an unsolved sourced connection and contact interaction.
+
+**Lines 1147--1196 / Checks 25, 33, 37**  Transversality alone leaves an incomplete count. The null Ricci map and the displacement space determine the two-dimensional quotient in check 37. The coframe amplitudes at lines 1176–1180 differ from metric amplitudes by the factor $-\ell$ in check 33. The original coefficient applies to its coframe convention. Metric variables require the factor $1/\ell^2$ in check 25.
+
+**Lines 1197--1249 / Checks 21, 22, 23, 24, 26**  Fix the propagation direction, orientation and both frame conversions before comparing dualities. Keep helicity separate from the circle action. Replace the universal nonzero variation assertion at line 1245 by a test of whether invariance holds for every field. Two independent test variations in check 24 exclude a nontrivial invariant within the stated two-parameter family.
+
+**Lines 1256--1440**  Remove the unfilled supplementary reference, unconnected observational citation, missing pairing-matrix example and unsupported claim of agreement of three finite-density methods. The statistical distribution, a criterion for superfluidity and the omitted applications are **NOT COMPUTED**.
+
+**Lines 1441--1602**  Retire unused symbols for a separate quantized pair model, hidden potentials and neutral matter. Replace the description of 28 historical tests with actual numbered programs and explicit domains. The historical identifiers are not reused as evidence.
+
+## 23  Source conventions for products and spinors
+
+### For Advanced Placement students
+
+**Assumption**  Read a symbol with its domain. For instance, a bar on a quaternion reverses the signs of its three imaginary basis components. Taking the adjoint of a matrix also changes its row and column positions. Use the operation specified for that input.
+
+**Source**  *Super-loop avoids No-Go Theorems in High-Energy Physics* (pages 1–6). The six-page study guide uses the same printed norm symbol for a quadratic form and its polarization. Reserve $Q$ for the former, $x^{\mathsf T}y$ for the bilinear form, $\mathbb O_{\mathbb C}$ for the ambient algebra and $\mathcal L$ for the loop. Pages 4–6 list possible theorem comparisons. They supply questions, with no calculated exception imported.
+
+**Source**  *Bryant, Submanifolds and special structures on the octonians* (pages 188–193 and 227–228). Bryant writes the doubling element as $e$ and uses right multiplication for complex structures. Call the doubling direction $u_4$ and scalar complex multiplication $i$. Right multiplication by $u_4$ is a separate operation. Use the convention of the displayed pair product throughout.
+
+**Source**  *Harvey and Lawson, Calibrated geometries* (pages 112–123 and 140–145). The Euclidean real octonions and their calibrated planes use a positive inner product. Restrict that interpretation to the positive real form. The Cayley–Dickson construction and the Moufang identities motivate the product tests. Use $Q$ with explicit scalar domain, and $q_{\rm s}$ for the split metric.
+
+**Source**  *Brown and Gray, Vector cross products* (pages 222–228 and 233–236). Their $X$ for a vector cross product has a specified number of vector arguments. The product of two octonions here includes a scalar part. Reserve $X$ in the Lorentz action for a Hermitian event matrix. Do not insert a cross product in the division rule.
+
+### For first-year graduate students
+
+**Source**  *Lord, The Dirac spinor in six dimensions* (pages 765–770 and 774–777). The six-direction example in Lord's introduction uses five positive squares and one negative square. Its four-component spinors do not fix a real form merely by their size. For the present six directions specify $g$ with three signs of each kind. Use $\lambda_b$ only in the four-component connection comparison.
+
+**Source**  *Dirac, A remarkable representation of the 3 + 2 de Sitter group* (pages 901–909). Dirac's infinitesimal operators acting on wavefunctions and their group restrictions are different objects from the real matrices $B^{AB}$ acting on columns. Keep the matrices finite dimensional. No spectrum of the former is assigned to the latter.
+
+**Source / Checks 18, 19**  *Nash, A new spin-half wave equation* (pages 1363–1367). The internal real spinor argument in the infinite-component equation labels a wavefunction. Here $\Upsilon$ denotes a classical column with anticommuting entries. The inverse-length result is specific to the displayed operator. It is not a transferred eigenvalue from the earlier equation.
+
+## 24  Source conventions for gravitation
+
+### For Advanced Placement students
+
+**Source / Checks 10**  *Nash, Identities satisfied by the generators of the Dirac algebra* (pages 204–209). Nash uses a tilde for transpose, a four by four identity and two-index generators. Use $\mathsf T,I_4,B^{AB}$, respectively. The singled-out generator $J=B^{56}$ differs from the fifth eight-dimensional matrix $\Gamma^5$. Check 10 implements equation (45) on page 207 with both transposes.
+
+**Source**  *Nash, On the structure of the split octonion algebra* (pages 33–38). The paired spin spaces, the vector space and the identity spinor are different inputs. Equations (2.14)--(2.19) restrict the matrices entering the trace formulas. Here $T_j$ goes from one spin space to the other and $T_j^\sharp$ returns. A specified diagonal realization avoids treating the ordinary transpose as an indefinite adjoint.
+
+**Source / Checks 2**  *Nash, Second gravity* (pages 042501-5–13 and 042501-20–25). The paper uses $\sigma$ for the spinor form, also used elsewhere for Pauli matrices. In the split realization choose diagonal bases with form $q_{\rm s}$. Reserve $\sigma_j$ for Pauli matrices. Its equations (35)--(37) on page 11 motivate check 2. The gravitational model at the end of that paper is separate from the reduced action assumed here.
+
+### For first-year graduate students
+
+**Source / Checks 13, 14**  *Lord, General relativity from gauge invariance* (pages 433–438). Reserve $\mathcal A_a$ for Lord's subtracted connection, $\Omega_\mu$ for the added connection, and three-index $\Gamma^\rho_{\mu\nu}$ for coordinate connection coefficients. $C$ exchanges spinor blocks. $C_{ba}{}^e$ is a frame coefficient. They carry different index types. Checks 13 and 14 fix the derivative sign and the projection factor under explicitly stated conventions.
+
+**Lines 442--508**  Use $g$ with auxiliary indices only in the six-dimensional matrix construction. The letter $g$ as a complex quaternion occurs locally in the automorphism formula. Reserve $g_f$ for the first four auxiliary directions and $G$ for the coordinate metric. Use $\Pi$ for the frame permutation, $P^{AB}$ for the Clifford product and $\mathcal P$ for the double alternating contraction.
+
+**Lines 623--755**  A generic matrix in a completeness formula has the size prescribed by its formula. $M(a)$ with an argument is the quaternion matrix map. $M^\mu$ is a spinor density. The split form $q_{\rm s}$ and the quaternion orientation $q$ must never be substituted for each other. The local letters of a definition are bound to that definition.
+
+**Lines 1147--1249**  Use $h_{\mu\nu}$ for the metric perturbation and $h_{\rm tr}$ for its trace. $H_+,H_\times$ are fixed matrices. Their metric coefficients are $p,c$. $J_\perp$ rotates transverse axes. $J$ acts on a spinor block. Circle angle, spatial rotation angle and phase must be specified by their actions.
 
 ## 25  Lord, Section 4, equations 1 through 25
 
@@ -818,7 +818,7 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Source**  `d59c1685d4d2024bd09bca3b9ac7e1a443835d5e`
 
-**Source**  In the project directory on the specified Mac, run `./verify.sh` outside the sandbox. It uses the local Python environment, builds and runs Rust through Cargo, builds C with CMake, and also runs C++, Python, Ruby and the local Wolfram kernel. Rule D3 names four languages and requires six. C++ and Ruby complete the six. This is exact algebra. No differential equation integrator is needed.
+**Source**  In the project directory on the specified Mac, run `make verify` outside the sandbox. It uses the local Python environment, builds and runs Rust through Cargo, builds C with CMake, and also runs C++, Python, Ruby and the local Wolfram kernel. Rule D3 names four languages and requires six. C++ and Ruby complete the six. This is exact algebra. No differential equation integrator is needed.
 
 ### For first-year graduate students
 
@@ -838,6 +838,8 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 
 **Run**  `cd ../..`
 
-**Source**  Run `./build.sh` to compare the complete sources and the calculation digests with the claims ledger before each typesetting pass. After an intentional reviewed edit, `python documents.py --write` regenerates the registered editions. Never use regeneration to bypass review.
+**Source**  Run `make build` to compare the complete sources and the calculation digests with the claims ledger before each typesetting pass. After an intentional reviewed edit, `python scripts/documents.py --write` regenerates the registered editions. Never use regeneration to bypass review.
 
-**Source**  The command `./push_to_main.sh --once` publishes the named deliverables directly to main without force. Without that option the launcher repeats every 60 seconds. It uses a separate checkout and excludes unrelated local files and deletions.
+**Source**  The command `make publish` publishes the named deliverables directly to main without force. Use `make watch` to repeat every 60 seconds. It uses a separate checkout and excludes unrelated local files and deletions.
+
+**Source**  The repository guide records the transition from the earlier root directory. The current editions and guide belong in `docs/`, the evidence in `checks/evidence/`, the maintenance tools in `scripts/` and the previous stop record in `archive/`. Use `make check` to validate the layout, links and texts. The independent terminology reviewer for this transition is /root/terminology.

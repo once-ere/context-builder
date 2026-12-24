@@ -1,0 +1,8 @@
+#!/bin/bash
+# No typesetting, numerical calculation or network access is needed for this check.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source scripts/environment.sh
+python scripts/layout.py
+python scripts/documents.py --gate
+python archive/2026-12-24-stop/stop-record.py --gate

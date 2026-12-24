@@ -1,0 +1,59 @@
+\documentclass[11pt,a4paper]{article}
+% Keep the build directory out of the PDF identifier.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{upquote}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath}
+\usepackage[scale=.92]{sourcesanspro}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{rust}{HTML}{A33C14}
+\definecolor{mist}{HTML}{E6F4F2}
+\definecolor{sand}{HTML}{FCEDE3}
+\usepackage{microtype,xcolor,fancyhdr,booktabs,array}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{142C41}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{slate}{HTML}{405567}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea}CONTEXT BUILDER}
+\fancyhead[R]{\sffamily\small\color{slate}\edition}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Research proposal for review\quad /\quad Algebra and gravitation}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\topic}[2]{\phantomsection\pdfbookmark[1]{#2}{page#1}{\color{sea}\sffamily\bfseries #1\quad}{\sffamily\bfseries\color{ink}\fontsize{20}{23}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\level}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\evidence}[1]{{\sffamily\footnotesize\bfseries\color{sea}#1}\enspace}
+\newcommand{\entry}[2]{\par\evidence{#1}#2\par}
+
+\newcommand{\edition}{Repository guide}
+\hypersetup{pdftitle={Context Builder},pdfauthor={Context Builder}}
+\begin{document}
+\setlength{\parskip}{4pt}
+{\sffamily\bfseries\color{ink}\LARGE Context Builder\par}
+A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. The definitions, assumptions and tested results are labeled separately.\par
+\href{https://github.com/once-ere/context-builder/blob/main/docs/context-proposed.md}{\textbf{\color{sea}Read the proposal}}  \textperiodcentered{}  \href{https://github.com/once-ere/context-builder/blob/main/docs/context-proposed.pdf}{\textbf{\color{sea}Open the PDF}}  \textperiodcentered{}  \href{https://github.com/once-ere/context-builder/blob/main/docs/context-proposed.tex}{\textbf{\color{sea}LaTeX source}}\par
+\level{Reading paths}
+\textbf{For Advanced Placement students.} Start with the multiplication table on page 2. The graphs on page 4 illustrate the norm condition. The two trees on page 5 show where parentheses enter a product.\par
+\textbf{For graduate students.} Pages 3--7 give the algebra and the Lorentz action. Pages 8--19 cover the physical assumptions and calculations. Pages 20--29 record corrections, conventions and verification.\par
+\href{https://github.com/once-ere/context-builder/blob/main/docs/MASTER-provenance.md}{\textbf{\color{sea}Master provenance}}  \textperiodcentered{}  \href{https://github.com/once-ere/context-builder/blob/main/docs/MASTER-provenance.pdf}{\textbf{\color{sea}PDF}}  \textperiodcentered{}  \href{https://github.com/once-ere/context-builder/blob/main/docs/MASTER-provenance.tex}{\textbf{\color{sea}LaTeX source}}  \textperiodcentered{}  \href{https://github.com/once-ere/context-builder/blob/main/checks/evidence/claims.json}{\textbf{\color{sea}Claims ledger}}  \textperiodcentered{}  \href{https://github.com/once-ere/context-builder/blob/main/checks/evidence/run.txt}{\textbf{\color{sea}Recorded results}}\par
+\level{Reproduce the work}
+Run commands from the repository root on the configured Mac. The checks use a local Python environment. The document build uses TeX Live and Poppler. The calculation uses Rust with Cargo, C with CMake, C++, Python, Ruby and a local Wolfram kernel outside the sandbox.\par
+\smallskip{\small\renewcommand{\arraystretch}{1.22}\begin{tabular}{@{}p{.21\linewidth}p{.75\linewidth}@{}}\toprule\textbf{Command}&\textbf{Purpose}\\\midrule
+\texttt{make check} & Validate registered paths, links, text and evidence without rebuilding.\\
+\texttt{make verify} & Run all six implementations and compare their results.\\
+\texttt{make build} & Compile the current editions, guide and figures.\\
+\texttt{make archive} & Reproduce the historical stop record separately.\\
+\texttt{make publish} & Check and publish registered files once to main.\\
+\texttt{make watch} & Publish immediately and repeat every 60 seconds.\\
+\bottomrule\end{tabular}\par}
+\level{Repository conventions}
+\textbf{docs/} holds the current editions, illustrations and printable guide. \textbf{checks/} contains the calculation programs and their evidence. \textbf{scripts/} contains the build, review and publication tools. \textbf{archive/} holds the \href{https://github.com/once-ere/context-builder/blob/main/archive/2026-12-24-stop/STOP-provenance.md}{\textbf{\color{sea}earlier stop record}} and its supporting files.\par
+Register new published paths in \href{https://github.com/once-ere/context-builder/blob/main/scripts/layout.py}{\textbf{\color{sea}the file inventory}}. Edit the document sources in \href{https://github.com/once-ere/context-builder/blob/main/scripts/documents.py}{\textbf{\color{sea}the edition generator}} or \href{https://github.com/once-ere/context-builder/blob/main/scripts/guide.py}{\textbf{\color{sea}the guide generator}}. After review, activate the project environment and run \texttt{python scripts/documents.py -{}-write}, then \texttt{make build} and \texttt{make check}. Keep private inputs, local environments and temporary files outside the published inventory.\par
+\level{Organization history}
+The reorganization preserves the research from commit \texttt{7f9f3e4}. It separates current work from the archived decision and uses one file inventory for validation and publication.\par
+\end{document}

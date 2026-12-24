@@ -1,0 +1,29 @@
+# Local input material stays with the author.
+/HARD-RULES.*
+/NASH/
+/Super-loop*.pdf
+/info.*
+/info copy*.tex
+/infoNotes.bib
+/prompt-*.txt
+/.local/
+/my-venv/
+# Local compatibility links to the originally requested output paths.
+/context-proposed.tex
+/context-proposed.pdf
+
+# Editor state and intermediate files
+.DS_Store
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+*.o
+/checks/rust/target/
+/checks/c/build/
+/build/

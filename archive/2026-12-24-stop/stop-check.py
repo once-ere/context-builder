@@ -6,6 +6,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import hashlib, os, shutil, subprocess
 base=Path(__file__).resolve().parent
+root=base.parents[1]
 # The signs of the two eigenvalues determine the stretched and contracted axes.
 # A positive rotation with equal positive sine and cosine is 45 degrees.
 # S is that rotation multiplied by sqrt(2), so all comparisons are integral.
@@ -35,18 +36,20 @@ require[Pi/4==45 Degree && Pi/4==2 (Pi/8)];
 '''
 with TemporaryDirectory() as tmp:
     work=Path(tmp)
-    shutil.copytree(base/'checks',work/'checks',ignore=shutil.ignore_patterns('target','__pycache__'))
-    shutil.copy(base/'verify.sh',work/'verify.sh')
-    (work/'my-venv').symlink_to(base/'my-venv',target_is_directory=True)
+    shutil.copytree(root/'checks',work/'checks',ignore=shutil.ignore_patterns('target','__pycache__'))
+    (work/'scripts').mkdir()
+    for name in ('verify.sh','environment.sh'):
+        shutil.copy(root/'scripts'/name,work/'scripts'/name)
+    (work/'my-venv').symlink_to(root/'my-venv',target_is_directory=True)
     generator=work/'checks/program.py'
     if "check(41," not in generator.read_text(): generator.write_text(generator.read_text().replace('stream.close()',extra+'\nstream.close()'))
     kernel=work/'checks/mathematica/main.wls'
     if "45 Degree" not in kernel.read_text(): kernel.write_text(kernel.read_text().replace('verify[Last',wolfram+'\nverify[Last'))
-    subprocess.run(['bash','verify.sh'],cwd=work,check=True,timeout=150)
-    rows=(work/'checks/run.txt').read_text().splitlines()
+    subprocess.run(['bash','scripts/verify.sh'],cwd=work,check=True,timeout=150)
+    rows=(work/'checks/evidence/run.txt').read_text().splitlines()
     assert rows.count('41 22')==6
     record=[line for line in rows if line.isalpha() or line.startswith(('23 ','41 '))]
     (base/'stop-run.txt').write_text('\n'.join(record)+'\n')
-original=base/'info.tex'
+original=root/'info.tex'
 if original.exists():
     assert hashlib.sha256(original.read_bytes()).hexdigest()=='ff2ad6c06e7e1fb3d60b72c8b8435be60441bd302713ca88ce1a4f04c0010247'
