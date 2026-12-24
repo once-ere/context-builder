@@ -1,0 +1,5 @@
+cmake_minimum_required(VERSION 3.16)
+project(context_verification C)
+add_executable(verify main.c)
+target_compile_features(verify PRIVATE c_std_11)
+target_compile_options(verify PRIVATE -Wall -Wextra -ftrapv)

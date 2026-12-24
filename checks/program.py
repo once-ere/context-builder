@@ -1,0 +1,362 @@
+"""Emit exact scalar operations for six interpreters. A register holds one signed integer.
+The emitter folds structural zeros but never evaluates a product of two nonzero
+entries. Each equality compares complete arrays. All indexing here starts at zero.
+"""
+from itertools import combinations, permutations, product
+from functools import cache
+import sys
+
+stream = open(sys.argv[1], 'w')
+registers = 0
+def instruction(op, a, b):
+    global registers
+    registers += 1
+    print(op, a, b, file=stream)
+    return registers
+
+@cache
+def literal(value):
+    return instruction(0, value, 0)
+
+@cache
+def operation(op, a, b):
+    return instruction(op, a, b)
+
+class Scalar:
+    def __init__(self, index):
+        self.index=index
+    def __add__(self,b):
+        if isinstance(b,int) and b==0: return self
+        return Scalar(operation(1,self.index,ref(b)))
+    __radd__=__add__
+    def __mul__(self,b):
+        if isinstance(b,int) and b==0: return 0
+        return Scalar(operation(2,self.index,ref(b)))
+    __rmul__=__mul__
+    def __neg__(self): return self*(-1)
+    def __sub__(self,b): return self+(-b)
+    def __rsub__(self,b): return b+(-self)
+
+def ref(x): return x.index if isinstance(x,Scalar) else literal(x)
+def input_value(x): return Scalar(literal(x)) if x else 0
+def matrix(n,f): return [[f(i,j) for j in range(n)] for i in range(n)]
+def unit(n,i,j): return matrix(n,lambda a,b: input_value(int((a,b)==(i,j))))
+def diag(v): return matrix(len(v),lambda i,j:v[i] if i==j else 0)
+def transpose(a): return list(map(list,zip(*a)))
+def scale(c,a): return [[c*x for x in row] for row in a]
+def add(*args): return [list(map(sum,zip(*rows))) for rows in zip(*args)]
+def mul(a,b,*rest):
+    cols=transpose(b)
+    result=[[sum(x*y for x,y in zip(r,c) if x and y) for c in cols] for r in a]
+    return mul(result,*rest) if rest else result
+def trace(a): return sum(row[i] for i,row in enumerate(a))
+def bracket(a,b,s=-1): return add(mul(a,b),scale(s,mul(b,a)))
+def sign(*p):
+    if len(set(p))!=len(p): return 0
+    return (-1)**sum(x>y for x,y in combinations(p,2))
+def check(number,actual,expected):
+    # Equality instructions do not allocate registers. Each interpreter records
+    # the number of component comparisons for each identifier.
+    if isinstance(actual,(list,tuple)):
+        assert len(actual)==len(expected)
+        for x,y in zip(actual,expected): check(number,x,y)
+    else:
+        print(-number,ref(actual),ref(expected),file=stream)
+
+A=range(6)
+D=range(4)
+O=range(8)
+eye=diag([1]*8)
+one=diag([1]*4)
+zero=scale(0,eye)
+g=[1,1,1,-1,-1,-1]
+pairs=list(combinations(A,2))
+framepairs=list(combinations(D,2))
+# The signed quaternion multiplication table uses labels 0,1,2,3.
+# Octonion pairs have their second component on the right of the coefficient.
+def quat(i,j):
+    if i==0 or j==0: return 1,i+j
+    if i==j: return -1,0
+    return sign(i,j,6-i-j),6-i-j
+def octon(i,j,s):
+    a,b=i%4,j%4
+    if i<4 and j<4: return quat(a,b)
+    if i<4:
+        c,k=quat(b,a)
+        return c,4+k
+    if j<4:
+        c,k=quat(a,b)
+        return c*(-1 if b else 1),4+k
+    c,k=quat(b,a)
+    return s*c*(-1 if b else 1),k
+def left(i,s):
+    return matrix(8,lambda k,j: input_value(octon(i,j,s)[0]) if octon(i,j,s)[1]==k else 0)
+def column(a,j): return [row[j] for row in a]
+def block(a,n=4): return [row[:n] for row in a[:n]]
+def vector(n,i,c=1): return [c*int(j==i) for j in range(n)]
+def evaluate(a,v): return [sum(x*y for x,y in zip(row,v) if x and y) for row in a]
+
+for s in [-1,1]:
+    L=[left(i,s) for i in O]
+    Q=diag([1]*4+[-s]*4)
+    adj=[mul(Q,transpose(a),Q) for a in L]
+    for i,j in product(O,repeat=2):
+        check(1,add(mul(adj[i],L[j]),mul(adj[j],L[i])),scale(2*Q[i][j],eye) if i==j else zero)
+        check(1,add(mul(L[i],adj[j]),mul(L[j],adj[i])),scale(2*Q[i][j],eye) if i==j else zero)
+    # The linear map on every self-adjoint basis element, and an explicit
+    # matrix outside that domain. This also tests the positive real form.
+    def contract(m):
+        return add(*(scale(Q[i][i],mul(L[i],m,adj[i])) for i in O))
+    for i in O:
+        for j in range(i,8):
+            e=unit(8,i,j)
+            m=mul(e if i==j else add(e,transpose(e)),Q)
+            check(2,contract(m),scale(trace(m),eye))
+    if s==1:
+        check(3,contract(unit(8,0,1))[0][1],1)
+        check(3,evaluate(add(eye,L[4]),vector(8,0)[0:4]+[-1,0,0,0]),[0]*8)
+    else:
+        check(4,column(L[3],4),vector(8,7))
+        check(4,evaluate(L[1],column(L[2],4)),vector(8,7,-1))
+        check(4,column(L[1],2),vector(8,3))
+        # Polarize the repeated outside factor in the Moufang identity.
+        # Each of x,y is linear, so checking basis columns suffices.
+        for i in O:
+            for j in range(i,8):
+                z=add(L[i],L[j]) if i!=j else L[i]
+                v=column(z,0)
+                for x in O:
+                    zx=add(*(scale(c,L[h]) for h,c in enumerate(column(z,x)) if c))
+                    for y in O:
+                        zxy=add(*(scale(c,L[h]) for h,c in enumerate(evaluate(z,column(L[x],y))) if c))
+                        check(5,evaluate(zx,evaluate(L[y],v)),evaluate(zxy,v))
+        # Compare both quaternion actions and a triality triple on all inputs.
+        for a,b in product(range(1,4),repeat=2):
+            right=transpose([column(block(L[k]),b) for k in D])
+            check(6,bracket(block(L[a]),right),scale(0,one))
+        for i,j in product(O,repeat=2):
+            check(6,evaluate(scale(-1,L[1]),column(L[i],j)),
+                  evaluate(scale(-1 if i<2 else 1,L[i]),column(L[1],j)))
+# Polarize the event determinant. A diagonal boost diag(2,1/2) distinguishes
+# the actions on the identity. Clear denominator four throughout.
+for v in [vector(4,i) for i in D]+[[int(k in (i,j)) for k in D] for i,j in framepairs]+[[5,1,2,2]]:
+    t,x,y,z=map(input_value,v)
+    check(7,(t+z)*(t-z)-x*x-y*y,t*t-x*x-y*y-z*z)
+    if v[0]==5: check(7,(t+z)*(t-z)-x*x-y*y,16)
+u,v=input_value(4),input_value(1)
+check(7,[u*u,v*v,u*v,v*u],[16,1,4,4])
+
+# Construct the six real Clifford generators exactly as printed in info.tex.
+def gamma(a):
+    h=a if a<3 else 5-a
+    def entry(i,j):
+        if i//4==j//4: return 0
+        r,c=i%4,j%4
+        b=-sign(h,r,c,3)+g[a]*(int(r==3 and c==h)-int(r==h and c==3))
+        return input_value(b if i<4 else -g[a]*b)
+    return matrix(8,entry)
+G=list(map(gamma,A))
+B={(i,j):mul(G[i],G[j]) for i,j in permutations(A,2)}
+C=matrix(8,lambda i,j:int(abs(i-j)==4))
+V=mul(*G)
+Z=B[4,5]
+for i in A:
+    check(8,mul(C,G[i]),scale(-1,mul(transpose(G[i]),C)))
+    for j in A:
+        check(8,bracket(G[i],G[j],1),scale(2*g[i]*int(i==j),eye))
+        check(8,trace(mul(G[i],G[j])),8*g[i]*int(i==j))
+    def pf(m):
+        return m[0][1]*m[2][3]-m[0][2]*m[1][3]+m[0][3]*m[1][2]
+    p=[row[4:] for row in G[i][:4]]
+    check(8,pf(p),g[i])
+    for j in range(i+1,6):
+        check(8,pf(add(p,[row[4:] for row in G[j][:4]])),g[i]+g[j])
+check(9,V,diag([1]*4+[-1]*4))
+for i,j in pairs:
+    m=block(B[i,j])
+    check(9,trace(m),0)
+    check(9,[r[4:] for r in B[i,j][4:]],scale(-1,transpose(m)))
+    for k,l in pairs:
+        check(9,trace(mul(m,block(B[k,l]))),-4*g[i]*g[j]*int((i,j)==(k,l)))
+        check(9,trace(mul(V,Z,B[i,j],B[k,l])),8*sign(i,j,k,l) if max(i,j,k,l)<4 else 0)
+J,K,H=[block(B[p]) for p in [(4,5),(5,3),(3,4)]]
+check(10,mul(J,K),H)
+for i,j in product(D,repeat=2):
+    m=unit(4,i,j)
+    check(10,add(mul(J,m,J),mul(K,transpose(m),K),mul(H,transpose(m),H)),
+          add(m,scale(-trace(m),one),scale(trace(mul(J,m)),J)))
+# Independent columns of the commutator maps can be read off in the
+# bivector and vector bases. Squared Euclidean lengths check the kernels.
+def norm(a): return sum(x*x for row in a for x in row if x)
+for i,j in pairs:
+    a=bracket(B[i,j],Z)
+    b=bracket(B[i,j],G[5])
+    check(11,[norm(a),norm(b)],[32*int(i<4<=j),32*int(j==5)])
+    for k,l in pairs:
+        if (i,j)!=(k,l):
+            for f in [Z,G[5]]:
+                check(11,trace(mul(transpose(bracket(B[i,j],f)),bracket(B[k,l],f))),0)
+for i in A:
+    check(11,norm(bracket(Z,G[i],1)),32*int(i<4))
+for i in D:
+    check(12,bracket(B[i,4],Z),scale(-2,B[i,5]))
+    check(12,bracket(B[i,5],Z),scale(2,B[i,4]))
+    for p,q in product([4,5],repeat=2):
+        check(12,bracket(bracket(B[i,p],Z),G[q]),scale(4*(int(p==4)-int(p==5))*int(p!=q),G[i]))
+    for j in D:
+        check(12,4*trace(mul(block(B[i,5]),block(B[j,5])))*4,64*g[i]*int(i==j))
+        if i!=j:
+            for p in [4,5]: check(12,bracket(B[i,p],B[j,p]),scale(2,B[i,j]))
+# Lord's product rule in the independent terms (dS)psi, S dpsi, S Gamma psi.
+for a in [-1,1]:
+    for h in [-1,1]:
+        check(13,[input_value(1)+input_value(a)*h,1,a],[0 if a!=h else 2,1,a])
+# A real representation for (+---) is unnecessary. The trace projection is
+# verified in the (-+++) frame with real matrices Gamma^a Gamma^6 restricted
+# to the first block. The ordered antisymmetric sum cancels its factor 1/2.
+d=[block(B[i,5]) for i in D]
+for i,j in product(D,repeat=2):
+    check(14,trace(mul(d[i],d[j]))*g[j],4*int(i==j))
+    for r,s in framepairs:
+        check(14,-trace(mul(bracket(mul(d[r],d[s]),scale(g[i],d[i])),d[j])),
+              8*g[j]*(int((i,j)==(r,s))-int((i,j)==(s,r))))
+# Density coefficients. F_spin = (1/4) R_ab Gamma^a Gamma^b with a,b summed
+# in both orders. Antisymmetrization replaces E E by (ell^2/2) e wedge e.
+# Check every component for arbitrary curvature on the reference coframe.
+order=[1,2,3,0]
+P=matrix(4,lambda a,i:input_value(int(order[a]==i)))
+def wedge(e,a,b,i,j):
+    return e[a][i]*e[b][j]-e[a][j]*e[b][i]
+def det4(e):
+    return sum(sign(*p)*e[0][p[0]]*e[1][p[1]]*e[2][p[2]]*e[3][p[3]] for p in permutations(D))
+def volume(e):
+    return sum(sign(*p)*sign(*q)*wedge(e,*p[:2],*q[:2])*wedge(e,*p[2:],*q[2:])
+               for p in permutations(D) for q in permutations(D))
+for sample in [P,one,[[input_value(i) for i in row] for row in [[2,1,3,0],[1,0,1,4],[0,-2,4,1],[4,0,0,1]]]]:
+    check(15,volume(sample),96*det4(sample))
+check(15,det4(P),-1)
+for a,b in framepairs:
+    for i,j in framepairs:
+        c=sum(4*sign(a,b,k,l)*sign(i,j,r,s)*wedge(P,k,l,r,s)
+              for k,l in permutations(D,2) for r,s in permutations(D,2))
+        check(15,c,-16*wedge(P,a,b,i,j))
+# Multiply the reduced action by two to clear halves. The three rows
+# correspond to R R, R (e wedge e), and (e wedge e)^2.
+tr8=trace(mul(V,Z,B[0,1],B[2,3]))
+check(16,[tr8,tr8*2*4,tr8*16,tr8*2,tr8*2*4,tr8*4],[8,64,128,16,64,32])
+check(16,4*4*trace(mul(block(B[0,5]),block(B[0,5])))*4,256)
+# Test the 24 by 24 torsion map for independent connection coefficients.
+# A lowered frame connection difference A_abc=-A_bac maps to
+# T_abc=A_acb-A_abc. Check a left inverse on every basis element.
+for p,q in framepairs:
+    for h in D:
+        def diff(a,b,c):
+            return input_value((int((a,b)==(p,q))-int((a,b)==(q,p)))*int(c==h))
+        def tors(a,b,c): return diff(a,c,b)-diff(a,b,c)
+        for a,b in framepairs:
+            for c in D:
+                check(17,-tors(a,b,c)-tors(b,c,a)+tors(c,a,b),2*diff(a,b,c))
+# A constant reference frame in proper units gives kinetic matrices d^mu
+# and a zero-derivative contribution from the broken connection.
+kin=[scale(g[a],mul(G[a],Z)) for a in [3,0,1,2]]
+eta=[1,-1,-1,-1]
+mass=add(*(mul(kin[i],B[(i-1)%4,4]) for i in D))
+check(18,mass,scale(4,G[5]))
+check(18,mul(G[5],G[5]),scale(-1,eye))
+for i in D:
+    check(18,bracket(kin[i],G[5]),zero)
+    for j in D:
+        check(18,bracket(kin[i],kin[j],1),scale(2*eta[i]*int(i==j),eye))
+    # Antisymmetrize the source density independently of the Clifford rewrite.
+    M=add(*(scale(sign(*p,i),mul(C,*(G[(r-1)%4] for r in p),V)) for p in permutations(set(D)-{i})))
+    check(19,M,transpose(M))
+    check(19,M,scale(-6,mul(C,kin[i])))
+    MB=mul(M,B[(i-1)%4,4])
+    check(19,MB,scale(-1,transpose(MB)))
+# Linearized curvature for a wave with covector (1,0,0,-1).
+# The arrays hold twice the curvature, so no rounding is needed.
+patterns=[matrix(4,lambda i,j:input_value(int(i==j==1)-int(i==j==2))),
+          matrix(4,lambda i,j:input_value(int({i,j}=={1,2})))]
+k=[1,0,0,-1]
+def curvature(h,a,b,c,d):
+    return k[b]*k[c]*h[a][d]+k[a]*k[d]*h[b][c]-k[b]*k[d]*h[a][c]-k[a]*k[c]*h[b][d]
+for n,h in enumerate(patterns):
+    for i,j in product(D,repeat=2):
+        check(20,sum(eta[a]*curvature(h,a,i,a,j) for a in D),0)
+        for a,b in framepairs:
+            dual=sum(sign(a,b,r,s)*eta[r]*eta[s]*curvature(h,r,s,i,j) for r,s in framepairs)
+            check(21,dual,(2*n-1)*curvature(patterns[1-n],a,b,i,j))
+        def flux(u):
+            return add(*(scale(-g[r]*g[s]*curvature(u,order[r],order[s],i,j),block(B[r,s])) for r,s in framepairs))
+        check(22,mul(J,flux(h)),scale(2*n-1,flux(patterns[1-n])))
+    rot=matrix(4,lambda a,b:input_value(int((a,b)==(2,1))-int((a,b)==(1,2))))
+    check(23,bracket(rot,h),scale(2-4*n,patterns[1-n]))
+# Test each coefficient of the two independent quadratic mass variations
+# using an off-diagonal perturbation and a transverse diagonal one.
+for j,h,result in [(1,unit(4,0,1),[-4,0]),(0,unit(4,1,1),[0,-4])]:
+    # Only the time derivative of the indicated lower displacement is varied.
+    h=add(h,transpose(h)) if j else h
+    delta=add(unit(4,0,j),unit(4,j,0))
+    def contraction(m): return sum(eta[i]*m[i][i] for i in D)
+    check(24,[2*sum(eta[a]*eta[b]*h[a][b]*delta[a][b] for a,b in product(D,repeat=2)),
+              2*contraction(h)*contraction(delta)],result)
+# First-order action in unit length. Insert the torsion-free connection for
+# symmetric transverse coframe gradients. Integrate the derivative of w by
+# parts. Compute all diagonal and mixed terms by polarization.
+def kinetic_form(gradient):
+    def dy(a,i,j):
+        if j not in [0,3]: return 0
+        return sum(gradient[2*n+int(j==3)]*patterns[n][order[a]][i] for n in [0,1])
+    def t(a,b,c): return g[b]*g[c]*(dy(a,order[c],order[b])-dy(a,order[b],order[c]))
+    # Solve torsion equation using check 17 with T=-de. Verify w doubled.
+    def w(a,b,i):
+        c=(i-1)%4
+        return g[c]*(t(a,b,c)+t(b,c,a)-t(c,a,b))
+    for a,i,j in product(D,repeat=3):
+        check(25,2*(dy(a,j,i)-dy(a,i,j))+g[(j-1)%4]*w(a,(j-1)%4,i)-g[(i-1)%4]*w(a,(i-1)%4,j),0)
+    total=0
+    for a,b,c,d in permutations(D):
+        for i,j,r,s in permutations(D):
+            # Factor 4 clears the two halves in the two connection factors.
+            square=sum(w(a,m,i)*g[m]*w(m,b,j) for m in D)
+            deriv=dy(c,r,i)*P[d][s]+P[c][r]*dy(d,s,i)
+            total+=4*sign(a,b,c,d)*sign(i,j,r,s)*(square*P[c][r]*P[d][s]-2*w(a,b,j)*deriv)
+    return total
+for a in D:
+    for b in range(a,4):
+        v=[int(i in [a,b]) for i in D]
+        check(25,kinetic_form(v),-64*sum((-1)**i*x*x for i,x in enumerate(v)))
+# Compare metric to spin curvature with the actual linear connection.
+# Set twice the spatial coframe variation to minus the metric variation.
+for h in patterns:
+    def omega(a,b,i):
+        return g[a]*g[b]*(k[order[a]]*h[order[b]][i]-k[order[b]]*h[order[a]][i])
+    for i,j in product(D,repeat=2):
+        for a in D:
+            check(26,-k[i]*h[order[a]][j]+k[j]*h[order[a]][i]+
+                  g[(j-1)%4]*omega(a,(j-1)%4,i)-g[(i-1)%4]*omega(a,(i-1)%4,j),0)
+        for a,b in framepairs:
+            check(26,k[i]*omega(a,b,j)-k[j]*omega(a,b,i),-g[a]*g[b]*curvature(h,order[a],order[b],i,j))
+# Compare circle rotation, neutral piece and real/imaginary parts after
+# clearing denominators. Independent inputs span each of the four bilinears.
+for e0,f0 in [(1,0),(0,1)]:
+    for x,y in [(1,0),(0,1)]:
+        e,f,x,y=map(input_value,[e0,f0,x,y])
+        for c,sn,r in [(1,0,1),(0,1,1),(3,4,5)]:
+            check(27,2*(c*e-sn*f)*(c*x-sn*y),
+                  r*r*(e*x+f*y)+(c*c-sn*sn)*(e*x-f*y)-2*c*sn*(e*y+f*x))
+# Coefficients of the infinitesimal central action on the two matter blocks.
+for a in [-1,1]:
+    for b in [-1,1]:
+        check(28,[input_value(a)*b,input_value(a)*a],[a*b,1])
+# Check the effective metric action coefficients by reconstructing each
+# polynomial contribution from the full trace normalization, with ell=1.
+# Clear denominator 16. The connection supplies 4 e wedge e in curvature.
+check(29,[volume(one)*tr8*4*4,volume(one)*tr8*2*4,volume(one)*tr8*4],
+      [16*768,16*384,16*192])
+# Conditions for the Jacobi identity in the basis of ordered words.
+for p in permutations(range(3)):
+    def nested(i,j,k):
+        return input_value(int(p==(i,j,k))-int(p==(i,k,j))-int(p==(j,k,i))+int(p==(k,j,i)))
+    check(30,nested(0,1,2)+nested(1,2,0)+nested(2,0,1),0)
+stream.close()
