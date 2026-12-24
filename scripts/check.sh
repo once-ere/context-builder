@@ -6,3 +6,4 @@ source scripts/environment.sh
 python scripts/layout.py
 python scripts/documents.py --gate
 python archive/2026-12-24-stop/stop-record.py --gate
+shasum -a 256 --check checks/evidence/rules.sha256

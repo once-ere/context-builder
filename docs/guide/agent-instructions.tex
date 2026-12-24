@@ -1,0 +1,54 @@
+\documentclass[11pt,a4paper]{article}
+% Keep the build directory out of the PDF identifier.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{upquote}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath}
+\usepackage[scale=.92]{sourcesanspro}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{rust}{HTML}{A33C14}
+\definecolor{mist}{HTML}{E6F4F2}
+\definecolor{sand}{HTML}{FCEDE3}
+\usepackage{microtype,xcolor,fancyhdr,booktabs,array}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{142C41}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{slate}{HTML}{405567}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea}CONTEXT BUILDER}
+\fancyhead[R]{\sffamily\small\color{slate}\edition}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Research proposal for review\quad /\quad Algebra and gravitation}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\topic}[2]{\phantomsection\pdfbookmark[1]{#2}{page#1}{\color{sea}\sffamily\bfseries #1\quad}{\sffamily\bfseries\color{ink}\fontsize{20}{23}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\level}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\evidence}[1]{{\sffamily\footnotesize\bfseries\color{sea}#1}\enspace}
+\newcommand{\entry}[2]{\par\evidence{#1}#2\par}
+
+\usepackage{xurl}
+\newcommand{\edition}{Agent instructions}
+\hypersetup{pdftitle={Mandatory repository framework}}
+\begin{document}
+\fancyfoot[L]{\sffamily\footnotesize Mandatory repository framework}
+{\sffamily\bfseries\LARGE\color{ink}K. Mandatory repository framework\par}
+K1. Scope. Every contributor and every OpenAI or Anthropic agent must follow these rules for every task in this repository. Before editing, enter \path{/Users/nsh/Developer/github/context-builder} with \texttt{cd} and read \path{docs/guide/HARD-RULES.pdf} in full. If you cannot read it, stop and report the problem. Apply the review, calculation, documentation and publication requirements to delegated work as well.
+
+K2. Root directory. The only tracked files at the root are \path{.gitignore}, \path{LICENSE}, \path{Makefile}, \path{README.md}, \path{AGENTS.md} and \path{CLAUDE.md}. The two agent instruction files must have identical text derived from this section. Do not add another root file or directory, change these rules or weaken their enforcement without an explicit instruction from the owner.
+
+K3. File placement. Use exactly four tracked top-level directories. Place current editions and provenance in \path{docs/}, illustrations in \path{docs/figures/} and guides and rules in \path{docs/guide/}. Place calculation programs in \path{checks/} and the ledger and results in \path{checks/evidence/}. Place maintenance and publication tools in \path{scripts/}. Preserve superseded records with their evidence in dated directories under \path{archive/}.
+
+K4. Inventory. Register each intended published path in \path{scripts/layout.py}. Validation and publication must use the same inventory. Keep private inputs, prompts, local environments, caches, temporary files and unrelated changes out of Git. Do not publish symbolic links, duplicate drafts or unexplained deletions.
+
+K5. Before work. On the configured Mac, run \texttt{make install-hooks} in each new checkout to enable the local Git check before a push. Preserve existing hooks. Run \texttt{make check} before editing and again before publication. Investigate any failure, correct it within scope and repeat the check. Never skip a failed check.
+
+K6. Source and review. Edit \path{docs/guide/HARD-RULES.tex} for an authorized rule change. For the current research editions and guide edit \path{scripts/documents.py} and \path{scripts/guide.py}, respectively. Run \texttt{make verify} for calculation changes before writing results. In the activated project environment run \texttt{python scripts/documents.py -{}-write} for reviewed source changes. Obtain the required independent reviews. Run \texttt{make build} and inspect the compiled pages. Use \texttt{make archive} only for the historical stop record.
+
+K7. Publication. Inspect the exact changes. Publish completed work directly to \texttt{main} at \url{https://github.com/once-ere/context-builder.git} under J1 through J3. Use \texttt{make publish} for one publication or \texttt{make watch} for repeated publication. Never force a push or bypass validation. Confirm the remote commit and report the checks performed and any unresolved limitations.
+
+K8. Examples. For Advanced Placement students, a new diagram belongs in \path{docs/figures/} with its source and a registered filename. For graduate students, a revised calculation requires the program, its verified output, the matching ledger entries and the regenerated editions in their designated directories.
+\end{document}

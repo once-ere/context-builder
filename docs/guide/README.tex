@@ -43,7 +43,8 @@ A proposed research context on loops, spinors and gravitation for use with OpenA
 \href{https://github.com/once-ere/context-builder/blob/main/docs/MASTER-provenance.md}{\textbf{\color{sea}Master provenance}}  \textperiodcentered{}  \href{https://github.com/once-ere/context-builder/blob/main/docs/MASTER-provenance.pdf}{\textbf{\color{sea}PDF}}  \textperiodcentered{}  \href{https://github.com/once-ere/context-builder/blob/main/docs/MASTER-provenance.tex}{\textbf{\color{sea}LaTeX source}}  \textperiodcentered{}  \href{https://github.com/once-ere/context-builder/blob/main/checks/evidence/claims.json}{\textbf{\color{sea}Claims ledger}}  \textperiodcentered{}  \href{https://github.com/once-ere/context-builder/blob/main/checks/evidence/run.txt}{\textbf{\color{sea}Recorded results}}\par
 \level{Reproduce the work}
 Run commands from the repository root on the configured Mac. The checks use a local Python environment. The document build uses TeX Live and Poppler. The calculation uses Rust with Cargo, C with CMake, C++, Python, Ruby and a local Wolfram kernel outside the sandbox.\par
-\smallskip{\small\renewcommand{\arraystretch}{1.22}\begin{tabular}{@{}p{.21\linewidth}p{.75\linewidth}@{}}\toprule\textbf{Command}&\textbf{Purpose}\\\midrule
+\smallskip{\small\renewcommand{\arraystretch}{1.22}\begin{tabular}{@{}p{.27\linewidth}p{.69\linewidth}@{}}\toprule\textbf{Command}&\textbf{Purpose}\\\midrule
+\texttt{make install-hooks} & Enable the Git check before a push in this checkout.\\
 \texttt{make check} & Validate registered paths, links, text and evidence without rebuilding.\\
 \texttt{make verify} & Run all six implementations and compare their results.\\
 \texttt{make build} & Compile the current editions, guide and figures.\\
@@ -51,7 +52,8 @@ Run commands from the repository root on the configured Mac. The checks use a lo
 \texttt{make publish} & Check and publish registered files once to main.\\
 \texttt{make watch} & Publish immediately and repeat every 60 seconds.\\
 \bottomrule\end{tabular}\par}
-\level{Repository conventions}
+\level{Mandatory repository framework}
+Read the \href{https://github.com/once-ere/context-builder/blob/main/docs/guide/HARD-RULES.pdf}{\textbf{\color{sea}hard rules}} before editing. \href{https://github.com/once-ere/context-builder/blob/main/docs/guide/agent-instructions.pdf}{\textbf{\color{sea}Section K}} is mandatory. The root files \href{https://github.com/once-ere/context-builder/blob/main/AGENTS.md}{\textbf{\color{sea}AGENTS.md}} and \href{https://github.com/once-ere/context-builder/blob/main/CLAUDE.md}{\textbf{\color{sea}CLAUDE.md}} carry identical instructions. Run \texttt{make install-hooks} once in each new checkout.\par
 \textbf{docs/} holds the current editions, illustrations and printable guide. \textbf{checks/} contains the calculation programs and their evidence. \textbf{scripts/} contains the build, review and publication tools. \textbf{archive/} holds the \href{https://github.com/once-ere/context-builder/blob/main/archive/2026-12-24-stop/STOP-provenance.md}{\textbf{\color{sea}earlier stop record}} and its supporting files.\par
 Register new published paths in \href{https://github.com/once-ere/context-builder/blob/main/scripts/layout.py}{\textbf{\color{sea}the file inventory}}. Edit the document sources in \href{https://github.com/once-ere/context-builder/blob/main/scripts/documents.py}{\textbf{\color{sea}the edition generator}} or \href{https://github.com/once-ere/context-builder/blob/main/scripts/guide.py}{\textbf{\color{sea}the guide generator}}. After review, activate the project environment and run \texttt{python scripts/documents.py -{}-write}, then \texttt{make build} and \texttt{make check}. Keep private inputs, local environments and temporary files outside the published inventory.\par
 \level{Organization history}

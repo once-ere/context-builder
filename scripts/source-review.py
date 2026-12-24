@@ -26,5 +26,5 @@ def extract(pdf,out):
 if __name__=='__main__':
     destination=Path(sys.argv[1])
     destination.mkdir(exist_ok=True,parents=True)
-    for path in [Path('HARD-RULES.pdf'),*Path('.').glob('Super-loop*.pdf'),*sorted(Path('NASH').glob('*.pdf'))]:
+    for path in [Path('docs/guide/HARD-RULES.pdf'),*Path('.').glob('Super-loop*.pdf'),*sorted(Path('NASH').glob('*.pdf'))]:
         extract(path,destination)

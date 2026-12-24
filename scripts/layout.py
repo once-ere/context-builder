@@ -19,8 +19,14 @@ CALCULATIONS = {
 EDITIONS = ('context-proposed', 'MASTER-provenance')
 FIGURES = ('division-table', 'norm-sections', 'bracketings', 'spin-actions', 'polarizations')
 ARCHIVE = 'archive/2026-12-24-stop'
-FILES = CALCULATIONS | {
-    '.gitignore', 'LICENSE', 'Makefile', 'README.md',
+# K2 and K3 constrain even paths deliberately added to the inventory.
+ROOT_FILES = {'.gitignore', 'LICENSE', 'Makefile', 'README.md', 'AGENTS.md', 'CLAUDE.md'}
+DIRECTORIES = {'docs', 'checks', 'scripts', 'archive'}
+FILES = CALCULATIONS | ROOT_FILES | {
+    'scripts/policy.py', 'scripts/hooks/pre-push', 'scripts/install-hooks.sh',
+    'docs/guide/HARD-RULES.md', 'docs/guide/HARD-RULES.tex', 'docs/guide/HARD-RULES.pdf',
+    'docs/guide/agent-instructions.tex', 'docs/guide/agent-instructions.pdf',
+    'checks/evidence/rules.sha256',
     'docs/guide/README.tex', 'docs/guide/README.pdf', 'checks/evidence/claims.json',
     'scripts/layout.py', 'scripts/guide.py', 'scripts/documents.py', 'scripts/source-review.py',
     'scripts/environment.sh', 'scripts/check.sh', 'scripts/build.sh',
@@ -35,6 +41,15 @@ FILES = CALCULATIONS | {
 def validate():
     """Reject stale tracked paths and broken local references before publishing."""
     errors = []
+    for name in FILES:
+        parts = Path(name).parts
+        if (not parts or '..' in parts or str(Path(name)) != name or
+            (name not in ROOT_FILES and (len(parts) < 2 or parts[0] not in DIRECTORIES))):
+            errors.append(f'Path violates K2 or K3: {name}')
+        if len(parts)>1 and parts[-1] in ('AGENTS.md','CLAUDE.md','AGENTS.override.md','CLAUDE.local.md'):
+            errors.append(f'Nested agent instructions are forbidden: {name}')
+    if not (ROOT / 'scripts/hooks/pre-push').stat().st_mode & 0o111:
+        errors.append('The Git pre-push hook must be executable.')
     if (ROOT / '.git').exists():
         tracked = subprocess.check_output(['git', 'ls-files', '-z'], cwd=ROOT).decode().split('\0')
         for path in sorted(set(tracked) - FILES - {''}):
@@ -57,9 +72,21 @@ def validate():
 
 if __name__ == '__main__':
     validate()
-    if sys.argv[1:] == ['--list']:
+    if len(sys.argv) == 3 and sys.argv[1] == '--tree':
+        tree = subprocess.check_output(['git','ls-tree','-rz',sys.argv[2]], cwd=ROOT)
+        paths = set()
+        for row in tree.split(b'\0'):
+            if not row:
+                continue
+            meta, path = row.decode().split('\t', 1)
+            if meta.split()[0] not in ('100644','100755'):
+                raise SystemExit(f'Nonregular file in push: {path}')
+            paths.add(path)
+        if paths != FILES:
+            raise SystemExit('Pushed tree differs from inventory: '+', '.join(sorted(paths ^ FILES)))
+    elif sys.argv[1:] == ['--list']:
         print(*sorted(FILES - {'LICENSE'}), sep='\n')
     elif len(sys.argv) == 1:
         print(f'Layout and local links verified for {len(FILES)} registered files.')
     else:
-        raise SystemExit('Use --list or no arguments.')
+        raise SystemExit('Use --tree COMMIT, --list or no arguments.')

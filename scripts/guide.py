@@ -16,6 +16,7 @@ sections = [
     ]),
     ('Reproduce the work', 'Makefile, command targets and scripts/environment.sh', [
         'Run commands from the repository root on the configured Mac. The checks use a local Python environment. The document build uses TeX Live and Poppler. The calculation uses Rust with Cargo, C with CMake, C++, Python, Ruby and a local Wolfram kernel outside the sandbox.',
+        'make install-hooks|Enable the Git check before a push in this checkout.',
         'make check|Validate registered paths, links, text and evidence without rebuilding.',
         'make verify|Run all six implementations and compare their results.',
         'make build|Compile the current editions, guide and figures.',
@@ -23,7 +24,8 @@ sections = [
         'make publish|Check and publish registered files once to main.',
         'make watch|Publish immediately and repeat every 60 seconds.',
     ]),
-    ('Repository conventions', 'scripts/layout.py, FILES and validate', [
+    ('Mandatory repository framework', 'Owner request, rules K1 through K8 and scripts/layout.py', [
+        'Read the [hard rules](docs/guide/HARD-RULES.pdf) before editing. [Section K](docs/guide/agent-instructions.pdf) is mandatory. The root files [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) carry identical instructions. Run \x60make install-hooks\x60 once in each new checkout.',
         '**docs/** holds the current editions, illustrations and printable guide. **checks/** contains the calculation programs and their evidence. **scripts/** contains the build, review and publication tools. **archive/** holds the [earlier stop record](archive/2026-12-24-stop/STOP-provenance.md) and its supporting files.',
         'Register new published paths in [the file inventory](scripts/layout.py). Edit the document sources in [the edition generator](scripts/documents.py) or [the guide generator](scripts/guide.py). After review, activate the project environment and run \x60python scripts/documents.py --write\x60, then \x60make build\x60 and \x60make check\x60. Keep private inputs, local environments and temporary files outside the published inventory.',
     ]),
@@ -60,9 +62,9 @@ def render_guide(preamble):
                                 source_page=locator, section=heading, page=1, text=line))
             if '|' in line:
                 cmd, description = line.split('|')
-                if cmd == 'make check':
+                if cmd == 'make install-hooks':
                     md.extend(['| Command | Purpose |', '|---|---|'])
-                    tex.append(r'\smallskip{\small\renewcommand{\arraystretch}{1.22}\begin{tabular}{@{}p{.21\linewidth}p{.75\linewidth}@{}}\toprule\textbf{Command}&\textbf{Purpose}\\\midrule')
+                    tex.append(r'\smallskip{\small\renewcommand{\arraystretch}{1.22}\begin{tabular}{@{}p{.27\linewidth}p{.69\linewidth}@{}}\toprule\textbf{Command}&\textbf{Purpose}\\\midrule')
                 md.append('| \x60'+cmd+'\x60 | '+description+' |')
                 tex.append(r'\texttt{'+cmd+'} & '+typeset(description)+r'\\')
                 if cmd == 'make watch':

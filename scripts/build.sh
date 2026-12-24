@@ -7,9 +7,12 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 # Eliminate time-dependent changes when rebuilding the same source.
 export SOURCE_DATE_EPOCH=1798070400 FORCE_SOURCE_DATE=1
-for file in docs/context-proposed docs/MASTER-provenance docs/guide/README; do
+for file in docs/context-proposed docs/MASTER-provenance docs/guide/README docs/guide/HARD-RULES docs/guide/agent-instructions; do
     name=$(basename "$file")
-    for pass in 1 2; do
+    # The rules need one extra pass to stabilize pages in the table of contents.
+    passes=(1 2)
+    if [ "$name" = HARD-RULES ]; then passes+=(3); fi
+    for pass in "${passes[@]}"; do
         python scripts/documents.py --gate
         pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory="$tmp" "$file.tex" > "$tmp/report" || { tail -40 "$tmp/report"; exit 1; }
     done
@@ -27,6 +30,8 @@ for diagram in "$tmp/art"/*.tex; do
     pdftoppm -r 190 -singlefile -png "$tmp/$name.pdf" "$tmp/$name"
 done
 cp "$tmp/context-proposed.pdf" "$tmp/MASTER-provenance.pdf" docs/
-cp "$tmp/README.pdf" docs/guide/
+cp "$tmp/README.pdf" "$tmp/HARD-RULES.pdf" "$tmp/agent-instructions.pdf" docs/guide/
+# Bind the exact printed versions to the inputs after a successful build.
+shasum -a 256 docs/guide/{HARD-RULES,agent-instructions}.{tex,pdf} > checks/evidence/rules.sha256
 cp "$tmp"/*.png docs/figures/
 make check

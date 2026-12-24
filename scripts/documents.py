@@ -4,6 +4,7 @@ Only --write creates a ledger. The build uses --gate, which cannot bless edited 
 from pathlib import Path
 from layout import CALCULATIONS, EDITIONS, FIGURES
 from guide import render_guide
+from policy import render_policy, RULEBOOK
 import re, sys, json, hashlib
 
 commit='d59c1685d4d2024bd09bca3b9ac7e1a443835d5e'
@@ -148,7 +149,7 @@ def table(rows,meta): body.append(('table',rows,meta))
 
 # Identify the exact private input versions without redistributing the papers.
 inputs={
-    "HARD-RULES.pdf": {
+    ".local/original-rules/HARD-RULES.pdf": {
         "pages": 5,
         "sha256": "3c6c89a6f5955fc54576ecf143c1c1723c74ee1fb790819ec0ac31cde1f66d0b"
     },
@@ -239,6 +240,11 @@ def finish(versions):
         ledger['documents'][name]=records
     guide, ledger['documents']['README'] = render_guide(preamble)
     outputs.update(guide)
+    policy, rules = render_policy(preamble, commit)
+    outputs.update(policy)
+    ledger['sources'][str(RULEBOOK)] = digest(RULEBOOK)
+    ledger['documents']['HARD-RULES'] = rules
+    ledger['documents']['agent-instructions'] = [row for row in rules if row['rule'].startswith('K')]
     serialized=json.dumps(ledger,indent=2,ensure_ascii=False)+'\n'
     if sys.argv[1:]==['--write']:
         for path,s in outputs.items(): Path(path).write_text(s)
@@ -887,6 +893,7 @@ for command in ['source my-venv/bin/activate','python checks/program.py /tmp/con
 source('Build and publication procedure','Registered editions',r'''Run \texttt{make build} to compare the complete sources and the calculation digests with the claims ledger before each typesetting pass. After an intentional reviewed edit, \texttt{python scripts/documents.py --write} regenerates the registered editions. Never use regeneration to bypass review.''')
 source('Project publication procedure','Publisher entry points',r'''The command \texttt{make publish} publishes the named deliverables directly to main without force. Use \texttt{make watch} to repeat every 60 seconds. It uses a separate checkout and excludes unrelated local files and deletions.''')
 source('Repository organization, main tree at 7f9f3e4e07504f7d03da28f30711e77e148bcfbe and current file inventory, plus the independent reviewer creation and repository review records','Repository root, registered paths and /root/terminology assignment and responses for the reorganization',r"""The repository guide records the transition from the earlier root directory. The current editions and guide belong in \texttt{docs/}, the evidence in \texttt{checks/evidence/}, the maintenance tools in \texttt{scripts/} and the previous stop record in \texttt{archive/}. Use \texttt{make check} to validate the layout, links and texts. The independent terminology reviewer for this transition is /root/terminology.""")
+source('Owner request for a mandatory framework, assignment record for /root/terminology, original input digest in the ledger and revised rules','Original HARD-RULES.pdf, pages 1–5, SHA-256 3c6c89a6f5955fc54576ecf143c1c1723c74ee1fb790819ec0ac31cde1f66d0b and revised provisions A4, G1, G2, K1 through K8',r"""The owner made the framework mandatory for OpenAI and Anthropic agents. The source is \texttt{docs/guide/HARD-RULES.tex}. Section K supplies both root instruction files and their common printable edition. The original five-page rules remain identified by their input digest. The updated rules add the framework, reformat long commands and identify checks 13 and 14. The local Git check applies to checkouts where it is installed.""")
 operations=body[:]
 
 

@@ -843,3 +843,5 @@ Setting $2\theta=\pi/2$ gives $\theta=\pi/4$. The finite test checks the eigenve
 **Source**  The command `make publish` publishes the named deliverables directly to main without force. Use `make watch` to repeat every 60 seconds. It uses a separate checkout and excludes unrelated local files and deletions.
 
 **Source**  The repository guide records the transition from the earlier root directory. The current editions and guide belong in `docs/`, the evidence in `checks/evidence/`, the maintenance tools in `scripts/` and the previous stop record in `archive/`. Use `make check` to validate the layout, links and texts. The independent terminology reviewer for this transition is /root/terminology.
+
+**Source**  The owner made the framework mandatory for OpenAI and Anthropic agents. The source is `docs/guide/HARD-RULES.tex`. Section K supplies both root instruction files and their common printable edition. The original five-page rules remain identified by their input digest. The updated rules add the framework, reformat long commands and identify checks 13 and 14. The local Git check applies to checkouts where it is installed.

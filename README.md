@@ -18,6 +18,7 @@ Run commands from the repository root on the configured Mac. The checks use a lo
 
 | Command | Purpose |
 |---|---|
+| `make install-hooks` | Enable the Git check before a push in this checkout. |
 | `make check` | Validate registered paths, links, text and evidence without rebuilding. |
 | `make verify` | Run all six implementations and compare their results. |
 | `make build` | Compile the current editions, guide and figures. |
@@ -25,7 +26,9 @@ Run commands from the repository root on the configured Mac. The checks use a lo
 | `make publish` | Check and publish registered files once to main. |
 | `make watch` | Publish immediately and repeat every 60 seconds. |
 
-## Repository conventions
+## Mandatory repository framework
+
+Read the [hard rules](docs/guide/HARD-RULES.pdf) before editing. [Section K](docs/guide/agent-instructions.pdf) is mandatory. The root files [AGENTS.md](AGENTS.md) and [CLAUDE.md](CLAUDE.md) carry identical instructions. Run `make install-hooks` once in each new checkout.
 
 **docs/** holds the current editions, illustrations and printable guide. **checks/** contains the calculation programs and their evidence. **scripts/** contains the build, review and publication tools. **archive/** holds the [earlier stop record](archive/2026-12-24-stop/STOP-provenance.md) and its supporting files.
 

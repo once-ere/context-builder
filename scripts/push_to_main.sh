@@ -26,7 +26,7 @@ publish() (
     done < "$stage/paths"
     if git -C "$stage/main" diff --cached --quiet; then echo "No project changes"; exit 0; fi
     git -C "$stage/main" diff --cached --check
-    (cd "$stage/main" && make check)
+    (cd "$stage/main" && make install-hooks && make check)
     git -C "$stage/main" commit -m "${PUBLISH_MESSAGE:-Update verified context and supporting material}"
     git -C "$stage/main" push "$url" HEAD:refs/heads/main
     git -C "$stage/main" rev-parse HEAD

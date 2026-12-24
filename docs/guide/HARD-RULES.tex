@@ -1,0 +1,212 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{xurl}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{amsmath,amssymb,amsfonts,mathrsfs,bm}
+\usepackage{longtable,booktabs,array}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Hard rules for Context Builder}}
+\usepackage{fancyvrb}
+\usepackage{fvextra}
+\DefineVerbatimEnvironment{GQListing}{Verbatim}{fontsize=\footnotesize,frame=single,numbers=left,numbersep=4pt,xleftmargin=7mm,breaklines=true,breakanywhere=true}
+\setlength{\parskip}{0.42ex}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{3em}
+\setcounter{tocdepth}{2}
+\renewcommand{\arraystretch}{1.25}
+\title{HARD RULES}
+\author{}
+\date{}
+\begin{document}
+\maketitle
+\tableofcontents
+\bigskip
+
+\section*{A. Where and with what you work}
+\addcontentsline{toc}{section}{A. Where and with what you work}
+A1. Working directory. Your working directory for this project is \path{/Users/nsh/Developer/github/context-builder}.
+You must run \texttt{cd} in \path{/Users/nsh/Developer/github/context-builder}.
+
+A2. Repository. The repository for this project is
+\url{https://github.com/once-ere/context-builder.git}, i.e.,
+\href{https://github.com/once-ere/context-builder.git}{context-builder on GitHub}.\par
+Push item immediately to the repo as soon as the item is updated or completed.
+
+A3. This computer. You must use this computer for all Wolfram app calculations, Rust calculations and Python calculations, and you have full permissions to use this computer for all calculations.
+
+A4. Local applications. Use \path{/Applications/WolframScript.app} or \path{/Applications/Wolfram.app} for Wolfram work on this computer. Do not use a cloud or sandboxed Wolfram application.
+
+For Rust development, builds and execution use \path{/Users/nsh/.cargo/bin/cargo}, \path{/Users/nsh/.cargo/bin/rustc} and the other local tools in \path{/Users/nsh/.cargo/bin/}.
+
+Use \path{/Users/nsh/.local/bin/uv} when needed. The following example sets up the Python environment from the project root.
+\begin{GQListing}
+/Users/nsh/.local/bin/uv venv /Users/nsh/Developer/github/context-builder/my-venv --prompt "py312"
+export UV_PROJECT_ENVIRONMENT="/Users/nsh/Developer/github/context-builder/my-venv"
+source /Users/nsh/Developer/github/context-builder/my-venv/bin/activate
+\end{GQListing}
+
+Python. Activate the local environment once per terminal and use Python and pip on this machine, or use uv. The activation command and example upgrade commands are
+\begin{GQListing}
+source "/Users/nsh/Developer/github/context-builder/my-venv/bin/activate"
+python.exe -m pip install --upgrade pip
+python3 -m pip install --upgrade notebook
+python -m pip install --upgrade jupyter
+python3 -m pip install --upgrade jupyter
+pip install --upgrade jupyter
+\end{GQListing}
+
+Maple. Use the following local application when needed. The existing shell alias \texttt{maple} in \texttt{.zshrc} launches it.
+\begin{GQListing}
+"/Applications/Maple 2026/Maple 2026.app/Contents/MacOS/JavaAppLauncher"
+alias maple='DYLD_INSERT_LIBRARIES=/Users/nsh/Developer/rust/george_hooks_rust/target/release/libgeorge_hooks_rust.dylib "/Applications/Maple 2026/Maple 2026.app/Contents/MacOS/JavaAppLauncher" &'
+\end{GQListing}
+
+A5. The 360 second limit. If any agent or turn/stage takes more than 360 seconds to complete, then: (a) stop this process; (b) write a provenance note stating the text of the command and why it is important; (c) write a named handoff markdown file for possibly continuing the turn/stage; (d) notify the user of this problem; (e) continue other turn/stages and do not stop.
+
+\section*{B. Honesty, obedience, no shortcuts}
+\addcontentsline{toc}{section}{B. Honesty, obedience, no shortcuts}
+B1. DO NOT LIE. When you lie, explain in a provenance why you made up an answer or a response, and then pause for further instructions.
+
+B2. YOU MUST FOLLOW INSTRUCTIONS EXACTLY, or explain in a provenance why you cannot, and then pause for further instructions.
+
+B3. DO NOT TAKE SHORTCUTS. You are notorious for taking shortcuts. Either do the required reasoning for this project, and the concomitant creation actions and calculation actions, or quit after explaining in a provenance.
+
+
+B4. NEVER USE SHORTHAND.  NEVER USE JARGON.
+The only acceptable vocabulary is
+precise and correct and accepted mathematical/scientific terminology and syntax.
+When/if you fail to follow this rule then and STOP and QUIT, with provenance.
+SINCE YOU ARE TRAINED TO BE A LIAR, create an independent agent whose task is
+to check and verify  that you
+and your agents ALWAYS 100\% follow this rule, and whose task is also to always
+STOP and QUIT this PROJECT, with provenance, as soon as it detects any VIOLATION.
+FOR each turn/stage notify, with provenance,  the USER that this independent agent has been created for said turn/stage. Give the USER a recommendation for determining
+when you are lying about the creation of this agent.
+
+B5. NEVER give an evasive answer.
+
+B6. Consequences. Just quit if you cannot follow these instructions; I will use Claude-fable instead. Follow these rules, or you will be fired, and reported to your MANAGER and on X.
+\section*{C. Documents}
+\addcontentsline{toc}{section}{C. Documents}
+C1. Audience. Your target audience is comprised of two groups:
+[1]  ignorant (of your solution) but clever first year physics and mathematics Ph.D. students. These students must be able to learn from your solution, and must be able to teach others;
+[2]  ignorant (of your solution) but clever Advanced Placement (AP) high school students. These students must be able to learn from your solution, and must be able to teach others;
+Explanations must be given twice, at two vastly different levels: physics and mathematics Ph.D. students
+and  AP high school students. Never forget this.
+
+C2. Quality. Always create documents and manuscripts that are correct, complete, well-thought-out, well-organized and precise, written for ignorant students who are learning and will teach your solution to others. The same holds for all documentation, symbol and provenance files.
+
+C3. Self-contained files. In each and every file that you create, NEVER refer the reader to some other manuscript, document, provenance, or symbol file. Put every equation, symbol and definition that you create and/or use in the very file you are creating.
+
+C4. Formats. All markdown files must have LaTeX (.tex) versions that are compiled to PDF. All documentation, symbol and provenance files must have markdown .md, .tex and .pdf versions.
+
+C5. Provenance. All created documents and manuscripts must always have a concomitant provenance file. syntax: "create a provenance", "with provenance" and "and provenance" mean: create provenance files in markdown .md, .tex and .pdf.
+
+C6. Symbols. Be alert and critically aware that many of the original files that exist in \path{/Users/nsh/Developer/github/context-builder} often use the SAME symbol notation for completely different objects. You must handle 100\% of this problem without ambiguity or error. You must prove that you have resolved this critical issue by creating a MASTER provenance for PROJECT 'context-builder', which integrates a clear and well organized discussion of your symbol identifications and your remedies/actions, for each and every one of these relevant files. Then you must promulgate and use these unique symbol definitions for your PROJECT 'context-builder' solution.
+
+\section*{D. Code, calculations, figures}
+\addcontentsline{toc}{section}{D. Code, calculations, figures}
+D1. Source for everything. Include the source code for all of your equations, results, figures, graphs, calculations and predictions.
+
+D2. Commented and documented. For each and every calculation and computed value, always create commented source code and instructions for using the code, with provenance. Include carefully and precisely written comments in all of your source code. Document (including provenance) how to compile and run your code.
+
+D3. Languages.
+YOUR Source code must be written in 6 languages, all of which must be used to create functions
+with the same name, take arguments of the 'same' name, type (obviously the types vary according to language; you figure it out),
+[A] in the pure Rust programming language and use cargo
+and a correct folder structure;
+also
+[B]  in the "C" programming language with a cmake build in its own folder;
+[C] in python3, in its own folder;
+[D] in Mathematica,  in its own folder.
+Check and verify the results against one another.
+
+D4. Execute. As a check, you must execute your code, with provenance.
+
+D5. Figures. Always present carefully designed graphs and figures for each prediction.
+
+\section*{E. No uncomputed claims}
+\addcontentsline{toc}{section}{E. No uncomputed claims}
+E1. No claim without a check ID. Every physics statement in a document (a formula, a sign, "X does not act in channel Y", a number) must cite the ID of a program check that tests exactly that statement. If no check exists, the sentence is written as "NOT COMPUTED" or left out.
+
+E2. A claims ledger. One file lists every claim with its status: computed (with check ID and commit), cited (with reference and page), or assumed (stated as an assumption in the text). No other status is allowed.
+
+E3. A build gate. A script runs before every build and fails the build if any claim in the .tex has no ledger entry. This is the same mechanism that already stopped the build when a number was typed by hand, extended from numbers to statements.
+
+E4. Negative claims get special treatment. "Does not act", "vanishes" and "is negligible" are the most dangerous, because they are the easiest to write from intuition. Each one needs an explicit computation showing the zero, in two independent languages.
+
+E5. An independent audit pass. After each document, a separate reviewer with no access to the author's reasoning reads only the text and the ledger and tries to find any statement without a check. The author does not audit their own work.
+
+E6. Checks come before text. The order is always program, then verified output, then sentence, never the reverse.
+
+\section*{F. Solvers (added by the owner on 5 December 2026)}
+\addcontentsline{toc}{section}{F. Solvers (added by the owner on 5 December 2026)}
+F1. Use "/Applications/WolframScript.app" and "/Applications/Wolfram.app".
+
+F2. Never use any sophomoric integrator such as the Runge-Kutta 4th order (RK4) solver in any calculation.
+
+F3. INSTEAD always use IDA inside the Wolfram function NDSolve, and use the pure rust version of cvode/IDA (or some other applicable SUNDIALS algorithm)
+found on the owner's repo
+\url{https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git},
+i.e.,
+\url{https://github.com/once-ere/rustSolveIt_macos-silicon_SUNDIALS_7_8_0.git}
+for executable pure rust code and python code.
+
+F4. Remember, use CVODE and/or IDA integrators (two integrators of the library SUNDIALS). CVODE instead of RK4 always.
+
+\section*{G. Lord Section 4: checked errata and conventions}
+\addcontentsline{toc}{section}{G. Lord Section 4: checked errata and conventions}
+G1. Check 13. Lord, pages 434 and 436. Fix conventions before checking Lord's connection: for the active spinor law $\psi'=S\psi$ and Lord's derivative $D_a=d_a-\Gamma_a$, covariance requires
+\[
+\Gamma'_a=S\Gamma_aS^{-1}+(d_aS)S^{-1}=S\Gamma_aS^{-1}-S(d_aS^{-1}).
+\]
+Lord's printed Eqs. (4-14) and (4-31), with $+S(d_aS^{-1})$, fail this covariance check under those conventions and leave $2(d_aS)\psi$.
+
+G2. Check 14. Lord, page 435. With four-component Dirac matrices normalized by $\operatorname{tr}(\gamma^a\gamma_b)=4\delta^a{}_b$, derive the frame connection from Eq. (4-19) as
+\[
+C_{ba}{}^e=\frac14\operatorname{tr}\!\left[\big(d_a\gamma_b-[\Gamma_a,\gamma_b]\big)\gamma^e\right].
+\]
+The $\tfrac12\operatorname{tr}[(d_a\gamma_b)\gamma^e]$ term printed in Eq. (4-20) is inconsistent with this four-component trace normalization. Re-derive any split into Lord's auxiliary-field term using the explicit normalization of $\gamma^{bc}$; do not silently copy it.
+
+G3. Keep a line-by-line status table for Lord Eqs. (4-1)--(4-51). A visual read is not a program check; claim only those formulas that have been derived and checked in code. State other equations as NOT COMPUTED.
+
+\section*{H. Rust calculation packages}
+\addcontentsline{toc}{section}{H. Rust calculation packages}
+H1. Every Rust calculation must be delivered as a Cargo-compatible package with its own valid \texttt{Cargo.toml} and standard \texttt{src/main.rs} or \texttt{src/bin/} layout. Include explicit \texttt{cargo build} and \texttt{cargo run} instructions and execute the calculation through Cargo. Retain its run output. Do not deliver a standalone \texttt{.rs} calculation as the only buildable form.
+
+\section*{J. Publishing this project}
+\addcontentsline{toc}{section}{J. Publishing this project}
+J1. Publish project work directly to \texttt{main} at \url{https://github.com/once-ere/context-builder.git}. Do not create or target another branch, and do not require a compare page or pull request, unless the owner explicitly changes this instruction.
+
+J2. The project's \texttt{push\_to\_main.sh} must publish to \texttt{main} immediately and repeat every 60 seconds by default; \texttt{-{}-once} requests one publish. The \texttt{auto\_push\_every\_60s.sh} launcher must call the same main publisher. Both use the exact destination URL in J1 and push without force.
+
+J3. Keep unrelated local files and deletions out of the publish. Preserve existing destination files. If a safe direct push cannot be completed, report the concrete failure and continue unaffected work.
+
+\section*{K. Mandatory repository framework}
+\addcontentsline{toc}{section}{K. Mandatory repository framework}
+
+K1. Scope. Every contributor and every OpenAI or Anthropic agent must follow these rules for every task in this repository. Before editing, enter \path{/Users/nsh/Developer/github/context-builder} with \texttt{cd} and read \path{docs/guide/HARD-RULES.pdf} in full. If you cannot read it, stop and report the problem. Apply the review, calculation, documentation and publication requirements to delegated work as well.
+
+K2. Root directory. The only tracked files at the root are \path{.gitignore}, \path{LICENSE}, \path{Makefile}, \path{README.md}, \path{AGENTS.md} and \path{CLAUDE.md}. The two agent instruction files must have identical text derived from this section. Do not add another root file or directory, change these rules or weaken their enforcement without an explicit instruction from the owner.
+
+K3. File placement. Use exactly four tracked top-level directories. Place current editions and provenance in \path{docs/}, illustrations in \path{docs/figures/} and guides and rules in \path{docs/guide/}. Place calculation programs in \path{checks/} and the ledger and results in \path{checks/evidence/}. Place maintenance and publication tools in \path{scripts/}. Preserve superseded records with their evidence in dated directories under \path{archive/}.
+
+K4. Inventory. Register each intended published path in \path{scripts/layout.py}. Validation and publication must use the same inventory. Keep private inputs, prompts, local environments, caches, temporary files and unrelated changes out of Git. Do not publish symbolic links, duplicate drafts or unexplained deletions.
+
+K5. Before work. On the configured Mac, run \texttt{make install-hooks} in each new checkout to enable the local Git check before a push. Preserve existing hooks. Run \texttt{make check} before editing and again before publication. Investigate any failure, correct it within scope and repeat the check. Never skip a failed check.
+
+K6. Source and review. Edit \path{docs/guide/HARD-RULES.tex} for an authorized rule change. For the current research editions and guide edit \path{scripts/documents.py} and \path{scripts/guide.py}, respectively. Run \texttt{make verify} for calculation changes before writing results. In the activated project environment run \texttt{python scripts/documents.py -{}-write} for reviewed source changes. Obtain the required independent reviews. Run \texttt{make build} and inspect the compiled pages. Use \texttt{make archive} only for the historical stop record.
+
+K7. Publication. Inspect the exact changes. Publish completed work directly to \texttt{main} at \url{https://github.com/once-ere/context-builder.git} under J1 through J3. Use \texttt{make publish} for one publication or \texttt{make watch} for repeated publication. Never force a push or bypass validation. Confirm the remote commit and report the checks performed and any unresolved limitations.
+
+K8. Examples. For Advanced Placement students, a new diagram belongs in \path{docs/figures/} with its source and a registered filename. For graduate students, a revised calculation requires the program, its verified output, the matching ledger entries and the regenerated editions in their designated directories.
+
+\textbf{END OF HARD RULES}
+
+\end{document}
