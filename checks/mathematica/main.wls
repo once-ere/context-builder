@@ -48,4 +48,53 @@ riem[a_,b_,c_,d_]:=cov[[a]] cov[[d]] pol[[b,c]]+cov[[b]] cov[[c]] pol[[a,d]]-
 Do[require[Sum[metric[[a]] riem[a,b,a,d],{a,4}]==0],{b,4},{d,4}];
 Do[require[Sum[Signature[{a,b,r,u}] metric[[r]] metric[[u]] riem[r,u,c,d],
     {r,4},{u,4}]==2 I riem[a,b,c,d]],{a,4},{b,4},{c,4},{d,4}];
+(* Compute Ricci curvature from partial derivatives of a diagonal metric.
+   These checks use different formulas from the common coefficient comparisons. *)
+ricciOf[entries_,coords_] := Module[{connection,derivative,ric},
+  derivative[expr_,i_]:=D[expr,coords[[i]]];
+  connection=Table[Cancel[(KroneckerDelta[a,c] derivative[entries[[a]],b]+
+     KroneckerDelta[a,b] derivative[entries[[a]],c]-
+     KroneckerDelta[b,c] derivative[entries[[b]],a])/(2 entries[[a]])],{a,4},{b,4},{c,4}];
+  ric=Table[FullSimplify[Sum[derivative[connection[[a,b,d]],a]-derivative[connection[[a,b,a]],d]+
+    Sum[connection[[a,a,j]] connection[[j,b,d]]-connection[[a,d,j]] connection[[j,b,a]],{j,4}],
+    {a,4}]],{b,4},{d,4}];
+  ric
+];
+lapse=1-2 m/r-curv r^2/3;
+spherical={lapse,-1/lapse,-r^2,-r^2 Sin[th]^2};
+require[FullSimplify[ricciOf[spherical,{t,r,th,ph}]+curv DiagonalMatrix[spherical]]==0 id[4]];
+cosmos={1,-scale[t]^2,-scale[t]^2,-scale[t]^2};
+cosRic=ricciOf[cosmos,{t,xx,yy,zz}];
+require[FullSimplify[cosRic[[1,1]]-Tr[DiagonalMatrix[1/cosmos].cosRic]/2-3 (scale'[t]/scale[t])^2]==0];
+(* Direct linearized Ricci map, independent of the pair contraction. *)
+symVars=Array[hh,{4,4}]; symVars=UpperTriangularize[symVars]+Transpose[UpperTriangularize[symVars,1]];
+hvars=DeleteDuplicates[Flatten[symVars]];
+raised=metric cov;
+twiceRic=Outer[Times,cov,symVars.raised]+Outer[Times,symVars.raised,cov]-
+    Outer[Times,cov,cov] (metric.Diagonal[symVars])-(cov.raised) symVars;
+require[MatrixRank[Normal[CoefficientArrays[Flatten[twiceRic],hvars][[2]]]]==4];
+require[MatrixRank[Flatten[Outer[Times,cov,#]+Outer[Times,#,cov]]& /@ id[4]]==4];
+(* Independent Cayley-Dickson multiplication on pairs of real quaternions. *)
+quat[p_,q_]:=Prepend[p[[1]] Rest[q]+q[[1]] Rest[p]+Cross[Rest[p],Rest[q]],
+                    p[[1]] q[[1]]-Rest[p].Rest[q]];
+bar[p_]:={1,-1,-1,-1} p;
+oct[p_,q_,sg_]:=Module[{a,b,c,d},{a,b}=Partition[p,4];{c,d}=Partition[q,4];
+    Join[quat[a,c]+sg quat[bar[d],b],quat[d,a]+quat[b,bar[c]]]];
+e=id[8];
+require[oct[oct[e[[2]],e[[3]],-1],e[[5]],-1]==e[[8]]];
+require[oct[e[[2]],oct[e[[3]],e[[5]],-1],-1]==-e[[8]]];
+require[oct[e[[1]]+e[[5]],e[[1]]-e[[5]],1]==0 e[[1]]];
+Do[diag=Join[ConstantArray[1,4],ConstantArray[-sg,4]]; qform=DiagonalMatrix[diag];
+   mats=Table[Transpose[Table[oct[l,r,sg],{r,e}]],{l,e}];
+   Do[input=(Outer[Times,l,r]+Outer[Times,r,l]).qform;
+      require[Sum[diag[[j]] mats[[j]].input.qform.Transpose[mats[[j]]].qform,{j,8}]==Tr[input] id[8]],
+   {l,e},{r,e}],{sg,{-1,1}}];
+(* The two variations are independent on symmetric perturbations. *)
+massVariations=Table[With[{u=symVars+t (Outer[Times,id[4][[1]],v]+Outer[Times,v,id[4][[1]]])},
+   D[{Tr[DiagonalMatrix[metric].u.DiagonalMatrix[metric].u],(metric.Diagonal[u])^2},t]/.t->0],
+   {v,id[4]}];
+require[MatrixRank[massVariations/.hh[i_,j_]:>i+j]==2];
+(* Verify the null vector and full pair contractions without a coordinate assumption. *)
+require[cov.raised==0];
+require[And@@Flatten[Table[Tr[pair[i,j]]==0,{i,1,5},{j,i+1,6}]]];
 verify[Last[$ScriptCommandLine]];

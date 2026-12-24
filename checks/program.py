@@ -240,7 +240,7 @@ for a,b in framepairs:
         c=sum(4*sign(a,b,k,l)*sign(i,j,r,s)*wedge(P,k,l,r,s)
               for k,l in permutations(D,2) for r,s in permutations(D,2))
         check(15,c,-16*wedge(P,a,b,i,j))
-# Multiply the reduced action by two to clear halves. The three rows
+# Multiply the reduced action by sixteen to clear trace denominators. Terms
 # correspond to R R, R (e wedge e), and (e wedge e)^2.
 tr8=trace(mul(V,Z,B[0,1],B[2,3]))
 check(16,[tr8,tr8*2*4,tr8*16,tr8*2,tr8*2*4,tr8*4],[8,64,128,16,64,32])
@@ -345,7 +345,7 @@ for e0,f0 in [(1,0),(0,1)]:
         for c,sn,r in [(1,0,1),(0,1,1),(3,4,5)]:
             check(27,2*(c*e-sn*f)*(c*x-sn*y),
                   r*r*(e*x+f*y)+(c*c-sn*sn)*(e*x-f*y)-2*c*sn*(e*y+f*x))
-# Coefficients of the infinitesimal central action on the two matter blocks.
+# Coefficients of the discrete central action on the two matter blocks.
 for a in [-1,1]:
     for b in [-1,1]:
         check(28,[input_value(a)*b,input_value(a)*a],[a*b,1])
@@ -359,4 +359,113 @@ for p in permutations(range(3)):
     def nested(i,j,k):
         return input_value(int(p==(i,j,k))-int(p==(i,k,j))-int(p==(j,k,i))+int(p==(k,j,i)))
     check(30,nested(0,1,2)+nested(1,2,0)+nested(2,0,1),0)
+
+# Carry the associator witness through cancellation by the inverse of e7.
+# The same witness defeats faithful multiplication by associative operators.
+L=[left(i,-1) for i in O]
+first=evaluate(L[3],vector(8,4))
+second=evaluate(L[1],column(L[2],4))
+for v,answer in [(first,1),(second,-1)]:
+    check(31,evaluate(transpose(L[7]),v),vector(8,0,answer))
+check(31,evaluate(bracket(L[1],transpose([column(m,4) for m in L])),vector(8,2)),vector(8,7,-2))
+# Polarize left and right inverse identities. For the symmetric cross terms
+# this proves both divisions for any norm-one input, also after complexification.
+right=[transpose([column(m,i) for m in L]) for i in O]
+for maps in (L,right):
+    for i,j in product(O,repeat=2):
+        check(32,transpose(maps[i]),scale(1 if i==0 else -1,maps[i]))
+        check(32,add(mul(transpose(maps[i]),maps[j]),mul(transpose(maps[j]),maps[i])),
+              scale(2*int(i==j),eye))
+# Check the Euclidean left and right Lie algebras by their trace Gram matrix.
+units=[block(m) for m in L[1:4]+right[1:4]]
+for i,j in product(A,repeat=2):
+    check(32,trace(mul(transpose(units[i]),units[j])),4*int(i==j))
+# Transform the reference frame with a length different from one. Isolate
+# the coefficient of the metric perturbation for each spatial polarization.
+def pullback(e,f): return mul(transpose(e),diag(g[:4]),f)
+for length in [1,2,3]:
+    check(33,scale(-1,pullback(P,P)),diag(eta))
+    for h in patterns:
+        twice=mul(P,h)
+        check(33,scale(-length,add(pullback(P,twice),pullback(twice,P))),scale(-2*length,h))
+# Test the two mixed Einstein coefficients for the static metric after
+# clearing r^3. f=1-2m/r-o r^2/3. Linearity in m and o suffices at fixed r.
+for radius in [1,2,3,4]:
+    for m,o in [(input_value(1),0),(0,input_value(1))]:
+        r=radius
+        f3=3*r-6*m-o*r**3
+        fp3=6*m-2*o*r**3
+        fpp3=-12*m-2*o*r**3
+        check(34,[3*r-f3-fp3,-2*fp3-fpp3],[3*o*r**3,6*o*r**3])
+# Contract all algebraic Riemann tensors. The symmetric 6 by 6 pair array
+# has one cyclic constraint, M_01,23 - M_02,13 + M_03,12=0.
+for a in A:
+    for b in range(a,6):
+        if (a,b)==(2,3): continue
+        t=unit(6,a,b)
+        if a!=b: t=add(t,transpose(t))
+        t[2][3]=t[3][2]=t[1][4]-t[0][5]
+        def component(i,j,k,l):
+            if i==j or k==l: return 0
+            return sign(i,j)*sign(k,l)*t[framepairs.index(tuple(sorted([i,j])))][framepairs.index(tuple(sorted([k,l])))]
+        scalar=sum(eta[i]*eta[j]*component(i,j,i,j) for i,j in product(D,repeat=2))
+        terms=[]
+        for i,j,k,l in product(D,repeat=4):
+            v=component(i,j,k,l)
+            if v: terms.append(scale(v,mul(kin[k],kin[l],kin[i],kin[j])))
+        check(35,add(*terms),scale(-2*scalar,eye))
+# Return a left inverse certificate, then verify every entry of its product
+# with the original integer matrix in all six languages. No numerical pivot tolerance.
+from fractions import Fraction
+from math import lcm
+def rank_certificate(number,rows):
+    n=len(rows[0])
+    m=len(rows)
+    work=[[Fraction(x) for x in row]+[Fraction(i==j) for j in range(m)] for i,row in enumerate(rows)]
+    for i in range(n):
+        j=next(j for j in range(i,m) if work[j][i])
+        work[i],work[j]=work[j],work[i]
+        work[i]=[v/work[i][i] for v in work[i]]
+        for j in range(m):
+            if i!=j and work[j][i]:
+                work[j]=[x-work[j][i]*y for x,y in zip(work[j],work[i])]
+    den=lcm(*(v.denominator for row in work[:n] for v in row[n:]))
+    inv=[[input_value(int(den*v)) for v in row[n:]] for row in work[:n]]
+    check(number,mul(inv,[[input_value(x) for x in row] for row in rows]),diag([den]*n))
+# Coefficients of T_a wedge e_b - T_b wedge e_a on the four triples.
+triples=list(combinations(D,3))
+def exterior(a,b,t,c,i,j):
+    return int(c==a and tuple(sorted([i,j,b]))==t)*sign(i,j,b)
+rank_certificate(36,[[exterior(a,b,t,c,i,j)-exterior(b,a,t,c,i,j) for c in D for i,j in framepairs]
+                     for a,b in framepairs for t in triples])
+# A null plane wave has ten symmetric components. The Ricci operator has
+# rank four: exhibit four independent outputs, and six independent kernel
+# columns (four displacements and the two transverse tensors).
+k=[1,0,0,-1]
+symmetric=[(i,j) for i in D for j in range(i,4)]
+def sym(i,j): return matrix(4,lambda a,b:int((min(a,b),max(a,b))==(i,j)))
+def packed(h): return [h[i][j] for i,j in symmetric]
+def ricci(h): return [sum(eta[a]*curvature(h,a,i,a,j) for a in D) for i,j in symmetric]
+displacements=[matrix(4,lambda i,j:k[i]*int(j==a)+k[j]*int(i==a)) for a in D]
+columns=displacements+[sym(1,2),add(sym(1,1),scale(-1,sym(2,2)))]
+rank_certificate(37,transpose([packed(h) for h in columns]))
+rank_certificate(37,transpose([ricci(sym(i,j)) for i,j in [(0,0),(0,1),(0,2),(1,1)]]))
+for h in columns: check(37,ricci([[input_value(x) for x in row] for row in h]),[0]*10)
+# Check the source of the non-derivative term in the metric variation:
+# first derivative of det(E) along all four-by-four matrix units at P.
+for a,b in product(D,repeat=2):
+    check(38,det4(add(P,unit(4,a,b)))-det4(P),-P[a][b])
+# Differentiation on a test column in independent words. The last column
+# is the mixed second derivative, shared by both orders.
+for i in range(5):
+    terms=[input_value(int(i==j)) for j in range(5)]
+    x,y,u,v,w=terms
+    check(39,(x+u+v+w)-(y+v+u+w),x-y)
+# Infer the kinetic energy and the two derivative coefficients. For L=a u^2
+# + b v^2, H=u(dL/du)-L. The finite differences are exact for a quadratic.
+def action(u,v): return -4*(u*u-v*v)
+for u,v in [(1,0),(0,1),(1,1)]:
+    u,v=map(input_value,[u,v])
+    check(40,u*(action(u+1,v)-action(u-1,v))-2*action(u,v),-8*(u*u+v*v))
+    check(40,[action(u+1,v)-action(u-1,v),action(u,v+1)-action(u,v-1)],[-16*u,16*v])
 stream.close()
