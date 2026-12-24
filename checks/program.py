@@ -1050,4 +1050,47 @@ for n,d,h in product(nodes,repeat=3):
     # Algebraic reversal of the Einstein trace in dimension seven.
     check(86,trace(mul(metric7,ric)),trace(mul(metric7,matter))+28*u)
 
+# 87. Two addressable systems. Test the graded interchange on the
+# complete orbit of two half-period positions and two parity labels
+# per system. The integer charge is twice the normalized odd map.
+parity4=tensor(two,zspin)
+gflip=matrix(16,lambda i,j:input_value((-1)**((j//4%2)*(j%2)))
+             if i==4*(j%4)+j//4 else 0)
+id16=diag([1]*16)
+xsum=add(tensor(even,one),tensor(one,even))
+qsum=add(tensor(odd2,one),tensor(parity4,odd2))
+proj2=tensor(add(two,scale(-1,swap)),two)
+check(87,transpose(gflip),gflip)
+check(87,mul(gflip,gflip),id16)
+for action in (xsum,qsum,transpose(qsum)):
+    check(87,bracket(gflip,action),scale(0,id16))
+check(87,mul(qsum,qsum),scale(0,id16))
+check(87,bracket(qsum,transpose(qsum),1),scale(2,add(tensor(proj2,one),tensor(one,proj2))))
+# S=(I-iF)/sqrt(2). Its unnormalized real matrix has Gram matrix 2I.
+scat=realify(id16,scale(-1,gflip))
+check(87,mul(transpose(scat),scat),diag([2]*32))
+check(87,column(gflip,2),vector(16,8))
+
+# 88. Level two, one timelike oscillator and d spacelike ones.
+# Store the coefficient of alpha[-2,0] in units of sqrt(2).
+# Commuting L_1 or L_2 through the creators leaves a single mode
+# or the vacuum. The negative oscillator sign is included in the norms.
+for dim in range(4,31):
+    spatial=dim-1
+    metric=[input_value(-1)]+[input_value(1)]*spatial
+    aa=[input_value(spatial)]+[input_value(5)]*spatial
+    bb=-aa[0]
+    # [L1,alpha_-1]=alpha_0, [L1,alpha_-2]=2 alpha_-1.
+    check(88,vadd(vector(dim,0,2*aa[0]),vector(dim,0,2*bb)),[0]*dim)
+    # [L2,alpha_-1]=alpha_1, [L2,alpha_-2]=2 alpha_0.
+    check(88,sum(a*s for a,s in zip(aa,metric))+4*bb,0)
+    check(88,2+metric[0],1)
+    # The two possible pairings of identical level-one modes
+    # contribute twice the squared metric entry. The level-two mode
+    # has oscillator commutator 2 eta, and coefficient sqrt(2) bb.
+    norm2=sum(2*a*a*s*s for a,s in zip(aa,metric))+4*bb*bb*metric[0]
+    check(88,norm2,2*spatial*(26-dim))
+    if dim in (25,26,27):
+        check(88,norm2,{25:48,26:0,27:-52}[dim])
+
 stream.close()

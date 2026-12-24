@@ -398,4 +398,38 @@ Module[{eta,p,q,b,ol,j0,t0,k0,sym,r0,vari,lab,pp,qq,proj},
     Assumptions->Element[r0,Integers]&&r0!=0]/(2 Pi)==(-1)^r0/(I r0),
     Element[r0,Integers]&&r0!=0]]];
 
+(* 87. Compare the complex exchange amplitudes with the unitary
+   exponential. Use a direct action on a tensor basis. *)
+Module[{sw,pr,eta4,grading,q1,x1,q12,x12,fl,ss,amp0},
+ sw={{0,1},{1,0}}; pr=(id[2]-sw)/2; grading=DiagonalMatrix[{1,-1}];
+ eta4=KroneckerProduct[id[2],grading];
+ q1=KroneckerProduct[pr,{{0,0},{1,0}}]; x1=KroneckerProduct[sw,grading];
+ q12=KroneckerProduct[q1,id[4]]+KroneckerProduct[eta4,q1];
+ x12=KroneckerProduct[x1,id[4]]+KroneckerProduct[id[4],x1];
+ fl=Join@@Table[(-1)^(Mod[j-1,2] Mod[k-1,2]) Flatten[Outer[Times,id[4][[k]],id[4][[j]]]],
+                {j,4},{k,4}];
+ ss=(id[16]-I fl)/Sqrt[2];
+ require[fl.fl==id[16] && ConjugateTranspose[ss].ss==id[16]];
+ require[Simplify[MatrixExp[-I Pi fl/4]-ss]==0 id[16]];
+ require[comm[ss,x12]==0 id[16] && comm[ss,q12]==0 id[16]];
+ require[q12.q12==0 id[16]];
+ require[q12.Transpose[q12]+Transpose[q12].q12==
+    KroneckerProduct[pr,id[2],id[4]]+KroneckerProduct[id[4],pr,id[2]]];
+ amp0=ss.id[16][[3]];
+ require[Abs[amp0[[3]]]^2==1/2 && Abs[amp0[[9]]]^2==1/2]];
+(* 88. Auxiliary oscillator polynomial realization at level two.
+   L1 = sqrt(2) d/du + 2 u d/dv; L2 uses the signed Laplacian.
+   u,v denote the two time creators. y denotes spatial creators. *)
+Module[{u0,v0,yy,vars,lap,ell1,ell2,model,dd,aa,bb,cc,form,trial},
+ Do[vars=Array[yy,dd];
+    model=aa u0^2+bb vars.vars+cc v0;
+    lap=-D[model,{u0,2}]+Total[(D[model,{#,2}]& /@ vars)];
+    ell1=Sqrt[2] D[model,u0]+2 u0 D[model,v0];
+    ell2=lap/2+2 Sqrt[2] D[model,v0];
+    trial={aa->dd,bb->5,cc->-Sqrt[2] dd};
+    require[Expand[ell1/.trial]===0 && Expand[ell2/.trial]===0];
+    form=aa D[model,{u0,2}]+bb Total[(D[model,{#,2}]& /@ vars)]-2 cc D[model,v0];
+    require[(form/.trial)==2 dd (25-dd)],{dd,3,29}];
+ require[Factor[2 dd^2+50 dd-4 dd^2-2 dd (25-dd)]===0]];
+
 verify[Last[$ScriptCommandLine]];
