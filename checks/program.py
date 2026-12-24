@@ -1441,4 +1441,36 @@ check(105,[sum(target),target[10],target[11]],[11,0,1])
 # 1+a+3|grad a|^2. Only the tangential difference remains.
 for av,dv in product(nodes,repeat=2):
     check(97,(1+av+3*dv*dv)-(1+av),3*dv*dv)
+
+# 98. Interfere the empty and occupied even-probe branches. For
+# C=0,1 the relative factors are 1,-i. The projection back onto
+# the input has probability |1+factor|^2/4. Also test the two
+# components of the pure-state density matrix in this readout.
+for (re,im),expected in [((1,0),4),((0,-1),2)]:
+    x,y=input_value(re),input_value(im)
+    check(98,complex_product([1+x,y],[1+x,-y]),[expected,0])
+    check(98,x*x+y*y,1)
+    rho2=realify([[1,x],[x,1]],[[0,-y],[y,0]])
+    check(98,mul(rho2,rho2),scale(2,rho2))
+# 101. In the spatial Fourier transform a longitudinal current
+# cancels an arbitrary charge-density commutator. Clear |q|^2.
+for wave in product(nodes,repeat=3):
+    if any(wave):
+        den=sum(v*v for v in wave)
+        for residual in nodes:
+            check(101,den*residual+sum(v*(-v*residual) for v in wave),0)
+# 102. The maximal and next spin sectors have energies 0, J.
+# Clear the denominator 4L of the exchange Hamiltonian.
+for length in (5,7,9,15,25):
+    l0=input_value(length)
+    for twos,gap in ((l0,0),(l0-2,1)):
+        check(102,l0*(l0+2)-twos*(twos+2),4*length*gap)
+# 103. A unit integral test function has squared constant-mode
+# projection 1/L. Check the averaging variance and the coefficient
+# in the overlap exponent for unit phases 1,i,-1,-i.
+for length in (5,7,9,15,25):
+    check(103,sum(input_value(1)*input_value(1) for _ in range(length)),length)
+for (x,y),(z,w) in product(((1,0),(0,1),(-1,0),(0,-1)),repeat=2):
+    a,b,c,d=map(input_value,(x,y,z,w))
+    check(103,(a-c)*(a-c)+(b-d)*(b-d),2*(1-a*c-b*d))
 stream.close()

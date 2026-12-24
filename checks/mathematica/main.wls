@@ -652,4 +652,16 @@ Module[{ss0,pp,angle0,energy0,gamma0,vv,delta0,rr,bb0,amp,mom0},
  (* Off-axis spatial current correction in Fourier space. *)
  pp=Array[Unique["f"]&,3];
  require[Simplify[delta0+pp.(-pp delta0/(pp.pp))]==0]];
+(* Independent relative-phase readout, spin gap and line-state
+   limits. These compute the normalized amplitudes directly. *)
+Module[{probe0,readout0,s00,len00,spinE0,theta00,r00,zz00},
+ probe0={1,1}/Sqrt[2];
+ readout0[c_]:=Abs[Conjugate[probe0].MatrixExp[-I Pi DiagonalMatrix[{0,c/(1+c)}]].probe0]^2;
+ require[FullSimplify[{readout0[0],readout0[1]}]=={1,1/2}];
+ spinE0[s00_]:=((len00/2)(len00/2+1)-s00(s00+1))/len00;
+ require[FullSimplify[{spinE0[len00/2],spinE0[len00/2-1]}]=={0,1}];
+ require[FullSimplify[Integrate[(1/len00)^2,{zz00,0,len00}],len00>0]==1/len00];
+ require[Limit[1/len00,len00->Infinity]==0];
+ require[FullSimplify[Abs[1-Exp[I theta00]]^2-2(1-Cos[theta00]),Element[theta00,Reals]]==0];
+ require[Limit[Exp[-len00 r00],len00->Infinity,Assumptions->r00>0]==0]];
 verify[Last[$ScriptCommandLine]];
