@@ -209,4 +209,22 @@ require[Times@@(2-Range[-1,1])==6 && Times@@(4-Range[-2,2])==720];
 Do[require[Boole[h && !c]==Boole[h](1-Boole[c]) && Boole[!h && w]==(1-Boole[h])Boole[w]],
    {h,{True,False}},{c,{True,False}},{w,{True,False}}];
 require[FullSimplify[((1+t^2 rad)/(1+rad))(1+rad)-t^2 rad]==1];
+(* 65. Direct symbolic conjugation and the example, independent of
+   the real-pair arithmetic and basis expansions of the integer program. *)
+Module[{amp=ar+I ai,phase=zr+I zi},
+  require[Expand[(I amp)^2+amp^2]==0];
+  require[Expand[ComplexExpand[Conjugate[I amp] I amp-Conjugate[amp] amp]]==0];
+  require[Expand[ComplexExpand[Abs[phase amp]^2-(zr^2+zi^2) Abs[amp]^2]]==0];
+  require[{(3+4 I)^2,(I (3+4 I))^2,Abs[3+4 I]^2,Abs[I (3+4 I)]^2}=={-7+24 I,7-24 I,25,25}]];
+(* 66. Test both square-root relations as rational functions. *)
+Module[{v,w,s0,t0},w=1/v; s0=(v+w)/2; t0=(w-v)/(2 I);
+  require[Together[s0^2+t0^2-1]==0];
+  require[Together[s0^2-t0^2-(v^2+w^2)/2]==0];
+  require[Together[-2 s0 t0-(v^2-w^2)/(2 I)]==0]];
+(* 67. Differentiate the three sine components before evaluating the zeros. *)
+Module[{k=Array[kcoord,3],d,jac,points,signs},
+  d=Sin[k]; jac=D[d,{k}]; points=Tuples[{0,Pi},3];
+  require[And@@Table[(d/.Thread[k->pt])=={0,0,0},{pt,points}]];
+  signs=Table[Det[jac/.Thread[k->pt]],{pt,points}];
+  require[Sort[signs]=={-1,-1,-1,-1,1,1,1,1} && Total[signs]==0]];
 verify[Last[$ScriptCommandLine]];

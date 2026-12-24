@@ -17,7 +17,7 @@ for line in evidence:
         number,count=map(int,line.split())
         counts[engine][number]=count
 assert set(counts)=={'rust','c','cpp','python','ruby','mathematica'}
-assert all(r==counts['rust'] and set(r)==set(range(1,65)) and min(r.values())>0 for r in counts.values())
+assert all(r==counts['rust'] and set(r)==set(range(1,68)) and min(r.values())>0 for r in counts.values())
 # Only a short fixed set of markup commands is needed in the shared prose.
 def markdown(s):
     s=re.sub(r'\\textbf\{([^{}]+)\}',r'**\1**',s)

@@ -714,4 +714,48 @@ for tdeg in (0,2):
         def coeff(a,b): return input_value(int((tdeg,rdeg)==(a,b)))
         check(64,coeff(0,0)+coeff(0,2)+coeff(2,2)+coeff(2,4)-coeff(2,2)-coeff(2,4),
               int(tdeg==0 and rdeg in (0,2)))
+# 65. A complex number is a real pair. Test multilinear identities on
+# basis pairs and quadruples. Specializing equal arguments then proves
+# the identities for squares and squared moduli without sampling phases.
+def complex_product(x,y):
+    return [x[0]*y[0]-x[1]*y[1], x[0]*y[1]+x[1]*y[0]]
+def complex_star(x): return [x[0],-x[1]]
+def hermitian(x,y): return complex_product(complex_star(x),y)
+real_unit,imag_unit=[[input_value(a) for a in row] for row in ((1,0),(0,1))]
+complex_basis=[real_unit,imag_unit]
+for a,b in product(complex_basis,repeat=2):
+    ia,ib=[complex_product(imag_unit,v) for v in (a,b)]
+    check(65,complex_product(ia,ib),vscale(-1,complex_product(a,b)))
+    check(65,hermitian(ia,ib),hermitian(a,b))
+    for z,w in product(complex_basis,repeat=2):
+        check(65,hermitian(complex_product(z,a),complex_product(w,b)),
+              complex_product(hermitian(z,w),hermitian(a,b)))
+# A non-real amplitude with both parts nonzero distinguishes the formulas.
+a=[input_value(3),input_value(4)]
+ia=complex_product(imag_unit,a)
+check(65,complex_product(a,a),[-7,24])
+check(65,complex_product(ia,ia),[7,-24])
+check(65,hermitian(a,a),[25,0])
+check(65,hermitian(ia,ia),[25,0])
+# 66. Coefficients of X^2, XY, Y^2 in the inverse parametrization.
+# Set 2s=X+Y, 2t=i(X-Y). Only at the end specialize Y=X^(-1).
+S=[real_unit,real_unit]
+T=[imag_unit,vscale(-1,imag_unit)]
+def quadratic_coefficients(A,B):
+    return [vadd(*(complex_product(A[j],B[k]) for j,k in product(range(2),repeat=2)
+                   if j+k==m)) for m in range(3)]
+ss,st,tt=(quadratic_coefficients(a,b) for a,b in ((S,S),(S,T),(T,T)))
+check(66,[vadd(x,y) for x,y in zip(ss,tt)],[[0,0],[4,0],[0,0]])
+check(66,[vadd(x,vscale(-1,y)) for x,y in zip(ss,tt)],[[2,0],[0,0],[2,0]])
+check(66,[vscale(-2,x) for x in st],[[0,-2],[0,0],[0,2]])
+# 67. At a zero of (sin k_1,sin k_2,sin k_3), each k_j equals
+# 0 or pi modulo 2 pi. Compute the oriented Jacobian at all eight choices.
+orientations=[]
+for corner in product(range(2),repeat=3):
+    jac=diag([input_value(1-2*k) for k in corner])
+    orientation=sum(sign(*perm)*jac[0][perm[0]]*jac[1][perm[1]]*jac[2][perm[2]]
+                    for perm in permutations(range(3)))
+    check(67,orientation,(-1)**sum(corner))
+    orientations.append(orientation)
+check(67,sum(orientations),0)
 stream.close()
