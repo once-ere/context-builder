@@ -157,4 +157,30 @@ require[FullSimplify[(D[-len^2 (1/len+del amp/2)^2,del]/.del->0)==-len amp]];
 (* Direct negative tests of associativity, and both orders of a division. *)
 require[oc[e[[2]],oc[e[[3]],e[[5]]]]!=oc[oc[e[[2]],e[[3]]],e[[5]]]];
 require[oc[e[[2]],e[[3]]]==-oc[e[[3]],e[[2]]]];
+(* Independent cofactor verification of the coframe contraction using
+   complementary minors of an arbitrary symbolic 4 by 4 matrix. *)
+frame=Array[co,{4,4}]; pairs=Subsets[Range[4],{2}];
+adjoint=Table[(-1)^(a+b) Det[frame[[Delete[Range[4],b],Delete[Range[4],a]]]],{a,4},{b,4}];
+require[polyZero[adjoint.frame-Det[frame] id[4]]];
+Do[require[polyZero[Det[adjoint[[u,v]]]-(-1)^Total[Join[u,v]] Det[frame]
+      Det[frame[[Complement[Range[4],v],Complement[Range[4],u]]]]]],{u,pairs},{v,pairs}];
+(* Contract curvature in the moving frame: cancel coframe inverses using
+   the adjugate identity already tested above. *)
+frameSign=DiagonalMatrix[{1,1,1,-1}];
+require[frameSign.frameSign==id[4]];
+require[polyZero[frame.adjoint-Det[frame] id[4]]];
+(* Direct action of the circle on the last Clifford plane. *)
+require[comm[z,gens[[5]]]==2 gens[[6]] && comm[z,gens[[6]]]==-2 gens[[5]]];
+Do[require[comm[pair@@u,z]==0 id[8] && comm[pair@@u,gens[[6]]]==0 id[8]],{u,pairs}];
+(* Vary sqrt(|G|) (8 k R / ell^2 - Lambda / ell^4) with respect to
+   a contravariant component after discarding the boundary variation.
+   dv/v=-G_ij/2 and dR=Ric_ij here. *)
+var=(8 kk ricij/len^2)-(gij/2) (8 kk scalar/len^2-lambda/len^4);
+require[FullSimplify[(var/.ricij->(gij scalar/2-gij lambda/(16 kk len^2)))==0]];
+(* Check every inverse translation with a complex input directly. *)
+require[polyZero[ocbar[oc[ox,oy]]-oc[ocbar[oy],ocbar[ox]]]];
+require[polyZero[qnorm[ocbar[ox]]-qnorm[ox]]];
+require[polyZero[oc[ox,oc[ox,oy]]-oc[oc[ox,ox],oy]]];
+require[polyZero[oc[oc[oy,ox],ox]-oc[oy,oc[ox,ox]]]];
+require[polyZero[Det[mq[group]]-group.group]];
 verify[Last[$ScriptCommandLine]];

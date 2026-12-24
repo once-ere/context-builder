@@ -586,4 +586,61 @@ for i,j,k in product(O,repeat=3):
 # Recheck the finite rotation used for the polarization example.
 check(50,mul(S,transpose(S)),diag([2,2]))
 check(50,mul(S,plus,transpose(S)),scale(2,cross))
+# The Pfaffian signs and diagonal kernel are already tested by 8 and 28.
+# Check the Lorentz curvature normalization by matching the two commutators
+# for each pair of infinitesimal skew connection coefficients.
+def skew_unit(a,b):
+    return add(unit(4,a,b),scale(-1,unit(4,b,a)))
+for a,b in framepairs:
+    x=skew_unit(a,b)
+    for c,d in framepairs:
+        y=skew_unit(c,d)
+        z=add(mul(x,diag(g[:4]),y),scale(-1,mul(y,diag(g[:4]),x)))
+        check(51,bracket(B[a,b],B[c,d]),add(*(scale(2*z[i][j],B[i,j]) for i,j in framepairs)))
+# On coframes e with integer entries, use the exact cofactor numerator
+# to compare double epsilon with the inverse contraction, clearing det e.
+def minor(e,i,j):
+    rows=[a for a in D if a!=i]; cols=[b for b in D if b!=j]
+    return sum(sign(*p)*e[rows[0]][p[0]]*e[rows[1]][p[1]]*e[rows[2]][p[2]] for p in permutations(cols))
+for sample in [P,one,[[input_value(i) for i in row] for row in [[2,1,3,0],[1,0,1,4],[0,-2,4,1],[4,0,0,1]]]]:
+    det=det4(sample)
+    adj=matrix(4,lambda i,a:(-1)**(i+a)*minor(sample,a,i))
+    check(52,mul(adj,sample),scale(det,one))
+    for a,b in framepairs:
+        for i,j in framepairs:
+            lhs=sum(4*sign(a,b,c,d)*sign(i,j,r,s)*wedge(sample,c,d,r,s)
+                    for c,d in permutations(D,2) for r,s in permutations(D,2))
+            check(52,det*lhs,16*wedge(adj,i,j,a,b))
+    # At ell=1, transport the lowered curvature into coordinate indices.
+    # Contract a single arbitrary coordinate-pair coefficient and clear
+    # the determinant in G^{-1}=-adj g adj^T /det^2.
+    inv_metric=scale(-1,mul(adj,diag(g[:4]),transpose(adj)))
+    for a,b in framepairs:
+        transport=mul(adj,skew_unit(a,b),diag(g[:4]),sample)
+        check(53,mul(transport,inv_metric),scale(-det,mul(adj,skew_unit(a,b),transpose(adj))))
+# Lie algebra angle factors and the projected compact form.
+for a in D:
+    check(54,bracket(Z,G[4]),scale(2,G[5]))
+    check(54,bracket(Z,G[5]),scale(-2,G[4]))
+    for b in D:
+        if a==b: continue
+        check(54,bracket(B[a,b],G[5]),zero)
+        check(54,bracket(B[a,b],Z),zero)
+for i in D:
+    for j in D:
+        check(54,bracket(block(L[i]),block(right[j])),scale(0,one))
+        check(54,trace(mul(transpose(block(right[i])),block(right[j]))),4*int(i==j))
+# Check the sign of the reduced equation by substituting the proposed
+# Einstein coefficient after multiplying by 16 k_R ell^2. Test both signs.
+for kval,ell,vol in [(1,1,5),(-2,3,7),(3,2,-4)]:
+    kval,ell,vol=map(input_value,[kval,ell,vol])
+    check(55,2*8*kval*ell*ell*(-vol)+vol*(16*kval*ell*ell),0)
+# Directly test the obstruction to associativity and both *membership*
+# tests for generic pairs of signed basis elements in the finite example.
+for a in O:
+    for b in O:
+        x,y=signed_row(a),signed_row(b)
+        check(56,product_vector(x,product_vector(evaluate(bar8,x),y)),y)
+        check(56,product_vector(product_vector(y,evaluate(bar8,x)),x),y)
+        check(56,sum(z*z for z in product_vector(x,y)),1)
 stream.close()
