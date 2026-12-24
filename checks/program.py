@@ -468,4 +468,122 @@ for u,v in [(1,0),(0,1),(1,1)]:
     u,v=map(input_value,[u,v])
     check(40,u*(action(u+1,v)-action(u-1,v))-2*action(u,v),-8*(u*u+v*v))
     check(40,[action(u+1,v)-action(u-1,v),action(u,v+1)-action(u,v-1)],[-16*u,16*v])
+# Exact rotation with the common factor sqrt(2) cleared in each matrix.
+
+S=[[input_value(1),input_value(-1)],[input_value(1),input_value(1)]]
+plus=diag([1,-1])
+cross=[[0,1],[1,0]]
+check(41,mul(S,transpose(S)),diag([2,2]))
+check(41,mul(S,plus,transpose(S)),scale(2,cross))
+for j in [0,1]:
+    axis=vector(2,j,input_value(1))
+    check(41,evaluate(plus,axis),[x*(1-2*j) for x in axis])
+    check(41,evaluate(cross,column(S,j)),[x*(1-2*j) for x in column(S,j)])
+check(41,mul(S,S),[[0,-2],[2,0]])
+check(41,[input_value(45)*2,input_value(45)*4],[90,180])
+
+# The order is +1,+u1,+u2,+u3,-1,-u1,-u2,-u3. Check every row
+# and column, including the two different division problems in figure 1.
+def signed_row(i):
+    return [input_value(x) for x in vector(8,i%4,1 if i<4 else -1)]
+def product_vector(x,y):
+    return evaluate(add(*(scale(c,L[i]) for i,c in enumerate(x) if c)),y)
+def signed_index(i,j):
+    coeff,index=quat(i%4,j%4)
+    return index+4*int(coeff*(-1 if i>=4 else 1)*(-1 if j>=4 else 1)<0)
+table=[[signed_index(i,j) for j in O] for i in O]
+for i in O:
+    for j in O:
+        check(42,product_vector(signed_row(i),signed_row(j)),signed_row(table[i][j]))
+        check(42,[sum(input_value(int(a==j)) for a in row) for row in (table[i],column(table,i))],[1,1])
+    check(42,[table[i][0],table[0][i]],[i,i])
+check(42,[table[1][2],table[6][1],table[2][1]],[3,3,7])
+# A finite comparison outside the example: multiplication modulo four
+# has an identity and is closed, but translation by two repeats outputs.
+check(42,[input_value(2)*0,input_value(2)*2],[0,4])
+# Check both orders in the inverse equations and the conjugate of products.
+bar8=diag([1]+[-1]*7)
+check(43,L[0],eye)
+check(43,right[0],eye)
+for i,j in product(O,repeat=2):
+    check(43,evaluate(bar8,column(L[i],j)),product_vector(column(bar8,j),column(bar8,i)))
+    for family in (L,right):
+        check(43,add(mul(family[i],transpose(family[j])),mul(family[j],transpose(family[i]))),
+              scale(2*int(i==j),eye))
+        # Polarization of left and right alternativity.
+        square=add(*(scale(v,family[h]) for h,v in enumerate(column(L[i],j)) if v))
+        rev=add(*(scale(v,family[h]) for h,v in enumerate(column(L[j],i)) if v))
+        check(43,add(mul(family[i],family[j]),mul(family[j],family[i])),add(square,rev))
+# Integral representatives of points on the two conics after clearing denominators.
+for x,t,d,sg in [(3,4,5,1),(5,3,4,-1),(1,0,1,1),(1,0,1,-1),(0,1,1,1)]:
+    x,t=map(input_value,[x,t])
+    check(44,x*x+sg*t*t,d*d)
+u,v=map(input_value,[5,3])
+check(44,[u*u+v*v,u*u-v*v],[34,16])
+# Test the complex component map with real 4 by 4 matrices for complex
+# 2 by 2 matrices. The real parts precede the imaginary parts.
+def realify(a,b):
+    return [x+[-z for z in y] for x,y in zip(a,b)]+[y+x for x,y in zip(a,b)]
+two=diag([1]*2)
+empty=scale(0,two)
+swap=[[0,1],[1,0]]
+skew2=[[0,-1],[1,0]]
+M=[realify(two,empty),realify(empty,scale(-1,swap)),realify(skew2,empty),
+   realify(empty,diag([-1,1]))]
+M=[[[input_value(x) for x in row] for row in m] for m in M]
+for i,j in product(D,repeat=2):
+    c,n=quat(i,j)
+    check(45,mul(M[i],M[j]),scale(c,M[n]))
+    check(45,trace(mul(transpose(M[i]),M[j])),4*int(i==j))
+    for p in D:
+        check(45,evaluate(L[i],column(L[j],p)),[c*x for x in column(L[n],p)])
+# Complex-linearity and determinant as a polynomial on the four inputs.
+for p in [vector(4,i) for i in D]+[[int(k in (i,j)) for k in D] for i,j in framepairs]:
+    a=add(*(scale(x,m) for x,m in zip(p,M)))
+    check(45,[a[0][0]*a[1][1]-a[0][2]*a[1][3]-a[0][1]*a[1][0]+a[0][3]*a[1][2],
+              a[0][0]*a[1][3]+a[0][2]*a[1][1]-a[0][1]*a[1][2]-a[0][3]*a[1][0]],
+          [sum(p),0])
+# Quaternion conjugation, norm, and reversal under arbitrary products
+# reduce the automorphism identity to cancellation of adjacent g-bar(g).
+# Test explicit examples, including a non-basis element (1,1,1,1)/2.
+def automorphism(g,d):
+    # Return d^2 times the matrix for the input g/d.
+    leftg=add(*(scale(c,block(L[i])) for i,c in enumerate(g) if c))
+    rightbar=add(*(scale(c if i==0 else -c,block(right[i])) for i,c in enumerate(g) if c))
+    return [row+[0]*4 for row in mul(leftg,rightbar)]+[[0]*4+row for row in scale(d,rightbar)]
+for gv,den in [([-1,0,0,0],1),([0,1,0,0],1),([1,1,1,1],2)]:
+    act=automorphism(gv,den)
+    check(46,mul(transpose(act),act),scale(den**4,eye))
+    for i,j in product(O,repeat=2):
+        check(46,product_vector(column(act,i),column(act,j)),[den**2*x for x in evaluate(act,column(L[i],j))])
+    if gv[0]==-1: check(46,act,diag([1]*4+[-1]*4))
+# Linear term of Q(x+t v) and its nonzero value on a radial vector.
+for i,j in product(O,repeat=2):
+    x,v=column(eye,i),column(eye,j)
+    check(47,sum(input_value(u)*w+input_value(w)*u for u,w in zip(x,v)),2*int(i==j))
+# For each tangent axis check the norm of (1-t^2,2t)/(1+t^2)
+# by the five coefficients of its quartic numerator.
+def polynomial_mul(a,b):
+    return [sum(input_value(x)*y for i,x in enumerate(a) for j,y in enumerate(b) if i+j==k)
+            for k in range(len(a)+len(b)-1)]
+check(47,[a+b for a,b in zip(polynomial_mul([1,0,-1],[1,0,-1]),polynomial_mul([0,2,0],[0,2,0]))],[1,0,2,0,1])
+# Derivative of the Lorentz action on Hermitian matrices. Three rotation
+# and three boost directions have rank six and preserve the interval.
+imag=realify(empty,two)
+herm=[M[0]]+[mul(imag,m) for m in M[1:]]
+# Project by trace in the real representation, keeping the factor four.
+for direction in M[1:]+herm[1:]:
+    rep=matrix(4,lambda i,j:trace(mul(herm[i],add(mul(direction,herm[j]),mul(herm[j],transpose(direction))))))
+    check(48,add(mul(transpose(rep),diag(eta)),mul(diag(eta),rep)),scale(0,one))
+    check(48,norm(rep),128)
+# Test both placements of parentheses on all triples in the signed
+# octonion basis; the selected example is one of the unequal pairs.
+for i,j,k in product(O,repeat=3):
+    si,mi=octon(i,j,-1); sl,ml=octon(mi,k,-1)
+    sj,mj=octon(j,k,-1); sr,mr=octon(i,mj,-1)
+    check(49,evaluate(right[k],column(L[i],j)),vector(8,ml,si*sl))
+    check(49,evaluate(L[i],column(L[j],k)),vector(8,mr,sj*sr))
+# Recheck the finite rotation used for the polarization example.
+check(50,mul(S,transpose(S)),diag([2,2]))
+check(50,mul(S,plus,transpose(S)),scale(2,cross))
 stream.close()

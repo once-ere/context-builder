@@ -97,4 +97,64 @@ require[MatrixRank[massVariations/.hh[i_,j_]:>i+j]==2];
 (* Verify the null vector and full pair contractions without a coordinate assumption. *)
 require[cov.raised==0];
 require[And@@Flatten[Table[Tr[pair[i,j]]==0,{i,1,5},{j,i+1,6}]]];
+
+rotation[angle_]:={{Cos[angle],-Sin[angle]},{Sin[angle],Cos[angle]}};
+plus=DiagonalMatrix[{1,-1}]; cross={{0,1},{1,0}};
+require[FullSimplify[rotation[angle].plus.Transpose[rotation[angle]]==
+  Cos[2 angle] plus+Sin[2 angle] cross]];
+require[FullSimplify[rotation[45 Degree].plus.Transpose[rotation[45 Degree]]==cross]];
+require[FullSimplify[rotation[90 Degree/4].plus.Transpose[rotation[90 Degree/4]]!=cross]];
+require[FullSimplify[cross.rotation[Pi/4]==rotation[Pi/4].plus]];
+require[Pi/4==45 Degree && Pi/4==2 (Pi/8)];
+
+(* The following tests expand polynomials over the complex numbers, without
+   conjugating scalar coefficients. They do not read Python's matrices. *)
+oc[p_,q_]:=oct[p,q,-1];
+ocbar[p_]:=Prepend[-Rest[p],First[p]];
+qnorm[p_]:=p.p;
+polyZero[items_]:=AllTrue[Flatten[{items}],Expand[#]===0&];
+ox=Array[oxv,8]; oy=Array[oyv,8]; oz=Array[ozv,8];
+require[polyZero[{oc[ox,e[[1]]]-ox,oc[e[[1]],ox]-ox}]];
+require[polyZero[qnorm[oc[ox,oy]]-qnorm[ox] qnorm[oy]]];
+require[polyZero[{oc[ox,ocbar[ox]]-qnorm[ox] e[[1]],oc[ocbar[ox],ox]-qnorm[ox] e[[1]]}]];
+Do[require[polyZero[{
+  oc[p,oc[ocbar[p],oy]]-qnorm[p] oy,
+  oc[oc[oy,ocbar[p]],p]-qnorm[p] oy}]],{p,{ox,ocbar[ox]}}];
+require[polyZero[oc[oc[oz,ox],oc[oy,oz]]-oc[oc[oz,oc[ox,oy]],oz]]];
+require[polyZero[(D[qnorm[ox+t oy],t]/.t->0)-2 ox.oy]];
+require[qnorm[{5/4,0,0,0,3 I/4,0,0,0}]==1];
+(* Verify the signed quaternion table including both divisions in the diagram. *)
+signed=Join[Take[e,4],-Take[e,4]];
+tab=Table[oc[u,v],{u,signed},{v,signed}];
+require[AllTrue[Join[tab,Transpose[tab]],Sort[#]===Sort[signed]&]];
+require[tab[[1]]==signed && tab[[All,1]]==signed];
+require[tab[[2,3]]==e[[4]] && tab[[7,2]]==e[[4]]];
+(* Distinguish the subgroup action from an action on the full loop by translation.
+   First use unrestricted g. Each residual has a displayed factor g.g-1. *)
+group=Array[gv,4];
+autom[g_,v_]:=Join[quat[quat[g,Take[v,4]],bar[g]],quat[Drop[v,4],bar[g]]];
+residual=oc[autom[group,ox],autom[group,oy]]-autom[group,oc[ox,oy]];
+correction=Join[quat[quat[group,quat[Take[ox,4],Take[oy,4]]],bar[group]],Drop[autom[group,oc[ox,oy]],4]];
+require[polyZero[residual-(group.group-1) correction]];
+require[polyZero[autom[group,autom[Array[hv,4],ox]]-autom[quat[group,Array[hv,4]],ox]]];
+require[polyZero[autom[{-1,0,0,0},ox]-Join[Take[ox,4],-Drop[ox,4]]]];
+(* Matrix identification, derivative rank and the distinction between adjoints. *)
+pauli=Table[PauliMatrix[j],{j,3}];
+mq[v_]:=v[[1]] id[2]-I Rest[v].pauli;
+require[polyZero[mq[quat[group,Array[hv,4]]]-mq[group].mq[Array[hv,4]]]];
+require[polyZero[Det[mq[group]]-group.group]];
+require[polyZero[mq[bar[group]].mq[group]-(group.group) id[2]]];
+hBasis=Prepend[pauli,id[2]];
+derivatives=Table[Flatten[Table[Tr[u.(d.v+v.ConjugateTranspose[d])]/2,{u,hBasis},{v,hBasis}]],
+ {d,Join[pauli,I pauli]}];
+require[MatrixRank[derivatives]==6];
+require[MatrixRank[Table[Flatten[comm[pauli[[j]],#]& /@ pauli],{j,3}]]==3];
+(* The printed composition signs, normalization of the circle expansion
+   and induced metric variation, tested with independent symbolic entries. *)
+require[FullSimplify[2 (ee Cos[ang]-ff Sin[ang]) (xx Cos[ang]-yy Sin[ang])-
+ (ee xx+ff yy+Cos[2 ang] (ee xx-ff yy)-Sin[2 ang] (ee yy+ff xx))]==0];
+require[FullSimplify[(D[-len^2 (1/len+del amp/2)^2,del]/.del->0)==-len amp]];
+(* Direct negative tests of associativity, and both orders of a division. *)
+require[oc[e[[2]],oc[e[[3]],e[[5]]]]!=oc[oc[e[[2]],e[[3]]],e[[5]]]];
+require[oc[e[[2]],e[[3]]]==-oc[e[[3]],e[[2]]]];
 verify[Last[$ScriptCommandLine]];

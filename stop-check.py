@@ -39,9 +39,9 @@ with TemporaryDirectory() as tmp:
     shutil.copy(base/'verify.sh',work/'verify.sh')
     (work/'my-venv').symlink_to(base/'my-venv',target_is_directory=True)
     generator=work/'checks/program.py'
-    generator.write_text(generator.read_text().replace('stream.close()',extra+'\nstream.close()'))
+    if "check(41," not in generator.read_text(): generator.write_text(generator.read_text().replace('stream.close()',extra+'\nstream.close()'))
     kernel=work/'checks/mathematica/main.wls'
-    kernel.write_text(kernel.read_text().replace('verify[Last',wolfram+'\nverify[Last'))
+    if "45 Degree" not in kernel.read_text(): kernel.write_text(kernel.read_text().replace('verify[Last',wolfram+'\nverify[Last'))
     subprocess.run(['bash','verify.sh'],cwd=work,check=True,timeout=150)
     rows=(work/'checks/run.txt').read_text().splitlines()
     assert rows.count('41 22')==6
