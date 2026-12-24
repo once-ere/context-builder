@@ -7,7 +7,7 @@ from guide import render_guide
 from policy import render_policy, RULEBOOK
 import re, sys, json, hashlib
 
-commit='9125e8d65d6815e3de4ffae6f30e938918c31840'
+commit='4a732facdc5c5d1ca1e042735cbffffc63f28afa'
 names=EDITIONS
 evidence=Path('checks/evidence/run.txt').read_text().splitlines()
 counts={}
@@ -233,7 +233,15 @@ def validate_definitions(records):
                          (r'\operatorname{tr}(\rho_+^2)=1-p_\delta(t)',92),
                          (r'\{Q_{\rm a},Q_{\rm a}^\dagger\}=N',93),
                          (r'W_{\rm a}Y_{\rm a}W_{\rm a}^{-1}=-Y_{\rm a}',94),
-                         ('Incompatible target',89)]:
+                         ('Incompatible target',89),
+                         (r'\operatorname{Ric}_5=\phi^*B-U G_5',97),
+                         (r'S_L=e^{-i\pi V}',98),
+                         (r'\{A,B\}=M_X',100),
+                         (r'0.777<p_{\rm out}<0.778',105),
+                         (r'\lim_{|r|\to\infty}\lim_{L\to\infty}G_L(r)=\rho_*>0',103),
+                         (r'\tfrac14|1+e^{-i\pi C/(1+C)}|^2',98),
+                         (r'(u^0m)^2+[(u^0)^2-|\mathbf u|^2]|\mathbf p|^2>0',105),
+                         ('All eleven witnesses occur in one coupled probe theory',105)]:
         if not any(phrase in r['text'] and check in r.get('checks',[]) for r in records):
             raise SystemExit('Missing checked result: '+phrase)
     if re.search(r'squared (?:quantum )?probability amplitude',text,re.I):
@@ -247,8 +255,15 @@ def validate_definitions(records):
         for row,question in zip(rows,questions):
             assert all(row[k]==question[k] for k in ('reference','source_page'))
     assert 'Incompatible target' in single[10]['text'] and 89 in single[10]['checks']
+    eleven=[r for r in records if r.get('kind')=='Eleven outcomes']
+    if [r['case'] for r in eleven] != [*range(1,11),12]:
+        raise SystemExit('Incorrect eleven-case inventory')
+    for row in eleven:
+        question=questions[row['case']-1]
+        assert all(row[k]==question[k] for k in ('reference','source_page'))
+        assert 98 in row['checks']
     assert {r['figure'] for r in records if 'figure' in r}==set(FIGURES)
-    assert set(range(1,96))=={k for r in records for k in r.get('checks',[])}
+    assert set(range(1,106))=={k for r in records for k in r.get('checks',[])}
 
 def finish(versions):
     paths=CALCULATIONS
@@ -307,20 +322,21 @@ def consequence(numbers,statement,ref=None,pages=None):
                  statement.strip(),meta))
 
 section('What the construction establishes')
-assume(r"""Use this proposed context with an OpenAI or Anthropic model as a set of definitions, hypotheses and reproducible results. Keep each result attached to its assumptions. A check number identifies a program test. A definition fixes a convention. A source label records what was printed. \textbf{NOT COMPUTED} identifies a question left open. Line numbers locate the original wording in the 1,602-line input.""")
+assume(r"""For OpenAI and Anthropic models, keep every result with its assumptions. Check numbers identify tests, definitions fix conventions, and sources record prior claims. \textbf{NOT COMPUTED} marks open questions. Line numbers locate the original 1,602-line input.""")
 school()
-tested('4 31',r"""Can every multiplication in the proposed loop be represented by ordinary transformations of a state? Try three elements of norm one. Putting parentheses on the left gives a particular vector. Putting them on the right gives its negative. Composing ordinary transformations always gives the same answer for both choices. A transformation rule that respects every product would therefore have to lose a sign.""")
-tested('23 33 37 41',r"""Can a model built from a connection describe waves of a metric? In the specified flat vacuum, for the wave traveling along the third spatial axis, two independent changes of shape remain after removing changes of coordinates. One stretches the two transverse axes in opposite ways. The axes of the second pattern are rotated by 45 degrees relative to those of the first. This calculation concerns classical waves.""")
+tested('4 31',r"""Try three elements of norm one. Grouping the first pair gives a vector. Grouping the last pair gives its negative. Composing transformations gives the same answer either way. A rule preserving every product must therefore lose a sign.""")
+tested('23 33 37 41',r"""In the flat vacuum below, a classical wave along the third axis has two independent patterns after coordinate changes are removed. One stretches the transverse axes in opposite ways. The axes of the second pattern are rotated by 45 degrees.""")
 graduate()
 tested('4 31 57 58 64',r"""Every multiplicative map from the entire Lorentz super-loop to any group is trivial. The sign calculation is the first step. Seven quadratic curves, a full-rank differential and connectedness prove the stronger result without assuming continuity of the map. In particular, the spinor representation of the quaternion subgroup cannot extend to such a map.""")
 consequence('68 69 70 71 72 73 74',r"""The group generated by loop translations is \(\mathrm{SO}(8,\mathbb C)\). It cannot evade Coleman and Mandula under the stated assumptions. It contains a Poincaré subgroup for a different Lorentz action, but the full group reverses its time generator by conjugation. A nontrivial strongly continuous ordinary unitary representation of the full group with nonnegative energy for this subgroup is impossible.""",'Coleman and Mandula, Physical Review 159 (1967)','1252 and 1256')
 tested('17 25 36 37 40',r"""At the flat reference vacuum on the oriented, invertible, torsion-free branch with zero total volume coefficient and nonzero curvature coefficient, use the nonzero null covector \(k=(1,0,0,-1)\). For this covector the linearized Ricci equation modulo coordinate displacements has two tensor polarizations. The quadratic kinetic energy in this sector has the positive sign for a negative curvature coefficient in the conventions below.""")
 level('A spacetime built from the associator')
 consequence('75 76 77 78 79 81 91',r'''Loom spacetime has three spatial directions, one time direction and complete geodesics. A square of area one quarter shifts a circle coordinate by one half. A transport model on this geometry gives a detector that stays dark and then fires. Its energy is unbounded below. A separate driven model below has nonnegative instantaneous energy.''')
-consequence('63 65 88 89 91 92 95',r'''The Loom detector array combines a delayed internal response with sharp site projections in one system. A joint realization of all twelve outcomes is impossible with positive physical norms. The eleventh test explicitly asks for a negative physical squared norm. The distinction between leaving a theorem's scope and realizing an excluded outcome determines this answer.''')
+consequence('63 65 88 89 91 92 95',r'''The Loom detector array combines a delayed internal response with sharp site projections in one system. A joint realization of all twelve outcomes is impossible with positive physical norms. The eleventh test explicitly asks for a negative physical squared norm. ''')
+consequence('63 96 97 98 99 100 101 102 103 104 105',r'''For cases 1--10 and 12, the Loom grating model supplies eleven outcomes in one nonlocal, driven probe theory, using invariant sectors and controlled limits. Compactification occurs on a defect. No local relativistic completion is asserted.''')
 level('How to use the evidence')
-assume(r"""For a new calculation, state the scalar field, dimension, metric signs, index order, transformation law and varied fields. Carry a check forward only within its tested domain. Preserve the distinction between a formula adopted as a definition and an equation obtained by variation. Do not treat the name of the loop as a supersymmetry hypothesis.""")
-original('12--18',r"""\textbf{The original loop alone establishes no physical evasion.} The abstract overstates the result. The comparison treats the loop, its multiplication group and candidate graded brackets separately. For the original loop alone, a physical example achieving any of the excluded outcomes is \textbf{NOT COMPUTED}.""")
+assume(r"""Specify the field, dimension, metric signs, index order, transformations and varied quantities. Distinguish definitions from equations of motion. The loop name confers no supersymmetry.""")
+original('12--18',r"""\textbf{The original loop alone establishes no physical evasion.} The abstract overstates the result. A physical exception from the original loop alone is \textbf{NOT COMPUTED}.""")
 
 
 section('What makes a product a loop?')
@@ -1434,6 +1450,368 @@ level('Two meanings of avoidance')
 consequence('63 89 90 91 92 93 94 95',r"""\textbf{Outside the hypotheses.} The array falls outside the specified settings in all twelve rows. In particular it lacks relativistic asymptotic scattering, a low-dimensional thermodynamic or field limit, a translation-covariant Minkowski localization law, string constraints and a dynamical higher-dimensional metric. The state evolves under a time-dependent Hamiltonian while the detector projection stays fixed.""")
 consequence('63 89 92 95',r"""\textbf{Realizing the requested outcomes.} The delay in row 8 and sharp projections in row 9 coexist. The other rows supply partial analogues or absent sectors. The row 11 obstruction is decisive even for a future interacting field theory. Preserving positive probabilities while avoiding the string assumptions is consistent. Counting that choice as a negative physical squared norm would reverse the test.""")
 
+# The owner's revised conjunction. Keep case numbers stable, including
+# the gap between 10 and 12, and leave the earlier twelve-case audit intact.
+section('One coupled model for the other eleven')
+school()
+consequence('63 89 96 97 98 105',r"""Removing case 11 removes the sign contradiction. It does not supply the other eleven answers. Here is a new construction. A curved extra space sets the strength of a pulse. The pulse acts on mobile particles, and changes their relative phase according to a combined reading of the other matter. This makes it possible to check that the parts actually belong to one experiment.""")
+figure('loom-coupling','96 97 98 99 102 103 104',r"""\textbf{Figure 17. Checks 96--99 and 102--104.} The classical geometry supplies a clock ratio. Interference between zero and one mobile particle reads the effect of the sum \(C\). Equal sums give the same signal. The line and the grid occupy the same Loom slice as the mobile particles.""",r"""
+\begin{tikzpicture}[>=Stealth,font=\small\sffamily,text=ink,rounded corners=2pt]
+\node[fill=mist,minimum width=3.5cm,align=center,minimum height=1.22cm] (bg) at (0,0) {Warped sphere\\on the defect};
+\node[draw=sea,thick,minimum height=1.22cm,minimum width=3.3cm,align=center] (pulse) at (5,0) {Pulse on mobile\\particles};
+\draw[->,thick,sea] (bg)--(pulse) node[midway,above] {\(\gamma\)};
+\node[fill=sand,minimum width=1.5cm,minimum height=.84cm] (S) at (8.5,0) {\(C\)};
+\draw[->,thick,rust] (S)--(pulse);
+\foreach \y/\name in {1.1/Spin energy,0/Bose number,-1.1/Weyl excitations}{
+\node[fill=mist,minimum width=2.8cm,minimum height=.78cm] (m) at (11.4,\y) {\name};
+\draw[->,slate] (m.west)--(S.east);}
+\end{tikzpicture}""")
+graduate()
+define(r"""Call this the \textbf{Loom grating model}. One family \(\mathcal T_L\), indexed by odd integers \(L\ge5\), has a fixed law in microscopic units. A classical compactified defect supplies a background for quantum test matter. The quantum law is a positive-inner-product many-body theory with a preferred time, a prescribed drive and spatially nonlocal interactions. By physical consistency here we require well-defined unitary evolution, lower-bounded instantaneous energy, normalized probabilities, and a regular classical background solving its stated equations.""")
+assume(r"""As in the original joint test, witnesses may be in different states, invariant sectors and controlled limits of one theory. The target is \(j\in\{1,\ldots,10,12\}\). Require both an actual outcome and a named departure from the corresponding hypotheses. The scope excludes claims of a local relativistic ultraviolet completion, of simultaneous vacuum and thermal preparation, or of a solution including the gravitational backreaction of the probes.""")
+consequence('96 97 98 99 100 101 102 103 104 105',r"""Within this scope all eleven outcomes have witnesses. The scale limit matters. A temperature and density stay fixed in microscopic units on an expanding line. Scattering and helicity use a spatial continuum in the same units. The compactification gives a flat external geometry on a timelike defect, of dimension three. The ambient metric remains Loom. The extra sphere belongs only to the gravitational sector on the defect. The finite array studied earlier is a different theory and supplies no witnesses here.""")
+
+section('Where the extra dimensions live')
+school()
+tested('76 96 97',r"""Cut the square map along \(x=0\). A traveler who stays on this cut can move along \(y\) and around the attached circle \(z\). The two extra terms in the vertical ruler vanish there. With time included, this gives an exactly flat three-dimensional world inside Loom. Attach a compact sphere to this world. At different latitudes of the sphere an external clock runs at a different rate.""")
+graduate()
+define(r"""For this construction use signs \((-++\cdots+)\) and coordinates \((s,X,Y,Z)=L(t,x,y,z)\). One microscopic unit is \(1/L\) in the original length and time units. The same Loom metric in these units, with overall sign reversed, is
+\[
+ -L^2 g_{\mathrm{Loom}}=-ds^2+dX^2+dY^2+
+ \left(dZ-\frac{2X}{L}dY+\frac12\sin(s/L)dX\right)^2 .
+\]
+Let \(\mathcal D_L\) be the worldvolume \(x=0\bmod 1\), called the defect. There is no identification of time.""")
+consequence('76 96',r"""Use representatives with \(X=0\). Residual deck shifts translate \(Y,Z\) independently by integer multiples of \(L\). The induced metric is \(\eta_3=-ds^2+dY^2+dZ^2\) on \(\mathbb R\times T_L^2\). On any fixed bounded coordinate window the ambient coframe approaches the Cartesian one, with the extra coefficients and their fixed-order derivatives \(O(1/L)\). The domain expands in all three spatial directions. The defect tends to \(\mathbb R^{1,2}\) on these windows. Thus the limiting Minkowski metric is derived from the same embedded family.""")
+level('A five-dimensional gravitational sector')
+assume(r"""Only the defect carries an intrinsic gravitational action. Its five-dimensional parent lives on \(\mathcal D_L\times S^2\). This is an added sector, with independent metric \(G_5\) and a map \(\phi\) to the unit sphere. The reduced, unwarped metric is matched to the induced metric. Loom is a prescribed support. No distributional brane stress is inserted into four-dimensional Einstein equations.""")
+define(r"""Let \(h=d\vartheta^2+\sin^2\vartheta\,d\varphi^2\) on the sphere. For \(a=\epsilon\cos\vartheta\), \(\epsilon=1/4\), define smooth target data
+\[
+ b=|da|_h^2=\epsilon^2-a^2,\quad U=-2a+3b,\qquad
+ B=(1+a+3b)h-3\,da\otimes da .
+\]
+With \(G_{\!N,5}>0\) the five-dimensional Newton constant, take the action
+\[
+ \frac1{16\pi G_{\!N,5}}\int \sqrt{|\det G_5|}
+ \,[R_5-\operatorname{tr}_{G_5}(\phi^* B)+3U(\phi)]\,d^5x .
+\]
+The target data are fixed during variation. The curvature sign is the one defined by the frame commutator formula for Loom.""")
+
+section('A compactification with positive kinetic terms')
+school()
+tested('97 98',r"""The size of an external ruler changes smoothly from pole to pole. The strength of the scalar kinetic terms stays positive everywhere. The potential energy is allowed to be positive in part of the sphere. This is the change that permits the varying scale.""")
+figure('loom-sphere','96 97 98',r"""\textbf{Figure 18. Checks 96--98.} External length factor \(e^a\) and potential \(-3U\) against the height \(u=\cos\vartheta\) on the internal sphere. The panels have separate vertical scales. The pole-to-pole logarithmic clock ratio is \(1/2\).""",r"""
+\begin{tikzpicture}[>=Stealth,font=\small\sffamily,text=ink]
+\begin{scope}[xshift=0cm]
+\draw[->,slate] (0,0)--(5.55,0) node[right] {\(u\)};
+\draw[->,slate] (0,0)--(0,2.85) node[above] {\(e^a\)};
+\foreach \y/\v in {0/{0.7},1.2/{1.0},2.4/{1.3}}{
+\draw[slate!30] (0,\y) node[left,text=ink] {\(\v\)}--(5,\y);}
+\draw[very thick,sea,domain=-1:1,samples=80] plot ({2.5*(\x+1)},{4*(exp(\x/4)-.7)});
+\foreach \x in {-1,0,1}\node[below] at ({2.5*(\x+1)},0) {\(\x\)};
+\end{scope}
+\begin{scope}[xshift=7.7cm]
+\fill[sand] (0,1.2) rectangle (5,2.4);
+\draw[->,slate] (0,1.2)--(5.55,1.2) node[right] {\(u\)};
+\draw[->,slate] (0,0)--(0,2.85) node[above] {\(-3U\)};
+\foreach \y/\v in {0/{-1.5},1.2/0,2.4/{1.5}}\node[left] at (0,\y) {\(\v\)};
+\draw[very thick,rust,domain=-1:1,samples=80] plot ({2.5*(\x+1)},{1.2+.8*(1.5*\x-9*(1-\x*\x)/16)});
+\foreach \x in {-1,0,1}\node[below] at ({2.5*(\x+1)},0) {\(\x\)};
+\end{scope}
+\end{tikzpicture}""")
+graduate()
+consequence('96 97',r"""Varying \(G_5\) gives the Einstein tensor equal to \(\phi^*B-\tfrac12(\operatorname{tr}_{G_5}\phi^*B-3U)G_5\). Taking the trace and substituting back gives
+\[
+ \operatorname{Ric}_5=\phi^*B-U G_5.
+\]
+Take \(G_5=e^{2a}\eta_3+h\) and \(\phi\) the projection to \(S^2\). The mixed Ricci block vanishes. The external block is \(-(\Delta_h a+3b)e^{2a}\eta_3\). The internal block is \(h-3(\operatorname{Hess}_h a+da\otimes da)\). Since \(\operatorname{Hess}_h a=-a h\), these are exactly the required blocks. For the map equation put \(D=e^{3a}\sin\vartheta\). Its polar component is
+\[
+ 2\partial_\vartheta(DB_{\vartheta\vartheta})-
+ D(\partial_\vartheta B_{\vartheta\vartheta}+
+ \csc^2\vartheta\,\partial_\vartheta B_{\varphi\varphi}-3\partial_\vartheta U)=0.
+\]
+The azimuthal equation follows from angle independence. Smoothness extends the identities across both poles.""")
+consequence('97 98',r"""The eigenvalues of \(B\) relative to \(h\) are \(1+a\) and \(1+a+3b\), at least \(3/4\). The external curvature term picks up \(e^{3a}e^{-2a}\), giving
+\[
+ G_{\!N,3}^{-1}=\frac{4\pi\sinh\epsilon}{\epsilon G_{\!N,5}},\qquad
+ \gamma=\log\frac{e^{a(0)}}{e^{a(\pi)}}=2\epsilon=\tfrac12 .
+\]
+For case 12, \(\Delta_h e^{3a}=3Ue^{3a}\) changes sign. The potential \(-3U\) is positive at the north pole, outside the nonpositive-potential premise. The warp is nonconstant with finite gravitational coupling, including in the Minkowski limit.""")
+assume(r"""The solution is classical. Nonlinear stability and a quantum theory of gravity are \textbf{NOT COMPUTED}.""")
+
+section('One space of states and one Hamiltonian')
+school()
+consequence('96 98 102 103 104',r"""The mobile particles serve as probes. A spin excitation, a boson on the line or a particle in the grid can alter the phase of a probe. With no probe present the other systems can remain in equilibrium, even while the pulse is scheduled. This is how the same law can be tested in a vacuum, in a hot sample and in a scattering experiment.""")
+graduate()
+assume(r"""Use \(\hbar=1\). On a centered half-open cube of side \(L\) use the unique Loom representatives, up to sets of zero volume. Its spatial measure is \(dX\,dY\,dZ\). Use the ordinary periodic Fourier basis of that measured cube for the material. This choice includes a preferred cut, directions and nonlocal matching at faces. It defines self-adjoint operators by Fourier multiplication. They are not the geometric Laplacian. The spatial labels refer to actual points of the quotient.""")
+define(r"""The positive Hilbert space is
+\[
+ \mathcal H_L=\mathcal F_{\rm mob}\ \widehat\otimes\
+ (\mathbb C^2)^{\otimes L}\ \widehat\otimes\
+ \mathcal F_{\rm line}\ \widehat\otimes\ \mathcal F_{\rm grid}.
+\]
+The hat gives a minus sign when two odd factors are exchanged. Fock space means the direct sum of sectors of all particle numbers with Bose or Fermi statistics as specified below. Use the reference generator
+\[
+ H_{\rm ref}=H_{\rm mob}+H_{\rm spin}+H_{\rm line}+H_{\rm grid}
+\]
+with identities on unaffected factors. All energies use the microscopic clock \(s\).""")
+define(r"""\textbf{Mobile particles.} Use a two-colour scalar multiplet of mass \(m>0\) with both an even Bose and an odd Fermi copy. Each has energy \(\sqrt{m^2+|p|^2}\). Add a charge-one bosonic spin-two multiplet with five spin components and energy \(|p|\). Momenta are \(2\pi\mathbb Z^3/L\). At zero momentum no helicity is assigned. \(H_{\rm mob}\) adds the specified energies. \(N\) now counts all mobile particles. Statistics are microscopic choices, with no assumption of local Lorentz covariance.""")
+define(r"""\textbf{Line and grid.} Put spin one-half at the \(L\) integer points of the circle \(X=Y=0\) and a Bose field along the entire circle. The grid has unit spacing in each of \(X,Y,Z\), hence \(L^3\) sites with two fermionic orbitals each. The spectra below fix all three remaining reference terms. Write \(N_B\) for Bose number on the line and \(N_W\) for the grid particle-plus-hole count relative to its filled lower band.""")
+consequence('96 102 103 104',r"""One spacing is \(1/L\) in Loom units. At fixed microscopic coordinates, momenta become continuous as \(L\to\infty\). Grid momenta fill a fixed Brillouin cube. A fixed temperature or density below means fixed in microscopic units, not fixed total particle number on a unit circle.""")
+
+section('The coupling that joins the sectors')
+school()
+tested('97 98 99',r"""Read the clock ratio at the poles. Its logarithm sets a pulse strength. Two passing particles pick up an extra phase determined by their separation along \(Z\). Compare a branch containing one particle to an empty branch. Their relative phase reveals whether the line is empty or holds one boson when the other contributions vanish.""")
+graduate()
+assume(r"""Use a positive exchange scale \(J\). Define
+\[
+ C=N_W+N_B+H_{\rm spin}/J,\qquad
+ V=\sum_{i<j}w(Z_i-Z_j)+N\,\frac{C}{1+C},\qquad
+ w(r)=\tfrac12(1+\cos(2\pi r)).
+\]
+Here \(i,j\) label mobile particles. The smooth grating has unit period and fits every integer box. At each \(L\) prescribe a coupling to the classical background by
+\[
+ \lambda(s)=4\gamma\sin^2(2s)\,\mathbf1_{(0,\pi)}(s),\qquad
+ \boxed{H_L(s)=H_{\rm ref}+\lambda(s)e^{-isH_{\rm ref}}V e^{isH_{\rm ref}}}.
+\]
+The dependence on the pole ratio and the conjugation in the laboratory Hamiltonian are design choices. They implement a spatially nonlocal interaction in the interaction picture. Making the sphere unwarped in this rule would switch off both terms of the interaction.""")
+consequence('97 98 99 102 103 104',r"""The spin, Bose and grid terms below give \(C\ge0\) commuting with the reference dynamics. At fixed mobile number \(n\), \(0\le V\le n(n-1)/2+n\). The perturbation is bounded in that sector and nonnegative. The smooth multiplier preserves the reference energy domain there. Take the self-adjoint direct sum of these sector Hamiltonians. Substitution in the Schrödinger equation gives
+\[
+ U_L(s,r)=e^{-isH_{\rm ref}}e^{-i[\Phi(s)-\Phi(r)]V}e^{irH_{\rm ref}},
+\quad \Phi(s)=\int_{-\infty}^s\lambda(v)\,dv .
+\]
+This unitary propagator composes exactly. For \(0<s<\pi\), \(\Phi=s-\sin(4s)/4\), with constant extensions 0 and \(\pi\). In and out comparison relative to \(H_{\rm ref}\) therefore gives \(S_L=e^{-i\pi V}\). Energy can be supplied by the drive.""")
+consequence('98 102 103 104',r"""In the joint occupation basis \(N=0,1\) and \(C=0,1\), the interaction phases form the matrix \(\left(\begin{smallmatrix}1&1\\1&-i\end{smallmatrix}\right)\). Its determinant \(-1-i\) rules out a tensor product of separate phases. The \(C=1\) state may be a line boson. A spin excitation of energy \(J\) or one grid excitation gives the same shift. When \(N=0\) the coupling vanishes identically, making the stationary matter sector invariant.""")
+consequence('98',r"""At fixed \(N,C\) this extra phase is global. Use a phase reference and an even Bose probe in a normalized massive mode \(f\). Prepare \(|+\rangle=(|0\rangle+|1_f\rangle)/\sqrt2\) and project back onto it after undoing the reference motion. Both probe branches have even fermion parity. The return probability is
+\[
+ \tfrac14|1+e^{-i\pi C/(1+C)}|^2
+ =\begin{cases}1 & C=0,\\ 1/2 & C=1.\end{cases}
+\]
+Only the sum is resolved. This experiment cannot distinguish sources with equal \(C\).""")
+assume(r"""The full evolution uses a preferred time and allows distant couplings. Relativistic microcausality and a closed microscopic source for the drive are not postulates of this effective model.""")
+
+section('Interacting fields and sharp position')
+school()
+tested('98 99 105',r"""Put two distinguishable colours into narrow packets. A pair that lines up with the grating receives a different phase from a pair displaced by half a period. The four combinations of two packet positions distinguish a real interaction from separate changes to each particle. At the instant the drive starts, the free and interacting fields still coincide.""")
+graduate()
+level('Case 7. The equal-time map')
+consequence('98 99',r"""Take \(C=0\), with the line empty, the spins aligned and no grid excitations. Restrict to even massive particles. Their reference dynamics is free. On two colours with one particle each, the outgoing multiplier is \(M(z,z')=\exp[-i\pi w(z-z')]\). Evaluated with rows \(z=0,1/2\) and columns \(z'=0,1/4\), it gives
+\[
+ \begin{pmatrix}-1&-i\\1&-i\end{pmatrix},\qquad \det=2i .
+\]
+A product of one-body phases has rank one. Continuity gives a nonzero minor on open sets, so the conclusion holds for normalizable packets. In particular a product input supported on the four combinations can leave entangled. Smoothness avoids a jump in the pair phase.""")
+define(r"""For the two-colour scalar field let \(a(f)\) annihilate the one-particle wavefunction \(f\), antilinearly in \(f\). Use the Hermitian quadrature \(\mathcal A(f)=(a(f)+a^\dagger(f))/\sqrt2\) for every complex spatial test function \(f\) with two components. The two quadratures at \(f,if\) recover both creation and annihilation. They may equivalently be exponentiated to bounded Weyl operators. Use free and interacting Heisenberg evolution from time zero on this same Fock space.""")
+consequence('98 99',r"""The common vacuum is fixed. For every \(f\) the time-zero intertwiner is the identity, since \(U_L(0,0)=I\). On this restricted Fock space the quadrature representation is irreducible. An operator commuting with all Weyl operators fixes the vacuum line, the common kernel of all annihilators, and acts by that scalar on all generated finite-particle states. The two-body minor excludes free evolution of the field. This realizes equal-time equivalence with an interaction by giving up the autonomous local Wightman setting.""")
+level('Case 9. Spatial localization')
+consequence('96 98 105',r"""On one massive particle with \(C=0\), assign to a measurable spatial region \(B\) the multiplication projection \(E(B)=\mathbf1_B\) in the material position representation. It is nonzero for any region of positive measure. It is countably additive in the strong sense and \(E(B)E(D)=E(B\cap D)\). Cube translations \(T_v\psi(r)=\psi(r-v)\) carry it to \(E(B+v)\) modulo the material periods. Time evolution carries it by unitary conjugation. These are sharp position probabilities. General cube shifts are not Loom isometries. """)
+consequence('96 98 105',r"""In the limiting Minkowski one-particle sector the commuting translation multipliers are strongly continuous by dominated convergence. For \(u^0>|\mathbf u|\) and \(E_p=\sqrt{m^2+|\mathbf p|^2}\),
+\[
+ (u^0 E_p)^2-|\mathbf u|^2|\mathbf p|^2
+ =(u^0m)^2+[(u^0)^2-|\mathbf u|^2]|\mathbf p|^2>0 .
+\]
+Thus \(u^0 E_p-\mathbf u\cdot\mathbf p>0\). Orthogonality, translation covariance and the lower bounds hold. By the stated Malament implication, nonzero projections then force failure of spacelike commutativity. This conclusion concerns these projections in the massive sector.""",'Malament theorem as formulated by Halvorson and Clifton, arXiv:quant-ph/0103041','3--5, Theorem (Malament)' )
+
+section('A scattering detector with an exact delay')
+school()
+consequence('98 99 105',r"""The detector now asks whether a particle has left its original band of momenta. Two colours enter with narrow momentum distributions. Before the pulse, neither can trigger it. The grating then redistributes their longitudinal momenta in opposite steps. The probability of a click ends between \(77.7\) and \(77.8\) percent.""")
+figure('loom-sidebands','97 98 99 105',r"""\textbf{Figure 19. Checks 97--99 and 105.} Momentum transfers for the two colours, in units \(2\pi\). The detector accepts every order except zero, including orders beyond the sketch. The outgoing probabilities come from squared Fourier coefficients.""",r"""
+\begin{tikzpicture}[>=Stealth,font=\small\sffamily,text=ink]
+\fill[mist] (-.5,.1) rectangle (10.5,1.5);
+\fill[sand] (4.28,.1) rectangle (5.72,1.5);
+\draw[->,slate] (-.75,.8)--(11.3,.8) node[right] {\(n\)};
+\foreach \j in {-2,-1,0,1,2}{
+\pgfmathsetmacro{\xx}{5+2.2*\j}
+\draw[thick,ink] (\xx,.7)--(\xx,.9);
+\node[above] at (\xx,1.5) {\(\j\)};
+\ifnum\j=0
+\node[rust] at (\xx,.38) {Keep};
+\else
+\node[sea] at (\xx,.38) {Click};
+\fi
+}
+\node[above] at (5,2.05) {Transfer to the first colour};
+\draw[->,thick,sea] (5,-.3)--(7.2,-.3) node[midway,below] {\(+2\pi\)};
+\draw[->,thick,rust] (5,-.3)--(2.8,-.3) node[midway,below] {\(-2\pi\)};
+\node at (5,-1.27) {Paired changes for order \(+1\)};
+\end{tikzpicture}""")
+graduate()
+consequence('98 99 105',r"""For case 8 take the same two-colour sector. Prepare normalized incoming product packets with both longitudinal momenta in \(I=(-\pi/2,\pi/2)\). The fixed positive observable \(A_{\rm out}\) projects onto the first momentum lying outside \(I\). It commutes with \(H_{\rm ref}\). At phase \(\Phi\) the Fourier coefficients of the interaction multiplier are
+\[
+ c_n=\frac{e^{-i\Phi/2}}{2\pi}\int_0^{2\pi}
+     e^{-i(\Phi/2)\cos v}e^{-inv}\,dv .
+\]
+Each order shifts the momenta by \(+2\pi n,-2\pi n\). All orders are available on the continuum cube, since \(L\) is an integer. Their supports are disjoint and Parseval gives \(\sum_n|c_n|^2=1\). These amplitudes persist as the box grows.""")
+consequence('98 105',r"""Only \(n=0\) misses the detector. The mean of an odd cosine power is zero and that of \(\cos^{2j}v\) is \(\binom{2j}{j}/4^j\), by expanding in exponentials. Therefore
+\[
+ p_{\rm out}=1-J_0(\Phi/2)^2,\qquad
+ J_0(\Phi/2)=\sum_{j\ge0}\frac{(-1)^j(\Phi/4)^{2j}}{(j!)^2}.
+\]
+For \(s\le0\), \(p_{\rm out}=0\). At \(s\ge\pi\) the alternating partial sums through \(j=10,11\) bound it by \(0.777<p_{\rm out}<0.778\). The Hamiltonian is nonnegative at each instant. The missing Hegerfeldt hypothesis is evolution by a single autonomous generator.""")
+
+section('A continuous mixed scattering symmetry')
+school()
+consequence('98 99 100',r"""Give the two colours opposite displacements across the grating. The scattering operator cannot tell they moved, because the interaction depends only on separation along the grating axis. A particle in a superposition of colours can split into two different positions under this symmetry. Changing the colour basis before the displacement changes the result.""")
+graduate()
+level('Case 1. Mixing space with colour')
+define(r"""In the massive multiplet let \(T_a=\sigma_a\) on colour. Use \(p_X,p_Y\) for transverse momenta. Let \(d\Gamma(A)\) denote the sum of a one-body operator \(A\) over particles with the parity sign for odd operators. Act by zero on other species at the generator level. Put \(M_X=d\Gamma(p_X T_3)\) and \(M_Y=d\Gamma(p_Y T_3)\).""")
+consequence('98 99 100',r"""All these generators commute with the free dispersion, \(C\), and \(V\), which is independent of transverse positions and colour. In particular \(e^{-iaM_X}\), \(a\in\mathbb R\), is a strongly continuous product of opposite translations on the two colours. It commutes with the exact in and out map on the full space. On the two-particle channel its symmetry accompanies the explicit nonzero transfers just calculated.""")
+consequence('96 100',r"""In the expanding limit let \(J_Z=-i(p_X\partial_{p_Y}-p_Y\partial_{p_X})\) on the massive scalar momenta, summed over particles. This rotation preserves the transverse plane and the grating. On smooth test functions,
+\[
+ [J_Z,M_X]=iM_Y,\qquad
+ [M_X,d\Gamma(T_1)]=2i\,d\Gamma(p_X T_2).
+\]
+A sum of a colour-independent geometric generator and a momentum-independent colour rotation cannot have the latter bracket. Repeated brackets generate higher powers of momenta. For a normalized example return to a finite box. Take two orthonormal modes with opposite nonzero \(p_X\), equal other momenta and \(|a p_X|=\pi/4\). Equal colour and momentum amplitudes acquire coefficient matrix \((e^{i jk\pi/4}/2)_{j,k=\pm1}\) up to ordering. The reduced matrix is \(I_2/2\). This is continuous mixing on scattering states. Full Lorentz symmetry and analytic wide-angle scattering are absent.""")
+level('Case 2. Odd generators')
+consequence('93 100',r"""Let \(q=|{\rm odd}\rangle\langle{\rm even}|\) act on the parity copy. For \(A=d\Gamma(p_X q)\), \(B=d\Gamma(T_3 q^\dagger)\),
+\[
+ \{A,B\}=M_X .
+\]
+Here \(q\) is a parity-changing matrix, distinct from momentum transfer below. The two products of \(q,q^\dagger\) sum to identity. Different-particle terms cancel with the graded signs. These conserved odd operators, their adjoints and all polynomial transverse-momentum matrices on colour and parity close under graded commutators. Rotations act by derivations. Associativity cancels the six ordered products in graded Jacobi. The common domain is finite-particle smooth packets of bounded transverse momentum. The odd bracket produces a noncentral mixed generator. The conserved algebra lacks the full Poincaré action required by the massive relativistic classification. Odd generators relate sectors, while measurements remain even.""")
+
+section('A charged massless helicity-two state')
+school()
+consequence('84 98 101',r"""Take one charged spin-two excitation with no other excitations. It moves with energy equal to momentum magnitude. The pair force is absent for one particle. The same excitation still participates in the grating interaction when a second particle is present. Its charge is measured in the preferred frame. Requiring the same current to transform as a Lorentz vector would destroy this construction.""")
+graduate()
+consequence('96 98 101',r"""Use the \(C=0\) one-particle spin-two sector of the same Hamiltonian. Its dispersion is exactly massless. In the expanding limit identify the flat momentum measure with \(d^3p/((2\pi)^3 2p^0)\) by the unitary change of normalization, \(p^0=|\mathbf p|>0\). Select the helicity \(+2\) line in the five-component symmetric fourth power by \(\epsilon_p=\chi_p^{\otimes4}\), with \(\chi_p\) the normalized positive eigenvector of \(\hat{\mathbf p}\cdot\boldsymbol\sigma\). A rotation about the ray multiplies it by \(e^{-2i\alpha}\) for angle \(\alpha\). Only rotations and the free massless kinematics are needed. The drive singles out an axis.""")
+define(r"""Use the following preferred-frame one-body kernels, normally ordered in the incoming and outgoing Fock fields. With \(K=p'+p,\ q=p'-p,\ c=\epsilon_{p'}^\dagger\epsilon_p\), take
+\[
+ J^\mu=K^\mu c,\qquad T^{\mu\nu}=K^\mu K^\nu c/2 .
+\]
+They are the scalar plane-wave kernels times identity on the five fixed spin components, evaluated on the helicity line. Spatial integration uses the plane-wave delta function. Use smooth wave packets supported away from zero momentum.""")
+consequence('84 98 101',r"""Hermiticity follows by exchange and conjugation. Both divergences vanish in this sector since \(q\cdot K=0\). For \(p=(1,0,0,1)\) and \(p'=(1,\sin\theta,0,\cos\theta)\), the transfer has spacelike squared magnitude \(4\sin^2(\theta/2)\) and \(c=\cos^4(\theta/2)\) in a smooth phase choice. At every nonzero momentum local continuity gives the forward values \(2p^\mu,2p^\mu p^\nu\). The time rows integrate to charge one and momentum \(p^\nu\). Spin-two number commutes with the entire driven evolution. The stress kernel is an asymptotic and one-particle statement. Total energy of the driven matter need not be conserved.""")
+consequence('98 101',r"""Charge continuity also has a nonlocal extension during the pulse. In the continuum use equal-time density modes \(\rho_{\mathbf k}\) from \(J^0\) with Fourier convention \(e^{-i\mathbf k\cdot\mathbf x}\). For \(\mathbf k\ne0\) add
+\[
+ -\frac{\mathbf k}{|\mathbf k|^2}[H_L-H_{\rm ref},\rho_{\mathbf k}]
+\]
+to the free spatial current mode. Its contraction cancels the extra commutator in \([H_L,\rho_{\mathbf k}]+\mathbf k\cdot\mathbf J_{\mathbf k}=0\). These are matrix elements on finite-particle packets. At zero transfer use conserved total charge. On the single particle with \(C=0\) the correction vanishes.""")
+consequence('62 84 101',r"""For opposite rays the overlap vanishes. Under the common transverse boost with hyperbolic cosine \(5/3\), \(|c|^2\) becomes \((16/25)^4\). A helicity phase cannot change zero into this value. Thus both preferred-frame kernels fail precisely the matrix-element covariance needed by Weinberg and Witten. This charged massless mode is a quasiparticle. A locally Lorentz-covariant interacting graviton is \textbf{NOT COMPUTED}.""")
+
+section('A broken continuous symmetry in one dimension')
+school()
+consequence('96 98 103',r"""Follow just one circle of Loom. With no mobile particles, the pulse leaves the matter on this circle alone. A wave that is constant all the way around it costs zero energy. Waves with any nonzero momentum cost at least a fixed energy. Fill the constant wave coherently. Choosing its phase makes a local field respond to a rotation of that phase, even in a ground state.""")
+graduate()
+level('Case 4. A stationary vacuum sector')
+define(r"""On the line \(X=Y=0\) use the periodic Bose field \(\psi(z)\), with \(z=Z\bmod L\) in microscopic units and \([\psi(z),\psi^\dagger(y)]=\delta_L(z-y)\). Here \(\delta_L\) is the periodic delta distribution. Write \(\Pi_0 f=L^{-1}\int_0^L f(y)\,dy\) for projection onto constants. For \(\Delta>0\) take
+\[
+ h_B=-\partial_z^2+\Delta(1-\Pi_0),\qquad H_{\rm line}=d\Gamma(h_B).
+\]
+Its Fourier energies are 0 for \(k=0\), and \(k^2+\Delta\) at \(k=2\pi n/L\), \(n\ne0\). Use canonical field observables including phase-sensitive quadratures. Only fermion parity is superselected here.""")
+consequence('98 102 103 104',r"""In the invariant sector \(N=0\), put the spins in their aligned ground state and use the filled grid reference state. The product with a zero-mode coherent state of amplitude \(\sqrt{\rho_* L}e^{i\alpha}\), \(\rho_*>0\), has zero energy. All nonconstant modes are empty. The symmetry \(\psi\mapsto e^{i\alpha}\psi\) is generated, with the appropriate sign convention, by conserved \(N_B\). In a phase-zero ground state and for a real compactly supported test function \(f\) of integral one,
+\[
+ \langle\psi(f)\rangle=\sqrt{\rho_*},\qquad
+ \left.\partial_\alpha\langle e^{i\alpha}\psi(f)\rangle\right|_0=i\sqrt{\rho_*}\ne0 .
+\]""")
+consequence('98 103',r"""For fixed local smearings the expectations converge. The mean is constant and the centered equal-time correlations are the vacuum ones. The overlap modulus of two phases is \(e^{-\rho_*L(1-\cos(\alpha-\alpha'))}\), tending to zero for distinct phases modulo \(2\pi\). Spatial averages have variance of order \(1/L\), by the canonical commutator. Hence different limiting phases are distinguishable by a macroscopic order parameter. For a fixed compact smear, \(\|\Pi_0 f\|^2=|\int f|^2/L\). The constant component of the evolved smearing thus tends to zero in \(L^2\). The remaining Fourier sums converge on smooth compact smears to propagation with energy \(k^2+\Delta\). The constant mean stays fixed. In each phase the dynamics of the centered field is implemented by the second quantization of this positive dispersion with the fluctuation vacuum at energy zero. This proves the limiting ground-state property without assuming a normalizable constant mode on the infinite line.""")
+consequence('103',r"""The \(1+1\) theory conserves number, but the uniform projector couples all pairs. In the density equation it adds \(i\Delta(\psi^\dagger\Pi_0\psi-(\Pi_0\psi)^\dagger\psi)\), integrating to zero by self-adjointness. Coleman's local relativistic current assumptions are absent. The order parameter is genuine, without a claimed relativistic Goldstone pole.""")
+
+section('Magnetization in the same stationary sector')
+school()
+consequence('82 98 102',r"""Each spin feels every other spin. The strength of a single bond decreases as the circle grows. The total interaction energy can still grow in proportion to the number of spins. Apply a tiny aligning field, take the large-system limit, then remove the field. Most of the magnetization remains at a strictly positive temperature.""")
+figure('loom-magnet','82 102',r"""\textbf{Figure 20. Checks 82 and 102.} At \(\beta J=4\) the positive intersection of \(m\) and \(\tanh(2m)\) lies strictly between \(0.957\) and \(0.958\). A positive field selects this branch. The symmetric finite system at zero field has zero mean magnetization.""",r"""
+\begin{tikzpicture}[>=Stealth,font=\small\sffamily,text=ink,x=9cm,y=2.65cm]
+\draw[->,slate] (0,0)--(1.09,0) node[right] {\(m\)};
+\draw[->,slate] (0,0)--(0,1.16);
+\draw[slate!35] (0,1) node[left] {1}--(1,1);
+\draw[thick,rust] (0,0)--(1,1);
+\draw[very thick,sea,domain=0:1,samples=100] plot (\x,{(exp(4*\x)-1)/(exp(4*\x)+1)});
+\draw[dashed,slate] (.9575,0)--(.9575,.9575);
+\fill[ink] (.9575,.9575) circle (2pt);
+\node[below] at (.9575,0) {\(m_*\)};
+\node[below] at (0,0) {0};
+\node[text=sea] at (.32,.87) {\(\tanh(2m)\)};
+\node[text=rust] at (.57,.35) {\(m\)};
+\end{tikzpicture}""")
+graduate()
+define(r"""For case 5 use \(L\) spins one-half with exchange \(P_{ij}\) and total spin \(\mathbf S=\sum_i\boldsymbol\sigma^{(i)}/2\). Set
+\[
+ H_{\rm spin}=\frac{J}{L}\sum_{i<j}(1-P_{ij})
+.\]
+Here \(h>0\) denotes a selecting field, distinct from the sphere metric. Add \(-hS_z\) for the equilibrium limit only. The law at zero field is isotropic. """)
+consequence('82 102',r"""Use \(P_{ij}=(1+\boldsymbol\sigma^{(i)}\cdot\boldsymbol\sigma^{(j)})/2\). Expanding the total spin square gives
+\[
+ H_{\rm spin}=\frac JL[(L/2)(L/2+1)-\mathbf S^2].
+\]
+At maximal spin the energy is zero. Substitution of \(j=L/2-1\) gives \(J\).""")
+consequence('82 102',r"""In spin \(j\) the multiplicity is \(\binom Lr-\binom L{r-1}\), \(r=L/2-j\), taking a negative lower index to mean zero. Subtract the dimensions of consecutive fixed-\(S_z\) sectors. This is \(\binom Lr(2j+1)/(L-r+1)\). At fixed \(h>0\) the magnetic weight lies between \(e^{\beta hj}\) and \((2j+1)e^{\beta hj}\). Stirling's formula therefore gives, up to constants and uniformly vanishing terms, the logarithm of the weight per site at \(m=2j/L\),
+\[
+ F(m)=-\sum_{\pm}\frac{1\pm m}{2}\log\frac{1\pm m}{2}
+          +\frac{\beta J}{4}m^2+\frac{\beta h}{2}m .
+\]""")
+consequence('102',r"""At \(\beta J=4\), \(F'=-\operatorname{arctanh}m+2m+\beta h/2\) first increases and then decreases to minus infinity. The unique maximum attracts the weights exponentially outside every neighborhood, since there are at most \(L+1\) terms. At fixed \(h\), \(j-S_z\) has bounded mean by the geometric tail. Thus \(2\langle S_z\rangle/L\) tends to the maximizer. Sending \(h\downarrow0\) gives the positive root \(m_*\). Long-range exchange changes the Mermin--Wagner hypothesis.""")
+
+section('Thermal coherence on the circle')
+school()
+consequence('98 103',r"""Use exactly the Bose particles that gave the phase-sensitive vacuum. Now warm them up. The constant wave accepts a number of particles proportional to the length. The other waves carry a finite density. Far apart, the part due to these other waves fades and the constant part remains.""")
+graduate()
+level('Case 6. Density and order of limits')
+assume(r"""Use the same stationary \(N=0\) sector and the same positive inverse temperature \(\beta=4/J\) as for magnetization. Take the line gas grand canonically with
+\[
+ \mu_L=-\beta^{-1}\log(1+1/(\rho_*L))<0 .
+\]
+The spin Gibbs state, this Bose state and the neutral reference sector of the grid can coexist. The field selecting the spin phase does not act on the line. No equilibrium assertion is made about a state with a live pulse and mobile particles.""")
+consequence('83 98 103',r"""A Fourier mode of energy \(E\) has geometric occupation weights with ratio \(e^{-\beta(E-\mu_L)}\). Its mean is \(1/(e^{\beta(E-\mu_L)}-1)\). In particular \(\langle N_0\rangle=\rho_*L\). At separation \(r\), the one-body correlation is
+\[
+ G_L(r)=\rho_*+\frac1L\sum_{k=2\pi n/L,\ n\ne0}
+ \frac{e^{ikr}}{e^{\beta(\Delta+k^2-\mu_L)}-1}.
+\]
+The excited summand is bounded in modulus by \(e^{-\beta k^2}/(e^{\beta\Delta}-1)\). At fixed \(r\) the tails are uniformly controlled by Gaussian integrals. On compact momentum intervals ordinary Riemann sums converge. The missing \(k=0\) point costs only \(O(1/L)\) in the excited sum.""")
+consequence('103',r"""Expand the limiting denominator in a geometric series. Absolutely summable Gaussian integrals justify interchanging sum and integral. Completing the square gives
+\[
+ G_\infty(r)=\rho_*+\sum_{\ell=1}^\infty
+ \frac{e^{-\ell\beta\Delta-r^2/(4\ell\beta)}}{\sqrt{4\pi\ell\beta}}.
+\]
+The limiting density is exactly this expression at \(r=0\), finite and positive. Dominated convergence gives
+\[
+ \boxed{\lim_{|r|\to\infty}\lim_{L\to\infty}G_L(r)=\rho_*>0}.
+\]""")
+consequence('96 103',r"""At the smallest nonzero momentum the cost above the constant mode is \(\Delta+(2\pi/L)^2\). It stays gapped because the hopping contains the nonlocal kernel \(-\Delta/L\). This violates the soft long-wavelength premise used for the specified Hohenberg fluid. Distances tending to infinity are in the expanding microscopic coordinate. The proper circumference in the original Loom units stays one.""")
+
+section('One chirality in an exact charge sector')
+school()
+tested('67 85 104',r"""The grid has an odd number of sites in each direction. Increasing that number fills in a cube of wave directions. Two bands touch once at the center. On passing from one face to its identified partner the Hamiltonian jumps. A second crossing is avoided at the price of hopping across many sites.""")
+graduate()
+level('Case 10. The grid contribution to the common law')
+define(r"""Use independent fermions with exact grid charge, one two-component orbital per site in the measured cube. For \(k=2\pi\mathbf j/L\), \(j_i=-(L-1)/2,\ldots,(L-1)/2\), write \(c_k\) for their annihilation column. Put
+\[
+ h_W(k)=k\cdot\boldsymbol\sigma,\qquad
+ H_{\rm grid}=\sum_k c_k^\dagger h_W(k)c_k-E_{\rm sea},\qquad
+ E_{\rm sea}=-\sum_k |k|.
+\]
+Fill the negative band and choose the zero modes empty as the reference. The charge \(Q_W\) is particle number minus its reference value. The operator \(N_W\) counts particles above the sea plus holes, including any occupied zero modes. All other material has zero grid charge.""")
+consequence('85 98 104',r"""Since \(h_W^2=|k|^2I_2\) and \(\operatorname{tr}h_W=0\), each nonzero \(k\) has energies \(-|k|,|k|\). Subtraction of \(E_{\rm sea}\) leaves nonnegative excitation energies. Both counters are diagonal in band occupation. Hence \(Q_W\) commutes with \(N_W,H_{\rm ref},V\) and every \(H_L(s)\). The pulse is capable of sensing a grid excitation. It vanishes in the stationary grid experiment with \(N=0\).""")
+consequence('85 96 104',r"""The odd grids include \(0\) and exclude the boundary faces. Fourier sums of the bounded multiplier converge on smooth test data to the half-open momentum cube \([-\pi,\pi)^3\). In this exact orbital charge block the only crossing is at \(0\), with coefficient derivative \(I_3\). The signed total is \(+1\). Excitation holes describe the filled band, not an independent second two-band block. In direction \(i\) the limit at \(+\pi\) minus that at \(-\pi\) is \(2\pi\sigma_i\).""")
+consequence('67 85 104',r"""With the inverse Fourier convention \(e^{ikr}\), the nonzero axial hopping coefficient is \((-1)^r\sigma_i/(ir)\), by integration by parts. The opposite separation has its adjoint. The operator is bounded as a one-particle Fourier multiplier, despite the long tail. There is no continuous periodic coefficient field to which the Nielsen--Ninomiya cancellation proof could apply. The material lattice and its exact charge survive the limit. No chiral gauge theory is inferred.""")
+
+section('Eleven outcomes and their precise scope')
+school()
+consequence('96 97 98 99 100 101 102 103 104 105',r"""One experiment cannot be both a zero-temperature ground state and a hot sample. The claim is about one law. Without probes, it permits both the vacuum and the thermal preparations. With probes, the line population, spin exchange energy and grid excitation count enter the same relative phase. The classical background fixes the pulse strength in both descriptions.""")
+graduate()
+# Each result inherits the exact original theorem locator, even though
+# the string positivity case is omitted from this new conjunction.
+eleven_cases=[
+ (1,'98 99 100','Colour-dependent spatial translations of scattering states.','Preferred axis'),
+ (2,'98 100','Odd generators close on a mixed translation.','No full Poincaré group'),
+ (3,'62 84 98 101','Charged helicity two with a forward current.','Frame dependence'),
+ (4,'98 103','A one-dimensional vacuum with a nonzero phase variation.','Nonlocal dynamics'),
+ (5,'82 98 102','Positive magnetization at positive temperature.','Long-range exchange'),
+ (6,'83 98 103','A positive limiting field correlation at finite density.','Uniform hopping'),
+ (7,'98 99','Equal initial fields with a two-body scattering phase.','Driven field theory'),
+ (8,'98 99 105','A dark time interval and a later momentum transfer.','Time dependence'),
+ (9,'96 98 105','Sharp spatial projections for a massive excitation.','Spacelike noncommutation'),
+ (10,'85 98 104','One positive crossing in the grid charge block.','Discontinuous symbol'),
+ (12,'96 97 98','Nonconstant Minkowski warp on the defect.','Positive potential region')]
+rows=[('Case','Witness in the grating model','Changed setting')]
+entries=[]
+for i,ids,result,scope in eleven_cases:
+    author=catalog[i-1][0]
+    ref=applications[i-1]
+    rows.append((str(i),r'\textbf{'+author+r'}\newline '+result,scope+r'\newline Checks '+ids.replace(' ',', ')))
+    entries.append(dict(computed(list(map(int,ids.split()))),kind='Eleven outcomes',case=i,
+                        reference=ref['reference'],source_page=ref['source_page']))
+table(rows,entries)
+level('Conclusion under the stated witness rule')
+consequence('63 96 97 98 99 100 101 102 103 104 105',r"""\textbf{All eleven witnesses occur in one coupled probe theory when its controlled limits are admitted.} Case 11 was explicitly removed. None of the eleven theorems is contradicted. This claim uses the common generator and background above. It does not describe eleven simultaneous measurements in one finite state.""")
+assume(r"""An autonomous microcausal relativistic field theory, a four-dimensional maximally symmetric Loom metric, a self-gravitating quantum completion and empirical agreement are \textbf{NOT COMPUTED}. The construction supplies no evidence for those stronger claims.""")
+
 section('Two different completeness identities')
 school()
 tested('2 3 10',r"""A matrix unit \(E_{ij}\) has one entry equal to one in row \(i\), column \(j\), and all other entries zero. Knowing a linear formula on every matrix unit determines it on every matrix. A symmetry condition changes which tests suffice. A four by four matrix here is unrestricted. In eight dimensions the form used for measuring lengths restricts the allowed matrices.""")
@@ -1634,7 +2012,7 @@ up to a divergence. Set only \(h_{01}=h_{10}\) time dependent, then only \(h_{11
 section('A rotation through half a right angle')
 school()
 tested('23 41 50',r'''The first pattern stretches a circle along its horizontal diameter while contracting it along the vertical. Its rotated copy stretches along the rising diagonal and contracts along the falling one. The dashed circle marks the unperturbed shape. The deformation is exaggerated to show the axes.''')
-figure('polarizations','23 41 50',r'''\textbf{Figure 17. Checks 23, 41 and 50.} Green marks the expanding axis and orange the contracting axis. The arrow shows the rotation of the expanding axis. This is a schematic of the matrices, with arbitrary amplitude.''',r'''
+figure('polarizations','23 41 50',r'''\textbf{Figure 21. Checks 23, 41 and 50.} Green marks the expanding axis and orange the contracting axis. The arrow shows the rotation of the expanding axis. This is a schematic of the matrices, with arbitrary amplitude.''',r'''
 \begin{tikzpicture}[x=1cm,y=1cm,every node/.style={font=\small\sffamily,text=ink}]
 \foreach \offset/\anglevalue in {0/0,7.35/45}{
 \begin{scope}[shift={(\offset,0)}]
@@ -1667,7 +2045,7 @@ body=[]
 section('Corrections to the research argument')
 school()
 source('Original manuscript, 1,602 source lines','1--14',r"""The line numbers identify the statements being assessed. A correction can repair an error, add a missing condition or remove a claim whose supporting calculation is absent. A correct formula retained with a narrower scope is identified as such.""")
-original('8--23',r"""Line 16 of the abstract proposes that a super-loop can evade no-go theorems without identifying a model that does so. The opening promises two questions but develops only the metric question explicitly. The revision proves the obstruction to group representations and examines every theorem named in the guide. A physical exception remains \textbf{NOT COMPUTED}. The proposal does not attribute these revisions to the original author.""")
+original('8--23',r"""Line 16 of the abstract proposes that a super-loop can evade no-go theorems without identifying a model that does so. The opening promises two questions but develops only the metric question explicitly. The revision proves the obstruction to group representations and examines every theorem named in the guide. A physical exception from the loop alone remains \textbf{NOT COMPUTED}. The proposal does not attribute these revisions to the original author.""")
 original('25--54',r"""The metric construction needs independent coframe readings, and a classical perturbation does not supply a quantum state. State the invertibility assumption before using the inverse. Keep the graviton interpretation conditional. Quantization is \textbf{NOT COMPUTED}.""")
 original('58--178',r"""The original loop definition already included both divisions. Keep it. Replace \(\mathbf e_j,\mathbb B_{\rm LL},N_{\rm LL}(x),\mathbb L_{\rm LL}\) by \(u_j,\mathbb O_{\mathbb C},Q(x),\mathcal L\), respectively. Write \(x^{\mathsf T}y\) for the polarized form. Supply the quantifiers, both operators, their inverse equations and a finite table. Specify the central scalar \(i\), distinguish the quadratic norm from a Hermitian length and retain the full norm-one set. Checks 1, 5, 32, 42--44 and 56 give the algebraic tests.""")
 original('179--280',r"""Write \(M\) for \(M_{\rm LL}\). The term spinor direction needs an action. Separate the event action, the action on the quaternion subalgebra and the dual action on the second component. Give the tangent-space dimension and the sign obstruction explicitly. Checks 7, 31 and 45--48 make the distinction reproducible.""")
@@ -1802,8 +2180,13 @@ topics=[
 'Physical form and joint truth table','Quotient sites and half-turn permutation',
 'Local spectra, switch and outgoing phases','Detector, joint phase and reduced state',
 'Graded charge and occupation algebra','Site exchange and signed channel phase',
-'Local commutation, projections and thermal weights']
-assert len(topics)==95
+'Local commutation, projections and thermal weights',
+'Flat defect and expanding-coordinate metric','Warped sphere field equations and signs',
+'Joint occupation phase and pulse area','Pair grating and interaction minor',
+'Continuous and graded symmetry brackets','Helicity, current and forward normalization',
+'Spin counting and equilibrium extrema','Bose occupation, hopping and thermal kernel',
+'Grid charge and complete Weyl spectra','Sidebands, projections and witness indices']
+assert len(topics)==105
 for start in (1,29):
     section('Calculation record, checks '+str(start)+' through '+str(start+27))
     school()
@@ -1869,6 +2252,18 @@ consequence('77 91 92',r"""The first symbolic test used coefficient 128 in the c
 source('Independent wording and evidence reviews for the array, 24 December 2026','Proposal sections on the array, symmetry, detector and verification record',r'''Review clarified that the site exchange is a symmetry and the prescribed drive acts locally. The detector stays fixed as the state changes. Its two defining vectors agree in both occupation number and parity. Each property is stated separately. The revised account assigns the commutation and positivity conclusions to the checked deductions and separates the numerical identity from the history of the correction.''')
 assume(r"""No empirical validation or fundamental theory of the apparatus is claimed. A different meaning of physical probability would require its own axioms and tests.""")
 
+section('The eleven-case construction record')
+school()
+source('Owner revision excluding case 11 and the prior publication at 37ebd8e5ae183c0e29479f9520182396fa5a7db5','Former proposal pages 8, 24, 39 and 44, instructions of 24 December 2026',r"""The owner removed the physical ghost requirement. The previous sign argument no longer decides the question. The original test permits different states, phases and controlled limits of one theory. We retained that rule and the original numbering. The new test requires a witness in every retained row, beyond identifying a missing assumption.""")
+consequence('96 97 98 99 102 103 104 105',r"""The earlier examples were separate systems. Here the sphere sets the pulse strength and the interference test reads a function of the sum of three matter contributions. The thermodynamic calculations come from an invariant sector of the coupled dynamics. The old indefinite target tensor, unbounded transport energy and auxiliary oscillator states are not ingredients of this construction.""")
+graduate()
+table([('Check','Quantity tested','Comparisons')]+[(str(n),topics[n-1],str(counts['rust'][n])) for n in range(96,106)],
+      [computed([n]) for n in range(96,106)])
+source('Local computation and execution at '+commit,'Common program, six recorded runs and independent Wolfram identities, checks 96 through 105',r"""Each implementation completed \textbf{"""+format(sum(counts['rust'].values()),',')+r""" comparisons in 105 checks}. The ten additional checks account for """+format(sum(counts['rust'][n] for n in range(96,106)),',')+r""". Independent symbolic tests include coordinate Ricci and map equations, the redshift, pulse phase, mixed bracket, helicity limit, spin extrema, thermal kernel, lattice Jacobian and alternating bounds. They are outside the counts. The common integer instructions are shared across all six languages.""")
+consequence('97 99 100 102 103 104 105',r"""Finite matrix or grid tests alone cannot establish infinite-system limits. The proofs use the full multiplier, a uniform entropy estimate, Gaussian domination and an exact Fourier series. The four-point transform in check 105 is a separate sampling test. The detector bound uses the continuum Fourier coefficients. The sphere is compact and fixed in microscopic units as the external windows expand.""")
+source('Author construction and project activity, 24 December 2026','Model choices, diagnostic history and review assignments',r"""This construction used no external lookup. A sharp trial phase was replaced by a smooth grating to keep the outgoing packets in the energy domain. The redshift coupling, choice of defect, material cut and statistics are assumptions. The case statements retain their original publication locators. The independent reviewers are /root/terminology, /root/record\_audit and /root/master\_audit. Their assignments and responses can be checked in the activity record.""")
+
+source('Independent review and local retest at '+commit,'Grating model, cases 1, 2, 3, 4, 5 and 9 and coupled readout. Project activity on 24 December 2026, initial unsuccessful timelike simplification, positive-root quantifier elimination and corrected six-language rerun, checks 98, 101–103 and 105',r"""Review found a missing phase reference and an ambiguous continuum example. The corrected protocol compares an empty probe branch with one even probe. The translation example uses normalized box modes and the product of displacement with momentum. The exchange identity and gap are now deductions. The graded comparison specifies which spacetime symmetry is absent. The code names the polar direction on the sphere. The longitudinal current correction uses nonzero momentum. At zero momentum we use charge conservation. Checks 98, 101--103 and 105 were extended and rerun. Direct simplification left the timelike inequality undecided. Quantifier elimination with the positive energy root resolved it.""")
 checks=body[:]
 
 body=[]
