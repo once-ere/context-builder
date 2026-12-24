@@ -1,0 +1,32 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,newtxtext,newtxmath}
+\usepackage[scale=.94]{sourcesanspro}
+\usepackage{microtype,xcolor}
+\usepackage[margin=22mm]{geometry}
+\definecolor{ink}{HTML}{162C44}
+\definecolor{sea}{HTML}{00695B}
+\raggedright\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\pagestyle{empty}
+\begin{document}
+{\color{sea}\bfseries\sffamily CONTEXT BUILDER\hfill 24 December 2026\quad /\quad Rule B4}\par
+{\color{ink}\sffamily\bfseries\fontsize{23}{26}\selectfont Why the no-go analysis was withheld\par}
+{\color{sea}\hrule height 1.1pt}\smallskip
+\par\smallskip{\color{sea}\sffamily\bfseries\large Why the revision was withheld\par}\nopagebreak
+The independent terminology reviewer /root/terminology identified an ambiguity in my explanation of complex amplitudes. I stopped work on the research revision under rule B4. Both revised editions were withheld. This record documents the finding. It does not approve the draft or any conclusion on physical evasion of a theorem.\par
+\par\smallskip{\color{sea}\sffamily\bfseries\large For Advanced Placement students\par}\nopagebreak
+I wrote \textquotedblleft{}A squared quantum probability amplitude would be unchanged.\textquotedblright{} I omitted the word \textquotedblleft{}modulus.\textquotedblright{} Squaring a complex number means multiplying it by itself. Squaring its modulus means squaring its distance from zero in the complex plane. The reviewer identified the squared modulus as the intended quantity. The quoted sentence is withdrawn.\par
+\par\smallskip{\color{sea}\sffamily\bfseries\large For first-year graduate students\par}\nopagebreak
+The reviewer distinguished the complex square \(a^2=a\,a\) from the squared modulus \(|a|^2=a^*a\), where \(a\) is a complex amplitude and the star means complex conjugation. With \(i^2=-1\), the reviewer gave the identities \((ia)^2=-a^2\) and \(|ia|^2=|a|^2\). The sentence concerned multiplication by \(i\). The distinction is necessary when comparing a complex quadratic form with a Hermitian norm. These identities are quoted from the review. A separate computational verification of this comparison is \textbf{NOT COMPUTED} in this record.\par
+\par\smallskip{\color{sea}\sffamily\bfseries\large Where to verify the finding\par}\nopagebreak
+\small
+The unpublished generator at line 631 supplied the same paragraph to the proposed context on page 16, line 455 of its source, and the master provenance on page 21, line 514 of its source. Compare the assignment and the returned finding under /root/terminology in the activity record. The independent text and ledger audits of those drafts were interrupted. No approval of either draft is recorded here.\par
+\par\smallskip{\color{sea}\sffamily\bfseries\large Publication boundary\par}\nopagebreak
+The earlier verification programs and the repository rules had already reached main. The first workflow was installed after local checks and before activation of the remote requirement. A fresh candidate passed hosted validation. GitHub rejected a direct update without the required result. A separate candidate with inconsistent agent instructions failed validation. These controls check repository consistency. The independent review detected the wording problem. The research draft remains local.\par
+\par\smallskip{\color{sea}\sffamily\bfseries\large Reproducing this record\par}\nopagebreak
+From the project root with the project environment active, run \texttt{python archive/2026-12-24-amplitude-stop/stop-record.py}. The program compares the Markdown and LaTeX texts with the ledger before each typesetting pass. It compiles only this record.\par
+\end{document}

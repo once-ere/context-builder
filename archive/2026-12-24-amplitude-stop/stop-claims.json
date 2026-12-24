@@ -1,0 +1,50 @@
+[
+  {
+    "status": "cited",
+    "heading": "Why the revision was withheld",
+    "reference": "HARD-RULES.pdf, B4 and independent review by /root/terminology on 24 December 2026 and author stop declaration in the same conversation, immediately after that finding",
+    "page": "2 and reviewer finding for proposed page 16; author declaration “I’ve stopped the research and publication under B4”; parent main 65e20bc816d1d43dc92dfb7dbd77c3231a847fde holds the two earlier 29-page editions",
+    "text": "The independent terminology reviewer /root/terminology identified an ambiguity in my explanation of complex amplitudes. I stopped work on the research revision under rule B4. Both revised editions were withheld. This record documents the finding. It does not approve the draft or any conclusion on physical evasion of a theorem."
+  },
+  {
+    "status": "cited",
+    "heading": "For Advanced Placement students",
+    "reference": "Unpublished proposed context, line 455, and /root/terminology finding",
+    "page": "16, Lattice fermions and string states, first paragraph",
+    "text": "I wrote “A squared quantum probability amplitude would be unchanged.” I omitted the word “modulus.” Squaring a complex number means multiplying it by itself. Squaring its modulus means squaring its distance from zero in the complex plane. The reviewer identified the squared modulus as the intended quantity. The quoted sentence is withdrawn."
+  },
+  {
+    "status": "cited",
+    "heading": "For first-year graduate students",
+    "reference": "Independent B4 report by /root/terminology on 24 December 2026",
+    "page": "Final message on the proposed context, page 16, and master provenance, page 21",
+    "text": "The reviewer distinguished the complex square \\(a^2=a\\,a\\) from the squared modulus \\(|a|^2=a^*a\\), where \\(a\\) is a complex amplitude and the star means complex conjugation. With \\(i^2=-1\\), the reviewer gave the identities \\((ia)^2=-a^2\\) and \\(|ia|^2=|a|^2\\). The sentence concerned multiplication by \\(i\\). The distinction is necessary when comparing a complex quadratic form with a Hermitian norm. These identities are quoted from the review. A separate computational verification of this comparison is \\textbf{NOT COMPUTED} in this record."
+  },
+  {
+    "status": "cited",
+    "heading": "Where to verify the finding",
+    "reference": "Draft in local checkout based on 65e20bc816d1d43dc92dfb7dbd77c3231a847fde and agent activity",
+    "page": "scripts/documents.py line 631, docs/context-proposed.tex line 455, docs/MASTER-provenance.tex line 514",
+    "text": "The unpublished generator at line 631 supplied the same paragraph to the proposed context on page 16, line 455 of its source, and the master provenance on page 21, line 514 of its source. Compare the assignment and the returned finding under /root/terminology in the activity record. The independent text and ledger audits of those drafts were interrupted. No approval of either draft is recorded here."
+  },
+  {
+    "status": "cited",
+    "heading": "Publication boundary",
+    "reference": "Git main history, GitHub ruleset 30437363, GitHub Actions jobs 159565668629 and 159566213362, remote GH013 rejection, local build and pre-push log excerpts from the 24 December 2026 session, and creation response from the GitHub rulesets API",
+    "page": "Parent commit 65e20bc816d1d43dc92dfb7dbd77c3231a847fde, validation events on 24 December 2026; local auto-build last seven lines and tagtest.log before temporary tag creation, first workflow commit at 16:19:43 UTC; API GET /repos/once-ere/context-builder/rulesets/30437363, created_at 2026-12-24T08:21:42.372-08:00, enforcement active",
+    "text": "The earlier verification programs and the repository rules had already reached main. The first workflow was installed after local checks and before activation of the remote requirement. A fresh candidate passed hosted validation. GitHub rejected a direct update without the required result. A separate candidate with inconsistent agent instructions failed validation. These controls check repository consistency. The independent review detected the wording problem. The research draft remains local.",
+    "events": [
+      "Local check before initial workflow publication: Layout and local links verified for 59 registered files. Guide, editions, ledger and calculation sources agree. Archived stop record and ledger agree. The four rule file hashes passed.",
+      "Accepted tag check on 070c3724246497632e5008b87338cb1733d52748: https://github.com/once-ere/context-builder/actions/runs/51623726067/job/159565668629",
+      "GitHub rejection of unvalidated fcdbba565adc0248ceed93581e1f169aa5b3a33e: GH013: Repository rule violations found for refs/heads/main. Required status check \"HARD RULES\" is expected.",
+      "Failed candidate b012be51dd974a4e7e04bb253b8000c1e415ee51: https://github.com/once-ere/context-builder/actions/runs/51623886966/job/159566213362"
+    ]
+  },
+  {
+    "status": "cited",
+    "heading": "Reproducing this record",
+    "reference": "Stop record generator and ledger",
+    "page": "archive/2026-12-24-amplitude-stop, stop-record.py",
+    "text": "From the project root with the project environment active, run \\texttt{python archive/2026-12-24-amplitude-stop/stop-record.py}. The program compares the Markdown and LaTeX texts with the ledger before each typesetting pass. It compiles only this record."
+  }
+]
