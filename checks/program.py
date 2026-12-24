@@ -1437,7 +1437,7 @@ target=[input_value(int(j!=11)) for j in range(1,13)]
 check(105,[sum(target),target[10],target[11]],[11,0,1])
 
 # Test the two target kinetic eigenvalues in a spherical
-# frame: the radial and azimuthal coefficients are 1+a and
+# frame: the polar and azimuthal coefficients are 1+a and
 # 1+a+3|grad a|^2. Only the tangential difference remains.
 for av,dv in product(nodes,repeat=2):
     check(97,(1+av+3*dv*dv)-(1+av),3*dv*dv)
@@ -1452,8 +1452,9 @@ for (re,im),expected in [((1,0),4),((0,-1),2)]:
     check(98,x*x+y*y,1)
     rho2=realify([[1,x],[x,1]],[[0,-y],[y,0]])
     check(98,mul(rho2,rho2),scale(2,rho2))
-# 101. In the spatial Fourier transform a longitudinal current
-# cancels an arbitrary charge-density commutator. Clear |q|^2.
+# 101. At nonzero spatial Fourier momentum a longitudinal current
+# cancels the extra charge-density commutator. Clear |q|^2.
+# At zero momentum use conservation of the total charge.
 for wave in product(nodes,repeat=3):
     if any(wave):
         den=sum(v*v for v in wave)
@@ -1473,4 +1474,12 @@ for length in (5,7,9,15,25):
 for (x,y),(z,w) in product(((1,0),(0,1),(-1,0),(0,-1)),repeat=2):
     a,b,c,d=map(input_value,(x,y,z,w))
     check(103,(a-c)*(a-c)+(b-d)*(b-d),2*(1-a*c-b*d))
+# 105. For a future timelike translation along (u0,u) in the
+# limiting massive sector, rationalize the bound u0 E-|u||p|.
+# Use independent timelike data u0^2=|u|^2+b^2 and E^2=|p|^2+m^2.
+for speed,momentum,b0,mass in product(map(input_value,(1,2,3)),repeat=4):
+    a2=speed*speed+b0*b0
+    en2=momentum*momentum+mass*mass
+    check(105,a2*en2-speed*speed*momentum*momentum,
+          a2*mass*mass+b0*b0*momentum*momentum)
 stream.close()

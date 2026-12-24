@@ -649,7 +649,7 @@ Module[{ss0,pp,angle0,energy0,gamma0,vv,delta0,rr,bb0,amp,mom0},
       Assumptions->bb0>0&&Element[rr,Reals]]-
        Sqrt[Pi/bb0]Exp[-rr^2/(4 bb0)],bb0>0&&Element[rr,Reals]]==0];
  require[Expand[Tr[DiagonalMatrix[{-energy0,energy0}]]]==0];
- (* Off-axis spatial current correction in Fourier space. *)
+ (* Longitudinal current correction at nonzero Fourier momentum. *)
  pp=Array[Unique["f"]&,3];
  require[Simplify[delta0+pp.(-pp delta0/(pp.pp))]==0]];
 (* Independent relative-phase readout, spin gap and line-state
@@ -664,4 +664,14 @@ Module[{probe0,readout0,s00,len00,spinE0,theta00,r00,zz00},
  require[Limit[1/len00,len00->Infinity]==0];
  require[FullSimplify[Abs[1-Exp[I theta00]]^2-2(1-Cos[theta00]),Element[theta00,Reals]]==0];
  require[Limit[Exp[-len00 r00],len00->Infinity,Assumptions->r00>0]==0]];
+(* Case 9. Verify the timelike spectral estimate for arbitrary
+   nonnegative momentum and positive mass, using the squared identity. *)
+Module[{u00,u01,m00,p00,energyP},
+ require[Expand[u00^2 (p00^2+m00^2)-u01^2 p00^2-
+      (u00^2 m00^2+(u00^2-u01^2)p00^2)]==0];
+ (* Decide the positive square-root inequality as a polynomial
+    statement with the positive root E specified explicitly. *)
+ require[Resolve[ForAll[{u00,u01,p00,m00,energyP},
+     Implies[u00>u01>=0 && m00>0 && p00>=0 && energyP>0 &&
+       energyP^2==p00^2+m00^2, u00 energyP>u01 p00]],Reals]]];
 verify[Last[$ScriptCommandLine]];
