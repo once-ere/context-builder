@@ -56,11 +56,11 @@
   "calculation_commit": "9125e8d65d6815e3de4ffae6f30e938918c31840",
   "sources": {
     "checks/c/CMakeLists.txt": "ae78c9ac873314a2288f48f3a86158bbfe7deb97a7132b7191a48dcec77951b5",
-    "checks/c/main.c": "8c87dce294b9b2ccc1d894ed2a2fcac949cf6fc5c14f9a4cb56f70d123d35902",
+    "checks/c/main.c": "61a3d335639a9ebf7fcffeb0f482501d2129675096e2b66802d719523e9b6e6d",
     "checks/cpp/main.cpp": "12d1e312fecf1a197e70b86d3d94e5c2d251333b18e13d2517c5d33fc289f9f6",
-    "checks/evidence/run.txt": "c6c18ea062295e589ed616487006fb142a06545b6c6fbf20a32d0b8cdb199615",
-    "checks/mathematica/main.wls": "e368311d0b3194728ad41c0b9e4b944359b0b9b48105c32b9e0d813b1da0001e",
-    "checks/program.py": "126f87a3ffa2b7487f00a167f604997d8a76631919830717638c5587f14fe2ec",
+    "checks/evidence/run.txt": "f0ee2885476e7128008706d54280ae45d3da7501891638f3de8372c326f16a7b",
+    "checks/mathematica/main.wls": "5be9978e3f04166f9bc2c6e341ac3e12d98192137601e9226889074978b01c64",
+    "checks/program.py": "e9bd8c7346920245539af1123005104a7939329d4328b568d70e3aa376ee8ad7",
     "checks/python/main.py": "3f4211b130abaed42f353e9eb76ad977487c231d29fe44d8c2e47e11a140c028",
     "checks/ruby/main.rb": "695c77d49a06080a7a6c6683841a0821095ecb9481810887577d0e9dca67db98",
     "checks/rust/Cargo.lock": "da31357580b782f0a0ab790e5621ad5abcba26d63f27d953d4c1c928a1af728e",
@@ -164,7 +164,17 @@
     "92": 47,
     "93": 936,
     "94": 136,
-    "95": 11242
+    "95": 11242,
+    "96": 162,
+    "97": 472,
+    "98": 67,
+    "99": 198,
+    "100": 4616,
+    "101": 30,
+    "102": 220,
+    "103": 690,
+    "104": 8434,
+    "105": 604
   },
   "documents": {
     "context-proposed": [

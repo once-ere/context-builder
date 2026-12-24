@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,99];
+  counts=ConstantArray[0,127];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,99}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,127}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -514,4 +514,142 @@ Module[{q0,z0,r0,y0,pr0,swap0,n0,n1,h0,
  pp0=Outer[Times,#,#]& /@ id[8];
  require[Total[pp0]==id[8]&&And@@Flatten[Table[pp0[[j]].pp0[[k]]==KroneckerDelta[j,k] pp0[[j]],{j,8},{k,8}]]]];
 
+(* 96--97. Pull back the scaled Loom metric, then compute all
+   coordinate Ricci components for the five-dimensional defect.
+   Use polar charts only for this calculation, not at the poles. *)
+Module[{tt,xx,yy,zz,scale0,co,metric0,pull,th,az,ep,
+        warp,metric5,coords,iv,dr,chr,tr0,ri5,kin0,uv,grad2,
+        fac,sigma0},
+ co=id[4]; co[[4]]={0,Sin[tt/scale0]/2,-2 xx/scale0,1};
+ metric0=Transpose[co].DiagonalMatrix[{-1,1,1,1}].co;
+ pull=metric0[[{1,3,4},{1,3,4}]]/.xx->0;
+ require[pull==DiagonalMatrix[{-1,1,1}]];
+ require[Limit[metric0,scale0->Infinity]==DiagonalMatrix[{-1,1,1,1}]];
+ coords={tt,yy,zz,th,az}; warp=ep Cos[th];
+ metric5=DiagonalMatrix[{-Exp[2 warp],Exp[2 warp],Exp[2 warp],1,Sin[th]^2}];
+ iv=Inverse[metric5]; dr=Table[D[metric5,coords[[i]]],{i,5}];
+ chr=Table[Simplify[iv.(dr[[b,All,c]]+dr[[c,All,b]]-dr[[All,b,c]])/2],{b,5},{c,5}];
+ tr0=Table[Sum[chr[[b,i,i]],{i,5}],{b,5}];
+ ri5=Table[FullSimplify[Sum[D[chr[[b,c,i]],coords[[i]]],{i,5}]-D[tr0[[b]],coords[[c]]]+
+      chr[[b,c]].tr0-Tr[chr[[b]].chr[[c]]]],{b,5},{c,5}];
+ grad2=ep^2 Sin[th]^2; uv=-2 warp+3 grad2;
+ kin0=DiagonalMatrix[{0,0,0,1+warp,(1+warp+3 grad2) Sin[th]^2}];
+ require[FullSimplify[ri5-kin0+uv metric5]==0 id[5]];
+ require[FullSimplify[ri5-Tr[iv.ri5]metric5/2-kin0+
+    (Tr[iv.kin0]-3 uv)metric5/2]==0 id[5]];
+ (* The two target-map equations in density form. The azimuth
+    equation vanishes by angle independence. *)
+ fac=Exp[3 warp] Sin[th];
+ sigma0=2 D[fac kin0[[4,4]],th]-fac (D[kin0[[4,4]],th]+
+    D[kin0[[5,5]],th]/Sin[th]^2-3 D[uv,th]);
+ require[FullSimplify[sigma0]==0 && D[fac kin0[[5,5]],az]==0];
+ require[FullSimplify[Integrate[2 Pi Exp[ep Cos[th]] Sin[th],{th,0,Pi},
+     Assumptions->ep>0]-4 Pi Sinh[ep]/ep,ep>0]==0];
+ require[FullSimplify[D[Sin[th] D[Exp[3 warp],th],th]-3 fac uv]==0];
+ require[Table[{1+warp,uv}/.ep->1/4/.th->pole,{pole,{0,Pi}}]=={{5/4,-1/2},{3/4,1/2}}]];
+(* 98--100. Real pulse area, interspecies relative phase,
+   two-particle entangling minor, and non-central odd bracket. *)
+Module[{t0,s0,d0,q0,w0,cap,f0,amp0,c0,op0,ss,
+        mix0,odd0,even0,sy0,sz0,px0,py0,phase0},
+ require[Integrate[2 Sin[2 t0]^2,{t0,0,s0}]==s0-Sin[4 s0]/4||
+     FullSimplify[Integrate[2 Sin[2 t0]^2,{t0,0,s0}]-s0+Sin[4 s0]/4]==0];
+ cap[c_]:=c/(1+c);
+ require[FullSimplify[0<=cap[c0]<1,c0>=0]];
+ require[Det[Table[Exp[-I Pi s0 cap[c0]],{s0,0,1},{c0,0,1}]]==-1-I];
+ w0[r_]:=(1+Cos[2 Pi r])/2;
+ f0[r_]:=Exp[-I Pi w0[r]];
+ require[Det[Table[f0[a-b],{a,{0,1/2}},{b,{0,1/4}}]]==2 I];
+ require[FullSimplify[Conjugate[f0[d0]] f0[d0],Element[d0,Reals]]==1];
+ require[FullSimplify[f0[d0+s0-(t0+s0)]-f0[d0-t0]]==0];
+ require[FullSimplify[(D[f0[d0-t0],d0]+D[f0[d0-t0],t0])]==0];
+ q0={{0,0},{1,0}}; sz0=DiagonalMatrix[{1,-1}]; sy0=PauliMatrix[2];
+ mix0=KroneckerProduct[px0 sz0,id[2]];
+ odd0=KroneckerProduct[px0 id[2],q0];
+ even0=KroneckerProduct[sz0,Transpose[q0]];
+ require[polyZero[odd0.even0+even0.odd0-mix0]];
+ require[polyZero[comm[mix0,KroneckerProduct[PauliMatrix[1],id[2]]]-
+      2 I px0 KroneckerProduct[sy0,id[2]]]];
+ require[polyZero[(px0 D[mix0,py0]-py0 D[mix0,px0])+py0 KroneckerProduct[sz0,id[2]]]];
+ phase0=Table[Exp[I Pi j k/4]/2,{j,{-1,1}},{k,{-1,1}}];
+ require[Simplify[phase0.ConjugateTranspose[phase0]]==id[2]/2];
+ (* Associativity implies graded Jacobi for every combination of parities. *)
+ Do[With[{br0=Function[{a,b,p,q},a.b-(-1)^(p q) b.a]},
+    require[br0[ss,br0[amp0,op0,h,k],g,h+k]-
+     br0[br0[ss,amp0,g,h],op0,g+h,k]-
+     (-1)^(g h)br0[amp0,br0[ss,op0,g,k],h,g+k]==0 id[2]]],
+    {ss,{PauliMatrix[1]}},{amp0,{PauliMatrix[2]}},{op0,{PauliMatrix[1]}},
+    {g,0,1},{h,0,1},{k,0,1}]];
+(* 101. Normalized symmetric fourth power, little-group phase,
+   conservation, forward limit and a common transverse boost. *)
+Module[{a0,b0,ang0,pol0,p0,q0,pp0,et0,lab0,proj0,
+         v0,u0,t0,ff0,sum0,current0,tensor0},
+ pol0[v_]:=Table[Sqrt[Binomial[4,j]] v[[1]]^(4-j) v[[2]]^j,{j,0,4}];
+ require[polyZero[pol0[{a0,b0}].pol0[{u0,v0}]-(a0 u0+b0 v0)^4]];
+ require[FullSimplify[pol0[Exp[-I ang0/2]{a0,b0}]-Exp[-2 I ang0]pol0[{a0,b0}]]=={0,0,0,0,0}];
+ et0=DiagonalMatrix[{1,-1,-1,-1}]; p0={1,0,0,1};
+ pp0={1,Sin[t0],0,Cos[t0]}; ff0=Cos[t0/2]^4;
+ sum0=p0+pp0; current0=sum0 ff0; tensor0=Outer[Times,sum0,sum0]ff0/2;
+ require[FullSimplify[(pp0-p0).et0.(pp0-p0)+4 Sin[t0/2]^2]==0];
+ require[FullSimplify[(pp0-p0).et0.current0]==0];
+ require[FullSimplify[(pp0-p0).et0.tensor0]=={0,0,0,0}];
+ require[Limit[current0,t0->0]==2 p0 && Limit[tensor0,t0->0]==2 Outer[Times,p0,p0]];
+ proj0[v_]:=(id[2]+Rest[v].pauli/First[v])/2;
+ lab0={{5,4,0,0},{4,5,0,0},{0,0,3,0},{0,0,0,3}}/3;
+ q0={1,0,0,-1};
+ require[Tr[proj0[p0].proj0[q0]]==0 && Tr[proj0[lab0.p0].proj0[lab0.q0]]^4==(16/25)^4]];
+(* 102--103. Thermodynamic-limit formulas. Stationary spin equation,
+   vacuum variation, uniform coherent sector and Gaussian majorant. *)
+Module[{s0,hh,len0,entropy0,rate0,xx,dd,angB,
+         rho0,k0,beta0,mu0},
+ entropy0=-(1+s0)Log[(1+s0)/2]/2-(1-s0)Log[(1-s0)/2]/2;
+ rate0=entropy0+s0^2+hh s0/2;
+ require[FullSimplify[D[rate0,s0]+ArcTanh[s0]-2 s0-hh/2,-1<s0<1]==0];
+ require[FullSimplify[D[rate0,{s0,2}]-(2-1/(1-s0^2))]==0];
+ require[ArcTanh[957/1000]<2*957/1000&&ArcTanh[958/1000]>2*958/1000];
+ require[I comm[PauliMatrix[1]/2,PauliMatrix[2]]==-PauliMatrix[3]];
+ Do[require[Sum[(2 j+1)(Binomial[ll,ll/2-j]-Binomial[ll,ll/2-j-1]),{j,Mod[ll,2]/2,ll/2}]==2^ll],
+    {ll,1,18}];
+ mu0=-Log[1+1/(rho0 len0)]/beta0;
+ require[FullSimplify[1/(Exp[-beta0 mu0]-1)-rho0 len0]==0];
+ require[FullSimplify[Limit[1/(Exp[beta0 (dd+k0^2-mu0)]-1),len0->Infinity]-
+     1/(Exp[beta0(dd+k0^2)]-1),dd>0&&rho0>0&&beta0>0&&Element[k0,Reals]]==0];
+ require[FullSimplify[Integrate[Exp[-beta0 k0^2],{k0,-Infinity,Infinity},
+    Assumptions->beta0>0]-Sqrt[Pi/beta0],beta0>0]==0];
+ require[FullSimplify[D[Exp[I angB] Sqrt[rho0],angB]/.angB->0]==I Sqrt[rho0]];
+ require[FullSimplify[Integrate[Exp[2 Pi I xx/len0],{xx,0,len0}],len0>0]==0]];
+(* 104--105. Weyl finite grids, exact detector sidebands and bounds.
+   The unit period gives momentum changes in multiples of 2 pi. *)
+Module[{kk,ang0,op0,ser0,gg0},
+ kk=Array[Unique["q"]&,3]; op0=kk.pauli;
+ require[polyZero[op0.op0-kk.kk id[2]]];
+ require[Det[Table[D[Tr[op0.PauliMatrix[j]]/2,kk[[i]]],{i,3},{j,3}]]==1];
+ Do[require[Expand[(op0/.kk[[i]]->Pi)-(op0/.kk[[i]]->-Pi)]==2 Pi PauliMatrix[i]],{i,3}];
+ Do[require[Count[Tuples[Range[-l,l],3],{0,0,0}]==1],{l,1,4}];
+ Do[require[Integrate[Cos[ang0]^j,{ang0,0,2 Pi}]/(2 Pi)==
+    If[EvenQ[j],Binomial[j,j/2]/2^j,0]],{j,0,16}];
+ ser0=Sum[(-1)^j (Pi/4)^(2 j)/(j!)^2,{j,0,10}];
+ require[0<1-(ser0)^2&&1-ser0^2>777/1000&&1-(ser0-(Pi/4)^22/(11!)^2)^2<778/1000];
+ require[Abs[N[1-BesselJ[0,Pi/2]^2-(1-ser0^2),30]]<10^-15];
+ require[FullSimplify[BesselJ[0,0]]==1];
+ gg0=Table[Exp[-I Pi(1+Cos[2 Pi j/4])/2],{j,0,3}];
+ require[Abs[Fourier[gg0]/2]^2==ConstantArray[1/4,4]]];
+
+(* Common interaction picture on the two-body sector. Check the
+   exact propagator, measured redshift and Gaussian thermal kernel. *)
+Module[{ss0,pp,angle0,energy0,gamma0,vv,delta0,rr,bb0,amp,mom0},
+ gamma0=Log[Exp[1/4]/Exp[-1/4]];
+ require[FullSimplify[gamma0]==1/2];
+ angle0=ss0-Sin[4 ss0]/4;
+ require[FullSimplify[D[angle0,ss0]-4 gamma0 Sin[2 ss0]^2]==0];
+ vv=(1+Cos[2 Pi rr])/2;
+ amp=Exp[-I angle0 vv];
+ require[Simplify[I D[amp,ss0]-D[angle0,ss0]vv amp]==0];
+ require[FullSimplify[Conjugate[amp] amp,Element[{rr,ss0},Reals]]==1];
+ require[FullSimplify[Integrate[Exp[-bb0 mom0^2+I mom0 rr],{mom0,-Infinity,Infinity},
+      Assumptions->bb0>0&&Element[rr,Reals]]-
+       Sqrt[Pi/bb0]Exp[-rr^2/(4 bb0)],bb0>0&&Element[rr,Reals]]==0];
+ require[Expand[Tr[DiagonalMatrix[{-energy0,energy0}]]]==0];
+ (* Off-axis spatial current correction in Fourier space. *)
+ pp=Array[Unique["f"]&,3];
+ require[Simplify[delta0+pp.(-pp delta0/(pp.pp))]==0]];
 verify[Last[$ScriptCommandLine]];

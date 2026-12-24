@@ -17,7 +17,7 @@ for line in evidence:
         number,count=map(int,line.split())
         counts[engine][number]=count
 assert set(counts)=={'rust','c','cpp','python','ruby','mathematica'}
-assert all(r==counts['rust'] and set(r)==set(range(1,96)) and min(r.values())>0 for r in counts.values())
+assert all(r==counts['rust'] and set(r)==set(range(1,106)) and min(r.values())>0 for r in counts.values())
 # Only a short fixed set of markup commands is needed in the shared prose.
 def markdown(s):
     s=re.sub(r'\\href\{([^{}]+)\}\{([^{}]+)\}',lambda m:'['+m[2]+']('+m[1].replace('(','%28').replace(')','%29')+')',s)
@@ -1862,7 +1862,7 @@ consequence('63 88 89',r"""The proof needs only one row. A program also consider
 graduate()
 table([('Check','Quantity tested','Comparisons')]+[(str(n),topics[n-1],str(counts['rust'][n])) for n in range(89,96)],
       [computed([n]) for n in range(89,96)])
-source('Common arithmetic program, independent symbolic calculations and recorded execution at '+commit,'All six local run blocks, entries 1 through 95',r"""Each implementation completed \textbf{"""+format(sum(counts['rust'].values()),',')+r""" integer comparisons across 95 checks}. Checks 89--95 add """+format(sum(counts['rust'][n] for n in range(89,96)),',')+r""" per implementation. Separate symbolic checks include satisfiability, curvature substitution, exact integration, the matrix exponential, time-dependent detector and purity identities, and exchange of graded laboratories. The finite matrix tests use local factors. The proof extends them by the tensor product law.""")
+source('Common arithmetic program, independent symbolic calculations and recorded execution at '+commit,'All six local run blocks, entries 1 through 95',r"""Each implementation completed \textbf{"""+format(sum(counts['rust'][n] for n in range(1,96)),',')+r""" integer comparisons across 95 checks}. Checks 89--95 add """+format(sum(counts['rust'][n] for n in range(89,96)),',')+r""" per implementation. Separate symbolic checks include satisfiability, curvature substitution, exact integration, the matrix exponential, time-dependent detector and purity identities, and exchange of graded laboratories. The finite matrix tests use local factors. The proof extends them by the tensor product law.""")
 level('Design choices and correction')
 source('Author construction and project activity on 24 December 2026','New model, initial verification diagnostic, corrected run and review assignments',r"""The fixed geometry, product convention and cases are inherited. The eight placements, channel states, parity, pulse, switch and prepared state are new choices for this investigation. No external search was used. The earlier transport, oscillator and compactification models supply no sectors of this one. The independent reviewers are /root/terminology, /root/record\_audit and /root/master\_audit. Compare their separate assignments and replies in the project activity.""")
 consequence('77 91 92',r"""The first symbolic test used coefficient 128 in the curvature product. That gives \(\sin^2(2t)/2\), a quarter of the intended coupling. The corrected coefficient 512 gives pulse area \(\pi\). The six implementations and the independent symbolic test were rerun before reporting the detector probability. No numerical time integrator was used.""",'Project activity on 24 December 2026 and successful local execution at '+commit,'Initial curvature identity failure and corrected verification, checks 91 and 92')

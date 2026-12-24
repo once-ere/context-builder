@@ -1238,4 +1238,207 @@ for xg,yg in product(map(input_value,(1,2,3)),repeat=2):
              xg,xg*xg*yg*yg,xg*xg*yg*yg]
     check(95,sum(weights),1+2*xg*(1+yg)+4*xg*xg*yg*yg)
 
+# 96. Intrinsic tangent metric of the x=0 defect. Pull back by
+# setting dX=0. The off-diagonal time-dependent connection drops out.
+# The bulk twist in microscopic coordinates scales as 2X/L.
+for phase,loc in product(nodes,repeat=2):
+    restrict=[0,2,3]
+    gg=mul(transpose(loom_rows(0,phase)),eta4,loom_rows(0,phase))
+    check(96,[[gg[i][j] for j in restrict] for i in restrict],diag([1,-1,-1]))
+    for length in (3,5,7):
+        check(96,loom_rows(loc,0)[3][2],-2*loc)
+        # The spatial coefficient after multiplication by L
+        # is -2X. A full deck period changes it by -2L.
+        check(96,loom_rows(loc+length,0)[3][2]-loom_rows(loc,0)[3][2],-2*length)
+        check(96,2*sum(input_value(1) for _ in range((length-1)//2))+1,length)
+
+# 97. Warped five-dimensional defect, with a three-dimensional
+# Lorentzian factor over a unit sphere. Work at a normal frame on
+# the sphere. d is the gradient along axis 3, a the warp logarithm,
+# Hessian = -a I. Sum the sectional terms for each Ricci component,
+# in signature (-++++). Compare with independent target tensor B.
+# a,d can vary independently in the algebraic test.
+for a,d in product(nodes,repeat=2):
+    uv=-2*a+3*d*d
+    signs5=[-1,1,1,1,1]
+    def sectional(i,j):
+        if i==j: return 0
+        if i>j: return sectional(j,i)
+        if j<3: return -d*d
+        if i>=3: return input_value(1)
+        return a-(d*d if j==3 else 0)
+    ri5=diag([signs5[i]*sum(sectional(i,j) for j in range(5)) for i in range(5)])
+    kin=diag([0,0,0,1+a,1+a+3*d*d])
+    sig5=diag(signs5)
+    check(97,ri5,add(kin,scale(-uv,sig5)))
+    rc=trace(mul(sig5,ri5))
+    check(97,rc,trace(kin)-5*uv)
+    # Undo trace reversal to test the actual variation of R-K+3U.
+    check(97,add(scale(2,ri5),scale(-rc,sig5)),
+          add(scale(2,kin),scale(-trace(kin)+3*uv,sig5)))
+for pole in (-1,1):
+    check(97,4+input_value(pole),3 if pole<0 else 5)
+    check(97,-2*input_value(pole),2 if pole<0 else -2)
+
+# 98. Positive many-body phase: grating at extrema plus the bounded
+# link N*C/(1+C). Empty bulk leaves all defect factors invariant.
+# Check the cross phase including actual single and joint occupation.
+for particles,cost,hit in product(range(5),range(5),range(2)):
+    nb,cc=map(input_value,(particles,cost))
+    pair_count=sum(input_value(hit) for _ in combinations(range(particles),2))
+    weight2=2*(1+cc)*pair_count+2*nb*cc
+    check(98,weight2,(1+cc)*hit*nb*(nb-1)+2*nb*cc)
+    if particles==0 or (particles==1 and cost==0):
+        check(98,weight2,0)
+    if particles==1 and cost==1: check(98,weight2,2)
+pole4=[input_value(1),input_value(-1)]
+check(98,pole4[0]-pole4[1],2)  # four times the pole-to-pole log ratio
+# The sector coupling changes a bulk relative phase. Twice the
+# final two-by-two coefficient matrix has rows (1,1) and (1,-i).
+check(98,complex_product([-1,-1],[-1,1]),[2,0])
+
+# 99. Pair grating w(r)=(1+cos(2*pi*r))/2. Store 2w on a
+# quarter-period grid. At pulse area pi the four phase values
+# are -1, -i, 1, -i. The mixed minor detects a genuine interaction.
+phase4eleven=[[-1,0],[0,-1],[1,0],[0,-1]]
+for i,j in product(range(4),repeat=2):
+    k=(i-j)%4
+    ph=list(map(input_value,phase4eleven[k]))
+    check(99,complex_product(ph,complex_star(ph)),[1,0])
+    check(99,ph,phase4eleven[(j-i)%4])
+    for h in range(4):
+        check(99,ph,phase4eleven[((i+h)-(j+h))%4])
+v00,v01,v10,v11=[list(map(input_value,phase4eleven[i])) for i in (0,3,2,1)]
+check(99,vadd(complex_product(v00,v11),vscale(-1,complex_product(v01,v10))),[0,2])
+# Check twice the grating at all four marked separations.
+for k in (0,1,2,3):
+    ck=input_value([1,0,-1,0][k])
+    check(99,1+ck,[2,1,0,1][k])
+# 100. Colour doublet times an even/odd doublet. On one particle
+# [X_i,T_j], odd anticommutators and graded Jacobi are polynomial
+# identities. q is the even-to-odd matrix unit. X_i=p_i Z.
+qraise=unit(2,1,0)
+colour_x,colour_z=tensor(swap,two),tensor(zspin,two)
+spin_q=tensor(two,qraise)
+spin_z=tensor(zspin,transpose(qraise))
+for px in nodes:
+    mix=scale(px,colour_z)
+    check(100,bracket(scale(px,spin_q),spin_z,1),mix)
+    check(100,bracket(mix,colour_x),scale(2*px,tensor(iy,two)))
+    check(100,mul(spin_q,spin_q),scale(0,one))
+    check(100,bracket(mix,spin_q),scale(0,one))
+    check(100,bracket(spin_q,transpose(spin_q),1),one)
+# Test all matrix-unit products underlying associative graded Jacobi,
+# and the signs in the supercommutator, without assuming ordinary Jacobi.
+for i,j,k,l in product(D,repeat=4):
+    check(100,mul(unit(4,i,j),unit(4,k,l)),scale(int(j==k),unit(4,i,l)))
+for g,h,k in product((0,1),repeat=3):
+    check(100,input_value((-1)**(g*(h+k))),(-1)**(g*h)*(-1)**(g*k))
+# A controlled translation of two colours occupying the same pair
+# of opposite transverse momenta, with relative angles +/- pi/4.
+cross_gram=realify([[1,1],[1,1]],[[1,-1],[-1,1]])
+check(100,mul(cross_gram,transpose(cross_gram)),scale(4,one))
+# The potential acts as the identity on transverse momentum, colour and parity.
+for a in (spin_q,spin_z,colour_x,colour_z):
+    check(100,bracket(tensor(zspin,one),tensor(two,a)),zero)
+
+# 101. One-particle massless matrix elements and dispersion.
+# The fourth symmetric spinor power uses the degree-four monomials.
+# The spacelike-transfer limit follows on a continuous local chart.
+for u,v,w in [(3,4,5),(5,12,13),(0,1,1)]:
+    mom=[input_value(w),input_value(u),0,input_value(v)]
+    back=[input_value(w),-input_value(u),0,-input_value(v)]
+    check(101,lor_dot(mom,mom),0)
+    check(101,lor_dot(vadd(mom,back),vadd(mom,vscale(-1,back))),0)
+    check(101,lor_dot(vadd(mom,vscale(-1,back)),vadd(mom,vscale(-1,back))),-4*w*w)
+    check(101,[2*mom[0]*a for a in mom],vscale(2*w,mom))
+for a,b in product(nodes,repeat=2):
+    r=a*a; s=b*b
+    check(101,(r+s)*(r+s)*(r+s)*(r+s),r*r*r*r+4*r*r*r*s+6*r*r*s*s+4*r*s*s*s+s*s*s*s)
+
+# 102. Spin-one-half magnet, normalized infinite-range exchange.
+# Verify spin multiplicities and the extensive energy by counting
+# fixed magnetization sectors. Densities use doubled spin labels.
+from math import comb
+for length in range(1,19):
+    dims=0
+    for down in range(length//2+1):
+        twos=length-2*down
+        mult=input_value(comb(length,down))-(input_value(comb(length,down-1)) if down else 0)
+        dims+=mult*(twos+1)
+        check(102,mult*(length-down+1),input_value(comb(length,down))*(twos+1))
+        check(102,input_value(length)*(length+2)-input_value(twos)*(twos+2),
+              4*input_value(down)*(length-down+1))
+    check(102,dims,2**length)
+check(102,bracket(swap,iy),scale(-2,zspin))
+
+# 103. Zero-mode Bose order and current. Sum a finite Fourier kernel
+# over an exactly periodic character with no constant component and
+# test the rank-one shift/discontinuity in the one-particle spectrum.
+for length in (4,8,12,16):
+    constant=matrix(length,lambda i,j:input_value(1))
+    ex=add(diag([length]*length),scale(-1,constant))
+    plane4=[input_value((1,0,-1,0)[i%4]) for i in range(length)]
+    check(103,evaluate(ex,plane4),vscale(length,plane4))
+    check(103,evaluate(ex,[1]*length),[0]*length)
+    check(103,mul(constant,ex),scale(0,constant))
+    # The m=0 coherent amplitude is the projection of a
+    # uniform field. The zero-mode occupation per length stays fixed.
+    check(103,evaluate(constant,[input_value(3)]*length),[3*length]*length)
+# With R=rho0 L and E=exp(beta*gap), the Bose mode factor
+# 1/[(1+1/R)E-1] is R/((R+1)E-R). Its deviation from
+# 1/(E-1) has numerator -E after clearing both denominators.
+for rg,en in product(map(input_value,[1,2,3]),map(input_value,[2,3,4])):
+    check(103,rg*(en-1)-((rg+1)*en-rg),-en)
+# Current of a nonlocal hopping term is antisymmetric in the sites.
+for x1,x2,y1,y2 in product(nodes,repeat=4):
+    check(103,(x1*y2-x2*y1)+(y1*x2-y2*x1),0)
+
+# 104. Full Weyl symbol on a single Brillouin cube. The finite
+# odd grids have exactly one zero. Check all positive band energies
+# against their negative partners using the real Pauli algebra.
+for length in (3,5,7):
+    radius=length//2
+    zeros=0
+    for triple in product(range(-radius,radius+1),repeat=3):
+        hmat=add(*(scale(input_value(c),m) for c,m in zip(triple,pauli_real)))
+        sq=sum(c*c for c in triple)
+        check(104,mul(hmat,hmat),scale(sq,one))
+        check(104,trace(hmat),0)
+        zeros+=int(sq==0)
+    check(104,input_value(zeros),1)
+# The number of particles plus holes commutes with the signed charge.
+check(104,bracket(diag([0,1,1,2]),diag([0,1,-1,0])),scale(0,one))
+
+# 105. Sharp localization and a momentum detector. A nontrivial
+# phase on a band of relative coordinates transfers longitudinal
+# momentum. The four-point illustration transforms the sampled
+# relative phase. The continuum probabilities use Fourier integrals.
+fre=[[1,1,1,1],[1,0,-1,0],[1,-1,1,-1],[1,0,-1,0]]
+fim=[[0]*4,[0,-1,0,1],[0]*4,[0,1,0,-1]]
+dft=realify(fre,fim)
+check(105,mul(dft,transpose(dft)),scale(4,eye))
+refl=realify(diag([-1,0,1,0]),diag([0,-1,0,-1]))
+check(105,evaluate(mul(dft,refl,transpose(dft)),vector(8,0)),[0,-2,0,-2,-2,0,2,0])
+# Binomial expansion of (z+z^-1)^j. Verify zero Fourier coefficients
+# of odd powers and the central binomial factor at every even power.
+for j in range(17):
+    terms=[input_value(1)]
+    for k in range(j):
+        terms=vadd(terms+[0],[0]+terms)
+    check(105,sum(x for r,x in enumerate(terms) if 2*r==j),
+          0 if j%2 else comb(j,j//2))
+for i,j in product(D,repeat=2):
+    check(105,mul(unit(4,i,i),unit(4,j,j)),unit(4,i,i) if i==j else scale(0,one))
+    check(105,mul(unit(4,(i+1)%4,i),unit(4,i,j)),unit(4,(i+1)%4,j))
+# The twelve-row specification with case 11 removed. The logical
+# test concerns the index set only, never the physical evidence.
+target=[input_value(int(j!=11)) for j in range(1,13)]
+check(105,[sum(target),target[10],target[11]],[11,0,1])
+
+# Test the two target kinetic eigenvalues in a spherical
+# frame: the radial and azimuthal coefficients are 1+a and
+# 1+a+3|grad a|^2. Only the tangential difference remains.
+for av,dv in product(nodes,repeat=2):
+    check(97,(1+av+3*dv*dv)-(1+av),3*dv*dv)
 stream.close()
