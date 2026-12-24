@@ -49,6 +49,9 @@ def render_policy(preamble, commit):
                            reference='Eric A. Lord, General relativity from gauge invariance (1971)',
                            source_page='434 and 436, equations 4-14 and 4-31' if code=='G1'
                            else '435, equations 4-19 and 4-20')
+            elif code=='B4':
+                row = dict(status='cited',reference='Owner instruction refining B4 on 24 December 2026',
+                           source_page='Opening correction on conventional mathematical language and direction to resume after the stop recorded at 42c147b')
             else:
                 row = dict(status='cited',reference='Owner instructions for the repository framework'
                            if heading==TITLE else 'Original HARD-RULES.pdf supplied by the owner',
