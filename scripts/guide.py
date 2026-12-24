@@ -9,9 +9,9 @@ sections = [
         'A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. The definitions, assumptions and tested results are labeled separately.',
         '[Read the proposal](docs/context-proposed.md)  ·  [Open the PDF](docs/context-proposed.pdf)  ·  [LaTeX source](docs/context-proposed.tex)',
     ]),
-    ('Reading paths', 'Current editions, pages 1–29', [
+    ('Reading paths', 'Proposed context, pages 1–40', [
         '**For Advanced Placement students.** Start with the multiplication table on page 2. The graphs on page 4 illustrate the norm condition. The two trees on page 5 show where parentheses enter a product.',
-        '**For graduate students.** Pages 3–7 give the algebra and the Lorentz action. Pages 8–19 cover the physical assumptions and calculations. Pages 20–29 record corrections, conventions and verification.',
+        '**For graduate students.** Pages 3–7 give the algebra and the Lorentz action. Pages 8–18 examine the no-go theorems and prove the result about maps to groups. Pages 19–29 develop the field calculations. Pages 30–40 record corrections and verification.',
         '[Master provenance](docs/MASTER-provenance.md)  ·  [PDF](docs/MASTER-provenance.pdf)  ·  [LaTeX source](docs/MASTER-provenance.tex)  ·  [Claims ledger](checks/evidence/claims.json)  ·  [Recorded results](checks/evidence/run.txt)',
     ]),
     ('Reproduce the work', 'Makefile, command targets and scripts/environment.sh', [
