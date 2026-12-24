@@ -1,0 +1,47 @@
+[
+  {
+    "heading": "Why work stopped",
+    "status": "cited",
+    "reference": "HARD-RULES.pdf rule B4, agent /root/terminology report, and 24 December 2026 author stop declaration. Initial and final local info.tex SHA-256 ff2ad6c06e7e1fb3d60b72c8b8435be60441bd302713ca88ce1a4f04c0010247. Repository tree at fe9d232c5c32249ae5e9611ebefdfd209f5c0849.",
+    "page": 2,
+    "text": "Rule B4 requires the project to stop with provenance when the independent reviewer detects a breach of mathematical precision. The reviewer named /root/terminology reported two problems in my draft. I hereby record that I stopped the project. The original manuscript remains unchanged. The proposed context was withheld."
+  },
+  {
+    "heading": "For Advanced Placement students",
+    "status": "cited",
+    "reference": "Unreleased draft, documents.py, lines 137 and 138",
+    "page": 1,
+    "text": "I wrote “a quarter of a right angle” for the rotation between the two patterns. I also wrote “unit elements” where I meant “elements of norm one.” The latter phrase states the algebraic norm condition explicitly and avoids confusing those elements with the identity for multiplication."
+  },
+  {
+    "heading": "Check 41",
+    "status": "computed",
+    "checks": [
+      41
+    ],
+    "commit": "fe9d232c5c32249ae5e9611ebefdfd209f5c0849",
+    "text": "The first pattern stretches along one axis and contracts along the other. In the second pattern these axes are diagonal. Turning a horizontal axis to the upward diagonal takes half a right angle, or 45 degrees. My introductory explanation gave half the required angle."
+  },
+  {
+    "heading": "For first-year graduate students",
+    "status": "computed",
+    "checks": [
+      23,
+      41
+    ],
+    "commit": "fe9d232c5c32249ae5e9611ebefdfd209f5c0849",
+    "text": "Check 23 compares both matrix commutators below. In the transverse plane let \\(H_+\\) and \\(H_\\times\\) denote the two symmetric polarization matrices, and let \\(J\\) generate positive rotations. Write \\([A,B]=AB-BA\\) for the commutator of matrices \\(A,B\\).",
+    "equation": "H_+=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix},\\quad H_\\times=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix},\\quad J=\\begin{pmatrix}0&-1\\\\1&0\\end{pmatrix}.",
+    "after": "The checked identities are \\([J,H_+]=2H_\\times\\) and \\([J,H_\\times]=-2H_+\\). Hence a rotation \\(R(\\theta)=\\exp(\\theta J)\\) through angle \\(\\theta\\) gives the following consequence by exponentiating this two-dimensional action. The superscript \\(\\mathsf T\\) denotes transpose.",
+    "result": "R(\\theta)H_+R(\\theta)^{\\mathsf T}=\\cos(2\\theta)H_++\\sin(2\\theta)H_\\times.",
+    "conclusion": "Set \\(2\\theta=\\pi/2\\), where \\(\\pi\\) radians is a half turn. Then \\(\\theta=\\pi/4\\). Check 41 verifies the finite rotation and principal axes directly. A rotation through \\(\\pi/8\\) fails the same matrix test."
+  },
+  {
+    "heading": "Scope and verification",
+    "status": "cited",
+    "reference": "Program transcript for checks 23 and 41, independent reviewer report of 24 December 2026, and execution commands in commit fe9d232c5c32249ae5e9611ebefdfd209f5c0849",
+    "page": "All six output blocks, records 23 and 41",
+    "text": "The independent reviewer compared draft lines 137 and 138 with lines 338 through 342 and 363. The agent creation record and returned finding identify the reviewer. The six integer implementations each recorded 32 component comparisons for check 23 and 22 for check 41. They used one shared arithmetic specification. Wolfram also tested the rotation symbolically.",
+    "after": "Calculation commit fe9d232c5c32249ae5e9611ebefdfd209f5c0849. In the project directory activate the local environment with \\(\\texttt{source my-venv/bin/activate}\\). Run \\(\\texttt{python stop-check.py}\\) with the local Wolfram kernel outside the sandbox. This builds Rust through Cargo and C through CMake and compares Rust, C, C++, Python, Ruby and Wolfram. Run \\(\\texttt{python stop-record.py}\\) to check the ledger and compile this record."
+  }
+]
