@@ -1,0 +1,50 @@
+\documentclass[11pt,a4paper]{article}
+% Keep the build directory out of the PDF identifier.
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{upquote}
+\usepackage{amsmath,amssymb,newtxtext,newtxmath}
+\usepackage[scale=.92]{sourcesanspro}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\definecolor{rust}{HTML}{A33C14}
+\definecolor{mist}{HTML}{E6F4F2}
+\definecolor{sand}{HTML}{FCEDE3}
+\usepackage{microtype,xcolor,fancyhdr,booktabs,array}
+\usepackage[left=22mm,right=22mm,top=23mm,bottom=22mm,headheight=15pt]{geometry}
+\usepackage[hidelinks]{hyperref}
+\definecolor{ink}{HTML}{142C41}
+\definecolor{sea}{HTML}{00665F}
+\definecolor{slate}{HTML}{405567}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea}CONTEXT BUILDER}
+\fancyhead[R]{\sffamily\small\color{slate}\edition}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}Context Builder\quad /\quad Local verification handoff}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\topic}[2]{\phantomsection\pdfbookmark[1]{#2}{page#1}{\color{sea}\sffamily\bfseries #1\quad}{\sffamily\bfseries\color{ink}\fontsize{20}{23}\selectfont #2\par}\vspace{3pt}}
+\newcommand{\level}[1]{\par\smallskip{\sffamily\bfseries\large\color{sea}#1\par}\nopagebreak}
+\newcommand{\evidence}[1]{{\sffamily\footnotesize\bfseries\color{sea}#1}\enspace}
+\newcommand{\entry}[2]{\par\evidence{#1}#2\par}
+
+\newcommand{\edition}{Local verification handoff}
+\hypersetup{pdftitle={Local verification handoff},pdfauthor={Context Builder}}
+\begin{document}
+\topic{01}{Local Wolfram startup and recovery}
+\level{For Advanced Placement students}
+\entry{Source}{Two short tests were intended to check that the launcher could start a local calculation. Both stalled. Work through that launcher stopped. The activity record did not confirm termination of the two original processes after interruption requests. A direct run of the installed kernel completed the full tests. The kernel is the application that evaluates the mathematics.}
+\level{For first-year graduate students}
+\entry{Source}{These are the two probes for the 360-second handoff. The first expression tests a direct evaluation. The temporary file in the second contained \texttt{Print[1+1];}. Its absolute name is historical. The timeout on the second probe did not return a confirmed exit in the session. The process listing was unavailable. No cause is established.}
+\entry{Path}{\texttt{W=/Applications/WolframScript.app/Contents/MacOS/wolframscript}}
+\entry{Path}{\texttt{K=/Applications/Wolfram.app/Contents/MacOS/WolframKernel}}
+\entry{Probe}{\texttt{\$W -local \$K -code '1+1'}}
+\entry{Probe}{\texttt{D=/var/folders/vq/g388v0qd5\_d5r0nyfqyhj4pr0000gn/T}}
+\entry{Probe}{\texttt{timeout 30 \$W -local \$K -file \$D/tmp.fASQk5tZzr/check.wls}}
+\level{How to continue}
+\entry{Source}{From the project root, activate the local Python environment with \texttt{source my-venv/bin/activate}. Run \texttt{DIRECT\_WOLFRAM\_KERNEL=1 make verify}. This selects the same local Wolfram kernel with its script option. The shell compares all six outputs before replacing the run record. No cloud service is used. For any further launcher diagnosis, use a fresh temporary file and a time limit with a forced stop for that probe alone.}
+\level{Provenance}
+\entry{Source}{The script mode returned the expected integer in a separate startup test. The direct kernel then completed symbolic checks and the common arithmetic program. This resolves the calculation dependency. The original launcher problem remains open. A separate Git transport probe could not resolve github.com. Local checks do not confirm a remote update.}
+\end{document}

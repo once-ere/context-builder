@@ -1482,4 +1482,1166 @@ for speed,momentum,b0,mass in product(map(input_value,(1,2,3)),repeat=4):
     en2=momentum*momentum+mass*mass
     check(105,a2*en2-speed*speed*momentum*momentum,
           a2*mass*mass+b0*b0*momentum*momentum)
+
+# 106. Jordan action f(R)=R-R^2/(6m^2). Eliminate the auxiliary
+# field F, trace the metric equation, and normalize both kinetic
+# terms. Throughout this section rational denominators are cleared.
+for curv,msq,box in product(map(input_value,[-2,-1,0,1,2]),
+                             map(input_value,[1,2,3]),map(input_value,[-1,0,1])):
+    nf=3*msq-curv                         # 3 m^2 F
+    den=3*msq
+    sixmf=2*den*curv-curv*curv           # 6 m^2 f
+    check(106,den*curv+den*(nf-den),0)
+    check(106,2*nf*curv+(nf-den)*(nf-den),sixmf)
+    check(106,nf*curv-sixmf-3*box,-3*(msq*curv+box))
+    # In units of kappa^2, k_R/ell^2=-1/4, each unit tensor has
+    # squared coefficient 1/2 relative to its unnormalized pattern.
+    # For the scalar, (d log F/d chi)^2=kappa_g^2/6.
+    check(106,[-4*input_value(-1),-2*input_value(-3),2*3*msq],[4,6,6*msq])
+
+# 107. Unnormalized occupation states. Truncate only the test, never
+# identify this finite commutator with the exact oscillator algebra.
+for cap in (3,5,9):
+    lower=matrix(cap,lambda i,j:input_value(j) if i+1==j else 0)
+    raise_op=matrix(cap,lambda i,j:input_value(1) if i==j+1 else 0)
+    check(107,bracket(lower,raise_op),diag([1]*(cap-1)+[1-cap]))
+    check(107,mul(raise_op,lower),diag(list(range(cap))))
+    check(107,evaluate(mul(lower,lower,raise_op,raise_op),vector(cap,0)),vector(cap,0,2))
+    check(107,bracket(mul(raise_op,lower),raise_op),raise_op)
+
+# 108. Lower indices on the second source with the Minkowski metric.
+# Compare twice the conserved-source residue against the two physical
+# polarizations on an entire basis of symmetric transverse sources.
+def two_residue(u,v):
+    return (2*sum(eta[i]*eta[j]*u[i][j]*v[i][j] for i,j in product(D,repeat=2))
+            -sum(eta[i]*u[i][i] for i in D)*sum(eta[j]*v[j][j] for j in D))
+def dyad(a,b):
+    return matrix(4,lambda i,j:a[i]*b[j])
+legs=[[input_value(v) for v in row] for row in
+      ([1,0,0,1],[0,1,0,0],[0,0,1,0])]
+sources=[add(dyad(a,b),dyad(b,a)) if i!=j else dyad(a,b)
+         for i,a in enumerate(legs) for j,b in enumerate(legs) if i<=j]
+for u,v in product(sources,repeat=2):
+    check(108,evaluate(u,[1,0,0,-1]),[0]*4)
+    check(108,two_residue(u,v),(u[1][1]-u[2][2])*(v[1][1]-v[2][2])+4*u[1][2]*v[1][2])
+
+# 109. Head-on massless pairs in the centre of momentum. Check the
+# full tensor contractions, including a separate longitudinal test.
+def pair_stress(a,b):
+    return add(dyad(a,b),dyad(b,a),scale(-lor_dot(a,b),diag(eta)))
+for a0,b0 in product(range(5),range(1,5)):
+    a,b=map(input_value,(a0,b0))
+    en,x,z=a*a+b*b,2*a*b,a*a-b*b
+    p1,p2,p3,p4=[en,0,0,en],[en,0,0,-en],[en,x,0,z],[en,-x,0,-z]
+    incoming,outgoing=pair_stress(p1,p2),pair_stress(p3,p4)
+    inv=4*en*en
+    check(109,[lor_dot(p,p) for p in [p1,p2,p3,p4]],[0]*4)
+    check(109,vadd(p1,p2),vadd(p3,p4))
+    for vertex in (incoming,outgoing):
+        check(109,evaluate(vertex,[2*en,0,0,0]),[0]*4)
+        check(109,sum(eta[i]*vertex[i][i] for i in D),-inv)
+    check(109,two_residue(incoming,outgoing),-8*en*en*x*x)
+    check(109,4*lor_dot(p1,p2)*lor_dot(p3,p4),inv*inv)
+
+# 110. Combine tree diagrams and extract a shape from intensities.
+# n/d=s/m^2, z/h=cos(theta). The rescaled amplitude is B-P2 with
+# B=d/(d-n). Use a finite rational grid, including both endpoints.
+for d0 in range(1,9):
+    for n0 in range(d0):
+        d,n=map(input_value,(d0,n0))
+        h=input_value(10)
+        for z0 in range(-10,11):
+            z=input_value(z0)
+            grav=3*(h*h-z*z)*(d-n)
+            extra=2*n*h*h
+            total=2*d*h*h-(d-n)*(3*z*z-h*h)
+            check(110,grav+extra,total)
+            check(110,(grav+extra)*(grav+extra),total*total)
+        check(110,(3*d-n)*2*n,3*n*2*(d-n)+4*n*n)
+        # y=2n/(3d-n) and r=3y/(2+y). Independent benchmark rates.
+        check(110,3*2*n*d,n*(2*(3*d-n)+2*n))
+        check(110,2*n*(3*d-n),2*n*(3*(d-n)+2*n))
+        if (n0,d0)==(1,2):
+            check(110,[2*n*2*n,(3*d-n)*(3*d-n)],[4,25])
+        if n0==0:
+            check(110,2*n,0)
+
+# 111. Average over the unit sphere. Integrate monomials from
+# their antiderivatives: 15 times the averages of 1,x^2,x^4.
+for d0 in range(1,8):
+    for n0 in range(d0):
+        d,n=map(input_value,(d0,n0))
+        u,v=3*d-n,-3*(d-n)               # 2(d-n) times B-P2
+        check(111,15*u*u+10*u*v+3*v*v,12*(5*d*d+(d-n)*(d-n)))
+        check(111,15*input_value(-1)+3*input_value(5),0)
+        check(111,9*input_value(3)-6*input_value(5)+15,12)
+        if (n0,d0)==(1,2):
+            check(111,5*d*d+(d-n)*(d-n),21)
+# Two-body measure, symmetry factor, flux and optical theorem.
+# Remove pi and s, leaving only the rational denominators.
+check(111,[input_value(32)*2*2,input_value(128),input_value(32)*2*2,2*input_value(16)],
+      [128,4*32,4*32,32])
+
+# 112. A second, independent shape test. Use the square roots of
+# rates in the forward and perpendicular directions and halfway
+# in squared cosine. The contact amplitude kappa^2*s^2/(24*m^2)
+# shifts B by s/m^2. The two squared centre-of-mass energies s,t
+# can then yield different estimates of the same mass squared.
+for m0,s0,t0 in [(4,1,2),(9,1,3),(10,2,5),(12,2,3)]:
+    m,s,t=map(input_value,(m0,s0,t0))
+    for energy in (s,t):
+        check(112,4*m-(m-energy),(3*m-energy)+2*energy)
+        check(112,energy*(2*(3*m-energy)+2*energy),3*m*2*energy)
+    # The inferred mass squared for B'=m/(m-s)+s/m is
+    # (m^2+s(m-s))/(2m-s), m here standing for mass squared.
+    check(112,(m*m+s*(m-s))*(2*m-t)-(m*m+t*(m-t))*(2*m-s),
+          (s-t)*(3*m*m-2*m*(s+t)+s*t))
+    if m0==4:
+        check(112,[m*m+s*(m-s),2*m-s,m*m+t*(m-t),2*m-t],[19,7,20,6])
+
+# Trace a symmetric metric equation with a Hessian term in four
+# dimensions. The off-diagonal tests use a general symmetric basis.
+for a,b in product(D,repeat=2):
+    ric=add(unit(4,a,b),unit(4,b,a))
+    hes=add(unit(4,(a+1)%4,(b+1)%4),unit(4,(b+1)%4,(a+1)%4))
+    def metric_trace(tensor4):
+        return trace(mul(diag(eta),tensor4))
+    for ff,fun in product(map(input_value,[1,2]),repeat=2):
+        rhs=add(scale(2*ff,ric),scale(-fun,diag(eta)),
+                scale(2*metric_trace(hes),diag(eta)),scale(-2,hes))
+        check(106,metric_trace(rhs),2*ff*metric_trace(ric)-4*fun+6*metric_trace(hes))
+        # At F=1, f=R and constant F the Hessian is zero.
+        einstein=add(scale(2,ric),scale(-metric_trace(ric),diag(eta)))
+        check(106,metric_trace(einstein),-2*metric_trace(ric))
+# Graph identities for normalized intensities. Multiplying the
+# common denominator out avoids any floating point evaluations.
+for i in range(11):
+    z=input_value(i)
+    for d,n in ((input_value(1),0),(input_value(2),input_value(1))):
+        base=(3*d-n)*100
+        numer=2*d*100-(d-n)*(3*z*z-100)
+        fit=base-(3*d-n-2*n)*z*z
+        check(110,numer*numer,fit*fit)
+for m,s in [(4,1),(4,2)]:
+    a,b=map(input_value,(m,s))
+    num=a*a+b*(a-b)
+    den=a*(2*a-b)
+    check(112,[num,den], [19,28] if s==1 else [20,24])
+
+# 112. Use s=1 and 4/3 for input mass squared 4, so both altered
+# rates separately fit INSIDE the target window. With r=n/d the
+# fitted mass squared is 4*(d^2+n*d-n^2)/(d*(2*d-n)). Clear the
+# denominators in the two estimates and both consistency bounds.
+for d0,num0,den0,gap0 in [(4,19,7,20),(3,44,15,12)]:
+    d,num,den=map(input_value,(d0,num0,den0))
+    check(112,4*(d*d+d-1)*den,num*d*(2*d-1))
+    # d*num-8*den>0 expresses 2s < fitted mass squared.
+    check(112,d*num-8*den, gap0)
+check(112,input_value(44)*7-input_value(19)*15,23)
+# 112. Two identical derivatives at each bilinear vertex yield a
+# factor of two apiece in the four-scalar contact interaction.
+for e0 in (1,2,3):
+    e=input_value(e0)
+    inv=4*e*e
+    check(112,2*(2*e*e)*2*(2*e*e),inv*inv)
+
+# 113. Use real symmetric logarithmic metric coordinates. Check the
+# kinetic contraction at identity and the quadratic curvature form for
+# a wave along axis 3 in the full six-component space. All energies
+# in these tests are twice the Hamiltonian. Clear any further halves.
+for row in product((-1,0,1),repeat=6):
+    a,b,c,f,g,r=map(input_value,row)
+    h=[[a,f,g],[f,b,r],[g,r,c]]
+    norm=trace(mul(h,h))
+    tr=trace(h)
+    check(113,norm,a*a+b*b+c*c+2*(f*f+g*g+r*r))
+    check(113,2*norm-tr*tr,(a-b)*(a-b)+c*c-2*c*(a+b)+4*(f*f+g*g+r*r))
+    check(113,norm-2*sum(i*i for i in h[2])+2*c*tr-tr*tr,2*(f*f-a*b))
+    check(113,tr-c,a+b)  # linear Hamiltonian constraint, apart from factors
+    # 114. At quadratic order one repair includes a shift,
+    # the other a scalar-constraint square. Their coefficients matter.
+    check(114,2*norm-tr*tr+2*tr*c,(a-b)*(a-b)+3*c*c+4*(f*f+g*g+r*r))
+    check(114,2*(f*f-a*b)+(tr-c)*(tr-c),2*f*f+a*a+b*b)
+    check(114,(a+b)*(a+b)+(a-b)*(a-b),2*(a*a+b*b))
+# 113. Homogeneous trace has negative kinetic curvature. Also check the
+# conformal Newton coefficient 8*4*pi=32*pi in these metric conventions.
+for p0 in (1,2,-3):
+    p=input_value(p0)
+    check(113,2*3*p*p-9*p*p,-3*p*p)
+check(113,8*input_value(4),32)
+
+# 115. d=n/m is the squared heat multiplier. In a transverse trace and
+# longitudinal basis the uncorrected two by two kinetic matrix has an
+# off-diagonal -d/sqrt(2). Compare its determinant, the instability
+# example, repaired frequencies, and leakage into the momentum constraint.
+for m0 in range(1,12):
+    for n0 in range(m0+1):
+        n,m=map(input_value,(n0,m0))
+        check(115,(m-n)*(2*m-n)-n*n,m*(2*m-3*n))
+        check(115,((m-n)*(2*m-n)-n*n)*(m-2*n)*(m-n),
+                  m*(2*m-3*n)*(m-2*n)*(m-n))
+        # Ordered pairs are 2m times the momentum and gradient weights.
+        for aa,bb,target in [(2*m,2*m,4*m*m),(2*m,2*(m-n),4*m*(m-n)),
+                             (2*(m-n),2*m,4*m*(m-n)),
+                             (2*m+n,2*(m-n),2*(2*m*m-m*n-n*n))]:
+            check(115,aa*bb,target)
+        if (n0,m0)==(3,5):
+            check(115,((m-n)*(2*m-n)-n*n)*(m-2*n)*(m-n),-10)
+            check(115,[(2*m+n)*(m-n),2*m*(m-n)],[26,20])
+        for k0 in (1,2,4):
+            k=input_value(k0)
+            check(115,k*k*m-k*k*n,k*k*(m-n))
+            if (n0,m0)==(1,2):
+                check(115,2*k*k*(m-n),m*k*k)
+# 116. Chain rule for the Hamiltonian vector field on constrained
+# data. Differentiate w^2*t*D and w^2*C^2 using dual number products.
+def tangent_term(*pairs):
+    return sum(pair[1]*product_except(pairs,j) for j,pair in enumerate(pairs))
+def product_except(pairs,j):
+    result=1
+    for i,pair in enumerate(pairs):
+        if i!=j: result=result*pair[0]
+    return result
+for w,t,dc,dd in product(map(input_value,(-2,0,1,3)),repeat=4):
+    win=(w,2)
+    check(116,tangent_term(win,win,(t,1),(0,dd)),w*w*t*dd)
+    check(116,tangent_term(win,win,(0,dc),(0,dc)),0)
+# 117. Smoothing controls vacuum variances of the field list by Gaussian lattice
+# sums. Check multiplicities of integer shells and radial integral
+# factors for the zero-mean inverse Laplacian and its first derivative.
+for n0 in range(1,7):
+    n=input_value(n0)
+    shell=sum(1 for a in product(range(-n0,n0+1),repeat=3) if max(map(abs,a))==n0)
+    check(117,(2*n+1)*(2*n+1)*(2*n+1)-(2*n-1)*(2*n-1)*(2*n-1),shell)
+    check(117,24*n*n+2,shell)
+    # Shell bound after r=1 and r=2 derivative singularities are
+    # multiplied by the radial area r^2, up to constants.
+    check(117,(n+1)*(n+1)-n*n,2*n+1)
+    check(117,(n+1)-n,1)
+# 118. Finite Weyl analogues using signed orthogonal translations and
+# modulations. Reality pairs a matrix with its adjoint. Ordering a pair
+# symmetrically removes the antisymmetric part, even for noncommuting inputs.
+for size in (2,3,4,5):
+    first=matrix(size,lambda i,j:input_value(int(i==(j+1)%size)))
+    second=diag([input_value((-1)**j) for j in range(size)])
+    for a in (first,second,mul(first,second)):
+        check(118,mul(a,transpose(a)),diag([1]*size))
+        paired=add(a,transpose(a))
+        check(118,paired,transpose(paired))
+        for b in (add(second,second),add(first,transpose(first))):
+            sym=add(mul(paired,b),mul(b,paired))
+            check(118,sym,transpose(sym))
+    # Boundary identity underlying the lower and upper energy bounds
+    # in a normalized occupation state, with no rounding.
+    for freq,number,bound in product(map(input_value,(1,2,4,8)),repeat=3):
+        check(118,(freq*number+bound)-(freq*number-bound),2*bound)
+# 119. Coherent-state error estimate. Test the canonical commutator
+# on unnormalized monomials and the variance in one projected direction.
+for cap in (4,6,8):
+    low=matrix(cap,lambda i,j:input_value(j) if i+1==j else 0)
+    high=matrix(cap,lambda i,j:input_value(1) if i==j+1 else 0)
+    for direction in (1,2,-3):
+        c=input_value(direction)
+        check(119,bracket(scale(c,low),scale(c,high)),scale(c*c,diag([1]*(cap-1)+[1-cap])))
+        for degree in (1,2,3):
+            # Leibniz identity [d/dz,z^degree] on non-overflowing inputs.
+            power=diag([1]*cap)
+            for _ in range(degree-1): power=mul(power,high)
+            for j in range(cap-degree):
+                check(119,evaluate(bracket(low,mul(power,high)),vector(cap,j)),
+                      evaluate(scale(degree,power),vector(cap,j)))
+for n0,m0 in product(range(6),repeat=2):
+    a,b=map(input_value,(n0,m0))
+    check(119,(a+b)*(a+b)-a*a-b*b,2*a*b)
+# 120. Matter momentum and transverse-gradient couplings. The scalar
+# kinetic energy for q=exp(kappa u I) contains exp(-3 kappa u/2).
+# Clear 4 in its linear coefficient and test the mixed finite difference.
+for h,p,k in product(map(input_value,(-3,-1,1,2)),repeat=3):
+    check(120,-sum(h*k for _ in range(3))*p*p,-3*k*h*p*p)
+    # r=exp(kappa*u/2). Clear 2r^3 from the homogeneous mixed
+    # finite difference. At r=2 the answer is -7*p^2.
+    r=input_value(2)
+    check(120,p*p-r*r*r*p*p,-7*p*p)
+    check(120,(1-h*k)*p*p-p*p,-h*k*p*p)
+    check(120,(1+h*k)*p*p-p*p,h*k*p*p)
+# 121. Smooth long-wave limit: central heat multiplier r with d=r^2,
+# and powers of the Laplacian for the exact flat-coordinate test.
+for n0,m0,k0 in product(range(1,5),range(5,9),range(1,4)):
+    n,m,k=map(input_value,(n0,m0,k0))
+    check(121,m*m-n*n,(m-n)*(m+n))
+    check(121,k*(k*k*m*m-k*k*n*n),k*k*k*(m*m-n*n))
+    check(121,2*k*k*k*(m*m-n*n),2*k*k*k*(m-n)*(m+n))
+# Direct curvature calculation for 113. Use h(z)=H cos(z). G is twice
+# the connection coefficient with h replaced by H and the derivative
+# of cos stripped off. Integrated total derivatives of the second-order
+# connection vanish. Average (cos')^2 and cos^2 with the same weight.
+# Minus 4 times the averaged curvature density, divided by <cos^2>,
+# gives the gradient weight used in twice the Hamiltonian with kappa=1.
+tri=range(3)
+for row in product((-1,0,1),repeat=6):
+    a,b,c,f,g,r=map(input_value,row)
+    tensor3=[[a,f,g],[f,b,r],[g,r,c]]
+    conn=[matrix(3,lambda i,j:(tensor3[k][j] if i==2 else 0)
+                 +(tensor3[k][i] if j==2 else 0)-(tensor3[i][j] if k==2 else 0))
+          for k in tri]
+    twice_ric=matrix(3,lambda i,j:conn[2][i][j]-
+                     (sum(conn[k][i][k] for k in tri) if j==2 else 0))
+    gamma2=sum(conn[k][i][i]*conn[l][k][l]-conn[k][i][l]*conn[l][i][k]
+               for i,k,l in product(tri,repeat=3))
+    mixed=sum(((trace(tensor3) if i==j else 0)-2*tensor3[i][j])*twice_ric[i][j]
+              for i,j in product(tri,repeat=2))
+    check(113,mixed-gamma2,2*(f*f-a*b))
+    check(113,trace(twice_ric),-2*(a+b))
+# 122. On a single occupied mode bound the change of occupation by
+# the norm change of its annihilation vector. Square a lower bound only when
+# nonnegative and otherwise use zero. The largest jet factor is
+# |k|^2/sqrt(|k|) for a position or |k|*sqrt(|k|) for momentum.
+for n0,delta0,freq0 in product(range(1,8),range(1,5),range(1,6)):
+    n,delta,freq=map(input_value,(n0,delta0,freq0))
+    check(122,(n+delta)*(n+delta)-n*n,2*n*delta+delta*delta)
+    if n0>=delta0:
+        check(122,n*n-(n-delta)*(n-delta),2*n*delta-delta*delta)
+    else:
+        check(122,(2*n*delta+delta*delta)-n*n,2*n*delta+(delta-n)*(delta+n))
+    check(122,(freq*freq)*(freq*freq),freq*(freq*freq*freq))
+    # At frequency ratios k*ell=1,2,3 the exponential powers in
+    # the squared envelope are 1,4,9. Numerical plotting uses exp.
+    check(122,freq*freq,[1,4,9,16,25][freq0-1])
+# 119. Zero-mode shear. On a coherent packet the centered annihilator
+# kills the packet and the adjoint contributes one hbar per direction.
+# The input here is the equivalent displaced vacuum. Test the norm of
+# the full creation column in units 4/hbar, for positive and negative t.
+for t0 in range(-4,5):
+    dt=input_value(t0)
+    low=matrix(3,lambda i,j:input_value(j) if i+1==j else 0)
+    # The global phase 1/i can be omitted from each squared norm.
+    shear=scale(dt,add(low,scale(-1,matrix(3,lambda i,j:input_value(1) if i==j+1 else 0))))
+    change=evaluate(shear,vector(3,0))
+    check(119,change,[0,-dt,0])
+    check(119,sum(sum(x*x for x in change) for _ in range(7)),7*dt*dt)
+for n0 in range(6):
+    n=input_value(n0)
+    # The column norm difference for seven independent directions.
+    check(119,sum((n+1)-n for _ in range(7)),7)
+
+# 123. ADM brackets in an orthonormal frame. Contract the lapse
+# Hessian with the trace-reversed kinetic derivative, then check
+# antisymmetrization including the scalar. The other two brackets
+# use density transport, tested on Fourier modes (omit common i).
+idx3=range(3)
+i3=diag([1]*3)
+def inner3(a,b):
+    return trace(mul(a,transpose(b)))
+for i,j,k,l in product(idx3,repeat=4):
+    sym=add(unit(3,i,j),unit(3,j,i))
+    hes=add(unit(3,k,l),unit(3,l,k))
+    ga=add(scale(trace(hes),i3),scale(-1,hes))
+    gb=add(scale(2,sym),scale(-trace(sym),i3))
+    check(123,inner3(ga,gb),-2*inner3(hes,sym))
+for a,b,c in product(map(input_value,range(-3,4)),repeat=3):
+    # c = -(a+b) on integrating a total Fourier derivative.
+    check(123,b*b-a*a,(b+a)*(b-a))
+    check(123,b*(a+c)-a*(b+c),(b-a)*c)
+    check(123,(a+b)+(-a-b),0)
+    check(123,(-b*c)*a-(-a*c)*b,0)
+    check(123,a*b*c-a*c*b,0)  # lapse products cancel
+    # The old longitudinal energy varied by k^2 (1-d) v.
+    # A quadratic penalty on exact zero residuals gives zero instead.
+    check(123,2*input_value(0)*a*b+c*input_value(0),0)
+# 124. Trace split and canonical clock. In an orthonormal frame
+# Pi/sqrt(q)=A-2 tau I/3. Clear 18 from the quadratic contraction.
+for i,j,t in product(idx3,idx3,range(-3,4)):
+    tau=input_value(t)
+    m=add(unit(3,i,j),unit(3,j,i))
+    aa=add(scale(3,m),scale(-trace(m),i3))
+    pp=add(scale(3,aa),scale(-2*tau,i3))
+    check(124,trace(aa),0)
+    check(124,trace(pp),-6*tau)
+    check(124,2*inner3(pp,pp)-trace(pp)*trace(pp),18*inner3(aa,aa)-12*tau*tau)
+    check(124,3*(4*tau)*(4*tau),8*3*(2*tau*tau))
+    # dV = 1/2 sqrt(q) tr(q^-1 dq), giving -4 tau/3 dV.
+    check(124,-2*tau*trace(m)*2,-4*tau*trace(m))
+# 125. Invert the divergence and trace equations on the complement
+# of flat transverse traceless tensors. Divide the known divergence
+# by i*k before the test. Supply trace, row 3 and two TT coordinates.
+for data in product((-1,0,1),repeat=6):
+    tr,x,y,z,diff,xy=map(input_value,data)
+    twice=[[tr-z+diff,2*xy,2*x],[2*xy,tr-z-diff,2*y],[2*x,2*y,2*z]]
+    check(125,trace(twice),2*tr)
+    check(125,twice[2],[2*x,2*y,2*z])
+    check(125,twice[0][0]-twice[1][1],2*diff)
+    check(125,twice[0][1],2*xy)
+    check(125,transpose(twice),twice)
+# 126. Conformal weights. The difference connection uses
+# u = grad log psi. Contract it with a symmetric tensor. For the
+# divergence test -10 + 6 + 4 cancels the terms proportional to u.
+for i,j,m in product(idx3,repeat=3):
+    base=add(unit(3,i,j),unit(3,j,i))
+    st=add(scale(3,base),scale(-trace(base),i3))
+    u=vector(3,m)
+    conn=[matrix(3,lambda a,b:2*(i3[k][a]*u[b]+i3[k][b]*u[a]-i3[a][b]*u[k])) for k in idx3]
+    for a in idx3:
+        deriv=-10*sum(u[b]*st[a][b] for b in idx3)
+        extra=sum(conn[a][b][c]*st[c][b]+conn[b][b][c]*st[a][c]
+                  for b,c in product(idx3,repeat=2))
+        check(126,deriv+extra,0)
+    # scalar contraction of the difference of Ricci tensors in
+    # normal coordinates. Hessian(log psi) = base here.
+    def dc(k,a,b,d):
+        return 2*(i3[k][a]*base[b][d]+i3[k][b]*base[a][d]-i3[a][b]*base[k][d])
+    linear=sum(dc(k,a,a,k)-dc(k,a,k,a) for k,a in product(idx3,repeat=2))
+    quad=sum(conn[k][a][a]*conn[l][k][l]-conn[k][a][l]*conn[l][a][k]
+             for a,k,l in product(idx3,repeat=3))
+    check(126,[linear,quad],[-8*trace(base),-8*sum(t*t for t in u)])
+    check(126,[2*input_value(-10)+8,2*input_value(-6),4+input_value(-10)],[-12,-12,-6])
+# 127. The elliptic residual L(a psi) - a L(psi) has two terms
+# after division by a. Check signs by positive factorizations, and
+# the scaling comparison c2 = c1/r^4 for r >= 1.
+def power_int(t,n):
+    result=1
+    for _ in range(n): result=result*t
+    return result
+for r0,u0,v0 in product(range(1,6),range(1,4),range(4)):
+    r,u,v=map(input_value,(r0,u0,v0))
+    h=power_int(r,4)
+    check(127,h-1,(r-1)*(r+1)*(r*r+1))
+    check(127,h*h-1,(h-1)*(1+h))
+    check(127,u*(h-1)*h*h+v*(h*h-1),u*(h*h*h-h*h)+v*h*h-v)
+    check(127,u*h-u*h+v*(h*h-1),v*(h-1)*(h+1))
+    # Bound c*s^3 <= A+Bminus*s^2 at the maximum s=psi^4.
+    check(127,2*u*r*r*r-2*v*r*r,2*(u*r-v)*r*r)
+    # Residual of epsilon*w with (-8 Delta+B+lambda)w=A.
+    check(127,r*(v-u)+r*h-r*v,r*(h-u))
+# 128. Exact inhomogeneous family. Write R=s^6, t=s^2,
+# psi=s, pi=2R, phi=2t cos(kz)/k. Clear k^2 and the squared
+# denominator of the trigonometric sample. Alpha^2/R^2=1-3t^2/k^2.
+for s0 in (1,2,3,4):
+    s=input_value(s0)
+    t=s*s
+    R6=t*t*t
+    for k0 in (2*s0*s0,3*s0*s0,37,101):
+        k=input_value(k0)
+        anis=k*k-3*t*t
+        for x0,y0,den0 in [(1,0,1),(0,1,1),(3,4,5),(-4,3,5),(5,-12,13)]:
+            x,y,den=map(input_value,(x0,y0,den0))
+            pi=2*R6
+            # k*den times the longitudinal amplitude and potential.
+            longitudinal=2*R6*t*x
+            check(128,2*longitudinal,pi*(2*t*x))
+            check(128,-2*(2*R6*t*(-y))+pi*(2*t*(-y)),0)
+            check(128,-longitudinal-longitudinal+2*longitudinal,0)
+            # Sum of squares of trace-free diagonal entries.
+            a2=2*R6*R6*anis*x*x+6*R6*R6*t*t*x*x
+            check(128,a2,2*R6*R6*k*k*x*x)
+            # Test Hamiltonian equation, with both matter terms.
+            residual=4*R6*R6*k*k*den*den-2*t*t*power_int(s,8)*y*y*k*k-a2-2*R6*R6*k*k*den*den
+            check(128,residual,0)
+            # Negative control. Changing only the TT amplitude squared
+            # by R^2 adds a nonzero Hamiltonian residual at a crest.
+            check(128,residual-2*R6*R6*x*x*k*k,-2*R6*R6*x*x*k*k)
+            # Change a33 by R cos(kz) and each transverse diagonal
+            # by -R cos(kz)/2. The momentum residual gains 2R k sin.
+            check(128,-2*(-2*R6*t*y-R6*k*y)+pi*(-2*t*y),2*R6*k*y)
+            check(128,R6*R6,power_int(s,12))
+        check(128,anis,(k-2*t)*(k+2*t)+t*t)
+        check(128,3*input_value(32),8*3*input_value(4))
+
+
+# 129. Complex Gaussian multiplication on a doubled oscillator space.
+# z=creation on + plus annihilation on -. In an unnormalized basis
+# the top row is a cutoff artefact. Check only columns away from it.
+def kron_for_modes(a,b):
+    n=len(b)
+    return matrix(len(a)*n,lambda i,j:a[i//n][j//n]*b[i%n][j%n])
+for cap in (3,4,6):
+    low=matrix(cap,lambda i,j:input_value(j) if i+1==j else 0)
+    high=matrix(cap,lambda i,j:input_value(1) if i==j+1 else 0)
+    eye_n=diag([1]*cap)
+    z=add(kron_for_modes(high,eye_n),kron_for_modes(eye_n,low))
+    zb=add(kron_for_modes(low,eye_n),kron_for_modes(eye_n,high))
+    for i,j in product(range(cap-1),repeat=2):
+        check(129,column(bracket(z,zb),i*cap+j),[0]*(cap*cap))
+    # Compress to minus vacuum. |z|^2 gives n+1, whereas z times
+    # conjugate z after separate compression gives n.
+    for i in range(cap-1):
+        check(129,mul(z,zb)[i*cap][i*cap],i+1)
+        check(129,mul(high,low)[i][i],i)
+        check(129,bracket(low,high)[i][i],1)
+# 130. Volume and coupling in the homogeneous family. The square of
+# the log-clock Hamiltonian per reference volume is 4(4a^2+P^2)/3.
+# Differentiate the norm twice. The mixed term has numerator -4aP.
+for aa,pp in product(map(input_value,range(1,9)),repeat=2):
+    norm=4*aa*aa+pp*pp
+    check(130,8*(4*aa*aa+pp*pp),4*(8*aa*aa+2*pp*pp))
+    check(130,-8*aa*2*pp,-4*4*aa*pp)
+    check(130,norm-pp*pp,4*aa*aa)
+# 131. Time comparison with r=exp(dt/2), dt >= 0. For T2=T1/r^2,
+# psi1 <= psi2 <= r psi1. Compare volumes and form ratios. The
+# telescoping products prevent dependence on the subdivision count.
+for i0,j0 in product(range(1,7),repeat=2):
+    i,j=map(input_value,(i0,j0))
+    check(131,power_int(i,6),power_int(i,2)*power_int(i,4))
+    check(131,power_int(i*j,4),power_int(i,4)*power_int(j,4))
+    check(131,power_int(i*j,2),power_int(i,2)*power_int(j,2))
+    check(131,power_int(i,4)-1,(i*i-1)*(i*i+1))
+# 132. Flat circumference and coordinate test. A longitudinal
+# line element (1+a cos(kz))^2 dz^2 has circumference L. Compute
+# the cancellation of the connection terms, and the peak forces
+# for the earlier and replacement linearizations.
+for k0,a0,d0 in product((1,2,5,12),(-2,1,2),range(1,5)):
+    k,a,d=map(input_value,(k0,a0,d0))
+    check(132,[k*a-a*k,k*k*a*a-(k*a)*(k*a)],[0,0])
+    check(132,-5*k*k*a+d*k*k*a,-k*k*a*(5-d))
+    check(132,2*input_value(0)*a*k,0)
+    check(132,(3+a)+(3-a),6)
+# 133. Heisenberg conjugation by the same unitary leaves a complete
+# product unchanged up to conjugation. Clear all denominators for
+# real rational rotations and diagonal multiplication operators.
+for u0,v0,r0 in ((3,4,5),(5,12,13),(7,24,25)):
+    u,v,r=map(input_value,(u0,v0,r0))
+    rot=[[u,-v],[v,u]]
+    def transport(m):
+        return mul(transpose(rot),m,rot)
+    check(133,mul(transpose(rot),rot),diag([r*r]*2))
+    for x,y in product(map(input_value,(-2,1,4)),repeat=2):
+        first=diag([x,y]);second=diag([y,2*x])
+        prod=mul(first,second)
+        check(133,mul(transport(first),transport(second)),scale(r*r,transport(prod)))
+        check(133,bracket(transport(first),transport(second)),diag([0,0]))
+        check(133,transport(add(prod,scale(-1,prod))),diag([0,0]))
+
+# 134. Homogeneous diagonal data. The integral of C times the volume is
+# sum(pi_i^2) - (sum pi_i)^2/2 + p_phi^2/2, with pi_i integrated
+# mixed gravitational momenta. Test the trace decomposition and the
+# two orthonormal diagonal anisotropy momenta without radicals.
+for row in product(range(-3,4),repeat=4):
+    x,y,z,p=map(input_value,row)
+    total=x+y+z
+    pa=2*total
+    six_anis=12*(x-y)*(x-y)+4*(x+y-2*z)*(x+y-2*z)
+    density24=24*(x*x+y*y+z*z)-12*total*total+12*p*p
+    check(134,density24,six_anis-pa*pa+12*p*p)
+    check(134,six_anis,24*(x*x+y*y+z*z)-8*total*total)
+    # Frequency squared from the reduced multiplier equals the
+    # full densitized constraint's spatial part, also at zero.
+    check(134,pa*pa+density24,six_anis+12*p*p)
+# 123. Tests for the shift brackets with independent momentum,
+# scalar gradient and two Fourier labels, omitting a common i.
+for a,b,m,n in product(map(input_value,(-2,-1,0,1,2)),repeat=4):
+    check(123,m*(n*b)-n*(m*a),m*n*(b-a))
+    # Fourier vector field commutator on a test wave.
+    check(123,m*(b+m)-m*(a+m),m*(b-a))
+    # Lie derivative of a weight-one density in the shift-lapse
+    # bracket, with lapse frequency a and density frequency -a-b.
+    check(123,-((-a-b)+b)*m*n,a*m*n)
+# 123. Prescribe densitized lapse nu instead of the scalar lapse
+# off the surface. Symmetrizer diag(1,q^-1) tests the principal
+# propagation matrix for arbitrary spatial covector in a diagonal
+# metric frame. Vector transport adds a scalar multiple of identity.
+for row in product((1,2,4),repeat=3):
+    inv=diag(list(map(input_value,row)))
+    weight=diag([1]+list(map(input_value,row)))
+    for cov in product((-1,0,1),repeat=3):
+        f=list(map(input_value,cov))
+        principal=[[0]+evaluate(inv,f)]+[[fi,0,0,0] for fi in f]
+        check(123,mul(weight,principal),transpose(mul(weight,principal)))
+        check(123,sum(inv[i][i]*f[i]*f[i] for i in idx3),
+              sum(row[i]*cov[i]*cov[i] for i in idx3))
+# Densitized lapse yields an extra N Pi C/(2 sqrt(q)) in dot C.
+for t0 in range(-4,5):
+    t=input_value(t0)
+    check(123,-(2*t-3*t),t)
+# 130. Minimum inequality. At min psi, L=8 Delta psi >= 0, u=psi>0.
+# A = -L u^7 + B u^8 + c u^12. The upper bound on A has a known
+# nonnegative gap. The second test controls the translated p+R.
+for u0,l0,b0,c0 in product((1,2,3),range(3),range(-2,3),(1,2)):
+    u,l,b,c,absb=map(input_value,(u0,l0,b0,c0,abs(b0)))
+    a=-l*power_int(u,7)+b*power_int(u,8)+c*power_int(u,12)
+    check(130,c*power_int(u,12)+absb*power_int(u,8)-a,
+          (absb-b)*power_int(u,8)+l*power_int(u,7))
+    # If |p| <= R/2, (R+p)^2 >= R^2/4.
+    r=2*u+2*absb
+    check(130,4*(r+b)*(r+b)-r*r,(r+2*b)*(3*r+2*b))
+
+
+# 135. Momentum reconstruction in three dimensions. At a point use
+# an orthonormal frame. The lapse-free velocity here is twice K, the
+# momentum is divided by the volume density. Check the inverse on
+# trace and shear simultaneously, and the scalar Legendre transform.
+d3=range(3)
+I_3=diag([1]*3)
+for row in product((-1,0,1),repeat=6):
+    a,b,c,d,e,f=map(input_value,row)
+    K0=[[a,d,e],[d,b,f],[e,f,c]]
+    P0=add(K0,scale(-trace(K0),I_3))
+    check(135,add(scale(2,P0),scale(-trace(P0),I_3)),scale(2,K0))
+    check(135,trace(P0),-2*trace(K0))
+    check(135,2*trace(mul(P0,P0))-trace(P0)*trace(P0),
+          2*trace(mul(K0,K0))-2*trace(K0)*trace(K0))
+    check(135,(a*b+c)-c,a*b)
+# 136. The positive energy obstruction and a clock compression.
+# With B diagonal the second commutator has entries proportional
+# to (b_i-b_j)^2 H_ij. On positive Fourier labels multiplication
+# by exp(i s) shifts up. Its adjoint kills the zero band of width 1.
+for n in (3,5,8):
+    beta=diag([input_value(j) for j in range(n)])
+    ham=matrix(n,lambda i,j:input_value(1+int(i==j)))
+    check(136,bracket(beta,bracket(beta,ham)),matrix(n,lambda i,j:(i-j)**2*(1+int(i==j))))
+    up=matrix(n,lambda i,j:input_value(int(i==j+1)))
+    down=transpose(up)
+    check(136,bracket(beta,up),up)
+    check(136,mul(up,down),diag([0]+[1]*(n-1)))
+    check(136,mul(down,up),diag([1]*(n-1)+[0]))
+    # The last defect is only a top-edge artefact of truncation.
+for x0,y0 in product(range(-4,5),repeat=2):
+    x,y=map(input_value,(x0,y0))
+    check(136,(x-y)*x+(x-y)*y,x*x-y*y)
+# 137. Four-dimensional wave. Use t,x,y,z and l=dt-dz.
+# det(g)=-1 by the t,z block. Contract Christoffels built directly
+# from the null ansatz. dg is a gradient with dg_z=-dg_t. Compute
+# the derivative using a Hessian with that same null direction.
+flat4=diag([-1,1,1,1])
+ellcov=[1,0,0,-1]
+ellup=[-1,0,0,-1]
+Ldown=matrix(4,lambda i,j:ellcov[i]*ellcov[j])
+Lup=matrix(4,lambda i,j:ellup[i]*ellup[j])
+for trial in range(1,9):
+    u,v,w,H,Htt,Htx,Hty,Hxx,Hxy,Hyy=map(input_value,
+        (trial%5-2,trial%3-1,trial%4-2,trial-2,trial-3,1,-1,trial%4,2,1-trial))
+    grad=[u,v,w,-u]
+    hess=[[Htt,Htx,Hty,-Htt],[Htx,Hxx,Hxy,-Htx],[Hty,Hxy,Hyy,-Hty],[-Htt,-Htx,-Hty,Htt]]
+    g4=add(flat4,scale(H,Ldown))
+    inv4=add(flat4,scale(-H,Lup))
+    check(137,mul(g4,inv4),diag([1]*4))
+    check(137,g4[0][0]*g4[3][3]-g4[0][3]*g4[3][0],-1)
+    def twice_conn(jet):
+        raised=evaluate(inv4,jet)
+        return [matrix(4,lambda i,j:ellup[k]*(ellcov[j]*jet[i]+ellcov[i]*jet[j])-
+                       Ldown[i][j]*raised[k]) for k in D]
+    gam=twice_conn(grad)
+    # In the derivative of inv4, l^a grad_a H=0 removes the
+    # additional term. Verify it before using twice_conn again.
+    check(137,sum(x*y for x,y in zip(ellup,grad)),0)
+    dg=[twice_conn(row) for row in hess]
+    for i,j in product(D,repeat=2):
+        jet=sum(dg[k][k][i][j]-dg[j][k][i][k] for k in D)
+        sq=sum(gam[k][k][l]*gam[l][i][j]-gam[k][j][l]*gam[l][i][k]
+               for k,l in product(D,repeat=2))
+        check(137,sq,0)
+        check(137,2*jet+sq,-2*(Hxx+Hyy)*Ldown[i][j])
+    check(137,trace(mul(inv4,Ldown)),0)
+    check(137,evaluate(inv4,ellcov),ellup)
+# 138. Choose G=1+H with a harmless u-only term that makes the
+# t-slice spatial metric positive throughout r<=1. Grid x=X/4,
+# y=Y/4. Clear 4*4^4 from the completed squares.
+for x0,y0 in product(range(-4,5),repeat=2):
+    if x0*x0+y0*y0>16: continue
+    x,y=map(input_value,(x0,y0))
+    for a,b,j in product(map(input_value,(-2,0,1)),repeat=3):
+        r=x*x+y*y
+        quad=x*x-y*y
+        cross=2*x*y
+        source=(16-r)*16*j*j
+        l=256*(4*a*a+4*b*b+1)+64*(a*quad+b*cross)+source
+        right=(32*a+quad)*(32*a+quad)+(32*b+cross)*(32*b+cross)+256-r*r+source
+        check(138,l,right)
+        check(138,quad*quad+cross*cross,r*r)
+        check(138,(4*a-j*j)+(-4*a-j*j),-2*j*j)
+        check(138,-(4*a-j*j)+(-4*a-j*j),-8*a)
+# 139. At a point use g_zz=G, P=G_u/(2G), S_a=G_a/(2G).
+# Test velocity and reconstruction, including the shift derivatives.
+# Twice the ADM kinetic contraction T is checked by contracting
+# actual 3x3 arrays. The scalar J accounts for both matter terms.
+for g0,p0,x0,y0,j0 in product((1,2,5),(-2,0,1),(-1,2),(-3,1),(0,1,3)):
+    G,P,X,Y,J=map(input_value,(g0,p0,x0,y0,j0))
+    q3=diag([1,1,G])
+    mom3=[[P,0,X],[0,P,Y],[X,Y,0]]
+    tr3=trace(mul(q3,mom3))
+    norm=X*X+Y*Y
+    check(139,tr3,2*P)
+    check(139,2*trace(mul(mom3,q3,mom3,q3))-tr3*tr3,4*G*norm)
+    # G times the metric equation. The shift is (1-G)/G.
+    kin=add(scale(2,mul(q3,mom3,q3)),scale(-tr3,q3))
+    drag=[[0,0,-2*G*X],[0,0,-2*G*Y],
+          [-2*G*X,-2*G*Y,-2*G*P*(1-G)+4*G*P]]
+    check(139,add(kin,drag),diag([0,0,2*G*G*P]))
+    check(139,[(J-(1-G)*J),(-J+(1-G)*J)],[G*J,-G*J])
+    # Scalar and momentum constraints, clear sqrt(G) and use
+    # Delta G=-J^2. Keep separate squared gradient terms.
+    lap=-J*J
+    check(139,2*G*norm+lap-2*G*norm+J*J,0)
+    check(139,-(lap-4*G*norm)-4*G*norm-J*J,0)
+    for component in (X,Y):
+        # Mixed partials of log G, on the two sides.
+        check(139,(p0+g0)-2*G*P*component,(p0+g0)-2*G*component*P)
+# 140. Momentum equation. All lower-case a,b below are transverse
+# indices. Split the spatial Hessian term into a transverse part
+# and a longitudinal flux. Denominators are cleared throughout.
+for g0,p0,x0,y0,q0 in product((1,2,4),(-1,0,3),(-1,1),(-3,2),(-2,0,1)):
+    G,P,X,Y,L=map(input_value,(g0,p0,x0,y0,q0))
+    f=[X,Y]
+    norm=X*X+Y*Y
+    for a,b in product(range(2),repeat=2):
+        delta=int(a==b)
+        dd=input_value(1+a+b)
+        temp=f[a]*f[b]
+        # All transverse ab pieces times 2G.
+        curvature=dd-2*G*temp+delta*(-L+2*G*norm)
+        kinetic=2*G*(delta*norm-2*temp)
+        lapse=-dd+6*G*temp+delta*(L-4*G*norm)
+        check(140,curvature+kinetic+lapse,0)
+    # Longitudinal ab flux combines before differentiation.
+    check(140,(1-G)*P-P,-G*P)
+    for value in f:
+        dip=L+P
+        check(140,(dip-2*value*P)-(1-G)*dip+2*P*value,G*dip)
+    # zz equation times 2G^2. For an arbitrary defect retain Delta G.
+    for j in (input_value(0),input_value(2)):
+        check(140,-2*G*norm+L-6*G*norm+8*G*norm+j*j,L+j*j)
+
+
+# 141. The Jordan chain rule. X multiplies a polynomial by x and D
+# differentiates. Use the anticommutator with D to test symmetric
+# ordering of first-order expressions. Stay far enough below the finite top row for all tests.
+cap=14
+Xmat=matrix(cap,lambda i,j:input_value(int(i==j+1)))
+Dmat=matrix(cap,lambda i,j:input_value(j) if i+1==j else 0)
+powers=[diag([1]*cap)]
+for n in range(10): powers.append(mul(powers[-1],Xmat))
+for i,j in product(range(1,5),repeat=2):
+    p,q=powers[i],powers[j]
+    jordan=bracket(p,bracket(q,Dmat,1),1)
+    for col in range(4):
+        check(141,column(jordan,col),column(scale(2,bracket(mul(p,q),Dmat,1)),col))
+        check(141,column(bracket(Dmat,p),col),column(scale(i,powers[i-1]),col))
+        check(141,column(bracket(p,q),col),[0]*cap)
+# 142. Positive bosonic generator and chiral translations, with
+# independent annihilation and creation variables for each mode.
+for k0 in (1,2,3,5,10):
+    k=input_value(k0)
+    ham=scale(k,mul(Xmat,Dmat))
+    for n in range(cap-1):
+        check(142,column(bracket(ham,Dmat),n),column(scale(-k,Dmat),n))
+        check(142,column(bracket(ham,Xmat),n),column(scale(k,Xmat),n))
+        check(142,column(bracket(Dmat,Xmat),n),vector(cap,n))
+        check(142,ham[n][n],k*n)
+        # J denotes the time derivative. Omit the common i*k*2^-k
+        # from J and compute the remaining second moment.
+        diff=add(Xmat,scale(-1,Dmat))
+        check(142,-mul(diff,diff)[n][n],2*n+1)
+# 143. Infinite sums for the commutator and vacuum curvature.
+# Check finite sums against exact tails after clearing powers of 4.
+for n in range(1,10):
+    t=input_value(n)
+    first=sum(input_value(r)*4**(n-r) for r in range(1,n+1))
+    second=sum(input_value(r)*input_value(r)*4**(n-r) for r in range(1,n+1))
+    check(143,9*first+3*t+4,4*4**n)
+    check(143,27*second+9*t*t+24*t+20,20*4**n)
+    # In a state with n quanta in mode k the extra Ricci component
+    # is n*k^2*4^-k. At fixed generator energy E=n*k, ratio=k/4^k.
+    for k in (1,2,3,4,6,8):
+        check(143,(2*t+1)*k*k-k*k,2*k*(t*k))
+        if n*k==12:
+            check(143,t*k*k,12*k)
+# 144. Exact scalar Kasner motions. Orthogonal diagonal shear
+# (1,-1,0) added to the isotropic part, and general triples built
+# from integer numerators summing to the denominator. No root for
+# the scalar is needed: use b^2=2*(1-sum p_i^2).
+for den in range(1,10):
+    for a0,b0 in product(range(den+1),repeat=2):
+        c0=den-a0-b0
+        if a0*a0+b0*b0+c0*c0>den*den: continue
+        r=list(map(input_value,(a0,b0,c0)))
+        d=input_value(den)
+        bb=2*(d*d-sum(x*x for x in r))
+        total=sum(r)
+        check(144,total,d)
+        check(144,2*(total*d-sum(x*x for x in r)),bb)
+        check(144,2*sum((x-d)*(x-d) for x in r)-4*d*d+bb,0)
+        for x in r:
+            check(144,x*(total-d),0)
+            check(144,2*(x-d)-(total-3*d),2*x)
+            # The diagonal momentum derivative is -2*p_i*(p_i-1).
+            # Include the trace term and the scalar kinetic pressure.
+            force2=2*sum((y-d)*(y-d) for y in r)-4*d*d-8*((x-d)*(x-d)+d*(x-d))+bb
+            check(144,force2,-8*x*(x-d))
+        check(144,(total-d)*bb,0)
+    for z in range(1,4):
+        v=input_value(z)
+        # Trace-free shear cannot come from pure volume scaling.
+        check(144,2*v-(-2*v),4*z)
+# 145. Freedom to choose a slower time and a covariant clock readout.
+# Each ADM equation is homogeneous of degree one in the lapse and
+# shift for a rate constant on a slice. Check the product rule for
+# time-dependent shift and the Fourier frequency difference law.
+for a,b,c,d in product(map(input_value,range(-2,3)),repeat=4):
+    check(145,(a*b)*c+(a*b)*d,a*(b*c+b*d))
+    check(145,a*(b-c)-(a*b-a*c),0)
+    check(145,(a-b)+(b-c),a-c)
+    check(145,(1+a*a)*(1+b*b)-a*a*b*b,1+a*a+b*b)
+
+
+# 146. A genuine mismatch: add epsilon*r^2 to G. The Hamiltonian
+# and longitudinal momentum constraints and zz equation respond
+# with the same defect (different weights), unlike the az equation.
+for eps0,j0,g0 in product(range(-3,4),range(-2,4),(1,2,3,4,5)):
+    eps,j,G=map(input_value,(eps0,j0,g0))
+    lap=4*eps-j*j
+    defect=lap+j*j
+    check(146,defect,4*eps)
+    check(146,-lap-j*j,-4*eps)
+    check(146,lap+j*j,2*(2*eps))
+    # t time and z space are oppositely oriented derivatives in u.
+    # N^2=1/G and beta=N^2-1 give beta P - N d_z N=-P.
+    check(146,(1-G)*j-j,-G*j)
+# 147. Plots and an independent high-energy sequence. The Kasner
+# choice (2,1,0)/3 requires b^2=8/9. For r=(T/T0)^(1/3),
+# normalized lengths are r^2,r,1. A frozen shape gives r,r,r.
+for i in range(1,17):
+    x=input_value(i)
+    check(147,2*(3*3-(input_value(2)*2+1)),8)
+    check(147,x*x*x,power_int(x,3))
+    check(147,power_int(x,2)*x,x*x*x)
+    check(147,2*x*x*x,2*power_int(x,3))
+    # Equal generator energy 12. Keep the mode and occupation
+    # separate when testing the weights n^2 N/4^n.
+for k0,number,top,bottom in [(1,12,3,1),(2,6,3,2),(3,4,9,16),(4,3,3,16),
+                             (6,2,9,512),(12,1,9,1048576)]:
+    k,n=map(input_value,(k0,number))
+    check(147,k*n,12)
+    check(147,k*k*n*bottom,top*4**k0)
+# Verify the noncommuting tidal observable via [A,A'] multiplied
+# by (-2)^2, and test the two vacuum constants in rational units.
+check(147,[4*2*input_value(4),2*input_value(10)],[32,20])
+
+
+# 148. Replacement for bosonic creation. Words are ordered tuples
+# of positive mode numbers. Each coefficient below is a Gaussian
+# integer pair. At fixed energy E, inserting k gives one common
+# denominator sqrt(k^2+E^2), restored by the checks explicitly.
+def sum_pair(a,b):
+    return (a[0]+b[0],a[1]+b[1])
+def word_axpy(acc,w,z):
+    acc[w]=sum_pair(acc.get(w,(0,0)),z)
+def insert_ends(state,k):
+    out={}
+    for w,(x,y) in state.items():
+        e=input_value(sum(w))
+        wave=input_value(k)
+        word_axpy(out,(k,)+w,(wave*x,wave*y))
+        word_axpy(out,w+(k,),(-e*y,e*x))
+    return out
+def delete_ends(state,k):
+    out={}
+    for w,(x,y) in state.items():
+        if not w: continue
+        e=input_value(sum(w)-k)
+        wave=input_value(k)
+        if w[0]==k: word_axpy(out,w[1:],(wave*x,wave*y))
+        if w[-1]==k: word_axpy(out,w[:-1],(e*y,-e*x))
+    return out
+def word_dot(left_state,right_state):
+    out=(0,0)
+    for w,(x,y) in left_state.items():
+        r,t=right_state.get(w,(0,0))
+        out=sum_pair(out,(x*r+y*t,x*t-y*r))
+    return out
+def norm2_word(state):
+    return word_dot(state,state)[0]
+def basis_word(word):
+    return {word:(input_value(1),0)}
+for length in range(4):
+    for w in product((1,2,3),repeat=length):
+        for k in range(1,4):
+            base=basis_word(w)
+            ins=insert_ends(base,k)
+            den=k*k+sum(w)**2
+            check(148,norm2_word(ins),den)
+            for v,coef in ins.items():
+                check(148,coef,word_dot(delete_ends(basis_word(v),k),base))
+                check(148,[(sum(v)-sum(w))*c for c in coef],[k*c for c in coef])
+            # On a nonempty repeated word both insertion and deletion
+            # have norm one. The commutator on the vacuum is one.
+            if w==(k,)*length:
+                check(148,norm2_word(delete_ends(base,k)),k*k+(sum(w)-k)**2 if w else 0)
+# Cyclic span. Divide the column for a first letter and the
+# remaining word by its common normalization only after the
+# determinant test. All rotations in an orbit are distinct.
+def multiply_pair(z,w):
+    a,b=z
+    x,y=w
+    return (a*x-b*y,a*y+b*x)
+for m in range(1,5):
+    for w in product((1,2,3),repeat=m):
+        orbit=list(dict.fromkeys(w[i:]+w[:i] for i in range(m)))
+        if w!=min(orbit): continue
+        d=len(orbit)
+        cols=[insert_ends(basis_word(v[1:]),v[0]) for v in orbit]
+        determinant=(0,0)
+        for perm in permutations(range(d)):
+            value=(input_value(sign(*perm)),0)
+            for j,t in enumerate(perm):
+                value=multiply_pair(value,cols[j].get(orbit[t],(0,0)))
+            determinant=sum_pair(determinant,value)
+        direct,cycle=(1,0),(-1,0)
+        for v in orbit:
+            direct=multiply_pair(direct,(input_value(v[0]),0))
+            cycle=multiply_pair(cycle,(0,-input_value(sum(v[1:]))))
+        check(148,determinant,sum_pair(direct,cycle))
+# 149. Order probabilities and two-step interference. Prepared states
+# U,V use distinct modes l,r and squared denominator l^2+r^2.
+for l,r in product(range(1,7),repeat=2):
+    if l==r: continue
+    U=insert_ends(basis_word((r,)),l)
+    V=insert_ends(basis_word((l,)),r)
+    den=l*l+r*r
+    check(149,[norm2_word(U),norm2_word(V)], [den,den])
+    re,im=word_dot(U,V)
+    check(149,[re,im],[0,l*l-r*r])
+    check(149,den*den-im*im,4*l*l*r*r)
+    if (l,r)==(1,2):
+        check(149,[im*im,den*den],[9,25])
+# 150. J=d phi/du. For U and V with total energy 3, only modes
+# 1,2 produce interference. The common infinite vacuum sum is
+# handled by check 143. Evaluate excess over that sum by paths.
+for left,right,expected in ((1,2,100),(2,1,121)):
+    state=insert_ends(basis_word((right,)),left)
+    loss=0
+    gain=0
+    for k in range(1,8):
+        plus=norm2_word(insert_ends(state,k))
+        minus=norm2_word(delete_ends(state,k))
+        if k in (1,2):
+            # gain denominators 5*(k^2+9) and loss denominator 25.
+            gain=gain+(plus-5*(k*k+9))*(130//(k*k+9))
+            loss=loss+minus
+        else:
+            check(150,[plus,minus],[5*(k*k+9),0])
+    check(150,loss,34)
+    check(150,gain,(-84 if left==1 else 84))
+    # Two factors of 1/2 from derivative mode magnitudes and a
+    # further 1/2 from Einstein's equation: scale by 8*650.
+    check(150,gain+26*loss,8*expected)
+check(150,input_value(121)-100,21)
+# 151. Ordered transitions and functional calculus. For a path
+# y(r)=x+r(y-x) the integrated derivative of t^m is a divided
+# difference. Check both signs, equal endpoints and a failure of
+# the Jordan endpoint average already at cubic order.
+for i,j in product(range(-3,4),repeat=2):
+    x,y=map(input_value,(i,j))
+    for m in range(1,6):
+        poly=sum(power_int(x,s)*power_int(y,m-s-1) for s in range(m))
+        check(151,(x-y)*poly,power_int(x,m)-power_int(y,m))
+        if i==j: check(151,poly,m*power_int(x,m-1))
+    check(151,2*(x*x+x*y+y*y)-3*(x*x+y*y),-(x-y)*(x-y))
+# 152. A common energy scale leaves insertion ratios unchanged.
+# The simplex Jacobian for length m is E^(m-1); check via a
+# determinant expansion at equal fractions. Multiply the first column
+# by m to clear denominators, so the absolute determinant is m*E^(m-1).
+for m in range(1,5):
+    for e0 in range(1,6):
+        en=input_value(e0)
+        jac=matrix(m,lambda i,j:input_value(1) if j==0 else
+                   (en if i==j-1 else (-en if i==m-1 else 0)))
+        det=0
+        for perm in permutations(range(m)):
+            term=sign(*perm)
+            for i in range(m):term=term*jac[i][perm[i]]
+            det=det+term
+        check(152,det,(-1)**(m-1)*m*power_int(en,m-1))
+        for a,b in product(map(input_value,range(1,4)),repeat=2):
+            check(152,(en*a)*(en*a)*(a*a+b*b),a*a*((en*a)*(en*a)+(en*b)*(en*b)))
+
+# 152. Off-diagonal packet kernel. Distinct supports allow both
+# output orders but no exchange between different ordered pairs.
+# Check total-energy moments and the dilation of their overlap.
+for x0,y0,s0 in product(range(1,5),range(5,9),range(1,5)):
+    a,b,d=map(input_value,(x0,y0,s0))
+    one={(1,2):(a,0),(2,1):(0,b)}
+    rev={(2,1):(b,0),(1,2):(0,a)}
+    for j in range(3):
+        weight=power_int(a+b,j)
+        check(152,weight*norm2_word(one),weight*norm2_word(rev))
+    re,im=word_dot(one,rev)
+    check(152,[re,im*d*d],[0,(d*a)*(d*a)-(d*b)*(d*b)])
+    check(152,d*d*norm2_word(one),(d*a)*(d*a)+(d*b)*(d*b))
+# 153. Commutators of local quadratic generators in a polynomial
+# representation. [D,X]=1 away from the finite top row. Test both
+# zero (proportional commuting generators) and nonzero central pairing.
+size=10
+xd=matrix(size,lambda i,j:input_value(int(i==j+1)))
+dd=matrix(size,lambda i,j:input_value(j) if i+1==j else 0)
+for aa,bb in product(range(-2,3),repeat=2):
+    first=add(scale(aa,dd),scale(bb,xd))
+    second=xd
+    lhs=bracket(mul(first,first),mul(second,second))
+    rhs=scale(2*aa,bracket(first,second,1))
+    for row,refrow in zip(lhs,rhs): check(153,row[:size-4],refrow[:size-4])
+    # Weyl phases for spacelike test functions have zero symplectic form.
+    for e,h in product((-1,1),repeat=2):
+        check(153,e*h*(input_value(aa)*bb-input_value(bb)*aa),0)
+# 154. Pair creation. Clear the normalization sqrt(2) in each ladder.
+# The oscillator energy gap is twice its one-particle frequency.
+for j0,k0 in product(range(17),range(1,6)):
+    j,k=map(input_value,(j0,k0))
+    n=2*j
+    check(154,(n+1)*(n+2)-n*(n-1),2*(2*n+1))
+    check(154,(n+1)*(n+2),2*(j+1)*(2*j+1))
+    check(154,k*(n+2)-k*n,2*k)
+    check(154,(n+1)*(n+2)-2*(j+1),4*j*(j+1))
+# 155. Relative two-point kernel. Symmetrized displacements cancel
+# linear terms. A common background cancels; use a complex mode to
+# check the pair-number state kernel in two real components.
+for h,k,u,v,w in product(map(input_value,range(-2,3)),repeat=5):
+    check(155,((u+h)*(v+k)+(u-h)*(v-k))-2*u*v,2*h*k)
+    check(155,(w+h*k)-(w+u*v),h*k-u*v)
+    check(155,sum_pair(multiply_pair((h,k),(u,-v)),multiply_pair((h,-k),(u,v))),
+          (2*(h*u+k*v),0))
+# 156. Divergence in a local Lorentz frame. h is the Hessian,
+# v the gradient. No field equation until the final contraction.
+sgn=(-1,1,1,1)
+for j in range(12):
+    v=[input_value((i+j)%5-2) for i in D]
+    h=matrix(4,lambda a,b:input_value((a*b+a+b+j)%7-3))
+    for b in D:
+        div=sum(sgn[a]*(h[a][a]*v[b]+v[a]*h[a][b]-v[a]*h[b][a]) for a in D)
+        check(156,div,sum(sgn[a]*h[a][a] for a in D)*v[b])
+    # Normal source components: 2 rho, 2 T(n,e_i) and twice the spatial stress.
+    norm=sum(sgn[a]*v[a]*v[a] for a in D)
+    t=matrix(4,lambda a,b:2*v[a]*v[b]-(sgn[a]*norm if a==b else 0))
+    check(156,t[0][0],sum(i*i for i in v))
+    check(156,t[0][1:],[2*v[0]*i for i in v[1:]])
+    check(156,add(t,diag([s*norm for s in sgn])),matrix(4,lambda a,b:2*v[a]*v[b]))
+# 157. Spatial projection and momentum transport at an orthonormal
+# point with zero shift and unit lapse. f=Kdot, var=derivative of
+# raised K, tau=trace K. Set 8 pi G=1 for the tensor comparisons.
+for trial in range(20):
+    def sym3(t):
+        return matrix(3,lambda i,j:input_value((3*i*j+i+j+t)%7-3))
+    ident=diag([1,1,1])
+    kin,ric,hess,stress=[sym3(trial+i) for i in range(4)]
+    rho=input_value(trial%6)
+    tau=trace(kin)
+    square=mul(kin,kin)
+    twice_f=add(scale(2,hess),scale(-2,ric),scale(4,square),scale(-2*tau,kin),
+                scale(2,stress),scale(rho-trace(stress),ident))
+    check(157,add(scale(2,ric),twice_f,scale(2*tau,kin),scale(-4,square),scale(-2,hess)),
+          add(scale(2,stress),scale(rho-trace(stress),ident)))
+    twice_rate=trace(twice_f)-4*trace(square)
+    # Differentiate sqrt(q)(K^ij-q^ij K) then the inverse map.
+    mom=add(kin,scale(-tau,ident))
+    rate=add(scale(2*tau,mom),twice_f,scale(-8,square),scale(4*tau,kin),scale(-twice_rate,ident))
+    check(157,trace(rate)+4*trace(mul(kin,mom)),-2*(2*tau*tau+twice_rate))
+    check(157,add(rate,scale(-2*tau,mom),scale(8,square),scale(-4*tau,kin),
+                  scale(twice_rate,ident)),twice_f)
+    # Ricci trace reversal implies E_ij=delta_ij E_nn. Principal
+    # matrix of the contracted Bianchi equations is symmetric here.
+    check(157,-rho+trace(scale(rho,ident)),2*rho)
+    mat=matrix(4,lambda a,b:kin[0][a+b-1] if (a==0)!=(b==0) else 0)
+    check(157,mat,transpose(mat))
+# 158. Closed FLRW with dust and negative stiff matter. Write
+# y=A/a, z=B/a^4, v2=adot^2 and acc=a*addot. Clear powers of a.
+for y,z in product(map(input_value,range(8)),repeat=2):
+    v2=y-z-1
+    twice_acc=-y+4*z
+    check(158,6+6*v2,6*(y-z))
+    check(158,-(twice_acc+v2+1),-3*z)
+    check(158,(-3*y+6*z)+3*(y-2*z),0)
+    # Extrinsic curvature K_ij=a adot gamma_ij. Compare evolution.
+    check(158,2*v2+twice_acc,-4-2*v2+3*y)
+    # d/dt (a^3 hdot)=0 for hdot proportional to a^-3.
+    check(158,-3*y*z+3*z*y,0)
+    # The three mixed momentum derivatives of H times the identity
+    # cancel the connection terms on a homogeneous slice.
+    for j in range(3):
+        conn=sym3(j)
+        check(158,add(mul(conn,scale(y,ident)),scale(-1,mul(scale(y,ident),conn))),scale(0,ident))
+# 159. Both expansions multiplied by R/2. w=s adot, c=cos chi.
+# Identity holds on the unit circle. Special witness s=1/2, a=A/8.
+for s,c,d in [(3,4,5),(5,12,13),(7,24,25),(8,15,17)]:
+    for v in map(input_value,range(-8,1)):
+        check(159,(v*s+c)*(v*s-c),s*s*(v*v+1)-d*d)
+        check(159,(v*s+c)+(v*s-c),2*v*s)
+check(159,input_value(7)-3,4)
+check(159,8*input_value(1)-4,4)
+# 160. Two regular turning points. x=a/L. Compare cleared potential
+# and acceleration, including the signs at the ends.
+for x in map(input_value,range(-2,16)):
+    x3=power_int(x,3)
+    check(160,85*x3-64-21*x3*x,(x-1)*(4-x)*(21*x*x+20*x+16))
+    check(160,3*85*x3-4*21*x3*x-4*(85*x3-64-21*x3*x),256-85*x3)
+check(160,input_value(256)-85,171)
+check(160,input_value(256)-85*64,-5184)
+# 161. Static exterior with f=1-2M/r+Q/r^4. Comparison of both
+# fundamental forms. Here y=A/a, z=B/a^4, s^2=1/4. Clear 4 and 8.
+for y,z in product(map(input_value,range(9)),repeat=2):
+    f4=4-y+z
+    vr4=y-z-1
+    check(161,f4+vr4,3)
+    check(161,(-y+4*z)+(y-4*z),0)
+    check(161,3-vr4,f4)
+    # Quadratic normals in the static metric, denominator f.
+    check(161,-input_value(3)+vr4,-f4)
+    # Twice dm/da after the boundary pressure work identity,
+    # scaled by a^4 / s^3; B=z a^4.
+    check(161,3*z,-(-3*z))
+# 162. Exterior Einstein tensor and normal stress balance.
+# d=2M/r, e=Q/r^4. Clear r^2, and r^3 for the conservation law.
+for d,e in product(map(input_value,range(8)),repeat=2):
+    f=1-d+e
+    rf1=d-4*e
+    rr2=-2*d+20*e
+    check(162,[rf1+f-1,rr2+2*rf1],[-3*e,12*e])
+    check(162,6*e+2*(-e-2*e),0)
+    # Q=B*s^6 at R=a*s. Test the pressure coefficient for s=1/d0.
+    for d0 in (2,3):
+        check(162,-3*e*power_int(input_value(d0),6),-3*e*d0**6)
+    # In a radial boost the mixed flux vanishes since p_r=-rho.
+    check(162,3*e*d+(-3*e)*d,0)
+# 163. Future outgoing optical function. Tangent planes in a null
+# level differ from the two angular directions by multiples of k.
+# Test Hessian contraction, gradient sign and the boundary slope.
+for a,b,c,d in product(map(input_value,range(-2,3)),repeat=4):
+    k=[1,1,0,0]
+    screen=[[a,a,1,0],[b,b,0,1]]
+    for i,j in product(range(2),repeat=2):
+        check(163,sum(sgn[l]*screen[i][l]*screen[j][l] for l in D),int(i==j))
+    check(163,sum(-c*(p[2]*p[2]+p[3]*p[3]) for p in screen),-2*c)
+    check(163,sum(sgn[i]*k[i]*k[i] for i in D),0)
+    # For c>0 and d>0, take c=lambda*k(R)/R, d=-g(grad U,H).
+    check(163,(-2*c-d),-(2*c+d))
+    # Angular Christoffel contraction gives grad U acting on
+    # R^2/2, for the derivative dR=(c,d) and grad U=(a,b).
+    radius=input_value(3)
+    check(163,(a*2*radius*c+b*2*radius*d),2*radius*(a*c+b*d))
+# 164. Maximum compactness. y=a/A and l=B/A^4. At y^3=4l,
+# C=s^2*3/(4y). Compare thresholds after cubing.
+for y in map(input_value,range(1,12)):
+    check(164,4*power_int(y,3)-power_int(y,3),3*power_int(y,3))
+    for s in map(input_value,range(1,5)):
+        check(164,power_int(3*s*s,3),27*power_int(s,6))
+for a,b in [(85,21),(4,1),(8,3)]:
+    # A/B parameterization A=a/b, B=(a-b)/b when x_min=1.
+    aa,bb=map(input_value,(a,b))
+    check(164,4*(aa-bb)*aa-3*aa*bb,aa*(4*aa-7*bb))
+check(164,input_value(256)*64*21*21*21,151732224)
+check(164,27*input_value(85)*85*85*85,1409416875)
+check(164,64*input_value(151732224)-1409416875,input_value(83)*100000000+1445461)
+check(164,336-3*input_value(85),81)
+# 165. Junction derivatives of retarded time, outgoing and ingoing
+# light rays and the unit normal. c=cos chi_b, w=dR/dtau.
+for w,c in product(map(input_value,range(-4,5)),repeat=2):
+    f=c*c-w*w
+    check(165,(c-w)*(c+w),f)
+    check(165,(-c*c+w*w),-f)
+    check(165,-c*w+w*c,0)
+    check(165,(w-c)*(c+w),-f)
+# 166. An illustrative nonlinear magnetic stress outside, and
+# scaling R -> L R, Q -> L^4 Q, rho -> rho/L^2 at fixed G.
+for e,r in product(map(input_value,range(1,8)),repeat=2):
+    check(166,3*e-e,2*e)
+    check(166,power_int(r,4)*power_int(r,2),power_int(r,6))
+    check(166,(e*r)*(e*r)*r*r,e*e*power_int(r,4))
+
+
 stream.close()

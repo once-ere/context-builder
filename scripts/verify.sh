@@ -19,9 +19,18 @@ clang++ -std=c++17 -Wall -Wextra -ftrapv checks/cpp/main.cpp -o "$tmp/cxx"
 "$tmp/cxx" "$tmp/program" > "$tmp/cpp"
 ruby checks/ruby/main.rb "$tmp/program" > "$tmp/ruby"
 python checks/python/main.py "$tmp/program" > "$tmp/python"
-/Applications/WolframScript.app/Contents/MacOS/wolframscript \
-  -local /Applications/Wolfram.app/Contents/MacOS/WolframKernel \
-  -file checks/mathematica/main.wls "$tmp/program" > "$tmp/mathematica" || { cat "$tmp/mathematica" >&2; exit 4; }
+# When the local WolframScript link cannot start, the same installed
+# kernel can evaluate the identical file directly. Never skip its tests.
+kernel=/Applications/Wolfram.app/Contents/MacOS/WolframKernel
+if [[ "${DIRECT_WOLFRAM_KERNEL:-0}" == 1 ]]; then
+    wolfram=("$kernel" -script)
+else
+    wolfram=(/Applications/WolframScript.app/Contents/MacOS/wolframscript -local "$kernel" -file)
+fi
+"${wolfram[@]}" checks/mathematica/main.wls "$tmp/program" > "$tmp/mathematica" || {
+    cat "$tmp/mathematica" >&2
+    exit 4
+}
 for name in c cpp python ruby mathematica; do diff -u "$tmp/rust" "$tmp/$name"; done
 # Retain each implementation's own output, including Cargo's standard output.
 for name in rust c cpp python ruby mathematica; do

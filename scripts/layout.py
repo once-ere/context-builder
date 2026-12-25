@@ -3,6 +3,7 @@
 Run from the project root. Only the listed paths may be published. Preserve
 the upstream license and keep untracked local material out of the checkout.
 """
+import hashlib
 import re
 import subprocess
 import sys
@@ -16,18 +17,36 @@ CALCULATIONS = {
     'checks/rust/Cargo.toml', 'checks/rust/Cargo.lock',
     'checks/evidence/run.txt', 'scripts/verify.sh'
 }
-EDITIONS = ('context-proposed', 'MASTER-provenance')
+EDITIONS = ('context-proposed', 'MASTER-provenance', 'quantum-gravity', 'kernel-handoff', 'all-energy-gravity', 'constraint-repair', 'einstein-evolution', 'locality-and-collapse')
 FIGURES = ('division-table', 'norm-sections', 'bracketings', 'spin-actions', 'energy-reflection',
            'loom-lift', 'loom-curvature', 'loom-detector', 'loom-exchange', 'loom-range', 'loom-seam',
            'loom-norm', 'loom-warp', 'loom-physical-form', 'loom-array', 'loom-pulse',
            'loom-coupling', 'loom-sphere', 'loom-sidebands', 'loom-magnet', 'polarizations')
+GRAVITY_FIGURES = ('gravity-angles', 'gravity-test')
+ENERGY_FIGURES = ('energy-spectrum', 'energy-constraint', 'energy-response')
+CONSTRAINT_FIGURES = ('constraint-flat', 'constraint-wave', 'constraint-clock')
+FLOW_FIGURES = ('flow-kasner', 'flow-source', 'flow-tide')
+COLLAPSE_FIGURES = ('collapse-pairs', 'collapse-rays', 'collapse-bound')
+FIGURES += GRAVITY_FIGURES + ENERGY_FIGURES + CONSTRAINT_FIGURES + FLOW_FIGURES + COLLAPSE_FIGURES
+# The owner requested one folder for the collapse study and its assets.
+COLLAPSE_DIR = 'docs/locality-and-collapse'
+# Frozen distribution of the 118 registered files prior to packaging.
+# git archive --format=zip --prefix=context-builder/ e884a5677b0b9fab0882b5c881e27f86930be36e
+SNAPSHOT = f'{COLLAPSE_DIR}/context-builder-main-e884a5677b0b.zip'
+SNAPSHOT_SHA256 = '3e2e17afb20ee8d6b47cfbe72cffb63fd542b20241dda319a706dc97f5f7db6f'
+def edition_path(name):
+    return f'{COLLAPSE_DIR}/{name}' if name=='locality-and-collapse' else f'docs/{name}'
+def figure_path(name):
+    folder = COLLAPSE_DIR if name in COLLAPSE_FIGURES else 'docs'
+    return f'{folder}/figures/{name}.png'
+
 ARCHIVE = 'archive/2026-12-24-stop'
 # K2 and K3 constrain even paths deliberately added to the inventory.
 ROOT_FILES = {'.gitignore', 'LICENSE', 'Makefile', 'README.md', 'AGENTS.md', 'CLAUDE.md'}
 DIRECTORIES = {'docs', 'checks', 'scripts', 'archive'}
 WORKFLOW = '.github/workflows/hard-rules.yml'
 FILES = CALCULATIONS | ROOT_FILES | {
-    WORKFLOW, 'scripts/validate-commit.sh',
+    WORKFLOW, 'scripts/validate-commit.sh', 'scripts/Publish-and-Verify.command', SNAPSHOT,
     'scripts/policy.py', 'scripts/hooks/pre-push', 'scripts/install-hooks.sh',
     'docs/guide/HARD-RULES.md', 'docs/guide/HARD-RULES.tex', 'docs/guide/HARD-RULES.pdf',
     'docs/guide/agent-instructions.tex', 'docs/guide/agent-instructions.pdf',
@@ -36,8 +55,9 @@ FILES = CALCULATIONS | ROOT_FILES | {
     'scripts/layout.py', 'scripts/guide.py', 'scripts/documents.py', 'scripts/source-review.py',
     'scripts/environment.sh', 'scripts/check.sh', 'scripts/build.sh',
     'scripts/push_to_main.sh', 'scripts/auto_push_every_60s.sh',
-    *(f'docs/{name}.{ext}' for name in EDITIONS for ext in ('tex', 'md', 'pdf')),
-    *(f'docs/figures/{name}.png' for name in FIGURES),
+    *(f'{edition_path(name)}.{ext}' for name in EDITIONS for ext in ('tex', 'md', 'pdf')),
+    *(figure_path(name) for name in FIGURES),
+    f'{COLLAPSE_DIR}/provenance.json',
     *(f'archive/2026-12-24-{event}-stop/{name}' for event in ('amplitude','translation') for name in
       ('STOP-provenance.md','STOP-provenance.tex','STOP-provenance.pdf','stop-claims.json','stop-record.py')),
     *(f'{ARCHIVE}/STOP-provenance.{ext}' for ext in ('tex', 'md', 'pdf')),
@@ -66,6 +86,8 @@ def validate():
         if path.resolve() != path or not path.is_file() or path.stat().st_size == 0:
             errors.append(f'Missing, empty or symbolic path: {name}')
             continue
+        if name == SNAPSHOT and hashlib.sha256(path.read_bytes()).hexdigest() != SNAPSHOT_SHA256:
+            errors.append(f'The verified distribution changed: {name}')
         if path.suffix == '.md':
             for link in re.findall(r'\]\(([^)]+)\)', path.read_text()):
                 if link.startswith(('https://', '#')):

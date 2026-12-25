@@ -7,7 +7,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 # Eliminate time-dependent changes when rebuilding the same source.
 export SOURCE_DATE_EPOCH=1798070400 FORCE_SOURCE_DATE=1
-for file in docs/context-proposed docs/MASTER-provenance docs/guide/README docs/guide/HARD-RULES docs/guide/agent-instructions; do
+for file in docs/context-proposed docs/MASTER-provenance docs/quantum-gravity docs/kernel-handoff docs/all-energy-gravity docs/constraint-repair docs/einstein-evolution docs/locality-and-collapse/locality-and-collapse docs/guide/README docs/guide/HARD-RULES docs/guide/agent-instructions; do
     name=$(basename "$file")
     # The rules need one extra pass to stabilize pages in the table of contents.
     passes=(1 2)
@@ -29,9 +29,19 @@ for diagram in "$tmp/art"/*.tex; do
     pdflatex -no-shell-escape -halt-on-error -interaction=nonstopmode -output-directory="$tmp" "$diagram" > "$tmp/report" || { tail -40 "$tmp/report"; exit 1; }
     pdftoppm -r 190 -singlefile -png "$tmp/$name.pdf" "$tmp/$name"
 done
-cp "$tmp/context-proposed.pdf" "$tmp/MASTER-provenance.pdf" docs/
+cp "$tmp/context-proposed.pdf" "$tmp/MASTER-provenance.pdf" "$tmp/quantum-gravity.pdf" "$tmp/kernel-handoff.pdf" "$tmp/all-energy-gravity.pdf" "$tmp/constraint-repair.pdf" "$tmp/einstein-evolution.pdf" docs/
+cp "$tmp/locality-and-collapse.pdf" docs/locality-and-collapse/
 cp "$tmp/README.pdf" "$tmp/HARD-RULES.pdf" "$tmp/agent-instructions.pdf" docs/guide/
 # Bind the exact printed versions to the inputs after a successful build.
 shasum -a 256 docs/guide/{HARD-RULES,agent-instructions}.{tex,pdf} > checks/evidence/rules.sha256
-cp "$tmp"/*.png docs/figures/
+# Place the new illustrations with their portable edition.
+python - "$tmp" <<'PYART'
+from pathlib import Path
+from scripts.layout import FIGURES,figure_path
+import shutil,sys
+for key in FIGURES:
+    dest = Path(figure_path(key))
+    dest.parent.mkdir(exist_ok=True,parents=True)
+    shutil.copyfile(Path(sys.argv[1])/(key+'.png'),dest)
+PYART
 make check

@@ -4,6 +4,26 @@ A proposed research context on loops, spinors and gravitation for use with OpenA
 
 [Read the proposal](docs/context-proposed.md)  ·  [Open the PDF](docs/context-proposed.pdf)  ·  [LaTeX source](docs/context-proposed.tex)
 
+## Locality and gravitational collapse
+
+[Study](docs/locality-and-collapse/locality-and-collapse.md)  ·  [PDF](docs/locality-and-collapse/locality-and-collapse.pdf)  ·  [LaTeX](docs/locality-and-collapse/locality-and-collapse.tex)
+
+## Quantum creation and Einstein evolution
+
+[Study](docs/einstein-evolution.md)  ·  [PDF](docs/einstein-evolution.pdf)  ·  [LaTeX](docs/einstein-evolution.tex)
+
+## Preserving the Einstein constraints
+
+[Study](docs/constraint-repair.md)  ·  [PDF](docs/constraint-repair.pdf)  ·  [LaTeX](docs/constraint-repair.tex)
+
+## Quantum dynamics at all energies
+
+[Study](docs/all-energy-gravity.md)  ·  [PDF](docs/all-energy-gravity.pdf)  ·  [LaTeX](docs/all-energy-gravity.tex)
+
+## Quantum gravity at low energy
+
+[Study](docs/quantum-gravity.md)  ·  [PDF](docs/quantum-gravity.pdf)  ·  [LaTeX](docs/quantum-gravity.tex)  ·  [Local verification handoff](docs/kernel-handoff.md)
+
 ## Reading paths
 
 **For Advanced Placement students.** Start with the multiplication table on page 2. The graphs on page 4 illustrate the norm condition. The two trees on page 5 show where parentheses enter a product. Follow the square on page 26 and compare the detectors on pages 29 and 42. Page 45 maps the coupled model.
