@@ -1,6 +1,6 @@
 # Context Builder
 
-A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the cylinder models on pages 268–361. The eight studies below preserve zero-Lambda controls.
+A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the cylinder models on pages 268–379. The eight studies below preserve zero-Lambda controls.
 
 [Read the proposal](docs/context-proposed.md)  ·  [Open the PDF](docs/context-proposed.pdf)  ·  [LaTeX source](docs/context-proposed.tex)
 
@@ -58,9 +58,9 @@ A proposed research context on loops, spinors and gravitation for use with OpenA
 
 ## Reading paths
 
-**For Advanced Placement students.** Try the table on page 2, the graphs on page 4 and the two trees on page 5. Follow the square on page 26. For gravity, start with the revised model table on page 85 and the two horizons on page 87. For the quantum cylinder, start on page 268 and compare pages 288, 305, 324 and 346.
+**For Advanced Placement students.** Try the table on page 2, the graphs on page 4 and the two trees on page 5. Follow the square on page 26. For gravity, start with the revised model table on page 85 and the two horizons on page 87. For the quantum cylinder, start on page 268 and compare pages 288, 305, 324, 346 and 362.
 
-**For graduate students.** Pages 3–24 cover loops, translations and the no-go results. Pages 25–58 develop Loom and compare the models. Pages 59–84 give the field calculations, corrections and checks. Pages 85–102 revisit the eight studies with a positive cosmological constant. Pages 103–267 collect the original studies, provenance and comparisons at zero Lambda. Pages 268–287 develop the two-polarization quantum model in a cavity and on the open cylinder at fixed resolution. Pages 288–304 present a different measurement rule and test its sharp limit. Pages 305–323 construct the field Hamiltonian and derive a late quantum phase. Pages 324–345 give a different finite-time law using half-densities and bounded currents. Pages 346–361 construct a lower-bounded Hamiltonian and test its classical limit. The master records the revisions on pages 334–445.
+**For graduate students.** Pages 3–24 cover loops, translations and the no-go results. Pages 25–58 develop Loom and pages 59–84 give field calculations and corrections. Compare the eight positive-Lambda studies on pages 85–102 with their zero-Lambda controls on pages 103–267. The cylinder sequence covers fixed resolution (268–287), the sharp limit (288–304), the field Hamiltonian (305–323), finite-time evolution (324–345), a lower bound (346–361) and a normalizable ground state (362–379). The master records the revisions on pages 334–463.
 
 [Master provenance](docs/MASTER-provenance.md)  ·  [PDF](docs/MASTER-provenance.pdf)  ·  [LaTeX source](docs/MASTER-provenance.tex)  ·  [Claims ledger](checks/evidence/claims.json)  ·  [Recorded results](checks/evidence/run.txt)
 

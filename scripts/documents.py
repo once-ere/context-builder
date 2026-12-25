@@ -2,7 +2,7 @@
 Only --write creates a ledger. The build uses --gate, which cannot bless edited text.
 """
 from pathlib import Path
-from layout import CALCULATIONS, EDITIONS, FIGURES, FLOOR_FIGURES, FINITE_FIGURES, FIELD_FIGURES, SHARP_FIGURES, CYLINDER_FIGURES, LAMBDA_FIGURES, GRAVITY_FIGURES, ENERGY_FIGURES, CONSTRAINT_FIGURES, FLOW_FIGURES, COLLAPSE_FIGURES, COLLAPSE_DIR, TRAPPING_FIGURES, TRAPPING_DIR, ELASTIC_FIGURES, ELASTIC_DIR, NEUTRAL_FIGURES, NEUTRAL_DIR, TENSOR_DIR, TENSOR_FIGURES, CORRELATION_DIR, CORRELATION_FIGURES, METRIC_DIR, METRIC_FIGURES, WAVE_DIR, WAVE_FIGURES, CELL_DIR, CELL_FIGURES, edition_path
+from layout import CALCULATIONS, EDITIONS, FIGURES, GROUND_FIGURES, FLOOR_FIGURES, FINITE_FIGURES, FIELD_FIGURES, SHARP_FIGURES, CYLINDER_FIGURES, LAMBDA_FIGURES, GRAVITY_FIGURES, ENERGY_FIGURES, CONSTRAINT_FIGURES, FLOW_FIGURES, COLLAPSE_FIGURES, COLLAPSE_DIR, TRAPPING_FIGURES, TRAPPING_DIR, ELASTIC_FIGURES, ELASTIC_DIR, NEUTRAL_FIGURES, NEUTRAL_DIR, TENSOR_DIR, TENSOR_FIGURES, CORRELATION_DIR, CORRELATION_FIGURES, METRIC_DIR, METRIC_FIGURES, WAVE_DIR, WAVE_FIGURES, CELL_DIR, CELL_FIGURES, edition_path
 from guide import render_guide
 from policy import render_policy, RULEBOOK
 import re, sys, json, hashlib
@@ -27,6 +27,7 @@ sharp_commit='499c141e58abd4d6285bc943f67894bdb1efe178'
 field_commit='992bd2bdc40cfc06a49f12d1441e486010450d37'
 finite_commit='5f03cc88c6dbb5c450a8e4949219d9a31f4d52c9'
 floor_commit='bdd5e858ebf359d7c574d3772d8ff276f662ac16'
+ground_commit='7ad66690307fc311619657c3f33a03b9d3499bf4'
 names=EDITIONS
 evidence=Path('checks/evidence/run.txt').read_text().splitlines()
 counts={}
@@ -36,7 +37,7 @@ for line in evidence:
         number,count=map(int,line.split())
         counts[engine][number]=count
 assert set(counts)=={'rust','c','cpp','python','ruby','mathematica'}
-assert all(r==counts['rust'] and set(r)==set(range(1,392)) and min(r.values())>0 for r in counts.values())
+assert all(r==counts['rust'] and set(r)==set(range(1,408)) and min(r.values())>0 for r in counts.values())
 # Only a short fixed set of markup commands is needed in the shared prose.
 def markdown(s):
     s=re.sub(r'\\hyperlink\{page\.(\d+)\}\{([^{}]+)\}',r'[\2](#gravity-\1)',s)
@@ -172,6 +173,7 @@ def render(name,blocks):
     return '\n'.join(tex)+'\n','\n\n'.join(md)+'\n',records
 
 def checked_revision(numbers):
+    if max(numbers)>=392: return ground_commit
     if max(numbers)>=376: return floor_commit
     if max(numbers)>=356: return finite_commit
     if max(numbers)>=336: return field_commit
@@ -350,7 +352,7 @@ def validate_definitions(records):
         question=questions[row['case']-1]
         assert all(row[k]==question[k] for k in ('reference','source_page'))
         assert 98 in row['checks']
-    assert {r['figure'] for r in records if 'figure' in r}==set(FIGURES)-set(FLOOR_FIGURES)-set(FINITE_FIGURES)-set(FIELD_FIGURES)-set(SHARP_FIGURES)-set(CYLINDER_FIGURES)-set(LAMBDA_FIGURES)-set(GRAVITY_FIGURES)-set(ENERGY_FIGURES)-set(CONSTRAINT_FIGURES)-set(FLOW_FIGURES)-set(COLLAPSE_FIGURES)-set(TRAPPING_FIGURES)-set(ELASTIC_FIGURES)-set(NEUTRAL_FIGURES)-set(TENSOR_FIGURES)-set(CORRELATION_FIGURES)-set(METRIC_FIGURES)-set(WAVE_FIGURES)-set(CELL_FIGURES)
+    assert {r['figure'] for r in records if 'figure' in r}==set(FIGURES)-set(GROUND_FIGURES)-set(FLOOR_FIGURES)-set(FINITE_FIGURES)-set(FIELD_FIGURES)-set(SHARP_FIGURES)-set(CYLINDER_FIGURES)-set(LAMBDA_FIGURES)-set(GRAVITY_FIGURES)-set(ENERGY_FIGURES)-set(CONSTRAINT_FIGURES)-set(FLOW_FIGURES)-set(COLLAPSE_FIGURES)-set(TRAPPING_FIGURES)-set(ELASTIC_FIGURES)-set(NEUTRAL_FIGURES)-set(TENSOR_FIGURES)-set(CORRELATION_FIGURES)-set(METRIC_FIGURES)-set(WAVE_FIGURES)-set(CELL_FIGURES)
     assert set(range(1,106))=={k for r in records for k in r.get('checks',[])}
 
 def calculation_revision(paths):
@@ -382,17 +384,17 @@ def calculation_revision(paths):
         parent[path.name]=path
     identity='Context Builder <evidence@localhost> 1798070400 +0000'
     payload=(f'tree {tree(root).hex()}\nauthor {identity}\ncommitter {identity}\n\n'
-             'Exact calculation inputs and results for checks 1-391\n')
+             'Exact calculation inputs and results for checks 1-407\n')
     return object_id('commit',payload.encode()).hex()
 
 def finish(versions):
     paths=CALCULATIONS
-    if calculation_revision(paths)!=floor_commit:
+    if calculation_revision(paths)!=ground_commit:
         raise SystemExit("Calculation snapshot mismatch. Verify and review the calculation revision.")
     for path,record in inputs.items():
         if Path(path).exists() and digest(path)!=record['sha256']:
             raise SystemExit('Input version changed. Review the comparison with '+path)
-    ledger=dict(inputs=inputs,calculation_commit=floor_commit,finite_calculation_commit=finite_commit,field_calculation_commit=field_commit,sharp_calculation_commit=sharp_commit,cylinder_calculation_commit=cylinder_commit,lambda_calculation_commit=lambda_commit,cell_calculation_commit=cell_commit,wave_calculation_commit=wave_commit,metric_calculation_commit=metric_commit,correlation_calculation_commit=correlation_commit,tensor_calculation_commit=tensor_commit,neutral_calculation_commit=neutral_commit,elastic_calculation_commit=elastic_commit,trapping_calculation_commit=trapping_commit,collapse_calculation_commit=collapse_commit,flow_calculation_commit=flow_commit,constraint_calculation_commit=constraint_commit,energy_calculation_commit=energy_commit,gravity_calculation_commit=gravity_commit,prior_calculation_commit=commit,sources={p:digest(p) for p in sorted(paths)},results=counts['rust'],documents={})
+    ledger=dict(inputs=inputs,calculation_commit=ground_commit,floor_calculation_commit=floor_commit,finite_calculation_commit=finite_commit,field_calculation_commit=field_commit,sharp_calculation_commit=sharp_commit,cylinder_calculation_commit=cylinder_commit,lambda_calculation_commit=lambda_commit,cell_calculation_commit=cell_commit,wave_calculation_commit=wave_commit,metric_calculation_commit=metric_commit,correlation_calculation_commit=correlation_commit,tensor_calculation_commit=tensor_commit,neutral_calculation_commit=neutral_commit,elastic_calculation_commit=elastic_commit,trapping_calculation_commit=trapping_commit,collapse_calculation_commit=collapse_commit,flow_calculation_commit=flow_commit,constraint_calculation_commit=constraint_commit,energy_calculation_commit=energy_commit,gravity_calculation_commit=gravity_commit,prior_calculation_commit=commit,sources={p:digest(p) for p in sorted(paths)},results=counts['rust'],documents={})
     outputs={}
     for name,blocks in zip(names,versions,strict=True):
         tex,md,records=render(name,blocks)
@@ -566,7 +568,7 @@ def finish(versions):
             raise SystemExit('Incomplete study in master: '+extra)
         cursor=last
     pages=cursor  # Original final study, before the additional review pages.
-    assert pages==328 and master_rows[-1]['page']==333+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages and proposal_rows[-1]['page']==249+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages
+    assert pages==328 and master_rows[-1]['page']==333+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages and proposal_rows[-1]['page']==249+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages
     assert {r['figure'] for r in master_rows if 'figure' in r}==set(FIGURES)
     assert {k for r in master_rows for k in r.get('checks',[])}==set(counts['rust'])
     def sections(tex):
@@ -607,7 +609,7 @@ def finish(versions):
                           (r'-\Box_h W/W',287),(r'6d\epsilon(1-\epsilon)-24\epsilon',292)]:
         if not any(phrase in r['text'] and number in r.get('checks',[]) for r in updated):
             raise SystemExit('Missing positive Lambda result: '+phrase)
-    ledger['positive_lambda']=dict(controls_at=gravity_source,calculation_commit=lambda_commit,reverified_in=floor_commit,
+    ledger['positive_lambda']=dict(controls_at=gravity_source,calculation_commit=lambda_commit,reverified_in=ground_commit,
         proposal_pages=[85,84+n],master_pages=[334,333+n],
         checks={str(i):counts['rust'][i] for i in range(277,293)})
     # Preserve the fixed-resolution chapter in both volumes.
@@ -630,7 +632,7 @@ def finish(versions):
         (r'\frac{a z_0^2}{20}e^{-3z_0^2/70}',315),('strongly by the same domination',316)]:
         if not any(term in row['text'] and number in row.get('checks',[]) for row in new):
             raise SystemExit('Missing nonlinear cylinder result: '+term)
-    ledger['nonlinear_cylinder']=dict(parent=cylinder_parent,calculation_commit=cylinder_commit,reverified_in=floor_commit,
+    ledger['nonlinear_cylinder']=dict(parent=cylinder_parent,calculation_commit=cylinder_commit,reverified_in=ground_commit,
          proposal_pages=[first,first+cylinder_pages-1],master_pages=[record,record+cylinder_pages-1],
          checks={str(i):counts['rust'][i] for i in range(293,317)})
     # Check the additional proof, limits, transition and scope in both books.
@@ -650,7 +652,7 @@ def finish(versions):
         ('independence of the explicit approximation family',335)]:
         if not any(term in row['text'] and number in row.get('checks',[]) for row in new):
             raise SystemExit('Missing sharp-limit result: '+term)
-    ledger['sharp_limit']=dict(parent=sharp_parent,calculation_commit=sharp_commit,reverified_in=floor_commit,
+    ledger['sharp_limit']=dict(parent=sharp_parent,calculation_commit=sharp_commit,reverified_in=ground_commit,
          proposal_pages=[first,first+sharp_pages-1],master_pages=[record,record+sharp_pages-1],
          checks={str(i):counts['rust'][i] for i in range(317,336)})
     # The direct field Hamiltonian must keep the new assumptions,
@@ -674,7 +676,7 @@ def finish(versions):
        ('broader independence is not established',355)]:
         if not any(term in row['text'] and number in row.get('checks',[]) for row in new):
             raise SystemExit('Missing field result: '+term)
-    ledger['field_model']=dict(parent=field_parent,calculation_commit=field_commit,reverified_in=floor_commit,
+    ledger['field_model']=dict(parent=field_parent,calculation_commit=field_commit,reverified_in=ground_commit,
          proposal_pages=[first,first+field_pages-1],master_pages=[record,record+field_pages-1],
          checks={str(i):counts['rust'][i] for i in range(336,356)})
     # Require identical finite-time derivations, scope and evidence.
@@ -697,14 +699,14 @@ def finish(versions):
         (r'= K_t^\infty(q^0,p)',372),(r'=-i b(t)/h',375)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing finite-time result: '+term)
-    ledger['finite_model']=dict(parent=finite_parent,calculation_commit=finite_commit,reverified_in=floor_commit,
+    ledger['finite_model']=dict(parent=finite_parent,calculation_commit=finite_commit,reverified_in=ground_commit,
          proposal_pages=[first,first+finite_pages-1],master_pages=[record,record+finite_pages-1],
          checks={str(i):counts['rust'][i] for i in range(356,376)})
     first,record=first+finite_pages,record+finite_pages
     new=at(proposal_rows,first,first+floor_pages)
     if shifted(new,record-first)!=at(master_rows,record,record+floor_pages):
         raise SystemExit('Energy floor records differ across volumes')
-    if [s for _,s in printed[names[0]][first-1:]]!=[s for _,s in printed[names[1]][record-1:]]:
+    if [s for _,s in printed[names[0]][first-1:first-1+floor_pages]]!=[s for _,s in printed[names[1]][record-1:record-1+floor_pages]]:
         raise SystemExit('Energy floor chapter differs across volumes')
     assert {r['figure'] for r in new if 'figure' in r}==set(FLOOR_FIGURES)
     assert {i for r in new for i in r.get('checks',[]) if i>=376}==set(range(376,392))
@@ -725,9 +727,37 @@ def finish(versions):
         (r'U_{\rm low}(T+hs/A,T)\to e^{-isD}',391)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing energy floor result: '+term)
-    ledger['floor_model']=dict(parent=floor_parent,calculation_commit=floor_commit,
+    ledger['floor_model']=dict(parent=floor_parent,calculation_commit=floor_commit,reverified_in=ground_commit,
          proposal_pages=[first,first+floor_pages-1],master_pages=[record,record+floor_pages-1],
          checks={str(i):counts['rust'][i] for i in range(376,392)})
+    first,record=first+floor_pages,record+floor_pages
+    new=at(proposal_rows,first,first+ground_pages)
+    if shifted(new,record-first)!=at(master_rows,record,record+ground_pages):
+        raise SystemExit('Ground state records differ across volumes')
+    if [s for _,s in printed[names[0]][first-1:]]!=[s for _,s in printed[names[1]][record-1:]]:
+        raise SystemExit('Ground state chapter differs across volumes')
+    assert {r['figure'] for r in new if 'figure' in r}==set(GROUND_FIGURES)
+    assert {i for r in new for i in r.get('checks',[]) if i>=392}==set(range(392,408))
+    # Ground state anchors protect the prescribed ray, the interaction,
+    # exact gap and the comparison with freely varying ground vectors.
+    for term,number in [(r'L_h=-\frac{2H}h(4+c_{\rm rad})',379),
+        (r'\kappa(s)=(1-64s^2)^4',None),(r'l_h=\tfrac16\log(1+1/h)',392),
+        (r'\boxed{\Omega_h=\frac{b_{1,0}',None),
+        (r'P_t=\frac{|r_t\rangle\langle r_t|}{m_t}',None),
+        (r'\mathsf K_t^{\rm bind}\Omega=E_*\Omega',394),
+        (r'\min_{z\in\mathbb C}',395),(r'{\rm gap}(t)=\lambda_t-E_*',396),
+        (r'Q_t\ge P_t',397),(r'[P_t,M(k)]',398),
+        (r'U_{\rm bind}(t,s)\Omega=e^{-iE_',399),
+        (r'm_t=O(h^7)',400),(r'\frac{\|D\Omega\|^2}{\mu_D}',401),
+        (r'\liminf_{t\to\infty}\frac{\|J_t\|}{a(t)}',402),
+        (r'Q_<D_h\Omega=0',403),(r'e^{-isD_*}',401),
+        (r'A_t^{\rm weak}=A_t-2\delta',None),
+        (r'u_*=(1+\sqrt5)/2',406),(r'x\langle\Omega,C_t(C_t+x)^{-1}\Omega\rangle',407)]:
+        if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
+            raise SystemExit('Missing ground state result: '+term)
+    ledger['ground_model']=dict(parent=ground_parent,calculation_commit=ground_commit,
+         proposal_pages=[first,first+ground_pages-1],master_pages=[record,record+ground_pages-1],
+         checks={str(i):counts['rust'][i] for i in range(392,408)})
     if at(master_rows,331,334)!=shifted(at(proposal_rows,247+n,250+n),84-n):
         raise SystemExit('Gravity comparison record differs across volumes')
     for vol,rows in [(names[0],proposal_rows),(names[1],master_rows)]:
@@ -745,7 +775,7 @@ def finish(versions):
     paired=at(proposal_rows,87+n,247+n)
     assert {n for row in paired for n in row.get('checks',[])}==set(range(167,277))
     assert len([row for row in paired if 'figure' in row])==26
-    ledger['gravity_integration']=dict(source_commit=gravity_source,verified_in=floor_commit,
+    ledger['gravity_integration']=dict(source_commit=gravity_source,verified_in=ground_commit,
                 comparisons_per_language=sum(counts['rust'][i] for i in range(167,277)),
                 editions=manifest)
     guide, ledger['documents']['README'] = render_guide(preamble)
@@ -757,55 +787,55 @@ def finish(versions):
     ledger['documents']['agent-instructions'] = [row for row in rules if row['rule'].startswith('K')]
     # Keep the local study reproducible without duplicating the full project ledger.
     portable = dict(edition='locality-and-collapse',
-                    calculation_commit=collapse_commit, reverified_in=floor_commit, programs=sorted(paths),
+                    calculation_commit=collapse_commit, reverified_in=ground_commit, programs=sorted(paths),
                     checks={str(i):counts['rust'][i] for i in range(153,167)},
                     sha256={name:ledger['sources'][name] for name in sorted(paths)},
                     pages_in_master=[152,151+ledger['documents']['locality-and-collapse'][-1]['page']],
                     claims=ledger['documents']['locality-and-collapse'])
     outputs[COLLAPSE_DIR+'/provenance.json']=json.dumps(portable,indent=2,ensure_ascii=False)+'\n'
-    detailed=dict(edition='trapped-surfaces',calculation_commit=trapping_commit,reverified_in=floor_commit,
+    detailed=dict(edition='trapped-surfaces',calculation_commit=trapping_commit,reverified_in=ground_commit,
                   checks={str(i):counts['rust'][i] for i in range(167,182)},
                   sha256={n:ledger['sources'][n] for n in sorted(paths)},
                   master_pages=[169,187],claims=ledger['documents']['trapped-surfaces'],
                   provenance=ledger['documents']['trapping-provenance'])
     outputs[TRAPPING_DIR+'/checks.json']=json.dumps(detailed,indent=2,ensure_ascii=False)+'\n'
-    elastic=dict(edition='elastic-collapse',calculation_commit=elastic_commit,reverified_in=floor_commit,
+    elastic=dict(edition='elastic-collapse',calculation_commit=elastic_commit,reverified_in=ground_commit,
                  checks={str(i):counts['rust'][i] for i in [167,168,*range(182,192)]},
                  sha256={n:ledger['sources'][n] for n in sorted(paths)},
                  master_pages=[188,204],claims=ledger['documents']['elastic-collapse'],
                  provenance=ledger['documents']['elastic-provenance'])
     outputs[ELASTIC_DIR+'/checks.json']=json.dumps(elastic,indent=2,ensure_ascii=False)+'\n'
-    neutral=dict(edition='neutral-collapse',calculation_commit=neutral_commit,reverified_in=floor_commit,
+    neutral=dict(edition='neutral-collapse',calculation_commit=neutral_commit,reverified_in=ground_commit,
                  checks={str(i):counts['rust'][i] for i in range(192,207)},
                  sha256={n:ledger['sources'][n] for n in sorted(paths)},
                  master_pages=[205,224],claims=ledger['documents']['neutral-collapse'],
                  provenance=ledger['documents']['neutral-provenance'])
     outputs[NEUTRAL_DIR+'/checks.json']=json.dumps(neutral,indent=2,ensure_ascii=False)+'\n'
-    tensor=dict(edition='tensor-stability',calculation_commit=tensor_commit,reverified_in=floor_commit,
+    tensor=dict(edition='tensor-stability',calculation_commit=tensor_commit,reverified_in=ground_commit,
                 checks={str(i):counts['rust'][i] for i in range(207,220)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[225,245],claims=ledger['documents']['tensor-stability'],
                 provenance=ledger['documents']['tensor-provenance'])
     outputs[TENSOR_DIR+'/checks.json']=json.dumps(tensor,indent=2,ensure_ascii=False)+'\n'
-    correlation=dict(edition='correlated-gravity',calculation_commit=correlation_commit,reverified_in=floor_commit,
+    correlation=dict(edition='correlated-gravity',calculation_commit=correlation_commit,reverified_in=ground_commit,
                 checks={str(i):counts['rust'][i] for i in range(220,235)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[246,268],claims=ledger['documents']['correlated-gravity'],
                 provenance=ledger['documents']['correlation-provenance'])
     outputs[CORRELATION_DIR+'/checks.json']=json.dumps(correlation,indent=2,ensure_ascii=False)+'\n'
-    metric=dict(edition='quantum-metric',calculation_commit=metric_commit,reverified_in=floor_commit,
+    metric=dict(edition='quantum-metric',calculation_commit=metric_commit,reverified_in=ground_commit,
                 checks={str(i):counts['rust'][i] for i in range(235,249)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[269,288],claims=ledger['documents']['quantum-metric'],
                 provenance=ledger['documents']['metric-provenance'])
     outputs[METRIC_DIR+'/checks.json']=json.dumps(metric,indent=2,ensure_ascii=False)+'\n'
-    wave=dict(edition='wave-locality',calculation_commit=wave_commit,reverified_in=floor_commit,
+    wave=dict(edition='wave-locality',calculation_commit=wave_commit,reverified_in=ground_commit,
               checks={str(i):counts['rust'][i] for i in range(249,263)},
               sha256={n:ledger['sources'][n] for n in sorted(paths)},
               master_pages=[289,308],claims=ledger['documents']['wave-locality'],
               provenance=ledger['documents']['wave-provenance'])
     outputs[WAVE_DIR+'/checks.json']=json.dumps(wave,indent=2,ensure_ascii=False)+'\n'
-    cell=dict(edition='full-metric',calculation_commit=cell_commit,reverified_in=floor_commit,
+    cell=dict(edition='full-metric',calculation_commit=cell_commit,reverified_in=ground_commit,
               checks={str(i):counts['rust'][i] for i in range(263,277)},
               sha256={n:ledger['sources'][n] for n in sorted(paths)},
               master_pages=[309,pages],claims=ledger['documents']['full-metric'],
@@ -855,7 +885,7 @@ level('A spacetime built from the associator')
 consequence('75 76 77 78 79 81 91',r'''Loom spacetime has three spatial directions, one time direction and complete geodesics. A square of area one quarter shifts a circle coordinate by one half. A transport model on this geometry gives a detector that stays dark and then fires. Its energy is unbounded below. A separate driven model below has nonnegative instantaneous energy.''')
 consequence('63 65 88 89 91 92 95',r'''The Loom detector array combines a delayed internal response with sharp site projections in one system. A joint realization of all twelve outcomes is impossible with positive physical norms. The eleventh test explicitly asks for a negative physical squared norm. ''')
 consequence('63 96 97 98 99 100 101 102 103 104 105',r'''For cases 1--10 and 12, the Loom grating model supplies eleven outcomes in one nonlocal, driven probe theory, using invariant sectors and controlled limits. Compactification occurs on a defect. No local relativistic completion is asserted.''')
-source('Integration of the gravity studies','Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–361 and master 352–445. Energy bound begins on 346 and 430',r"""\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Energy bound” for the latest model. “Zero Lambda” marks controls.""")
+source('Integration of the gravity studies','Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–379 and master 352–463. Ground state begins on 362 and 446',r"""\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Ground state” for the latest model. “Zero Lambda” marks controls.""")
 level('How to use the evidence')
 assume(r"""Specify the field, dimension, metric signs, index order, transformations and varied quantities. Distinguish definitions from equations of motion. The loop name confers no supersymmetry.""")
 original('12--18',r"""\textbf{The original loop alone establishes no physical evasion.} The abstract overstates the result. A physical exception from the original loop alone is \textbf{NOT COMPUTED}.""")
@@ -9908,7 +9938,7 @@ floor_topics=['Original unbounded signed slope','Join, derivative and sharp erro
  'Chart margin and energy estimate','Growth with radial scale R','Band agreement and unequal shifts',
  'Product derivative and tensor test','Free product and mixed pulse']
 table([('Check','Test','Per language')]+[(str(i),floor_topics[i-376],format(counts['rust'][i],',')) for i in range(376,392)],[computed([i]) for i in range(376,392)])
-source('Local six-language run '+floor_commit,'Checks 376 through 391 with rerun of 1 through 375',r"""The shared integer program made """+format(sum(counts['rust'][i] for i in range(376,392)),',')+r""" new comparisons per implementation, """+format(sum(counts['rust'].values()),',')+r""" overall. The symbolic program separately differentiates the response, verifies signs, integrates radial weights, checks limits and expands commutators and the complex determinant. These additional tests are outside the integer count. The infinite-dimensional arguments use the proofs on the preceding pages. No differential equation solver was needed.""")
+source('Local six-language run '+floor_commit,'Checks 376 through 391 with rerun of 1 through 375',r"""The shared integer program made """+format(sum(counts['rust'][i] for i in range(376,392)),',')+r""" new comparisons per implementation, """+format(sum(counts['rust'][i] for i in range(1,392)),',')+r""" overall. The symbolic program separately differentiates the response, verifies signs, integrates radial weights, checks limits and expands commutators and the complex determinant. These additional tests are outside the integer count. The infinite-dimensional arguments use the proofs on the preceding pages. No differential equation solver was needed.""")
 level('What remains open')
 assume(r"""The chosen threshold, bend and current prescription are model inputs. Physical uniqueness, a preferred vacuum, a full quantum spacetime outside the reduced sector and agreement with observations are \textbf{NOT COMPUTED}.""")
 
@@ -9926,6 +9956,387 @@ source('Reproduction on the configured Mac','Checks, build and independent revie
 floor_part=body[:]
 floor_pages=page_count(floor_part)
 assert floor_pages==16
+
+
+
+# A prescribed common ground ray, bound by the least positive
+# subtraction for that ray and energy. The weak comparison instead
+# determines the eigenvector from a scalar resolvent equation.
+ground_parent='83120958328cf6a3a81878cd772b3fa7b7ea0c00'
+body=[]
+section('A ground state that survives expansion')
+school()
+consequence('379 382 383 392 393 394 395 396 399',r"""The previous energy had a lower edge but no wave could sit at that edge. Now take two pairs of gravitational wave shapes. Correlate the two polarizations so they always choose matching ranges of their outer tails. Add one attractive interaction. The same normalized wave is now the unique lowest state, up to phase, at every clock reading. Even while the cylinder expands, its evolution changes only that phase.""")
+graduate()
+consequence('357 358 379 382 383 392 393 394 395 396 397 399',r"""\textbf{Common ground state theorem.} In the reduced open cylinder with \(H=L_*\sqrt{\Lambda/3}>0\), \(a(t)=e^{Ht}\) and \(h=\hbar/C_*>0\), let
+\[
+ c_{\rm rad}=\frac{125}{7812(1-2^{-64})},\quad
+ L_h=-\frac{2H}h(4+c_{\rm rad}),\quad E_*=L_h-H/h .
+\]
+We construct self-adjoint \(\mathsf K_t^{\rm bind}\) on the existing regular half-density space and a single unit vector \(\Omega_h\) with
+\[
+ \begin{aligned}
+ \mathsf K_t^{\rm bind}\Omega_h&=E_*\Omega_h,\\
+ \mathsf K_t^{\rm bind}-E_*&\ge (H/h)(1-|\Omega_h\rangle\langle\Omega_h|),\\
+ U_{\rm bind}(t,s)\Omega_h&=e^{-iE_*(t-s)/h}\Omega_h .
+ \end{aligned}
+\]
+The spectral gap is bounded away from zero uniformly in time at fixed \(h\). No Gaussian reference law or \(h\mathcal R\) enters.""")
+assume(r"""We use inverse design. Choose a correlated boundary packet and its energy, then determine the least positive operator to subtract to bind them. The packet, energy and nonlocal interaction are new physical inputs. Einstein gravity alone has not selected a vacuum.""")
+consequence('385 388 390 391 400 401 402 403 404 405 406',r"""The nonlinear classical generator test and a two-polarization interaction test survive. The required alteration grows with expansion. We prove a lower bound on that cost and also construct a small interaction that binds a ground state at each time if exact transport of the same ray is dropped.""")
+
+section('What has to change?')
+school()
+consequence('380 381 382 383 394 398',r"""A change of phase at the open end used to shift the energy of every state in the operator domain to first order in the same direction. An energy eigenstate would contradict that shift. To produce a ground state we need an interaction that responds to the phase. We keep the same gravitational waves and change how the energy acts on them.""")
+graduate()
+define(r"""Keep the regular axis, spatial topology \(\mathbb R^2\times S^1\), two marked symmetries and proper end clock. Write \(q=(\phi,Q)\), \(u=r^2/(1+r^2)\), \(q_i=(1-u)^3 w_i(u)\), \(w_i\in C^3[0,1]\). A half-density \(f\sqrt\mu\) carries mass \(|f|^2\mu\). Use the tensor product \(\mathcal H\) of the two regular channel spaces. The inner product is linear in the second argument. Let \(G_i\) generate the pushforward \(U_i^0(s)=e^{-isG_i/h}\) of \(q_i(r)\mapsto q_i(e^s r)\).""")
+consequence('364 365 366 367 377 378 379 382 383 384 392',r"""Write \(A_t\) in this chapter for the preceding \(\mathsf K_t^{\rm low}\). Thus
+\[
+ A_t=D_h+B_t,\quad D_h=2H\sum_i f_h(G_i),\quad
+ f_h(x)=\begin{cases} x&hx\ge-1,\\(-2-1/(hx))/h&hx<-1.\end{cases}
+\]
+The full bounded interaction \(B_t\) includes the surface exponential and both signed currents defined above. It is locally norm analytic. The common domain is \(\mathcal X=\bigcap_i{\rm Dom}(G_{i,+})\) with \(G_{i,+}\) the spectral positive part. The old lower edge is
+\(\lambda_t=\inf\sigma(A_t)=\inf\sigma(B_t)-8H/h\ge L_h\).
+There is no old eigenstate. In particular adding a scalar cannot bind one.""")
+consequence('358 359 380 381 383 392 398',r"""Use the coordinates
+\[
+ \zeta_i=\lim_{r\to\infty}r^6 q_i(r)=w_i(1),\qquad
+ X_i=\tfrac16\log|\zeta_i| .
+\]
+The zero endpoint has zero mass for every vector by continuity of constant translations. Dilation sends \(X_i\) to \(X_i-s\). All bounded Borel functions of the endpoints commute with \(B_t\) because the current windows miss the endpoints.""")
+
+section('Prepare a packet with two scale derivatives')
+school()
+consequence('358 359 361 380 392',r"""One way to make a wave smoother is to average copies of it at slightly different scales. Start with an amplitude in a narrow range of endpoint values. Average only over shifts small enough to keep it in a known interval. This gives us a normalizable wave with two well-controlled scale derivatives.""")
+graduate()
+consequence('358 359 361 380 392',r"""In each channel choose a nonzero positive half-density \(\eta_i\) supported on \(1/4\le X_i\le3/4\). Such vectors exist. Use the positive square root of the scale-averaged Laplace example above, restricted by the indicator of that interval. It has positive mass there by full support in \(C^3\). This is one way of preparing a state. No measure is fixed for all states.""")
+define(r"""Let \(\kappa(s)=(1-64s^2)^4\) for \(|s|\le1/8\), zero elsewhere. Define a one-channel vector by a strong integral and normalize it,
+\[
+ \eta_i'=\int\kappa(s)U_i^0(s)\eta_i\,ds,\qquad b_i=\eta_i'/\|\eta_i'\| .
+\]
+Here prime labels the averaged vector. Write \(T_i=G_i/h\), the generator independent of the choice of \(h\).""")
+consequence('358 359 380 392',r"""The inner product of positive roots is nonnegative in a common measure. Near \(s=0\) the overlap with \(\eta_i\) is strictly positive by continuity. Hence the integral is nonzero. Its support is in \(1/8\le X_i\le7/8\). Acting by \(U_i^0(v)\) shifts the kernel to \(\kappa(s-v)\). Its derivatives through order three match zero at the ends, so differentiating the kernel twice in \(L^1\) gives \(b_i\in{\rm Dom}(T_i^2)\). In particular \(T_i b_i\) has support in the same closed interval.""")
+consequence('359 380 392 400',r"""Define
+\[
+ l_h=\tfrac16\log(1+1/h),\qquad
+ b_{i,j}=U_i^0(-l_h-2j)b_i,\quad j=0,1 .
+\]
+Both the packet and its first derivative lie in \(I_j=[l_h+2j,l_h+2j+1]\) in the \(X_i\) coordinate. Hence \(|\zeta_i|\ge1+1/h\). Each translation of the endpoint coordinate here uses the dilation group. The norms \(\|T_i^m b_{i,j}\|\) for \(m=0,1,2\) are unchanged by that group.""")
+
+section('Correlate the two polarizations')
+school()
+consequence('392 393',r"""Think of two switches, each with settings zero and one. Prepare a wave with two alternatives, both zero or both one. A measurement of either switch alone is unpredictable. A measurement of the two together never gives different settings. The relative phase between the two alternatives makes this a coherent superposition.""")
+graduate()
+assume(r"""Choose the time-independent state
+\[
+ \boxed{\Omega_h=\frac{b_{1,0}\otimes b_{2,0}+b_{1,1}\otimes b_{2,1}}{\sqrt2}.}
+\]
+Choose the positive relative sign. The index \(i=1\) means stretch and \(i=2\) means shear. The index \(j\) labels the two ranges of the outer coefficient. No new Hilbert space factor has been appended.""")
+consequence('358 359 378 392 393',r"""The two unit packets in each channel are orthogonal by disjoint endpoint support. Thus \(\|\Omega_h\|=1\), \(\Omega_h\in\mathcal X\), and \(\|G_i^m\Omega_h\|=h^m\|T_i^m b_i\|\) for \(m=1,2\). Its coefficient matrix in the two packet pairs is \(\mathbf1_2/\sqrt2\), of determinant \(1/2\). The reduced density on either packet pair is \(\mathbf1_2/2\), with purity \(1/2\). This pure joint state is entangled.""")
+figure('ground-packets','392 393',r"""\textbf{Ground-state prediction.} Entries are joint probabilities for the two endpoint intervals. The off-diagonal probabilities vanish. Coherence is a separate assertion tested by the packet amplitudes. Checks 392 and 393.""",r"""
+\begin{tikzpicture}[x=2cm,y=1.07cm,font=\sffamily\small]
+\foreach \i/\j/\p/\col in {0/0/{1/2}/sea,0/1/0/mist,1/0/0/mist,1/1/{1/2}/sea}{
+ \fill[\col] (\i,-\j)rectangle ++(.97,-.95);
+ \ifnum\i=\j \node[white]at(\i+.485,-\j-.475){\(\p\)};
+ \else \node[ink]at(\i+.485,-\j-.475){\(\p\)};\fi}
+\foreach \j in {0,1}{
+ \node[above] at (\j+.485,.02){\(I_{\j}\)};
+ \node[left] at (-.04,-\j-.475){\(I_{\j}\)};}
+\node[above,sea]at(1,.52){shear};
+\node[rotate=90,sea]at(-.65,-.95){stretch};
+\end{tikzpicture}""")
+consequence('393 399',r"""The projection onto the positive superposition has probability one in \(\Omega_h\) and \(1/2\) in an equal incoherent mixture of the two alternatives. This follows by squaring the two overlaps \(1/\sqrt2\) separately for the mixture. The probability of the ground projection is conserved for either preparation by the evolution proved below.""")
+
+section('Bind the state with a single attraction')
+school()
+consequence('379 383 394 395 397',r"""Imagine applying the old energy operator to the proposed state. The answer points partly along the state and partly away from it. To keep the wave fixed up to phase, the new interaction has to cancel both errors. We choose its direction from that calculation. Lowering the energy only along the original wave would leave the sideways error.""")
+graduate()
+define(r"""For fixed \(h\) suppress the subscript on \(\Omega=\Omega_h\). Let
+\[
+ C_t=A_t-E_*,\quad r_t=C_t\Omega,\quad
+ m_t=\langle\Omega,C_t\Omega\rangle,\qquad
+ |r\rangle\langle r|\,\psi=r\langle r,\psi\rangle .
+\]
+The vector \(r_t\) is the residual for the prescribed eigenvalue. Radius continues to be written \(r\) without a time subscript.""")
+assume(r"""Use the following interaction and Hamiltonian on \(\mathcal X\),
+\[
+ P_t=\frac{|r_t\rangle\langle r_t|}{m_t},\qquad
+ \boxed{\mathsf K_t^{\rm bind}=A_t-P_t .}
+\]
+The negative sign specifies an attraction coupling field configurations through a single amplitude.""")
+consequence('378 379 383 394 395',r"""Put \(d_t=\lambda_t-E_*\ge H/h>0\). Then \(C_t\ge d_t\), \(m_t\ge d_t\), and
+\[
+ P_t\Omega=r_t,\qquad \|P_t\|=\|r_t\|^2/m_t,\qquad
+ \mathsf K_t^{\rm bind}\Omega=E_*\Omega .
+\]
+The outer product with \(m_t>0\) makes \(P_t\) positive of rank one. Since \(P_t^2=\|P_t\|P_t\), it is a projection only if \(\|P_t\|=1\). Since \(D_h\Omega\) is fixed and \(B_t\) is locally norm analytic, the vector \(r_t\) and the operator \(P_t\) are locally real analytic in time. A bounded symmetric change at each time preserves self-adjointness on the same domain. The old absence of eigenvalues implies \(r_t\) cannot be parallel to \(\Omega\). Thus subtracting a multiple of \(|\Omega\rangle\langle\Omega|\) alone could not give this eigenvector.""")
+source('G. Teschl, Mathematical Methods in Quantum Mechanics, second edition','Printed pp. 109 and 159, Theorems 3.6 and 6.4',r"""We use the spectral theorem and bounded perturbation case of the self-adjointness theorem in \href{https://radon.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe2.pdf}{Teschl, second edition}, pp. 109 and 159. The binding rule and its bounds are derived here.""")
+
+section('Prove global minimality and uniqueness')
+school()
+consequence('394 395 396',r"""An exact energy eigenstate might still sit above another wave. To check that ours is lowest, subtract any multiple of it from a trial wave. Choose the multiple that gives the smallest cost. Whatever remains must pay at least the spectral gap times its squared distance from the ground ray.""")
+graduate()
+consequence('379 382 394 395',r"""For \(\psi\in\mathcal X\), the identity that controls the whole construction is
+\[
+ \begin{aligned}
+ \langle\psi,(\mathsf K_t^{\rm bind}-E_*)\psi\rangle
+ &=\langle\psi,C_t\psi\rangle
+       -\frac{|\langle r_t,\psi\rangle|^2}{m_t}\\
+ &=\min_{z\in\mathbb C}\langle\psi-z\Omega,C_t(\psi-z\Omega)\rangle .
+ \end{aligned}
+\]
+Expand the last expression. Its linear part is \(-2{\rm Re}(\bar z\langle r_t,\psi\rangle)\) and its quadratic term is \(m_t |z|^2\). The minimizer is \(z=\langle r_t,\psi\rangle/m_t\). This uses only \(C_t\) on the stated domain.""")
+consequence('379 394 395 396',r"""For each \(z\), the cost is at least \(d_t\|\psi-z\Omega\|^2\). Taking the minimum gives
+\[
+ \mathsf K_t^{\rm bind}-E_*\ \ge\
+ d_t(1-|\Omega\rangle\langle\Omega|).
+\]
+This bound holds on the entire operator domain. Since the operator is self-adjoint it also bounds its spectrum on the reducing orthogonal complement. Equality at the ground energy forces \(\psi\) to be a multiple of \(\Omega\). There is exactly one ground ray at every time, including when all regular preparation sectors are admitted.""")
+consequence('379 388 394 395 400',r"""The energy origin is fixed throughout. The gap has a positive lower bound independent of \(t\) at fixed \(h\). The chosen ground energy itself diverges to negative infinity as \(h\downarrow0\). This is consistent with the classical obstruction proved for the family of wide profiles. A scalar change of energy origin would also change the absolute energy comparison.""")
+
+
+section('Where does the rest of the spectrum start?')
+school()
+consequence('382 383 395 396',r"""The new lowest level lies below the old energy range. Could the attraction also push down the next lowest energy? Remove the tiny ground component from old waves whose energies approach the old lower edge. They show that the rest of the spectrum starts at exactly that edge.""")
+graduate()
+consequence('382 383 394 395 396',r"""At any fixed time choose unit vectors \(\psi_n\) in the spectral subspaces of \(A_t\) for \([\lambda_t,\lambda_t+1/n]\). They exist because \(\lambda_t\) is in the spectrum. These bounded windows give vectors in \(\mathcal X\). The spectral projections onto the nested windows decrease strongly to the projection at \(\lambda_t\), which is zero by absence of eigenvalues. Therefore \(\psi_n\rightharpoonup0\), since the component of any fixed test in these windows tends to zero.""")
+consequence('394 395 396',r"""Let \(z_n=\langle\Omega,\psi_n\rangle\to0\). The expectation of \(P_t\) tends to zero because \(r_t\) is fixed. For large \(n\), the normalized orthogonal component has energy
+\[
+ \frac{\langle\psi_n,\mathsf K_t^{\rm bind}\psi_n\rangle
+       -E_*|z_n|^2}{1-|z_n|^2}\longrightarrow\lambda_t .
+\]
+Combined with the lower inequality, this proves
+\[
+ \boxed{\inf\sigma(\mathsf K_t^{\rm bind}|_{\Omega^\perp})=\lambda_t,
+ \qquad {\rm gap}(t)=\lambda_t-E_* .}
+\]
+The formula uses the old spectral infimum. A numerical value of that infimum for an arbitrary clock reading is \textbf{NOT COMPUTED}.""")
+figure('ground-gap','382 383 394 395 396',r"""\textbf{Exact separation.} The dot is the new eigenvalue. The marked edge locates the infimum of the remaining spectrum. The arrow indicates increasing energy and makes no assertion about spectral gaps above that edge. Checks 382, 383 and 394 through 396.""",r"""
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[ink,-{Stealth}](0,0)--(11.5,0)node[right]{energy};
+\draw[slate,dotted,thick](7.8,-.28)--(7.8,1.1);
+\fill[sea](1.2,0)circle(3pt);
+\draw[sea,very thick](7.8,0)circle(3pt);
+\draw[rust,thick,{Stealth}-{Stealth}](1.2,.63)--node[above]{\(\lambda_t-E_*\ge H/h\)}(7.8,.63);
+\node[below]at(1.2,-.1){\(E_*\)};
+\node[below]at(7.8,-.2){\(\lambda_t\)};
+\end{tikzpicture}""")
+
+section('Why this rank-one interaction?')
+school()
+consequence('394 395 397 407',r"""There are many ways to change a Hamiltonian. Suppose we allow only changes that lower or preserve the energy on every trial wave. Once the desired ground wave and its energy are fixed, our choice subtracts the smallest possible amount from each trial wave. We can also solve the shifted inverse problem with one scalar denominator.""")
+graduate()
+consequence('394 395 397',r"""Let \(Q_t\ge0\) be another bounded subtraction with \((A_t-Q_t)\Omega=E_*\Omega\). Necessarily \(Q_t\Omega=r_t\). Cauchy--Schwarz on \(Q_t^{1/2}\Omega,Q_t^{1/2}\psi\) gives
+\[
+ |\langle r_t,\psi\rangle|^2
+ \le m_t\langle\psi,Q_t\psi\rangle,\qquad Q_t\ge P_t .
+\]
+Thus \(P_t\) is the unique least element in the positive operator order for this prescribed pair. It is also the only rank-one positive solution, because its range must contain \(r_t\). The statement allows arbitrary trial vectors. It makes no comparison to sign-changing alterations or to a different target ray.""")
+consequence('394 395 407',r"""A second check comes from the resolvent, the inverse after shifting the energy. For \(x>0\) put \(R_x=(C_t+x)^{-1}\). Then
+\[
+ (\mathsf K_t^{\rm bind}-E_*+x)^{-1}
+ =R_x+\frac{|R_xr_t\rangle\langle R_xr_t|}
+ {m_t-\langle r_t,R_x r_t\rangle}.
+\]
+Indeed, multiplying on the left by \(C_t+x-P_t\) cancels the two extra rank-one terms. The denominator equals
+\[
+ x\langle\Omega,C_t(C_t+x)^{-1}\Omega\rangle>0.
+\]
+Here \(R_x r_t=\Omega-xR_x\Omega\). Thus the denominator divided by \(x\) tends to one, while \(\|R_x\|\le1/d_t\). Multiplying the inverse by \(x\) gives the norm limit \(|\Omega\rangle\langle\Omega|\) as \(x\downarrow0\). This independently identifies the simple ground projection.""")
+
+section('The previous obstruction and its cancellation')
+school()
+consequence('380 381 383 394 398',r"""A commutator compares two possible orders of operations. The old phase test gave a nonzero answer in every state of its domain after taking a derivative. The new attraction changes exactly the term the test used. In the ground state, the two contributions to the expectation cancel.""")
+graduate()
+consequence('377 380 381 383 398',r"""For one channel put \(M(k)=e^{ikX_1}\). This unitary shifts \(G_1\) to \(G_1-hk\) under conjugation by \(M(k)^*\) on the left. It preserves \(\mathcal X\), and \(B_t\) commutes with it. Thus for \(k\ne0\),
+\[
+ \frac{[A_t,M(k)]}{k}=2H M(k)
+ \frac{f_h(G_1-hk)-f_h(G_1)}{k}
+ \ \longrightarrow\ -2Hh f_h'(G_1)
+\]
+strongly after bounded extension, since \(0<f_h'\le1\). The limiting expectation on \(\Omega\) is strictly negative.""")
+consequence('383 394 398',r"""For the new interaction, \(P_t\Omega=(A_t-E_*)\Omega\). Self-adjointness on both sides gives for every real \(k\)
+\[
+ \langle\Omega,[P_t,M(k)]\Omega\rangle
+ =\langle\Omega,[A_t,M(k)]\Omega\rangle .
+\]
+In this state the full commutator expectation is zero for every \(k\). The subtraction cannot commute with every \(M(k)\) because the divided expectation has a nonzero limit. We do not assert that the commutator itself vanishes or that the derivative of the new commutator exists in operator norm.""")
+consequence('358 380 381 394 398',r"""This loss of commutation concerns a physical modulation of endpoint phases. Changing the density used to write the same half-density vector still leaves the Hamiltonian well defined. All packet projections, inner products and the residual use the intrinsic Hilbert operations. A change of the actual packet is a change of the binding prescription.""")
+
+section('A ground state along the whole evolution')
+school()
+consequence('394 395 399',r"""A new photograph at each instant could show a different lowest-energy wave. Here the same wave appears in every photograph and the motion actually carries it from one time to the next. Its complex phase turns while its probabilities stay fixed.""")
+graduate()
+consequence('368 378 379 384 394 399',r"""On a compact time interval let \(F(v)=e^{-ivD_h/h}\) and \(Y(t)=F(t)^*(B_t-P_t)F(t)\). This strongly continuous bounded interaction has some common norm bound \(b\). Define
+\[
+ W(t,s)=1-\tfrac ih\int_s^t Y(v)W(v,s)\,dv,\qquad
+ U_{\rm bind}(t,s)=F(t)W(t,s)F(s)^* .
+\]
+Iteration bounds ordered terms by \((b|t-s|/h)^j/j!\). The series converges. Uniqueness follows by iterating the equation for a difference. Inner products are preserved by differentiation in the moving frame because \(Y(t)\) is self-adjoint. Reversing time gives the inverse. This proves a unique unitary mild evolution for all finite times, with strong equal-time derivative on \(\mathcal X\).""")
+consequence('393 394 395 399',r"""The vector \(e^{-iE_*(t-s)/h}\Omega\) is a strong solution on \(\mathcal X\) by direct differentiation. Its image in the moving frame solves the same integral equation. Hence
+\[
+ U_{\rm bind}(t,s)\Omega=e^{-iE_*(t-s)/h}\Omega,\qquad
+ U_{\rm bind}(t,s)\Omega^\perp=\Omega^\perp .
+\]
+This is exact at the specified expansion rate. There is no assumption of slow evolution.""")
+consequence('395 399 402',r"""Conversely, any differentiable unit Schrödinger solution which is an instantaneous eigenvector at every time has derivative parallel to itself. Differentiating its rank-one projection gives zero because the eigenvalue is real. Its ray is constant. Thus a common ray is a substantive requirement if one wants exact transport by the same generator.""")
+
+section('The classical test still sees the original energy')
+school()
+consequence('357 370 385 392 394 400 403',r"""For the classical test we prepare waves close to fixed profiles. The bound state moves to larger outer coefficients as the quantum scale shrinks. Its direct overlap with each fixed test eventually vanishes. Each free term can spread one wave beyond its original range. It leaves the other wave where it was. Having two separated endpoints therefore gives an exact cancellation.""")
+graduate()
+consequence('357 359 370 381 385 392 393 400 403',r"""Let \(\psi\in\mathcal D\) be a fixed unit test of bounded \(C^2\) support in both \(w_i\) variables. Set \(\Psi_h=L_{h,p}\psi\), with the earlier multiplication phase for smooth \(p_i\) vanishing near \(u=1\). Its support is unchanged. Take \(M\) bounding both \(|\zeta_i|\) on the test and let \(Q_M\) project onto both inequalities \(|\zeta_i|\le M\). When \(1+1/h>M\), both packet factors of every summand of \(\Omega_h\) are outside the respective ranges. The interaction \(B_t\) preserves the endpoint projections. Each \(f_h(G_i)\) leaves the opposite packet factor outside its range. Hence
+\[
+ Q_M r_t=0,\qquad P_t\Psi_h=0 .
+\]
+This is exact on each such test for all sufficiently small \(h\).""")
+consequence('377 381 385 392 393 394 400',r"""There is a useful weaker estimate if only one endpoint is bounded on a unit test. For small \(h\) the test is still orthogonal to \(\Omega_h\), \(B_t\Omega_h\) and both \(G_i\Omega_h\), since the first scale derivatives retain the original supports. Only the nonlinear part of the dilation can contribute. Use the earlier scalar inequality \(0\le f_h(x)-x\le4hx^2/27\). Since the prepared packet has two scale derivatives, the spectral theorem gives
+\[
+ \begin{aligned}
+ |\langle\Psi_h,r_t\rangle|
+ &\le \frac{8Hh}{27}\sum_i\|G_i^2\Omega_h\|=O(h^3),\\
+ 0\le\langle\Psi_h,P_t\Psi_h\rangle
+ &=|\langle r_t,\Psi_h\rangle|^2/m_t=O(h^7).
+ \end{aligned}
+\]
+The constants use \(m_t\ge H/h\) and the fixed packet norms. The estimate concerns these expectations. The interaction itself need not be small in norm.""")
+consequence('313 337 361 370 372 385 388 400',r"""At each fixed test width \(\epsilon\) take \(h\downarrow0\). Then localize in \(C^1\) by \(\epsilon\downarrow0\). The expectation of \(\mathsf K_t^{\rm bind}\) again converges to the full nonlinear \(K_t^\infty(q^0,p)\) at every finite time. The Einstein interpretation requires the valid chart \(\min y>0\). Convergence of classical trajectories is \textbf{NOT COMPUTED}.""")
+
+section('The price of keeping one ground ray')
+school()
+consequence('373 379 391 400 401 402 403',r"""The attraction eventually vanishes on each stated classical test as the quantum scale shrinks. Its strength over all possible states tells a different story. The surface energy of a fixed wave grows with the expanding cylinder. A wave that stays at the bottom must compete against arbitrarily quiet waves. That requires a growing alteration.""")
+graduate()
+consequence('359 361 373 380 391 401 402',r"""Fix \(h\), and put \(D=2(1-e^{-V_0})\), with \(V_0\) the spatial derivative energy of the two fields. Then \(B_t/a(t)\to D\) in norm. The multiplier \(D\) is positive and bounded by two. Its kernel is zero. Indeed \(V_0=0\) forces both continuous derivatives to vanish off the axis, hence each profile is constant and by decay identically zero. Such profiles have \(\zeta_i=0\), a null event for every state. Yet \(\inf\sigma(D)=0\) since regular unit tests can be localized in arbitrarily small \(C^1\) balls about zero and \(V_0\) is continuous there.""")
+consequence('378 379 391 394 401 402',r"""Consider any bounded self-adjoint change \(J_t\) at each finite time for which a fixed unit vector \(\omega\in\mathcal X\) minimizes \(A_t+J_t\) at all late times. For every fixed unit test \(\chi\in\mathcal X\),
+\[
+ 2\|J_t\|\ge\langle\omega,A_t\omega\rangle-
+                    \langle\chi,A_t\chi\rangle .
+\]
+Divide by \(a(t)\), take the lower limit, and then use the small tests. Since the fixed \(D_h\) expectations divided by \(a(t)\) vanish, we obtain
+\[
+ \boxed{\liminf_{t\to\infty}\frac{\|J_t\|}{a(t)}
+ \ge\tfrac12\langle\omega,D\omega\rangle>0.}
+\]
+For a purely attractive \(J_t\le0\) the same argument replaces \(2\|J_t\|\) by \(\|J_t\|\).""")
+consequence('391 399 401 402',r"""Thus no uniformly bounded perturbation of this parent has an exactly transported differentiable ground ray through the entire future. The argument uses the same Hilbert space and bounded differences at each time. It makes no assertion about a different gravitational reduction.""")
+
+
+section('Compute the new late surface signal')
+school()
+consequence('391 394 399 401 402',r"""As the cylinder expands, the wave that was bound at the start must remain fixed up to phase. The old surface signal would move that wave. A single extra term cancels its action there. On waves with disjoint endpoint ranges the old signal is still visible.""")
+graduate()
+consequence('391 394 401 402',r"""Let \(\mu_D=\langle\Omega,D\Omega\rangle>0\). Then \(r_t/a\to D\Omega\) in norm and \(m_t/a\to\mu_D\). Continuity of rank-one products gives
+\[
+ \frac{P_t}{a}\longrightarrow P_\infty=
+ \frac{|D\Omega\rangle\langle D\Omega|}{\mu_D},\qquad
+ \frac{\|P_t\|}{a}\longrightarrow
+ \frac{\|D\Omega\|^2}{\mu_D}\in[\mu_D,2].
+\]
+The interval follows by Cauchy--Schwarz and \(D^2\le2D\). Thus the order of growth required above is achieved. Put \(D_*=D-P_\infty\). It is positive by the same completed square as for \(C_t\), and \(D_*\Omega=0\).""")
+figure('ground-cost','391 401 402',r"""\textbf{Asymptotic cost.} The diagram illustrates \(\mu_D=1\) in dimensionless units. A signed bounded change needs at least half a unit in the lower limit. For a subtraction the bound doubles. The last bar shows the interval for this construction's limiting ratio. Checks 391, 401 and 402.""",r"""
+\begin{tikzpicture}[x=2.05cm,y=.72cm,font=\sffamily\small]
+\node[left]at(-.12,2){any sign};
+\node[left]at(-.12,1){attractive};
+\node[left]at(-.12,0){constructed};
+\draw[ink!30](0,-.55)--(4.38,-.55);
+\foreach \x/\l in {0/0,1/{\mu_D/2},2/{\mu_D}}{
+\draw[slate,dotted](\x,-.5)--(\x,2.28);
+\node[below]at(\x,-.55){\(\l\)};}
+\draw[thick,rust,-{Stealth}](1,2)--(4.38,2);
+\draw[thick,rust,-{Stealth}](2,1)--(4.38,1);
+\draw[very thick,sea](2,0)--(4,0);
+\foreach \x/\y in {1/2,2/1,2/0,4/0}{\fill[ink](\x,\y)circle(2pt);}
+\node[right,sea]at(4,0){\(2\)};
+\end{tikzpicture}""")
+consequence('384 391 399 401',r"""For \(A=a(T)\), \(t=T+hs/A\), reset the free frame at \(T\). The group \(e^{-isD_h/A}\to1\) strongly, while \((B_t-P_t)/A\to D_*\) in norm since \(a(t)/A\to1\). The limits are uniform for bounded \(s\) on each fixed vector. Dominated convergence in the ordered series gives \(U_{\rm bind}(T+hs/A,T)\to e^{-isD_*}\) strongly. The old pulse is changed on the full space.""")
+
+section('Check that the two waves still interact')
+school()
+consequence('373 375 390 392 403 404',r"""The chosen ground wave already has correlated polarizations. This alone does not show that gravity can entangle two independently prepared waves. We run the previous four-shape experiment in a region where the new attraction contributes zero to its initial rate.""")
+graduate()
+consequence('361 373 380 381 390 392 403',r"""Use the earlier disjoint narrow packets in the \(w_i\) variables, centered at \(x,-x\) for stretch and \(z,0\) for shear, with \(0<x,z<1\). Keep both \(|\zeta_i|<1\) throughout these neighborhoods. Let \(Q_<\) be the corresponding two-channel endpoint projection onto both inequalities. Then
+\[
+ Q_<\Omega=0,\qquad Q_< B_t\Omega=0,\qquad Q_<D_h\Omega=0 .
+\]
+The last equality requires care. A single \(f_h(G_i)\) can spread its own endpoint support, but leaves the other factor in the large-endpoint range. Hence \(Q_<r_t=0\) and \(P_t Q_<=0\). Invariance of this subspace under the entire evolution is not required.""")
+consequence('373 375 390 399 403',r"""Form normalized sums and differences \(+,-\) of each orthogonal pair. Starting with \(|++\rangle\), denote the projected two by two amplitude matrix in these bases after duration \(\tau\) by \(Z_\pm(\tau)\). As before the two single-channel free terms have zero mixed entry. Thus
+\[
+ \left.\frac d{d\tau}\det Z_\pm(\tau)\right|_0
+ =-\frac ih\langle --|B_t|++\rangle .
+\]
+For sufficiently narrow fixed packets the old matrix element is real analytic with a nonzero late limit after division by \(a\). The same isolated-zero argument yields an entangling evolution inside every open time interval.""")
+consequence('373 374 391 401 403 404',r"""Since \(D\) is a multiplier, \(Q_<\) reduces \(D_*\) and \(D_*=D\) there. In the original packet bases the late pulse followed by narrowing therefore still gives \(4|\det Z|^2\to\sin^2(s\Delta/2)\), where \(\Delta=D(x,z)-D(x,0)-D(-x,z)+D(-x,0)\) uses the constant profiles. The positive contrast \(0<\Delta<2\) gives a nonzero witness at \(s=1\).""")
+
+section('Can a weaker attraction bind a wave?')
+school()
+consequence('395 399 402 405 406',r"""Yes, if the ground wave is allowed to change with time. Here we choose a direction of attraction close to the old energy edge. A scalar equation determines which wave becomes bound. The price of this smaller change is that one evolving state cannot stay at the bottom throughout expansion.""")
+graduate()
+assume(r"""As a comparison, set \(\delta=h^2\) and choose a continuous family of unit vectors \(v_t\in\mathcal X\) with \(\langle v_t,(A_t-\lambda_t)v_t\rangle<\delta\). Take the alternative Hamiltonian
+\[
+ A_t^{\rm weak}=A_t-2\delta |v_t\rangle\langle v_t| .
+\]
+This is a separate dynamics. No target eigenvector or target energy is specified for it.""")
+consequence('379 382 384 395 405',r"""To construct \(v_t\), subdivide each integer time interval into finitely many pieces so \(\|B_t-B_s\|\le\delta/8\) on each piece. At every node choose a unit vector in the bottom spectral window of \(A_t\) of width \(\delta/8\). Adjust successive phases so adjacent real overlaps are nonnegative. Linearly interpolate and normalize. Each endpoint vector has energy excess at most \(3\delta/8\) throughout its piece since \(|\lambda_t-\lambda_s|\le\|B_t-B_s\|\). By convexity of the positive form this bound holds before normalization. The squared norm is at least \(1/2\), giving excess at most \(3\delta/4\).""")
+consequence('379 395 405 406 407',r"""At fixed time let \(T=A_t-\lambda_t\ge0\). Seek energy \(\lambda_t-b\), \(b>0\). Solving the eigenvector equation gives
+\[
+ 1=F(b)=2\delta\langle v_t,(T+b)^{-1}v_t\rangle,\qquad
+ \psi_b=\frac{(T+b)^{-1}v_t}{\|(T+b)^{-1}v_t\|}.
+\]
+\(F\) is continuous and strictly decreasing by the spectral integral. At \(b=\delta\), Cauchy--Schwarz gives \(F(\delta)\ge 2\delta/(\langle T\rangle_{v_t}+\delta)>1\). At \(2\delta\) it is at most one. Thus there is a unique root. The earlier minimum identity with target \(\psi_b\) and \(C=T+b\) gives precisely the subtraction \(2\delta|v_t\rangle\langle v_t|\). This proves global minimality, simplicity and gap at least \(b>\delta\).""")
+
+section('Solve an independent two-level test')
+school()
+consequence('405 406 407',r"""To see why the attraction need not be the final ground wave, start with two energy levels and pull equally on both. The resulting wave has unequal amplitudes. The lower original level contributes more. This small calculation checks the equation used in the infinite-dimensional construction.""")
+graduate()
+consequence('405 406',r"""For the comparison alone take \(T={\rm diag}(0,\delta)\), \(v=(1,1)/\sqrt2\). Its excess is \(\delta/2\). Direct multiplication gives
+\[
+ T-2\delta|v\rangle\langle v|
+ =\delta\begin{pmatrix}-1&-1\\-1&0\end{pmatrix},
+ \quad \det(x\mathbf1-T+2\delta|v\rangle\langle v|)=x^2+\delta x-\delta^2 .
+\]
+Writing \(u=b/\delta\), the scalar equation is \(1=1/u+1/(1+u)\). The positive root is \(u_*=(1+\sqrt5)/2\). The normalized ground vector is \((u_*,1)/\sqrt{u_*^2+1}\), which is not parallel to \(v\).""")
+figure('ground-root','405 406',r"""\textbf{Binding equation in the two-level test.} The descending curve crosses one between \(1\) and \(2\). Its endpoint values on that interval are \(3/2\) and \(5/6\). Checks 405 and 406.""",r"""
+\begin{tikzpicture}[x=3.45cm,y=1.95cm,font=\sffamily\small]
+\draw[ink,-{Stealth}](.57,.46)--(2.75,.46)node[right]{\(u\)};
+\draw[ink,-{Stealth}](.57,.46)--(.57,2.15)node[above]{\(F\)};
+\draw[slate,dashed](.57,1)node[left]{1}--(2.61,1);
+\draw[sea,very thick,domain=.72:2.6,samples=90]plot(\x,{1/\x+1/(1+\x)});
+\foreach \x/\y/\l in {1/1.5/1,1.618034/1/{u_*},2/.833333/2}{
+\draw[slate,dotted](\x,.46)node[below]{\(\l\)}--(\x,\y);
+\fill[rust](\x,\y)circle(2pt);}
+\end{tikzpicture}""")
+consequence('369 384 385 399 402 405 406',r"""For the infinite cylinder comparison the subtraction has norm \(2h^2\). Thus the change of energy expectation on every unit test in the operator domain is at most \(2h^2\). This preserves the classical expectation test. The ordered construction gives unitary evolution and the bounded interaction comparison yields \(\|U_{\rm weak}(t,s)-U_{\rm low}(t,s)\|\le2h|t-s|\). The late cost bound excludes an exactly transported common ground ray for this weaker Hamiltonian. The two-level root illustrates the method. Its numerical value is not a prediction for the cylinder.""")
+
+section('Tests of the ground-state constructions')
+school()
+consequence('392 393 394 395 396 397 398 399 400 401 402 403 404 405 406 407',r"""We checked the normalization, energy, gap and phase separately. The test with two levels checks a second way to bind a state. The tests of the pulse and the endpoint ranges ask whether the new state leaves room for the earlier wave experiment. The proofs explain which conclusions extend to all allowed waves.""")
+graduate()
+level('Verification register')
+ground_topics=['Endpoint ranges and kernel derivatives','Joint packet and purity',
+ 'Rank-one residual and norm','Complex square and energy bound','Complement and exact edge',
+ 'Least positive subtraction','Commutator cancellation','Evolution and phase',
+ 'Classical overlap and error','Late surface change','Cost of a fixed ray',
+ 'Two-endpoint support test','Mixed pulse determinant','Weak binding inequalities',
+ 'Independent two-level root','Shifted inverse and gap']
+table([('Check','Test','Per language')]+[(str(i),ground_topics[i-392],format(counts['rust'][i],',')) for i in range(392,408)],[computed([i]) for i in range(392,408)])
+source('Local comparison '+ground_commit,'Checks 392 through 407 and rerun of 1 through 391',r"""Each of six implementations executed """+format(sum(counts['rust'][i] for i in range(392,408)),',')+r""" additional comparisons and """+format(sum(counts['rust'].values()),',')+r""" overall. They use a common integer program. Independent symbolic tests include a complex Hermitian example, the kernel derivatives, phase, limits, tensor action, determinant, root and inverse. The totals exclude those symbolic calculations. Operator domains, limits and global assertions rely on proofs. There was no numerical time stepping.""")
+level('Limits of interpretation')
+assume(r"""Selection of a unique physical wave packet from the Einstein equations, experimental validation of the new interaction, stability under arbitrary changes of quantization and a vacuum of unreduced gravity are \textbf{NOT COMPUTED}.""")
+
+section('Provenance of the bound state')
+school()
+source('Owner request for a normalizable ground state','25 December 2026. Packet and law in proposal pp. 364–366 and 376–377, master pp. 448–450 and 460–461',r"""I retained the two gravitational fields and asked for one wave that follows the evolution while remaining at the lowest energy. I prepared two correlated pairs of outer scales. I then used the error in the desired energy equation to define an attractive interaction. A second construction tests what can be achieved with a weaker alteration.""")
+consequence('383 392 393 394 395 398 399 401 402 405 406',r"""The earlier phase argument excludes a ground state for the unchanged Hamiltonian. The new attraction alters that argument. The common wave remains bound exactly, while the weaker construction guarantees a lowest state separately at every time.""")
+graduate()
+level('Lineage and symbol assignments')
+source('Previous energy bound and verified inputs','Parent '+ground_parent+' and twelve-path calculation object '+ground_commit,r"""The starting revision and deterministic calculation snapshot are respectively\par\texttt{"""+ground_parent+r"""}\par\texttt{"""+ground_commit+r"""}. The first identifies the parent before publication. The second identifies the calculation sources and verified output. The open cylinder, regular representation and lower bound use checks 293 through 316, 337 and 356 through 391. The binding prescription, comparison law, gap and cost arguments are developed here with standard spectral tools. No priority claim is intended.""")
+define(r"""In this chapter \(A_t\) denotes the full previous clock operator, distinct from the exterior energy \(A_{t,r}\). \(P_t\) is the positive subtraction and \(P_\infty\) its scaled late limit. \(D_h\) generates the free motion and \(D_*\) the modified late pulse. \(E_*\) is the prescribed ground energy, distinct from the exterior exponential \(E_{t,r}\). \(X_i\) is an endpoint logarithm, \(T_i\) the scale generator divided by \(h\), \(I_j\) an interval and \(m_t\) an expectation. \(Q_<\) is a projection and \(Q\) without a subscript the shear field.""")
+level('Reproduction and review')
+source('Correction history','Independent review of the endpoint tests, proposal p. 372, master p. 456, checks 400 and 403',r'''Review distinguished the nested spectral windows from individual vectors and the kernel's three continuous derivatives from infinite smoothness. I specified the operator domain, endpoint multipliers and rank-one properties. I separated the tests for one and two bounded endpoints in checks 400 and 403 and specified the small-\(h\) condition for fixed bounds. I extended the tests of the mixture and weak energy comparison, corrected the review locators and repeated all six runs.''')
+source('Configured Mac comparison and review','Calculation procedure and independent audit trail',r"""Activate \texttt{source my-venv/bin/activate} from the repository root and run \texttt{make verify}. The emitter \texttt{checks/program.py} and \texttt{scripts/verify.sh} test Rust through Cargo, C through CMake, C++, Python, Ruby and the installed Wolfram kernel. Regenerate with \texttt{python scripts/documents.py --write}, then run \texttt{make build} and \texttt{make check}. The activity record contains the independent assignments and replies for /root/terminology, /root/record\_audit and /root/master\_audit.""")
+ground_part=body[:]
+ground_pages=page_count(ground_part)
+assert ground_pages==18
 
 
 volume_pages={names[0]:gravity_ranges(87+extra_pages),names[1]:gravity_ranges(169)}
@@ -9947,6 +10358,7 @@ def volume_headings(name):
     starts[(250 if name==names[0] else 334)+extra_pages+cylinder_pages+sharp_pages]='Field Hamiltonian / Positive Lambda'
     starts[(250 if name==names[0] else 334)+extra_pages+cylinder_pages+sharp_pages+field_pages]='Finite time / Positive Lambda'
     starts[(250 if name==names[0] else 334)+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages]='Energy bound / Positive Lambda'
+    starts[(250 if name==names[0] else 334)+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages]='Ground state / Positive Lambda'
     return starts
 
 def gravity_guide(name):
@@ -10065,6 +10477,6 @@ master_guide=gravity_guide(names[1])
 assert page_count(proposal)==page_count(master)==84
 assert page_count(proposal_guide)==page_count(master_guide)==2
 assert page_count(gravity_comparison)==3 and page_count(gravity_chapters)==160
-finish([proposal+lambda_part+proposal_guide+gravity_chapters+gravity_comparison+cylinder_part+sharp_part+field_part+finite_part+floor_part,
-        master+sum(prior_studies,[])+gravity_chapters+master_guide+gravity_comparison+lambda_part+cylinder_part+sharp_part+field_part+finite_part+floor_part,
+finish([proposal+lambda_part+proposal_guide+gravity_chapters+gravity_comparison+cylinder_part+sharp_part+field_part+finite_part+floor_part+ground_part,
+        master+sum(prior_studies,[])+gravity_chapters+master_guide+gravity_comparison+lambda_part+cylinder_part+sharp_part+field_part+finite_part+floor_part+ground_part,
         *prior_studies,*gravity_parts])

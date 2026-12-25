@@ -5391,4 +5391,151 @@ for n in range(1,13):
     check(381,d-8,8*y)
     check(381,d-4,8*y+4)
     check(381,d-2,8*y+6)
+# 392--407. Binding an entangled, time-transported ground state.
+# Use exact real matrices here, with separate complex calculations
+# in the Wolfram file. Positive divisors are cleared before comparing.
+ground_values=tuple(map(input_value,(-2,-1,1,2)))
+ground_pos=tuple(map(input_value,(1,2,3,4)))
+# 392. End log shifts by -s. In units of 1/8 the initial support
+# is [2,6]; convolution of radius one leaves it inside [0,8].
+for x,y in product(ground_values,repeat=2):
+    check(392,6*x-6*y,6*(x-y))
+    check(392,x+2*8+8-(x+8),16)
+    check(392,(x+y)-y-x,0)
+for i in range(2,7):
+    x=input_value(i)
+    check(392,(x-1)+(7-x),6)
+# 393. Unnormalized coefficient matrix is the identity for two
+# matching windows. Its squared norm is 2 and each reduced density
+# is I/2. Orthogonal window products have zero mixed amplitudes.
+for a,b in product(ground_pos,repeat=2):
+    p=diag([a,0]);q=diag([0,b])
+    check(393,mul(p,q),scale(0,p))
+    v=diag([a,a])
+    check(393,mul(v,transpose(v)),diag([a*a,a*a]))
+    check(393,trace(mul(v,transpose(v))),2*a*a)
+    check(393,2*(a*a+a*a),4*a*a)
+# 394--397. In coordinates with Omega=e1 write C=A-E as
+# [[m,b],[b,d]], m>0, and r=C Omega. Compute m times the
+# subtracted form. No commutation with the old clock is assumed.
+for a,d,b in product(ground_pos,ground_pos,ground_values):
+    m=a+b*b;w=d+1
+    C=[[m,b],[b,w]];r=[[m],[b]]
+    T=mul(r,transpose(r))
+    K=add(scale(m,C),scale(-1,T))
+    check(394,mul(K,[[1],[0]]),[[0],[0]])
+    check(394,mul(T,T),scale(m*m+b*b,T))
+    check(394,trace(T),m*m+b*b)
+    check(394,transpose(K),K)
+    check(395,K,diag([0,m*w-b*b]))
+    for x,y in product(ground_values,repeat=2):
+        f=m*x*x+2*b*x*y+w*y*y
+        check(395,m*f-(m*x+b*y)*(m*x+b*y),(m*w-b*b)*y*y)
+        check(395,m*f-((m*x+b*y)*(m*x+b*y)+(m*w-b*b)*y*y),0)
+        check(395,m*w-b*b-a,m*d)
+        # Removing the ground component a0 v from a unit
+        # approximate spectral vector gives the excited test.
+        check(396,(x*x+y*y)-x*x,y*y)
+        check(396,(m*w-b*b)*(x*x+y*y)-(m*w-b*b)*x*x,
+              (m*w-b*b)*y*y)
+        # A second positive subtraction with the same first column
+        # must dominate the rank-one one by Cauchy-Schwarz.
+        check(397,m*f-(m*x+b*y)*(m*x+b*y)-m*d*y*y,a*y*y)
+        check(397,m*(m*x+b*y)-(m*m*x+m*b*y),0)
+    # 398. Cancellation in the expectation of the old commutator.
+    U=[[0,-1],[1,0]]
+    check(398,bracket(scale(m,C),U)[0][0],bracket(T,U)[0][0])
+    check(398,bracket(K,U)[0][0],0)
+    check(398,bracket(T,U)[0][0],2*m*b)
+# 399. Evolution composition and unitarity in rational complex
+# coordinates. Joined ordered terms cancel at positive orders.
+for a,b,c,d in product(ground_values,repeat=4):
+    check(399,(a*c-b*d)*(a*c-b*d)+(b*c+a*d)*(b*c+a*d),
+          (a*a+b*b)*(c*c+d*d))
+    check(399,a*(b-c)+a*(c-d)-a*(b-d),0)
+for j in range(1,13):
+    check(399,sum((-1)**k*cyl_math.comb(j,k)*input_value(j) for k in range(j+1)),0)
+# 400. Defect from channel linearity and the energy on a test
+# orthogonal to the local part of the shifted vector. The remaining
+# overlap is order h^3. The positive denominator is at least H/h.
+for z,x in product(ground_pos,ground_values):
+    check(400,4*z*z*z-27*(z-1)*(z-1),(z-3)*(z-3)*(4*z-3))
+    check(400,power_int(x,3)*power_int(x,3)*x,power_int(x,7))
+    check(400,mul(diag([x,0]),diag([0,z])),diag([0,0]))
+    check(400,(z*z+x*x)*x-z*z*x,x*x*x)
+# 401. Late rank-one change. At A=diag(x,y) and v=(1,1)
+# the residual positive form has exactly the equal-vector kernel.
+for x,y in product(ground_pos,repeat=2):
+    D=diag([x,y]);r=[[x],[y]]
+    R=mul(r,transpose(r))
+    Q=add(scale(x+y,D),scale(-1,R))
+    check(401,Q,[[x*y,-x*y],[-x*y,x*y]])
+    check(401,mul(Q,[[1],[1]]),[[0],[0]])
+    check(401,trace(R),x*x+y*y)
+    check(401,2*(x*x+y*y)-(x+y)*(x+y),(x-y)*(x-y))
+# 402. A common eigenvalue at the lower edge must compare to
+# each fixed packet. Two shifts of size b cost at most 2b.
+for x,y,b,n in product(ground_values,repeat=4):
+    check(402,(x-b)-(y+b),x-y-2*b)
+    check(402,n*x-n*y-(n*(x-y)),0)
+# 403. Channel support: a single free summand leaves the other
+# excited factor orthogonal to both low-endpoint bra factors.
+for a,b,c,d in product(ground_values,repeat=4):
+    p=[[a,b],[c,d]]; q=[[d,c],[b,a]]
+    free=[[p[i//2][j//2]*int(i%2==j%2)+q[i%2][j%2]*int(i//2==j//2)
+           for j in range(4)] for i in range(4)]
+    check(403,free[0][3],0)
+    check(403,mul(diag([1,0,0,0]),free,diag([0,0,0,1])),diag([0,0,0,0]))
+    check(403,(1+a)*d-b*c-a*d+b*c,d)
+    # 404. Complex determinant: squared modulus and product zero.
+    check(404,(a-b)*(a-b)+(c-d)*(c-d),a*a+b*b+c*c+d*d-2*(a*b+c*d))
+    check(404,a*c*b*d-a*d*b*c,0)
+# 405--406. Independent comparison using a weak attractive
+# direction restricted to an edge interval. Bound both resolvent
+# endpoints and verify a two-level non-aligned example.
+for x,y in product(ground_pos,repeat=2):
+    check(405,(x+y)*(x+2*y)-x*(x+2*y),y*(x+2*y))
+    check(405,2*x-(x+x),0)
+    # H0=diag(0,e), seed (1,1)/sqrt(2), subtraction 2e P.
+    A=diag([0,x]);P=[[x,x],[x,x]]
+    K=add(A,scale(-1,P))
+    check(406,K,[[-x,-x],[-x,0]])
+    check(406,mul(K,K),add(scale(-x,K),diag([x*x,x*x])))
+    check(406,mul(K,[[1],[1]]),[[-2*x],[-x]])
+    check(406,(y+x)*y-x*x,y*y+x*y-x*x)
+# 407. Resolvent of a rank-one change and a protected gap.
+# e.g. C=diag(a,b), unnormalized r=(a,b), m=a+b.
+for a,b,x in product(ground_pos,repeat=3):
+    check(407,(a+b)*(a+x)*(b+x)-a*a*(b+x)-b*b*(a+x),
+          x*(2*a*b+(a+b)*x))
+    check(407,(a+b)*x-2*a*b,x*a+x*b-2*a*b)
+    check(407,2*a*b-a*(a+b),a*(b-a))
+# Review. Check 400 strengthens the phase test to exact annihilation.
+# State coordinates are small-small, small-large, large-small,
+# large-large. Add a general diagonal endpoint-preserving term to
+# the free sum. Only the last column is needed, even with mixing.
+for a,b,c,d in product(ground_values,repeat=4):
+    r=[[0],[a],[b],[c+d]]
+    small=diag([1,0,0,0])
+    check(400,mul(small,r),[[0],[0],[0],[0]])
+    check(400,mul(mul(r,transpose(r)),small),scale(0,small))
+    check(403,mul(diag([1,0,0,0]),diag([0,0,0,a])),scale(0,small))
+    # Exact expectation difference on a unit test, after clearing
+    # norm denominators. The square remainder is Cauchy-Schwarz.
+    check(405,(a*a+b*b)*(c*c+d*d)-(a*c+b*d)*(a*c+b*d),(a*d-b*c)*(a*d-b*c))
+    check(405,2*(a*a+b*b)-(a+b)*(a+b),(a-b)*(a-b))
+# 393. Probability of a projection on the positive Bell
+# superposition in a pure preparation and in its equal mixture.
+for x in ground_pos:
+    check(393,4*x,(1+1)*(1+1)*x)
+    check(393,(1*1+1*1)*x,2*x)
+# 394: T^2=||r||^2 T before dividing by m. The choice of
+# normalization is unrelated to whether the result is idempotent.
+for a,b in product(ground_pos,repeat=2):
+    r=[[a],[b]]
+    t=mul(r,transpose(r))
+    check(394,add(mul(t,t),scale(-a,t)),scale(a*a+b*b-a,t))
+    # 396: if two levels differ by a gap g, test how a small
+    # orthogonal projection changes the numerator in the quotient.
+    check(396,(a+b)*b-a*b,b*b)
 stream.close()

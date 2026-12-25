@@ -1,7 +1,7 @@
 {
   "edition": "locality-and-collapse",
   "calculation_commit": "befed231ed438c2431bc1499866d33d3e55d126f",
-  "reverified_in": "bdd5e858ebf359d7c574d3772d8ff276f662ac16",
+  "reverified_in": "7ad66690307fc311619657c3f33a03b9d3499bf4",
   "programs": [
     "checks/c/CMakeLists.txt",
     "checks/c/main.c",
@@ -34,11 +34,11 @@
   },
   "sha256": {
     "checks/c/CMakeLists.txt": "ae78c9ac873314a2288f48f3a86158bbfe7deb97a7132b7191a48dcec77951b5",
-    "checks/c/main.c": "9914cc64f2ff2613de786b3e2da78f7519581cd67bf59166a1e74ae41a6e4afa",
+    "checks/c/main.c": "40639807ac9feeeb2d7693b4cb1516820ba42c083a49df66ea73e4fb3f6709d6",
     "checks/cpp/main.cpp": "20cfbe2da4fa90df5df373e993253a28c33b5b2fb921db20245b825e90861e4f",
-    "checks/evidence/run.txt": "40f08176f42f547c43e9b621646328c89e121bc3bf6d393eb5226152d2b2c55a",
-    "checks/mathematica/main.wls": "ae33d474813d4633e80c6f911fe583282e4240ee8e43d0c3746d90b17538e759",
-    "checks/program.py": "183cceb79bde92082571fb34c6e70a093aa129f2685d23f5169ccc4723f1d9a2",
+    "checks/evidence/run.txt": "5d325d303be1d74d27a015b0b18f7cbdc44a637bb3f76df183d50cc082b8d1d7",
+    "checks/mathematica/main.wls": "efd01e99759dc41826aec1c8719e74545afecfb06553a25f5db70a2d1e2d6dba",
+    "checks/program.py": "738e88529e3e26752cdf98eb3c58499de416313abf5ed12db6e1f4ff8177f96f",
     "checks/python/main.py": "3f4211b130abaed42f353e9eb76ad977487c231d29fe44d8c2e47e11a140c028",
     "checks/ruby/main.rb": "695c77d49a06080a7a6c6683841a0821095ecb9481810887577d0e9dca67db98",
     "checks/rust/Cargo.lock": "da31357580b782f0a0ab790e5621ad5abcba26d63f27d953d4c1c928a1af728e",

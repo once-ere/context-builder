@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,391];
+  counts=ConstantArray[0,407];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,391}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,407}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -3264,5 +3264,119 @@ Module[{u,d},
  require[FullSimplify[u+2d<=u+4d<=(1+u)/2<1,
       0<=u<1&&0<d<=(1-u)/8]];
  require[FullSimplify[u+2(1-u)/4==(1+u)/2&& (1+u)/2<1,0<=u<1]]];
+(* 392--395. Binding on the full space. The localization kernel is
+   compactly supported in [-1/8,1/8] with two zero endpoint jets. *)
+Module[{x,s,h,a,b,c,d,v,u,m,r,q,t,j,f,w,z,p,k,i,n,l,y},
+ require[FullSimplify[Log[Abs[Exp[-6s]x]]/6==Log[Abs[x]]/6-s,
+          Element[{s,x},Reals]&&x!=0]];
+ require[FullSimplify[0<x-s<1,1/4<=x<=3/4&&-1/8<=s<=1/8]];
+ require[FullSimplify[Exp[6(Log[1+1/h]/6)]==1+1/h,h>0]];
+ k=(1-64s^2)^4;
+ Do[require[(D[k,{s,j}]/.s->1/8)==0&&(D[k,{s,j}]/.s->-1/8)==0],{j,0,3}];
+ require[Integrate[k,{s,-1/8,1/8}]>0];
+ require[Integrate[D[k,{s,2}],{s,-1/8,1/8}]==0];
+ v={1,0,0,1}/Sqrt[2];
+ require[v.v==1];
+ p=Outer[Times,v,v];
+ require[p.p==p&&Tr[p]==1];
+ require[Partition[v,2].Transpose[Partition[v,2]]==IdentityMatrix[2]/2];
+ require[Tr[MatrixPower[IdentityMatrix[2]/2,2]]==1/2];
+ require[Det[Partition[v,2]]==1/2];
+ q={{m,b-I c},{b+I c,d}};u={1,0};r=q.u;
+ w=Outer[Times,r,ComplexExpand[Conjugate[r]]]/m;
+ require[FullSimplify[(q-w).u=={0,0},m>0]];
+ require[FullSimplify[w.w==Tr[w]w,m>0]];
+ require[FullSimplify[Tr[w]==(m^2+b^2+c^2)/m,m>0]];
+ require[FullSimplify[q-w==DiagonalMatrix[{0,d-(b^2+c^2)/m}],m>0]];
+ f=m(x^2+y^2)+2x a+2y b+d;
+ require[Together[f-((m x+a)^2+(m y+b)^2)/m-d+(a^2+b^2)/m]===0]];
+(* 396--399. Rest edge, minimality, endpoint commutator and phase. *)
+Module[{x,y,z,a,b,c,m,u,q,r,w,v,s,h,t,k,p,d,j,l,n,e},
+ require[FullSimplify[(x-y z)/(1-z)-x==z(x-y)/(1-z),0<=z<1]];
+ require[Limit[(x-y z)/(1-z),z->0]==x];
+ q={{m,b},{b,d}};u={1,0};r=q.u;w=Outer[Times,r,r]/m;
+ require[FullSimplify[q-w==DiagonalMatrix[{0,(m d-b^2)/m}],m>0]];
+ require[FullSimplify[(m d-b^2)/m>=0,m>0&&m d>=b^2]];
+ v={{a,c},{x,y}};
+ require[FullSimplify[u.((q-w).v-v.(q-w)).u==0,m>0]];
+ require[Expand[u.(q.v-v.q).u-b(x-c)]===0];
+ require[FullSimplify[D[Exp[-I (t-s)e/h],t] I h==e Exp[-I (t-s)e/h],h>0]];
+ require[FullSimplify[Exp[-I (t-s)e/h] Exp[-I (s-k)e/h]==Exp[-I (t-k)e/h],h>0]];
+ require[FullSimplify[Exp[-I (t-s)e/h] Exp[I (t-s)e/h]==1,h>0]];
+ require[Sum[z^j/j!,{j,0,Infinity}]==Exp[z]];
+ require[FullSimplify[Limit[-(2a(4+c)+a)/h,h->0,Direction->"FromAbove",
+         Assumptions->a>0&&c>0]==-Infinity]]];
+(* 400--402. The classical error, the large-a response and the
+   bound on the cost of any permanently occupied ground ray. *)
+Module[{x,y,z,a,h,b,c,p,q,t,k,u,v,w,f,j,d,l,r,n},
+ require[FullSimplify[0<=(-2+1/z)+z<=4 z^2/27,z>=1]];
+ require[FullSimplify[(h (h x)^2)^2/(a/h)==h^7 x^4/a,h>0&&a>0]];
+ require[Limit[h^7,h->0]==0];
+ require[Limit[1+1/h,h->0,Direction->"FromAbove"]==Infinity];
+ require[Limit[1/a+1/a^4,a->Infinity]==0];
+ require[FullSimplify[Limit[(a x+c)^2/(a(a y+b)),a->Infinity]==x^2/y,y>0]];
+ require[FullSimplify[2(1-Exp[-x])>0,x>0]];
+ require[FullSimplify[Limit[(x+a y)/a,a->Infinity]==y]];
+ require[Expand[(a-b)-(c+b)-(a-c-2b)]===0];
+ q=DiagonalMatrix[{x,y}];v={1,1}/Sqrt[2];w=q.v;
+ r=Outer[Times,w,w]/(v.w);
+ require[FullSimplify[(q-r).v=={0,0},x>0&&y>0]];
+ require[FullSimplify[Tr[r]==(x^2+y^2)/(x+y),x>0&&y>0]];
+ require[FullSimplify[Tr[r]>0,x>0&&y>0]];
+ require[FullSimplify[Limit[Exp[h t/a],a->Infinity]==1]]];
+(* 403--404. Single-channel free action and the corner determinant. *)
+Module[{p,q,u,v,w,d,x,y,z,a,b,c,m,t,k,n,h,s},
+ p={{x,y},{z,d}};q={{a,b},{c,h}};
+ w=KroneckerProduct[p,IdentityMatrix[2]]+KroneckerProduct[IdentityMatrix[2],q];
+ require[w[[1,4]]===0];
+ u=DiagonalMatrix[{1,0,0,0}];v=DiagonalMatrix[{0,0,0,1}];
+ require[u.w.v==ConstantArray[0,{4,4}]];
+ require[Expand[D[Det[{{1+t a,t b},{t c,t d}}],t]/.t->0]==d];
+ m={{Exp[-I s a],Exp[-I s b]},{Exp[-I s c],Exp[-I s d]}}/2;
+ require[FullSimplify[4 Det[m] Conjugate[Det[m]]==Sin[s(a-b-c+d)/2]^2,
+              Element[{a,b,c,d,s},Reals]]];
+ require[FullSimplify[Sin[x/2]^2>0,0<x<2]]];
+(* 405--407. A small binding control, its scalar secular equation,
+   a two-level example, and the resolvent of the common-ray model. *)
+Module[{x,y,z,a,b,c,d,e,m,t,f,p,v,u,r,s,w,k,n,h,j,q,l},
+ require[FullSimplify[2d/(x+d)>=1&&2d/(x+2d)<=1,0<=x<=d&&d>0]];
+ require[FullSimplify[D[1/(x-s),s]>0,x>=0&&s<0]];
+ require[FullSimplify[2h^2/h==2h,h>0]];
+ m=DiagonalMatrix[{0,e}];p={{1,1},{1,1}}/2;
+ q=m-2e p;
+ require[Expand[Det[x IdentityMatrix[2]-q]-(x^2+e x-e^2)]===0];
+ require[FullSimplify[(x^2+e x-e^2/.x->-e(1+Sqrt[5])/2)==0]];
+ require[FullSimplify[q.{(1+Sqrt[5])/2,1}==
+            -e(1+Sqrt[5])/2*{(1+Sqrt[5])/2,1}]];
+ require[FullSimplify[1<(1+Sqrt[5])/2<2]];
+ require[FullSimplify[2e(1/(2e)+1/(3e)) / 2==5/6,e>0]];
+ require[FullSimplify[2e(1/e+1/(2e))/2==3/2,e>0]];
+ m=DiagonalMatrix[{a,b}];u={1,1};r=m.u;v=u.r;
+ q=m-Outer[Times,r,r]/v;
+ w=Inverse[m+x IdentityMatrix[2]];
+ require[FullSimplify[(q+x IdentityMatrix[2]).(w+
+    w.Outer[Times,r,r].w/(v-r.w.r))==IdentityMatrix[2],a>0&&b>0&&x>0]];
+ require[FullSimplify[v-r.w.r==x(2a b+(a+b)x)/((a+x)(b+x)),a>0&&b>0&&x>0]]];
+(* Review. Test exact annihilation for both correlated windows
+   and arbitrary channel mixing, including an extra bounded term
+   preserving each endpoint range. *)
+Module[{x,y,a,b,c,d,e,f,k,l,p,q,v,r,m,u,w,t,z,h,o,s,j},
+ p=Array[pairA,{3,3}];q=Array[pairB,{3,3}];
+ m=KroneckerProduct[p,IdentityMatrix[3]]+KroneckerProduct[IdentityMatrix[3],q]+
+       DiagonalMatrix[Array[diagB,9]];
+ v=(UnitVector[9,5]+UnitVector[9,9])/Sqrt[2];
+ r=(m-e IdentityMatrix[9]).v;
+ require[r[[1]]===0];
+ u=DiagonalMatrix[UnitVector[9,1]];
+ require[Outer[Times,r,Conjugate[r]].u==ConstantArray[0,{9,9}]];
+ w=Outer[Times,v,v];
+ require[Tr[w.w]==1&&Tr[w.DiagonalMatrix[v^2]]==1/2];
+ require[FullSimplify[2h^2 x<=2h^2,0<=x<=1&&h>0]];
+ require[FullSimplify[(1-x)^2+x^2>=1/2,0<=x<=1]];
+ require[2*(3/8)==3/4&&1/8+2/8==3/8];
+ require[FullSimplify[2d/(y+d)>1,d>0&&0<=y<=3d/4]];
+ require[FullSimplify[1+1/h>x,x>1&&0<h<1/(x-1)]];
+ require[FullSimplify[Limit[(a+b*x)/(1-x),x->0]==a]];
+ require[Integrate[(1-64s^2)^4,{s,-1/8,1/8}]==32/315]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

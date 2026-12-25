@@ -53,7 +53,8 @@
       "sha256": "ff2ad6c06e7e1fb3d60b72c8b8435be60441bd302713ca88ce1a4f04c0010247"
     }
   },
-  "calculation_commit": "bdd5e858ebf359d7c574d3772d8ff276f662ac16",
+  "calculation_commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+  "floor_calculation_commit": "bdd5e858ebf359d7c574d3772d8ff276f662ac16",
   "finite_calculation_commit": "5f03cc88c6dbb5c450a8e4949219d9a31f4d52c9",
   "field_calculation_commit": "992bd2bdc40cfc06a49f12d1441e486010450d37",
   "sharp_calculation_commit": "499c141e58abd4d6285bc943f67894bdb1efe178",
@@ -75,11 +76,11 @@
   "prior_calculation_commit": "4a732facdc5c5d1ca1e042735cbffffc63f28afa",
   "sources": {
     "checks/c/CMakeLists.txt": "ae78c9ac873314a2288f48f3a86158bbfe7deb97a7132b7191a48dcec77951b5",
-    "checks/c/main.c": "9914cc64f2ff2613de786b3e2da78f7519581cd67bf59166a1e74ae41a6e4afa",
+    "checks/c/main.c": "40639807ac9feeeb2d7693b4cb1516820ba42c083a49df66ea73e4fb3f6709d6",
     "checks/cpp/main.cpp": "20cfbe2da4fa90df5df373e993253a28c33b5b2fb921db20245b825e90861e4f",
-    "checks/evidence/run.txt": "40f08176f42f547c43e9b621646328c89e121bc3bf6d393eb5226152d2b2c55a",
-    "checks/mathematica/main.wls": "ae33d474813d4633e80c6f911fe583282e4240ee8e43d0c3746d90b17538e759",
-    "checks/program.py": "183cceb79bde92082571fb34c6e70a093aa129f2685d23f5169ccc4723f1d9a2",
+    "checks/evidence/run.txt": "5d325d303be1d74d27a015b0b18f7cbdc44a637bb3f76df183d50cc082b8d1d7",
+    "checks/mathematica/main.wls": "efd01e99759dc41826aec1c8719e74545afecfb06553a25f5db70a2d1e2d6dba",
+    "checks/program.py": "738e88529e3e26752cdf98eb3c58499de416313abf5ed12db6e1f4ff8177f96f",
     "checks/python/main.py": "3f4211b130abaed42f353e9eb76ad977487c231d29fe44d8c2e47e11a140c028",
     "checks/ruby/main.rb": "695c77d49a06080a7a6c6683841a0821095ecb9481810887577d0e9dca67db98",
     "checks/rust/Cargo.lock": "da31357580b782f0a0ab790e5621ad5abcba26d63f27d953d4c1c928a1af728e",
@@ -479,7 +480,23 @@
     "388": 375,
     "389": 24,
     "390": 3888,
-    "391": 2628
+    "391": 2628,
+    "392": 53,
+    "393": 168,
+    "394": 768,
+    "395": 3328,
+    "396": 2064,
+    "397": 2048,
+    "398": 192,
+    "399": 524,
+    "400": 5232,
+    "401": 128,
+    "402": 512,
+    "403": 8704,
+    "404": 512,
+    "405": 544,
+    "406": 176,
+    "407": 192
   },
   "documents": {
     "context-proposed": [
@@ -608,10 +625,10 @@
       },
       {
         "page": 1,
-        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Energy bound” for the latest model. “Zero Lambda” marks controls.",
+        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Ground state” for the latest model. “Zero Lambda” marks controls.",
         "status": "cited",
         "reference": "Integration of the gravity studies",
-        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–361 and master 352–445. Energy bound begins on 346 and 430"
+        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–379 and master 352–463. Ground state begins on 362 and 446"
       },
       {
         "page": 1,
@@ -24169,6 +24186,1108 @@
         "status": "cited",
         "reference": "Reproduction on the configured Mac",
         "source_page": "Checks, build and independent reviews"
+      },
+      {
+        "page": 362,
+        "text": "The previous energy had a lower edge but no wave could sit at that edge. Now take two pairs of gravitational wave shapes. Correlate the two polarizations so they always choose matching ranges of their outer tails. Add one attractive interaction. The same normalized wave is now the unique lowest state, up to phase, at every clock reading. Even while the cylinder expands, its evolution changes only that phase.",
+        "status": "computed",
+        "checks": [
+          379,
+          382,
+          383,
+          392,
+          393,
+          394,
+          395,
+          396,
+          399
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 362,
+        "text": "\\textbf{Common ground state theorem.} In the reduced open cylinder with \\(H=L_*\\sqrt{\\Lambda/3}>0\\), \\(a(t)=e^{Ht}\\) and \\(h=\\hbar/C_*>0\\), let\n\\[\n c_{\\rm rad}=\\frac{125}{7812(1-2^{-64})},\\quad\n L_h=-\\frac{2H}h(4+c_{\\rm rad}),\\quad E_*=L_h-H/h .\n\\]\nWe construct self-adjoint \\(\\mathsf K_t^{\\rm bind}\\) on the existing regular half-density space and a single unit vector \\(\\Omega_h\\) with\n\\[\n \\begin{aligned}\n \\mathsf K_t^{\\rm bind}\\Omega_h&=E_*\\Omega_h,\\\\\n \\mathsf K_t^{\\rm bind}-E_*&\\ge (H/h)(1-|\\Omega_h\\rangle\\langle\\Omega_h|),\\\\\n U_{\\rm bind}(t,s)\\Omega_h&=e^{-iE_*(t-s)/h}\\Omega_h .\n \\end{aligned}\n\\]\nThe spectral gap is bounded away from zero uniformly in time at fixed \\(h\\). No Gaussian reference law or \\(h\\mathcal R\\) enters.",
+        "status": "computed",
+        "checks": [
+          357,
+          358,
+          379,
+          382,
+          383,
+          392,
+          393,
+          394,
+          395,
+          396,
+          397,
+          399
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 362,
+        "text": "We use inverse design. Choose a correlated boundary packet and its energy, then determine the least positive operator to subtract to bind them. The packet, energy and nonlocal interaction are new physical inputs. Einstein gravity alone has not selected a vacuum.",
+        "status": "assumed"
+      },
+      {
+        "page": 362,
+        "text": "The nonlinear classical generator test and a two-polarization interaction test survive. The required alteration grows with expansion. We prove a lower bound on that cost and also construct a small interaction that binds a ground state at each time if exact transport of the same ray is dropped.",
+        "status": "computed",
+        "checks": [
+          385,
+          388,
+          390,
+          391,
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          406
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 363,
+        "text": "A change of phase at the open end used to shift the energy of every state in the operator domain to first order in the same direction. An energy eigenstate would contradict that shift. To produce a ground state we need an interaction that responds to the phase. We keep the same gravitational waves and change how the energy acts on them.",
+        "status": "computed",
+        "checks": [
+          380,
+          381,
+          382,
+          383,
+          394,
+          398
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 363,
+        "text": "Keep the regular axis, spatial topology \\(\\mathbb R^2\\times S^1\\), two marked symmetries and proper end clock. Write \\(q=(\\phi,Q)\\), \\(u=r^2/(1+r^2)\\), \\(q_i=(1-u)^3 w_i(u)\\), \\(w_i\\in C^3[0,1]\\). A half-density \\(f\\sqrt\\mu\\) carries mass \\(|f|^2\\mu\\). Use the tensor product \\(\\mathcal H\\) of the two regular channel spaces. The inner product is linear in the second argument. Let \\(G_i\\) generate the pushforward \\(U_i^0(s)=e^{-isG_i/h}\\) of \\(q_i(r)\\mapsto q_i(e^s r)\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 363,
+        "text": "Write \\(A_t\\) in this chapter for the preceding \\(\\mathsf K_t^{\\rm low}\\). Thus\n\\[\n A_t=D_h+B_t,\\quad D_h=2H\\sum_i f_h(G_i),\\quad\n f_h(x)=\\begin{cases} x&hx\\ge-1,\\\\(-2-1/(hx))/h&hx<-1.\\end{cases}\n\\]\nThe full bounded interaction \\(B_t\\) includes the surface exponential and both signed currents defined above. It is locally norm analytic. The common domain is \\(\\mathcal X=\\bigcap_i{\\rm Dom}(G_{i,+})\\) with \\(G_{i,+}\\) the spectral positive part. The old lower edge is\n\\(\\lambda_t=\\inf\\sigma(A_t)=\\inf\\sigma(B_t)-8H/h\\ge L_h\\).\nThere is no old eigenstate. In particular adding a scalar cannot bind one.",
+        "status": "computed",
+        "checks": [
+          364,
+          365,
+          366,
+          367,
+          377,
+          378,
+          379,
+          382,
+          383,
+          384,
+          392
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 363,
+        "text": "Use the coordinates\n\\[\n \\zeta_i=\\lim_{r\\to\\infty}r^6 q_i(r)=w_i(1),\\qquad\n X_i=\\tfrac16\\log|\\zeta_i| .\n\\]\nThe zero endpoint has zero mass for every vector by continuity of constant translations. Dilation sends \\(X_i\\) to \\(X_i-s\\). All bounded Borel functions of the endpoints commute with \\(B_t\\) because the current windows miss the endpoints.",
+        "status": "computed",
+        "checks": [
+          358,
+          359,
+          380,
+          381,
+          383,
+          392,
+          398
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 364,
+        "text": "One way to make a wave smoother is to average copies of it at slightly different scales. Start with an amplitude in a narrow range of endpoint values. Average only over shifts small enough to keep it in a known interval. This gives us a normalizable wave with two well-controlled scale derivatives.",
+        "status": "computed",
+        "checks": [
+          358,
+          359,
+          361,
+          380,
+          392
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 364,
+        "text": "In each channel choose a nonzero positive half-density \\(\\eta_i\\) supported on \\(1/4\\le X_i\\le3/4\\). Such vectors exist. Use the positive square root of the scale-averaged Laplace example above, restricted by the indicator of that interval. It has positive mass there by full support in \\(C^3\\). This is one way of preparing a state. No measure is fixed for all states.",
+        "status": "computed",
+        "checks": [
+          358,
+          359,
+          361,
+          380,
+          392
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 364,
+        "text": "Let \\(\\kappa(s)=(1-64s^2)^4\\) for \\(|s|\\le1/8\\), zero elsewhere. Define a one-channel vector by a strong integral and normalize it,\n\\[\n \\eta_i'=\\int\\kappa(s)U_i^0(s)\\eta_i\\,ds,\\qquad b_i=\\eta_i'/\\|\\eta_i'\\| .\n\\]\nHere prime labels the averaged vector. Write \\(T_i=G_i/h\\), the generator independent of the choice of \\(h\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 364,
+        "text": "The inner product of positive roots is nonnegative in a common measure. Near \\(s=0\\) the overlap with \\(\\eta_i\\) is strictly positive by continuity. Hence the integral is nonzero. Its support is in \\(1/8\\le X_i\\le7/8\\). Acting by \\(U_i^0(v)\\) shifts the kernel to \\(\\kappa(s-v)\\). Its derivatives through order three match zero at the ends, so differentiating the kernel twice in \\(L^1\\) gives \\(b_i\\in{\\rm Dom}(T_i^2)\\). In particular \\(T_i b_i\\) has support in the same closed interval.",
+        "status": "computed",
+        "checks": [
+          358,
+          359,
+          380,
+          392
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 364,
+        "text": "Define\n\\[\n l_h=\\tfrac16\\log(1+1/h),\\qquad\n b_{i,j}=U_i^0(-l_h-2j)b_i,\\quad j=0,1 .\n\\]\nBoth the packet and its first derivative lie in \\(I_j=[l_h+2j,l_h+2j+1]\\) in the \\(X_i\\) coordinate. Hence \\(|\\zeta_i|\\ge1+1/h\\). Each translation of the endpoint coordinate here uses the dilation group. The norms \\(\\|T_i^m b_{i,j}\\|\\) for \\(m=0,1,2\\) are unchanged by that group.",
+        "status": "computed",
+        "checks": [
+          359,
+          380,
+          392,
+          400
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 365,
+        "text": "Think of two switches, each with settings zero and one. Prepare a wave with two alternatives, both zero or both one. A measurement of either switch alone is unpredictable. A measurement of the two together never gives different settings. The relative phase between the two alternatives makes this a coherent superposition.",
+        "status": "computed",
+        "checks": [
+          392,
+          393
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 365,
+        "text": "Choose the time-independent state\n\\[\n \\boxed{\\Omega_h=\\frac{b_{1,0}\\otimes b_{2,0}+b_{1,1}\\otimes b_{2,1}}{\\sqrt2}.}\n\\]\nChoose the positive relative sign. The index \\(i=1\\) means stretch and \\(i=2\\) means shear. The index \\(j\\) labels the two ranges of the outer coefficient. No new Hilbert space factor has been appended.",
+        "status": "assumed"
+      },
+      {
+        "page": 365,
+        "text": "The two unit packets in each channel are orthogonal by disjoint endpoint support. Thus \\(\\|\\Omega_h\\|=1\\), \\(\\Omega_h\\in\\mathcal X\\), and \\(\\|G_i^m\\Omega_h\\|=h^m\\|T_i^m b_i\\|\\) for \\(m=1,2\\). Its coefficient matrix in the two packet pairs is \\(\\mathbf1_2/\\sqrt2\\), of determinant \\(1/2\\). The reduced density on either packet pair is \\(\\mathbf1_2/2\\), with purity \\(1/2\\). This pure joint state is entangled.",
+        "status": "computed",
+        "checks": [
+          358,
+          359,
+          378,
+          392,
+          393
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 365,
+        "text": "\\textbf{Ground-state prediction.} Entries are joint probabilities for the two endpoint intervals. The off-diagonal probabilities vanish. Coherence is a separate assertion tested by the packet amplitudes. Checks 392 and 393.",
+        "figure": "ground-packets",
+        "tikz": "\\begin{tikzpicture}[x=2cm,y=1.07cm,font=\\sffamily\\small]\n\\foreach \\i/\\j/\\p/\\col in {0/0/{1/2}/sea,0/1/0/mist,1/0/0/mist,1/1/{1/2}/sea}{\n \\fill[\\col] (\\i,-\\j)rectangle ++(.97,-.95);\n \\ifnum\\i=\\j \\node[white]at(\\i+.485,-\\j-.475){\\(\\p\\)};\n \\else \\node[ink]at(\\i+.485,-\\j-.475){\\(\\p\\)};\\fi}\n\\foreach \\j in {0,1}{\n \\node[above] at (\\j+.485,.02){\\(I_{\\j}\\)};\n \\node[left] at (-.04,-\\j-.475){\\(I_{\\j}\\)};}\n\\node[above,sea]at(1,.52){shear};\n\\node[rotate=90,sea]at(-.65,-.95){stretch};\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          392,
+          393
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 365,
+        "text": "The projection onto the positive superposition has probability one in \\(\\Omega_h\\) and \\(1/2\\) in an equal incoherent mixture of the two alternatives. This follows by squaring the two overlaps \\(1/\\sqrt2\\) separately for the mixture. The probability of the ground projection is conserved for either preparation by the evolution proved below.",
+        "status": "computed",
+        "checks": [
+          393,
+          399
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 366,
+        "text": "Imagine applying the old energy operator to the proposed state. The answer points partly along the state and partly away from it. To keep the wave fixed up to phase, the new interaction has to cancel both errors. We choose its direction from that calculation. Lowering the energy only along the original wave would leave the sideways error.",
+        "status": "computed",
+        "checks": [
+          379,
+          383,
+          394,
+          395,
+          397
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 366,
+        "text": "For fixed \\(h\\) suppress the subscript on \\(\\Omega=\\Omega_h\\). Let\n\\[\n C_t=A_t-E_*,\\quad r_t=C_t\\Omega,\\quad\n m_t=\\langle\\Omega,C_t\\Omega\\rangle,\\qquad\n |r\\rangle\\langle r|\\,\\psi=r\\langle r,\\psi\\rangle .\n\\]\nThe vector \\(r_t\\) is the residual for the prescribed eigenvalue. Radius continues to be written \\(r\\) without a time subscript.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 366,
+        "text": "Use the following interaction and Hamiltonian on \\(\\mathcal X\\),\n\\[\n P_t=\\frac{|r_t\\rangle\\langle r_t|}{m_t},\\qquad\n \\boxed{\\mathsf K_t^{\\rm bind}=A_t-P_t .}\n\\]\nThe negative sign specifies an attraction coupling field configurations through a single amplitude.",
+        "status": "assumed"
+      },
+      {
+        "page": 366,
+        "text": "Put \\(d_t=\\lambda_t-E_*\\ge H/h>0\\). Then \\(C_t\\ge d_t\\), \\(m_t\\ge d_t\\), and\n\\[\n P_t\\Omega=r_t,\\qquad \\|P_t\\|=\\|r_t\\|^2/m_t,\\qquad\n \\mathsf K_t^{\\rm bind}\\Omega=E_*\\Omega .\n\\]\nThe outer product with \\(m_t>0\\) makes \\(P_t\\) positive of rank one. Since \\(P_t^2=\\|P_t\\|P_t\\), it is a projection only if \\(\\|P_t\\|=1\\). Since \\(D_h\\Omega\\) is fixed and \\(B_t\\) is locally norm analytic, the vector \\(r_t\\) and the operator \\(P_t\\) are locally real analytic in time. A bounded symmetric change at each time preserves self-adjointness on the same domain. The old absence of eigenvalues implies \\(r_t\\) cannot be parallel to \\(\\Omega\\). Thus subtracting a multiple of \\(|\\Omega\\rangle\\langle\\Omega|\\) alone could not give this eigenvector.",
+        "status": "computed",
+        "checks": [
+          378,
+          379,
+          383,
+          394,
+          395
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 366,
+        "text": "We use the spectral theorem and bounded perturbation case of the self-adjointness theorem in \\href{https://radon.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe2.pdf}{Teschl, second edition}, pp. 109 and 159. The binding rule and its bounds are derived here.",
+        "status": "cited",
+        "reference": "G. Teschl, Mathematical Methods in Quantum Mechanics, second edition",
+        "source_page": "Printed pp. 109 and 159, Theorems 3.6 and 6.4"
+      },
+      {
+        "page": 367,
+        "text": "An exact energy eigenstate might still sit above another wave. To check that ours is lowest, subtract any multiple of it from a trial wave. Choose the multiple that gives the smallest cost. Whatever remains must pay at least the spectral gap times its squared distance from the ground ray.",
+        "status": "computed",
+        "checks": [
+          394,
+          395,
+          396
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 367,
+        "text": "For \\(\\psi\\in\\mathcal X\\), the identity that controls the whole construction is\n\\[\n \\begin{aligned}\n \\langle\\psi,(\\mathsf K_t^{\\rm bind}-E_*)\\psi\\rangle\n &=\\langle\\psi,C_t\\psi\\rangle\n       -\\frac{|\\langle r_t,\\psi\\rangle|^2}{m_t}\\\\\n &=\\min_{z\\in\\mathbb C}\\langle\\psi-z\\Omega,C_t(\\psi-z\\Omega)\\rangle .\n \\end{aligned}\n\\]\nExpand the last expression. Its linear part is \\(-2{\\rm Re}(\\bar z\\langle r_t,\\psi\\rangle)\\) and its quadratic term is \\(m_t |z|^2\\). The minimizer is \\(z=\\langle r_t,\\psi\\rangle/m_t\\). This uses only \\(C_t\\) on the stated domain.",
+        "status": "computed",
+        "checks": [
+          379,
+          382,
+          394,
+          395
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 367,
+        "text": "For each \\(z\\), the cost is at least \\(d_t\\|\\psi-z\\Omega\\|^2\\). Taking the minimum gives\n\\[\n \\mathsf K_t^{\\rm bind}-E_*\\ \\ge\\\n d_t(1-|\\Omega\\rangle\\langle\\Omega|).\n\\]\nThis bound holds on the entire operator domain. Since the operator is self-adjoint it also bounds its spectrum on the reducing orthogonal complement. Equality at the ground energy forces \\(\\psi\\) to be a multiple of \\(\\Omega\\). There is exactly one ground ray at every time, including when all regular preparation sectors are admitted.",
+        "status": "computed",
+        "checks": [
+          379,
+          394,
+          395,
+          396
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 367,
+        "text": "The energy origin is fixed throughout. The gap has a positive lower bound independent of \\(t\\) at fixed \\(h\\). The chosen ground energy itself diverges to negative infinity as \\(h\\downarrow0\\). This is consistent with the classical obstruction proved for the family of wide profiles. A scalar change of energy origin would also change the absolute energy comparison.",
+        "status": "computed",
+        "checks": [
+          379,
+          388,
+          394,
+          395,
+          400
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 368,
+        "text": "The new lowest level lies below the old energy range. Could the attraction also push down the next lowest energy? Remove the tiny ground component from old waves whose energies approach the old lower edge. They show that the rest of the spectrum starts at exactly that edge.",
+        "status": "computed",
+        "checks": [
+          382,
+          383,
+          395,
+          396
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 368,
+        "text": "At any fixed time choose unit vectors \\(\\psi_n\\) in the spectral subspaces of \\(A_t\\) for \\([\\lambda_t,\\lambda_t+1/n]\\). They exist because \\(\\lambda_t\\) is in the spectrum. These bounded windows give vectors in \\(\\mathcal X\\). The spectral projections onto the nested windows decrease strongly to the projection at \\(\\lambda_t\\), which is zero by absence of eigenvalues. Therefore \\(\\psi_n\\rightharpoonup0\\), since the component of any fixed test in these windows tends to zero.",
+        "status": "computed",
+        "checks": [
+          382,
+          383,
+          394,
+          395,
+          396
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 368,
+        "text": "Let \\(z_n=\\langle\\Omega,\\psi_n\\rangle\\to0\\). The expectation of \\(P_t\\) tends to zero because \\(r_t\\) is fixed. For large \\(n\\), the normalized orthogonal component has energy\n\\[\n \\frac{\\langle\\psi_n,\\mathsf K_t^{\\rm bind}\\psi_n\\rangle\n       -E_*|z_n|^2}{1-|z_n|^2}\\longrightarrow\\lambda_t .\n\\]\nCombined with the lower inequality, this proves\n\\[\n \\boxed{\\inf\\sigma(\\mathsf K_t^{\\rm bind}|_{\\Omega^\\perp})=\\lambda_t,\n \\qquad {\\rm gap}(t)=\\lambda_t-E_* .}\n\\]\nThe formula uses the old spectral infimum. A numerical value of that infimum for an arbitrary clock reading is \\textbf{NOT COMPUTED}.",
+        "status": "computed",
+        "checks": [
+          394,
+          395,
+          396
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 368,
+        "text": "\\textbf{Exact separation.} The dot is the new eigenvalue. The marked edge locates the infimum of the remaining spectrum. The arrow indicates increasing energy and makes no assertion about spectral gaps above that edge. Checks 382, 383 and 394 through 396.",
+        "figure": "ground-gap",
+        "tikz": "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\sffamily\\small]\n\\draw[ink,-{Stealth}](0,0)--(11.5,0)node[right]{energy};\n\\draw[slate,dotted,thick](7.8,-.28)--(7.8,1.1);\n\\fill[sea](1.2,0)circle(3pt);\n\\draw[sea,very thick](7.8,0)circle(3pt);\n\\draw[rust,thick,{Stealth}-{Stealth}](1.2,.63)--node[above]{\\(\\lambda_t-E_*\\ge H/h\\)}(7.8,.63);\n\\node[below]at(1.2,-.1){\\(E_*\\)};\n\\node[below]at(7.8,-.2){\\(\\lambda_t\\)};\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          382,
+          383,
+          394,
+          395,
+          396
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 369,
+        "text": "There are many ways to change a Hamiltonian. Suppose we allow only changes that lower or preserve the energy on every trial wave. Once the desired ground wave and its energy are fixed, our choice subtracts the smallest possible amount from each trial wave. We can also solve the shifted inverse problem with one scalar denominator.",
+        "status": "computed",
+        "checks": [
+          394,
+          395,
+          397,
+          407
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 369,
+        "text": "Let \\(Q_t\\ge0\\) be another bounded subtraction with \\((A_t-Q_t)\\Omega=E_*\\Omega\\). Necessarily \\(Q_t\\Omega=r_t\\). Cauchy--Schwarz on \\(Q_t^{1/2}\\Omega,Q_t^{1/2}\\psi\\) gives\n\\[\n |\\langle r_t,\\psi\\rangle|^2\n \\le m_t\\langle\\psi,Q_t\\psi\\rangle,\\qquad Q_t\\ge P_t .\n\\]\nThus \\(P_t\\) is the unique least element in the positive operator order for this prescribed pair. It is also the only rank-one positive solution, because its range must contain \\(r_t\\). The statement allows arbitrary trial vectors. It makes no comparison to sign-changing alterations or to a different target ray.",
+        "status": "computed",
+        "checks": [
+          394,
+          395,
+          397
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 369,
+        "text": "A second check comes from the resolvent, the inverse after shifting the energy. For \\(x>0\\) put \\(R_x=(C_t+x)^{-1}\\). Then\n\\[\n (\\mathsf K_t^{\\rm bind}-E_*+x)^{-1}\n =R_x+\\frac{|R_xr_t\\rangle\\langle R_xr_t|}\n {m_t-\\langle r_t,R_x r_t\\rangle}.\n\\]\nIndeed, multiplying on the left by \\(C_t+x-P_t\\) cancels the two extra rank-one terms. The denominator equals\n\\[\n x\\langle\\Omega,C_t(C_t+x)^{-1}\\Omega\\rangle>0.\n\\]\nHere \\(R_x r_t=\\Omega-xR_x\\Omega\\). Thus the denominator divided by \\(x\\) tends to one, while \\(\\|R_x\\|\\le1/d_t\\). Multiplying the inverse by \\(x\\) gives the norm limit \\(|\\Omega\\rangle\\langle\\Omega|\\) as \\(x\\downarrow0\\). This independently identifies the simple ground projection.",
+        "status": "computed",
+        "checks": [
+          394,
+          395,
+          407
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 370,
+        "text": "A commutator compares two possible orders of operations. The old phase test gave a nonzero answer in every state of its domain after taking a derivative. The new attraction changes exactly the term the test used. In the ground state, the two contributions to the expectation cancel.",
+        "status": "computed",
+        "checks": [
+          380,
+          381,
+          383,
+          394,
+          398
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 370,
+        "text": "For one channel put \\(M(k)=e^{ikX_1}\\). This unitary shifts \\(G_1\\) to \\(G_1-hk\\) under conjugation by \\(M(k)^*\\) on the left. It preserves \\(\\mathcal X\\), and \\(B_t\\) commutes with it. Thus for \\(k\\ne0\\),\n\\[\n \\frac{[A_t,M(k)]}{k}=2H M(k)\n \\frac{f_h(G_1-hk)-f_h(G_1)}{k}\n \\ \\longrightarrow\\ -2Hh f_h'(G_1)\n\\]\nstrongly after bounded extension, since \\(0<f_h'\\le1\\). The limiting expectation on \\(\\Omega\\) is strictly negative.",
+        "status": "computed",
+        "checks": [
+          377,
+          380,
+          381,
+          383,
+          398
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 370,
+        "text": "For the new interaction, \\(P_t\\Omega=(A_t-E_*)\\Omega\\). Self-adjointness on both sides gives for every real \\(k\\)\n\\[\n \\langle\\Omega,[P_t,M(k)]\\Omega\\rangle\n =\\langle\\Omega,[A_t,M(k)]\\Omega\\rangle .\n\\]\nIn this state the full commutator expectation is zero for every \\(k\\). The subtraction cannot commute with every \\(M(k)\\) because the divided expectation has a nonzero limit. We do not assert that the commutator itself vanishes or that the derivative of the new commutator exists in operator norm.",
+        "status": "computed",
+        "checks": [
+          383,
+          394,
+          398
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 370,
+        "text": "This loss of commutation concerns a physical modulation of endpoint phases. Changing the density used to write the same half-density vector still leaves the Hamiltonian well defined. All packet projections, inner products and the residual use the intrinsic Hilbert operations. A change of the actual packet is a change of the binding prescription.",
+        "status": "computed",
+        "checks": [
+          358,
+          380,
+          381,
+          394,
+          398
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 371,
+        "text": "A new photograph at each instant could show a different lowest-energy wave. Here the same wave appears in every photograph and the motion actually carries it from one time to the next. Its complex phase turns while its probabilities stay fixed.",
+        "status": "computed",
+        "checks": [
+          394,
+          395,
+          399
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 371,
+        "text": "On a compact time interval let \\(F(v)=e^{-ivD_h/h}\\) and \\(Y(t)=F(t)^*(B_t-P_t)F(t)\\). This strongly continuous bounded interaction has some common norm bound \\(b\\). Define\n\\[\n W(t,s)=1-\\tfrac ih\\int_s^t Y(v)W(v,s)\\,dv,\\qquad\n U_{\\rm bind}(t,s)=F(t)W(t,s)F(s)^* .\n\\]\nIteration bounds ordered terms by \\((b|t-s|/h)^j/j!\\). The series converges. Uniqueness follows by iterating the equation for a difference. Inner products are preserved by differentiation in the moving frame because \\(Y(t)\\) is self-adjoint. Reversing time gives the inverse. This proves a unique unitary mild evolution for all finite times, with strong equal-time derivative on \\(\\mathcal X\\).",
+        "status": "computed",
+        "checks": [
+          368,
+          378,
+          379,
+          384,
+          394,
+          399
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 371,
+        "text": "The vector \\(e^{-iE_*(t-s)/h}\\Omega\\) is a strong solution on \\(\\mathcal X\\) by direct differentiation. Its image in the moving frame solves the same integral equation. Hence\n\\[\n U_{\\rm bind}(t,s)\\Omega=e^{-iE_*(t-s)/h}\\Omega,\\qquad\n U_{\\rm bind}(t,s)\\Omega^\\perp=\\Omega^\\perp .\n\\]\nThis is exact at the specified expansion rate. There is no assumption of slow evolution.",
+        "status": "computed",
+        "checks": [
+          393,
+          394,
+          395,
+          399
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 371,
+        "text": "Conversely, any differentiable unit Schrödinger solution which is an instantaneous eigenvector at every time has derivative parallel to itself. Differentiating its rank-one projection gives zero because the eigenvalue is real. Its ray is constant. Thus a common ray is a substantive requirement if one wants exact transport by the same generator.",
+        "status": "computed",
+        "checks": [
+          395,
+          399,
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 372,
+        "text": "For the classical test we prepare waves close to fixed profiles. The bound state moves to larger outer coefficients as the quantum scale shrinks. Its direct overlap with each fixed test eventually vanishes. Each free term can spread one wave beyond its original range. It leaves the other wave where it was. Having two separated endpoints therefore gives an exact cancellation.",
+        "status": "computed",
+        "checks": [
+          357,
+          370,
+          385,
+          392,
+          394,
+          400,
+          403
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 372,
+        "text": "Let \\(\\psi\\in\\mathcal D\\) be a fixed unit test of bounded \\(C^2\\) support in both \\(w_i\\) variables. Set \\(\\Psi_h=L_{h,p}\\psi\\), with the earlier multiplication phase for smooth \\(p_i\\) vanishing near \\(u=1\\). Its support is unchanged. Take \\(M\\) bounding both \\(|\\zeta_i|\\) on the test and let \\(Q_M\\) project onto both inequalities \\(|\\zeta_i|\\le M\\). When \\(1+1/h>M\\), both packet factors of every summand of \\(\\Omega_h\\) are outside the respective ranges. The interaction \\(B_t\\) preserves the endpoint projections. Each \\(f_h(G_i)\\) leaves the opposite packet factor outside its range. Hence\n\\[\n Q_M r_t=0,\\qquad P_t\\Psi_h=0 .\n\\]\nThis is exact on each such test for all sufficiently small \\(h\\).",
+        "status": "computed",
+        "checks": [
+          357,
+          359,
+          370,
+          381,
+          385,
+          392,
+          393,
+          400,
+          403
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 372,
+        "text": "There is a useful weaker estimate if only one endpoint is bounded on a unit test. For small \\(h\\) the test is still orthogonal to \\(\\Omega_h\\), \\(B_t\\Omega_h\\) and both \\(G_i\\Omega_h\\), since the first scale derivatives retain the original supports. Only the nonlinear part of the dilation can contribute. Use the earlier scalar inequality \\(0\\le f_h(x)-x\\le4hx^2/27\\). Since the prepared packet has two scale derivatives, the spectral theorem gives\n\\[\n \\begin{aligned}\n |\\langle\\Psi_h,r_t\\rangle|\n &\\le \\frac{8Hh}{27}\\sum_i\\|G_i^2\\Omega_h\\|=O(h^3),\\\\\n 0\\le\\langle\\Psi_h,P_t\\Psi_h\\rangle\n &=|\\langle r_t,\\Psi_h\\rangle|^2/m_t=O(h^7).\n \\end{aligned}\n\\]\nThe constants use \\(m_t\\ge H/h\\) and the fixed packet norms. The estimate concerns these expectations. The interaction itself need not be small in norm.",
+        "status": "computed",
+        "checks": [
+          377,
+          381,
+          385,
+          392,
+          393,
+          394,
+          400
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 372,
+        "text": "At each fixed test width \\(\\epsilon\\) take \\(h\\downarrow0\\). Then localize in \\(C^1\\) by \\(\\epsilon\\downarrow0\\). The expectation of \\(\\mathsf K_t^{\\rm bind}\\) again converges to the full nonlinear \\(K_t^\\infty(q^0,p)\\) at every finite time. The Einstein interpretation requires the valid chart \\(\\min y>0\\). Convergence of classical trajectories is \\textbf{NOT COMPUTED}.",
+        "status": "computed",
+        "checks": [
+          313,
+          337,
+          361,
+          370,
+          372,
+          385,
+          388,
+          400
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 373,
+        "text": "The attraction eventually vanishes on each stated classical test as the quantum scale shrinks. Its strength over all possible states tells a different story. The surface energy of a fixed wave grows with the expanding cylinder. A wave that stays at the bottom must compete against arbitrarily quiet waves. That requires a growing alteration.",
+        "status": "computed",
+        "checks": [
+          373,
+          379,
+          391,
+          400,
+          401,
+          402,
+          403
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 373,
+        "text": "Fix \\(h\\), and put \\(D=2(1-e^{-V_0})\\), with \\(V_0\\) the spatial derivative energy of the two fields. Then \\(B_t/a(t)\\to D\\) in norm. The multiplier \\(D\\) is positive and bounded by two. Its kernel is zero. Indeed \\(V_0=0\\) forces both continuous derivatives to vanish off the axis, hence each profile is constant and by decay identically zero. Such profiles have \\(\\zeta_i=0\\), a null event for every state. Yet \\(\\inf\\sigma(D)=0\\) since regular unit tests can be localized in arbitrarily small \\(C^1\\) balls about zero and \\(V_0\\) is continuous there.",
+        "status": "computed",
+        "checks": [
+          359,
+          361,
+          373,
+          380,
+          391,
+          401,
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 373,
+        "text": "Consider any bounded self-adjoint change \\(J_t\\) at each finite time for which a fixed unit vector \\(\\omega\\in\\mathcal X\\) minimizes \\(A_t+J_t\\) at all late times. For every fixed unit test \\(\\chi\\in\\mathcal X\\),\n\\[\n 2\\|J_t\\|\\ge\\langle\\omega,A_t\\omega\\rangle-\n                    \\langle\\chi,A_t\\chi\\rangle .\n\\]\nDivide by \\(a(t)\\), take the lower limit, and then use the small tests. Since the fixed \\(D_h\\) expectations divided by \\(a(t)\\) vanish, we obtain\n\\[\n \\boxed{\\liminf_{t\\to\\infty}\\frac{\\|J_t\\|}{a(t)}\n \\ge\\tfrac12\\langle\\omega,D\\omega\\rangle>0.}\n\\]\nFor a purely attractive \\(J_t\\le0\\) the same argument replaces \\(2\\|J_t\\|\\) by \\(\\|J_t\\|\\).",
+        "status": "computed",
+        "checks": [
+          378,
+          379,
+          391,
+          394,
+          401,
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 373,
+        "text": "Thus no uniformly bounded perturbation of this parent has an exactly transported differentiable ground ray through the entire future. The argument uses the same Hilbert space and bounded differences at each time. It makes no assertion about a different gravitational reduction.",
+        "status": "computed",
+        "checks": [
+          391,
+          399,
+          401,
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 374,
+        "text": "As the cylinder expands, the wave that was bound at the start must remain fixed up to phase. The old surface signal would move that wave. A single extra term cancels its action there. On waves with disjoint endpoint ranges the old signal is still visible.",
+        "status": "computed",
+        "checks": [
+          391,
+          394,
+          399,
+          401,
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 374,
+        "text": "Let \\(\\mu_D=\\langle\\Omega,D\\Omega\\rangle>0\\). Then \\(r_t/a\\to D\\Omega\\) in norm and \\(m_t/a\\to\\mu_D\\). Continuity of rank-one products gives\n\\[\n \\frac{P_t}{a}\\longrightarrow P_\\infty=\n \\frac{|D\\Omega\\rangle\\langle D\\Omega|}{\\mu_D},\\qquad\n \\frac{\\|P_t\\|}{a}\\longrightarrow\n \\frac{\\|D\\Omega\\|^2}{\\mu_D}\\in[\\mu_D,2].\n\\]\nThe interval follows by Cauchy--Schwarz and \\(D^2\\le2D\\). Thus the order of growth required above is achieved. Put \\(D_*=D-P_\\infty\\). It is positive by the same completed square as for \\(C_t\\), and \\(D_*\\Omega=0\\).",
+        "status": "computed",
+        "checks": [
+          391,
+          394,
+          401,
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 374,
+        "text": "\\textbf{Asymptotic cost.} The diagram illustrates \\(\\mu_D=1\\) in dimensionless units. A signed bounded change needs at least half a unit in the lower limit. For a subtraction the bound doubles. The last bar shows the interval for this construction's limiting ratio. Checks 391, 401 and 402.",
+        "figure": "ground-cost",
+        "tikz": "\\begin{tikzpicture}[x=2.05cm,y=.72cm,font=\\sffamily\\small]\n\\node[left]at(-.12,2){any sign};\n\\node[left]at(-.12,1){attractive};\n\\node[left]at(-.12,0){constructed};\n\\draw[ink!30](0,-.55)--(4.38,-.55);\n\\foreach \\x/\\l in {0/0,1/{\\mu_D/2},2/{\\mu_D}}{\n\\draw[slate,dotted](\\x,-.5)--(\\x,2.28);\n\\node[below]at(\\x,-.55){\\(\\l\\)};}\n\\draw[thick,rust,-{Stealth}](1,2)--(4.38,2);\n\\draw[thick,rust,-{Stealth}](2,1)--(4.38,1);\n\\draw[very thick,sea](2,0)--(4,0);\n\\foreach \\x/\\y in {1/2,2/1,2/0,4/0}{\\fill[ink](\\x,\\y)circle(2pt);}\n\\node[right,sea]at(4,0){\\(2\\)};\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          391,
+          401,
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 374,
+        "text": "For \\(A=a(T)\\), \\(t=T+hs/A\\), reset the free frame at \\(T\\). The group \\(e^{-isD_h/A}\\to1\\) strongly, while \\((B_t-P_t)/A\\to D_*\\) in norm since \\(a(t)/A\\to1\\). The limits are uniform for bounded \\(s\\) on each fixed vector. Dominated convergence in the ordered series gives \\(U_{\\rm bind}(T+hs/A,T)\\to e^{-isD_*}\\) strongly. The old pulse is changed on the full space.",
+        "status": "computed",
+        "checks": [
+          384,
+          391,
+          399,
+          401
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 375,
+        "text": "The chosen ground wave already has correlated polarizations. This alone does not show that gravity can entangle two independently prepared waves. We run the previous four-shape experiment in a region where the new attraction contributes zero to its initial rate.",
+        "status": "computed",
+        "checks": [
+          373,
+          375,
+          390,
+          392,
+          403,
+          404
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 375,
+        "text": "Use the earlier disjoint narrow packets in the \\(w_i\\) variables, centered at \\(x,-x\\) for stretch and \\(z,0\\) for shear, with \\(0<x,z<1\\). Keep both \\(|\\zeta_i|<1\\) throughout these neighborhoods. Let \\(Q_<\\) be the corresponding two-channel endpoint projection onto both inequalities. Then\n\\[\n Q_<\\Omega=0,\\qquad Q_< B_t\\Omega=0,\\qquad Q_<D_h\\Omega=0 .\n\\]\nThe last equality requires care. A single \\(f_h(G_i)\\) can spread its own endpoint support, but leaves the other factor in the large-endpoint range. Hence \\(Q_<r_t=0\\) and \\(P_t Q_<=0\\). Invariance of this subspace under the entire evolution is not required.",
+        "status": "computed",
+        "checks": [
+          361,
+          373,
+          380,
+          381,
+          390,
+          392,
+          403
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 375,
+        "text": "Form normalized sums and differences \\(+,-\\) of each orthogonal pair. Starting with \\(|++\\rangle\\), denote the projected two by two amplitude matrix in these bases after duration \\(\\tau\\) by \\(Z_\\pm(\\tau)\\). As before the two single-channel free terms have zero mixed entry. Thus\n\\[\n \\left.\\frac d{d\\tau}\\det Z_\\pm(\\tau)\\right|_0\n =-\\frac ih\\langle --|B_t|++\\rangle .\n\\]\nFor sufficiently narrow fixed packets the old matrix element is real analytic with a nonzero late limit after division by \\(a\\). The same isolated-zero argument yields an entangling evolution inside every open time interval.",
+        "status": "computed",
+        "checks": [
+          373,
+          375,
+          390,
+          399,
+          403
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 375,
+        "text": "Since \\(D\\) is a multiplier, \\(Q_<\\) reduces \\(D_*\\) and \\(D_*=D\\) there. In the original packet bases the late pulse followed by narrowing therefore still gives \\(4|\\det Z|^2\\to\\sin^2(s\\Delta/2)\\), where \\(\\Delta=D(x,z)-D(x,0)-D(-x,z)+D(-x,0)\\) uses the constant profiles. The positive contrast \\(0<\\Delta<2\\) gives a nonzero witness at \\(s=1\\).",
+        "status": "computed",
+        "checks": [
+          373,
+          374,
+          391,
+          401,
+          403,
+          404
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 376,
+        "text": "Yes, if the ground wave is allowed to change with time. Here we choose a direction of attraction close to the old energy edge. A scalar equation determines which wave becomes bound. The price of this smaller change is that one evolving state cannot stay at the bottom throughout expansion.",
+        "status": "computed",
+        "checks": [
+          395,
+          399,
+          402,
+          405,
+          406
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 376,
+        "text": "As a comparison, set \\(\\delta=h^2\\) and choose a continuous family of unit vectors \\(v_t\\in\\mathcal X\\) with \\(\\langle v_t,(A_t-\\lambda_t)v_t\\rangle<\\delta\\). Take the alternative Hamiltonian\n\\[\n A_t^{\\rm weak}=A_t-2\\delta |v_t\\rangle\\langle v_t| .\n\\]\nThis is a separate dynamics. No target eigenvector or target energy is specified for it.",
+        "status": "assumed"
+      },
+      {
+        "page": 376,
+        "text": "To construct \\(v_t\\), subdivide each integer time interval into finitely many pieces so \\(\\|B_t-B_s\\|\\le\\delta/8\\) on each piece. At every node choose a unit vector in the bottom spectral window of \\(A_t\\) of width \\(\\delta/8\\). Adjust successive phases so adjacent real overlaps are nonnegative. Linearly interpolate and normalize. Each endpoint vector has energy excess at most \\(3\\delta/8\\) throughout its piece since \\(|\\lambda_t-\\lambda_s|\\le\\|B_t-B_s\\|\\). By convexity of the positive form this bound holds before normalization. The squared norm is at least \\(1/2\\), giving excess at most \\(3\\delta/4\\).",
+        "status": "computed",
+        "checks": [
+          379,
+          382,
+          384,
+          395,
+          405
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 376,
+        "text": "At fixed time let \\(T=A_t-\\lambda_t\\ge0\\). Seek energy \\(\\lambda_t-b\\), \\(b>0\\). Solving the eigenvector equation gives\n\\[\n 1=F(b)=2\\delta\\langle v_t,(T+b)^{-1}v_t\\rangle,\\qquad\n \\psi_b=\\frac{(T+b)^{-1}v_t}{\\|(T+b)^{-1}v_t\\|}.\n\\]\n\\(F\\) is continuous and strictly decreasing by the spectral integral. At \\(b=\\delta\\), Cauchy--Schwarz gives \\(F(\\delta)\\ge 2\\delta/(\\langle T\\rangle_{v_t}+\\delta)>1\\). At \\(2\\delta\\) it is at most one. Thus there is a unique root. The earlier minimum identity with target \\(\\psi_b\\) and \\(C=T+b\\) gives precisely the subtraction \\(2\\delta|v_t\\rangle\\langle v_t|\\). This proves global minimality, simplicity and gap at least \\(b>\\delta\\).",
+        "status": "computed",
+        "checks": [
+          379,
+          395,
+          405,
+          406,
+          407
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 377,
+        "text": "To see why the attraction need not be the final ground wave, start with two energy levels and pull equally on both. The resulting wave has unequal amplitudes. The lower original level contributes more. This small calculation checks the equation used in the infinite-dimensional construction.",
+        "status": "computed",
+        "checks": [
+          405,
+          406,
+          407
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 377,
+        "text": "For the comparison alone take \\(T={\\rm diag}(0,\\delta)\\), \\(v=(1,1)/\\sqrt2\\). Its excess is \\(\\delta/2\\). Direct multiplication gives\n\\[\n T-2\\delta|v\\rangle\\langle v|\n =\\delta\\begin{pmatrix}-1&-1\\\\-1&0\\end{pmatrix},\n \\quad \\det(x\\mathbf1-T+2\\delta|v\\rangle\\langle v|)=x^2+\\delta x-\\delta^2 .\n\\]\nWriting \\(u=b/\\delta\\), the scalar equation is \\(1=1/u+1/(1+u)\\). The positive root is \\(u_*=(1+\\sqrt5)/2\\). The normalized ground vector is \\((u_*,1)/\\sqrt{u_*^2+1}\\), which is not parallel to \\(v\\).",
+        "status": "computed",
+        "checks": [
+          405,
+          406
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 377,
+        "text": "\\textbf{Binding equation in the two-level test.} The descending curve crosses one between \\(1\\) and \\(2\\). Its endpoint values on that interval are \\(3/2\\) and \\(5/6\\). Checks 405 and 406.",
+        "figure": "ground-root",
+        "tikz": "\\begin{tikzpicture}[x=3.45cm,y=1.95cm,font=\\sffamily\\small]\n\\draw[ink,-{Stealth}](.57,.46)--(2.75,.46)node[right]{\\(u\\)};\n\\draw[ink,-{Stealth}](.57,.46)--(.57,2.15)node[above]{\\(F\\)};\n\\draw[slate,dashed](.57,1)node[left]{1}--(2.61,1);\n\\draw[sea,very thick,domain=.72:2.6,samples=90]plot(\\x,{1/\\x+1/(1+\\x)});\n\\foreach \\x/\\y/\\l in {1/1.5/1,1.618034/1/{u_*},2/.833333/2}{\n\\draw[slate,dotted](\\x,.46)node[below]{\\(\\l\\)}--(\\x,\\y);\n\\fill[rust](\\x,\\y)circle(2pt);}\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          405,
+          406
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 377,
+        "text": "For the infinite cylinder comparison the subtraction has norm \\(2h^2\\). Thus the change of energy expectation on every unit test in the operator domain is at most \\(2h^2\\). This preserves the classical expectation test. The ordered construction gives unitary evolution and the bounded interaction comparison yields \\(\\|U_{\\rm weak}(t,s)-U_{\\rm low}(t,s)\\|\\le2h|t-s|\\). The late cost bound excludes an exactly transported common ground ray for this weaker Hamiltonian. The two-level root illustrates the method. Its numerical value is not a prediction for the cylinder.",
+        "status": "computed",
+        "checks": [
+          369,
+          384,
+          385,
+          399,
+          402,
+          405,
+          406
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 378,
+        "text": "We checked the normalization, energy, gap and phase separately. The test with two levels checks a second way to bind a state. The tests of the pulse and the endpoint ranges ask whether the new state leaves room for the earlier wave experiment. The proofs explain which conclusions extend to all allowed waves.",
+        "status": "computed",
+        "checks": [
+          392,
+          393,
+          394,
+          395,
+          396,
+          397,
+          398,
+          399,
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          406,
+          407
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 378,
+        "text": "392 / Endpoint ranges and kernel derivatives / 53",
+        "status": "computed",
+        "checks": [
+          392
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "393 / Joint packet and purity / 168",
+        "status": "computed",
+        "checks": [
+          393
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "394 / Rank-one residual and norm / 768",
+        "status": "computed",
+        "checks": [
+          394
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "395 / Complex square and energy bound / 3,328",
+        "status": "computed",
+        "checks": [
+          395
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "396 / Complement and exact edge / 2,064",
+        "status": "computed",
+        "checks": [
+          396
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "397 / Least positive subtraction / 2,048",
+        "status": "computed",
+        "checks": [
+          397
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "398 / Commutator cancellation / 192",
+        "status": "computed",
+        "checks": [
+          398
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "399 / Evolution and phase / 524",
+        "status": "computed",
+        "checks": [
+          399
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "400 / Classical overlap and error / 5,232",
+        "status": "computed",
+        "checks": [
+          400
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "401 / Late surface change / 128",
+        "status": "computed",
+        "checks": [
+          401
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "402 / Cost of a fixed ray / 512",
+        "status": "computed",
+        "checks": [
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "403 / Two-endpoint support test / 8,704",
+        "status": "computed",
+        "checks": [
+          403
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "404 / Mixed pulse determinant / 512",
+        "status": "computed",
+        "checks": [
+          404
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "405 / Weak binding inequalities / 544",
+        "status": "computed",
+        "checks": [
+          405
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "406 / Independent two-level root / 176",
+        "status": "computed",
+        "checks": [
+          406
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "407 / Shifted inverse and gap / 192",
+        "status": "computed",
+        "checks": [
+          407
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 378,
+        "text": "Each of six implementations executed 25,145 additional comparisons and 548,529 overall. They use a common integer program. Independent symbolic tests include a complex Hermitian example, the kernel derivatives, phase, limits, tensor action, determinant, root and inverse. The totals exclude those symbolic calculations. Operator domains, limits and global assertions rely on proofs. There was no numerical time stepping.",
+        "status": "cited",
+        "reference": "Local comparison 7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "source_page": "Checks 392 through 407 and rerun of 1 through 391"
+      },
+      {
+        "page": 378,
+        "text": "Selection of a unique physical wave packet from the Einstein equations, experimental validation of the new interaction, stability under arbitrary changes of quantization and a vacuum of unreduced gravity are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 379,
+        "text": "I retained the two gravitational fields and asked for one wave that follows the evolution while remaining at the lowest energy. I prepared two correlated pairs of outer scales. I then used the error in the desired energy equation to define an attractive interaction. A second construction tests what can be achieved with a weaker alteration.",
+        "status": "cited",
+        "reference": "Owner request for a normalizable ground state",
+        "source_page": "25 December 2026. Packet and law in proposal pp. 364–366 and 376–377, master pp. 448–450 and 460–461"
+      },
+      {
+        "page": 379,
+        "text": "The earlier phase argument excludes a ground state for the unchanged Hamiltonian. The new attraction alters that argument. The common wave remains bound exactly, while the weaker construction guarantees a lowest state separately at every time.",
+        "status": "computed",
+        "checks": [
+          383,
+          392,
+          393,
+          394,
+          395,
+          398,
+          399,
+          401,
+          402,
+          405,
+          406
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 379,
+        "text": "The starting revision and deterministic calculation snapshot are respectively\\par\\texttt{83120958328cf6a3a81878cd772b3fa7b7ea0c00}\\par\\texttt{7ad66690307fc311619657c3f33a03b9d3499bf4}. The first identifies the parent before publication. The second identifies the calculation sources and verified output. The open cylinder, regular representation and lower bound use checks 293 through 316, 337 and 356 through 391. The binding prescription, comparison law, gap and cost arguments are developed here with standard spectral tools. No priority claim is intended.",
+        "status": "cited",
+        "reference": "Previous energy bound and verified inputs",
+        "source_page": "Parent 83120958328cf6a3a81878cd772b3fa7b7ea0c00 and twelve-path calculation object 7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 379,
+        "text": "In this chapter \\(A_t\\) denotes the full previous clock operator, distinct from the exterior energy \\(A_{t,r}\\). \\(P_t\\) is the positive subtraction and \\(P_\\infty\\) its scaled late limit. \\(D_h\\) generates the free motion and \\(D_*\\) the modified late pulse. \\(E_*\\) is the prescribed ground energy, distinct from the exterior exponential \\(E_{t,r}\\). \\(X_i\\) is an endpoint logarithm, \\(T_i\\) the scale generator divided by \\(h\\), \\(I_j\\) an interval and \\(m_t\\) an expectation. \\(Q_<\\) is a projection and \\(Q\\) without a subscript the shear field.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 379,
+        "text": "Review distinguished the nested spectral windows from individual vectors and the kernel's three continuous derivatives from infinite smoothness. I specified the operator domain, endpoint multipliers and rank-one properties. I separated the tests for one and two bounded endpoints in checks 400 and 403 and specified the small-\\(h\\) condition for fixed bounds. I extended the tests of the mixture and weak energy comparison, corrected the review locators and repeated all six runs.",
+        "status": "cited",
+        "reference": "Correction history",
+        "source_page": "Independent review of the endpoint tests, proposal p. 372, master p. 456, checks 400 and 403"
+      },
+      {
+        "page": 379,
+        "text": "Activate \\texttt{source my-venv/bin/activate} from the repository root and run \\texttt{make verify}. The emitter \\texttt{checks/program.py} and \\texttt{scripts/verify.sh} test Rust through Cargo, C through CMake, C++, Python, Ruby and the installed Wolfram kernel. Regenerate with \\texttt{python scripts/documents.py --write}, then run \\texttt{make build} and \\texttt{make check}. The activity record contains the independent assignments and replies for /root/terminology, /root/record\\_audit and /root/master\\_audit.",
+        "status": "cited",
+        "reference": "Configured Mac comparison and review",
+        "source_page": "Calculation procedure and independent audit trail"
       }
     ],
     "MASTER-provenance": [
@@ -24674,10 +25793,10 @@
       },
       {
         "page": 6,
-        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Energy bound” for the latest model. “Zero Lambda” marks controls.",
+        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Ground state” for the latest model. “Zero Lambda” marks controls.",
         "status": "cited",
         "reference": "Integration of the gravity studies",
-        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–361 and master 352–445. Energy bound begins on 346 and 430"
+        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–379 and master 352–463. Ground state begins on 362 and 446"
       },
       {
         "page": 6,
@@ -52473,6 +53592,1108 @@
         "status": "cited",
         "reference": "Reproduction on the configured Mac",
         "source_page": "Checks, build and independent reviews"
+      },
+      {
+        "page": 446,
+        "text": "The previous energy had a lower edge but no wave could sit at that edge. Now take two pairs of gravitational wave shapes. Correlate the two polarizations so they always choose matching ranges of their outer tails. Add one attractive interaction. The same normalized wave is now the unique lowest state, up to phase, at every clock reading. Even while the cylinder expands, its evolution changes only that phase.",
+        "status": "computed",
+        "checks": [
+          379,
+          382,
+          383,
+          392,
+          393,
+          394,
+          395,
+          396,
+          399
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 446,
+        "text": "\\textbf{Common ground state theorem.} In the reduced open cylinder with \\(H=L_*\\sqrt{\\Lambda/3}>0\\), \\(a(t)=e^{Ht}\\) and \\(h=\\hbar/C_*>0\\), let\n\\[\n c_{\\rm rad}=\\frac{125}{7812(1-2^{-64})},\\quad\n L_h=-\\frac{2H}h(4+c_{\\rm rad}),\\quad E_*=L_h-H/h .\n\\]\nWe construct self-adjoint \\(\\mathsf K_t^{\\rm bind}\\) on the existing regular half-density space and a single unit vector \\(\\Omega_h\\) with\n\\[\n \\begin{aligned}\n \\mathsf K_t^{\\rm bind}\\Omega_h&=E_*\\Omega_h,\\\\\n \\mathsf K_t^{\\rm bind}-E_*&\\ge (H/h)(1-|\\Omega_h\\rangle\\langle\\Omega_h|),\\\\\n U_{\\rm bind}(t,s)\\Omega_h&=e^{-iE_*(t-s)/h}\\Omega_h .\n \\end{aligned}\n\\]\nThe spectral gap is bounded away from zero uniformly in time at fixed \\(h\\). No Gaussian reference law or \\(h\\mathcal R\\) enters.",
+        "status": "computed",
+        "checks": [
+          357,
+          358,
+          379,
+          382,
+          383,
+          392,
+          393,
+          394,
+          395,
+          396,
+          397,
+          399
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 446,
+        "text": "We use inverse design. Choose a correlated boundary packet and its energy, then determine the least positive operator to subtract to bind them. The packet, energy and nonlocal interaction are new physical inputs. Einstein gravity alone has not selected a vacuum.",
+        "status": "assumed"
+      },
+      {
+        "page": 446,
+        "text": "The nonlinear classical generator test and a two-polarization interaction test survive. The required alteration grows with expansion. We prove a lower bound on that cost and also construct a small interaction that binds a ground state at each time if exact transport of the same ray is dropped.",
+        "status": "computed",
+        "checks": [
+          385,
+          388,
+          390,
+          391,
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          406
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 447,
+        "text": "A change of phase at the open end used to shift the energy of every state in the operator domain to first order in the same direction. An energy eigenstate would contradict that shift. To produce a ground state we need an interaction that responds to the phase. We keep the same gravitational waves and change how the energy acts on them.",
+        "status": "computed",
+        "checks": [
+          380,
+          381,
+          382,
+          383,
+          394,
+          398
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 447,
+        "text": "Keep the regular axis, spatial topology \\(\\mathbb R^2\\times S^1\\), two marked symmetries and proper end clock. Write \\(q=(\\phi,Q)\\), \\(u=r^2/(1+r^2)\\), \\(q_i=(1-u)^3 w_i(u)\\), \\(w_i\\in C^3[0,1]\\). A half-density \\(f\\sqrt\\mu\\) carries mass \\(|f|^2\\mu\\). Use the tensor product \\(\\mathcal H\\) of the two regular channel spaces. The inner product is linear in the second argument. Let \\(G_i\\) generate the pushforward \\(U_i^0(s)=e^{-isG_i/h}\\) of \\(q_i(r)\\mapsto q_i(e^s r)\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 447,
+        "text": "Write \\(A_t\\) in this chapter for the preceding \\(\\mathsf K_t^{\\rm low}\\). Thus\n\\[\n A_t=D_h+B_t,\\quad D_h=2H\\sum_i f_h(G_i),\\quad\n f_h(x)=\\begin{cases} x&hx\\ge-1,\\\\(-2-1/(hx))/h&hx<-1.\\end{cases}\n\\]\nThe full bounded interaction \\(B_t\\) includes the surface exponential and both signed currents defined above. It is locally norm analytic. The common domain is \\(\\mathcal X=\\bigcap_i{\\rm Dom}(G_{i,+})\\) with \\(G_{i,+}\\) the spectral positive part. The old lower edge is\n\\(\\lambda_t=\\inf\\sigma(A_t)=\\inf\\sigma(B_t)-8H/h\\ge L_h\\).\nThere is no old eigenstate. In particular adding a scalar cannot bind one.",
+        "status": "computed",
+        "checks": [
+          364,
+          365,
+          366,
+          367,
+          377,
+          378,
+          379,
+          382,
+          383,
+          384,
+          392
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 447,
+        "text": "Use the coordinates\n\\[\n \\zeta_i=\\lim_{r\\to\\infty}r^6 q_i(r)=w_i(1),\\qquad\n X_i=\\tfrac16\\log|\\zeta_i| .\n\\]\nThe zero endpoint has zero mass for every vector by continuity of constant translations. Dilation sends \\(X_i\\) to \\(X_i-s\\). All bounded Borel functions of the endpoints commute with \\(B_t\\) because the current windows miss the endpoints.",
+        "status": "computed",
+        "checks": [
+          358,
+          359,
+          380,
+          381,
+          383,
+          392,
+          398
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 448,
+        "text": "One way to make a wave smoother is to average copies of it at slightly different scales. Start with an amplitude in a narrow range of endpoint values. Average only over shifts small enough to keep it in a known interval. This gives us a normalizable wave with two well-controlled scale derivatives.",
+        "status": "computed",
+        "checks": [
+          358,
+          359,
+          361,
+          380,
+          392
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 448,
+        "text": "In each channel choose a nonzero positive half-density \\(\\eta_i\\) supported on \\(1/4\\le X_i\\le3/4\\). Such vectors exist. Use the positive square root of the scale-averaged Laplace example above, restricted by the indicator of that interval. It has positive mass there by full support in \\(C^3\\). This is one way of preparing a state. No measure is fixed for all states.",
+        "status": "computed",
+        "checks": [
+          358,
+          359,
+          361,
+          380,
+          392
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 448,
+        "text": "Let \\(\\kappa(s)=(1-64s^2)^4\\) for \\(|s|\\le1/8\\), zero elsewhere. Define a one-channel vector by a strong integral and normalize it,\n\\[\n \\eta_i'=\\int\\kappa(s)U_i^0(s)\\eta_i\\,ds,\\qquad b_i=\\eta_i'/\\|\\eta_i'\\| .\n\\]\nHere prime labels the averaged vector. Write \\(T_i=G_i/h\\), the generator independent of the choice of \\(h\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 448,
+        "text": "The inner product of positive roots is nonnegative in a common measure. Near \\(s=0\\) the overlap with \\(\\eta_i\\) is strictly positive by continuity. Hence the integral is nonzero. Its support is in \\(1/8\\le X_i\\le7/8\\). Acting by \\(U_i^0(v)\\) shifts the kernel to \\(\\kappa(s-v)\\). Its derivatives through order three match zero at the ends, so differentiating the kernel twice in \\(L^1\\) gives \\(b_i\\in{\\rm Dom}(T_i^2)\\). In particular \\(T_i b_i\\) has support in the same closed interval.",
+        "status": "computed",
+        "checks": [
+          358,
+          359,
+          380,
+          392
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 448,
+        "text": "Define\n\\[\n l_h=\\tfrac16\\log(1+1/h),\\qquad\n b_{i,j}=U_i^0(-l_h-2j)b_i,\\quad j=0,1 .\n\\]\nBoth the packet and its first derivative lie in \\(I_j=[l_h+2j,l_h+2j+1]\\) in the \\(X_i\\) coordinate. Hence \\(|\\zeta_i|\\ge1+1/h\\). Each translation of the endpoint coordinate here uses the dilation group. The norms \\(\\|T_i^m b_{i,j}\\|\\) for \\(m=0,1,2\\) are unchanged by that group.",
+        "status": "computed",
+        "checks": [
+          359,
+          380,
+          392,
+          400
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 449,
+        "text": "Think of two switches, each with settings zero and one. Prepare a wave with two alternatives, both zero or both one. A measurement of either switch alone is unpredictable. A measurement of the two together never gives different settings. The relative phase between the two alternatives makes this a coherent superposition.",
+        "status": "computed",
+        "checks": [
+          392,
+          393
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 449,
+        "text": "Choose the time-independent state\n\\[\n \\boxed{\\Omega_h=\\frac{b_{1,0}\\otimes b_{2,0}+b_{1,1}\\otimes b_{2,1}}{\\sqrt2}.}\n\\]\nChoose the positive relative sign. The index \\(i=1\\) means stretch and \\(i=2\\) means shear. The index \\(j\\) labels the two ranges of the outer coefficient. No new Hilbert space factor has been appended.",
+        "status": "assumed"
+      },
+      {
+        "page": 449,
+        "text": "The two unit packets in each channel are orthogonal by disjoint endpoint support. Thus \\(\\|\\Omega_h\\|=1\\), \\(\\Omega_h\\in\\mathcal X\\), and \\(\\|G_i^m\\Omega_h\\|=h^m\\|T_i^m b_i\\|\\) for \\(m=1,2\\). Its coefficient matrix in the two packet pairs is \\(\\mathbf1_2/\\sqrt2\\), of determinant \\(1/2\\). The reduced density on either packet pair is \\(\\mathbf1_2/2\\), with purity \\(1/2\\). This pure joint state is entangled.",
+        "status": "computed",
+        "checks": [
+          358,
+          359,
+          378,
+          392,
+          393
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 449,
+        "text": "\\textbf{Ground-state prediction.} Entries are joint probabilities for the two endpoint intervals. The off-diagonal probabilities vanish. Coherence is a separate assertion tested by the packet amplitudes. Checks 392 and 393.",
+        "figure": "ground-packets",
+        "tikz": "\\begin{tikzpicture}[x=2cm,y=1.07cm,font=\\sffamily\\small]\n\\foreach \\i/\\j/\\p/\\col in {0/0/{1/2}/sea,0/1/0/mist,1/0/0/mist,1/1/{1/2}/sea}{\n \\fill[\\col] (\\i,-\\j)rectangle ++(.97,-.95);\n \\ifnum\\i=\\j \\node[white]at(\\i+.485,-\\j-.475){\\(\\p\\)};\n \\else \\node[ink]at(\\i+.485,-\\j-.475){\\(\\p\\)};\\fi}\n\\foreach \\j in {0,1}{\n \\node[above] at (\\j+.485,.02){\\(I_{\\j}\\)};\n \\node[left] at (-.04,-\\j-.475){\\(I_{\\j}\\)};}\n\\node[above,sea]at(1,.52){shear};\n\\node[rotate=90,sea]at(-.65,-.95){stretch};\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          392,
+          393
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 449,
+        "text": "The projection onto the positive superposition has probability one in \\(\\Omega_h\\) and \\(1/2\\) in an equal incoherent mixture of the two alternatives. This follows by squaring the two overlaps \\(1/\\sqrt2\\) separately for the mixture. The probability of the ground projection is conserved for either preparation by the evolution proved below.",
+        "status": "computed",
+        "checks": [
+          393,
+          399
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 450,
+        "text": "Imagine applying the old energy operator to the proposed state. The answer points partly along the state and partly away from it. To keep the wave fixed up to phase, the new interaction has to cancel both errors. We choose its direction from that calculation. Lowering the energy only along the original wave would leave the sideways error.",
+        "status": "computed",
+        "checks": [
+          379,
+          383,
+          394,
+          395,
+          397
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 450,
+        "text": "For fixed \\(h\\) suppress the subscript on \\(\\Omega=\\Omega_h\\). Let\n\\[\n C_t=A_t-E_*,\\quad r_t=C_t\\Omega,\\quad\n m_t=\\langle\\Omega,C_t\\Omega\\rangle,\\qquad\n |r\\rangle\\langle r|\\,\\psi=r\\langle r,\\psi\\rangle .\n\\]\nThe vector \\(r_t\\) is the residual for the prescribed eigenvalue. Radius continues to be written \\(r\\) without a time subscript.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 450,
+        "text": "Use the following interaction and Hamiltonian on \\(\\mathcal X\\),\n\\[\n P_t=\\frac{|r_t\\rangle\\langle r_t|}{m_t},\\qquad\n \\boxed{\\mathsf K_t^{\\rm bind}=A_t-P_t .}\n\\]\nThe negative sign specifies an attraction coupling field configurations through a single amplitude.",
+        "status": "assumed"
+      },
+      {
+        "page": 450,
+        "text": "Put \\(d_t=\\lambda_t-E_*\\ge H/h>0\\). Then \\(C_t\\ge d_t\\), \\(m_t\\ge d_t\\), and\n\\[\n P_t\\Omega=r_t,\\qquad \\|P_t\\|=\\|r_t\\|^2/m_t,\\qquad\n \\mathsf K_t^{\\rm bind}\\Omega=E_*\\Omega .\n\\]\nThe outer product with \\(m_t>0\\) makes \\(P_t\\) positive of rank one. Since \\(P_t^2=\\|P_t\\|P_t\\), it is a projection only if \\(\\|P_t\\|=1\\). Since \\(D_h\\Omega\\) is fixed and \\(B_t\\) is locally norm analytic, the vector \\(r_t\\) and the operator \\(P_t\\) are locally real analytic in time. A bounded symmetric change at each time preserves self-adjointness on the same domain. The old absence of eigenvalues implies \\(r_t\\) cannot be parallel to \\(\\Omega\\). Thus subtracting a multiple of \\(|\\Omega\\rangle\\langle\\Omega|\\) alone could not give this eigenvector.",
+        "status": "computed",
+        "checks": [
+          378,
+          379,
+          383,
+          394,
+          395
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 450,
+        "text": "We use the spectral theorem and bounded perturbation case of the self-adjointness theorem in \\href{https://radon.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe2.pdf}{Teschl, second edition}, pp. 109 and 159. The binding rule and its bounds are derived here.",
+        "status": "cited",
+        "reference": "G. Teschl, Mathematical Methods in Quantum Mechanics, second edition",
+        "source_page": "Printed pp. 109 and 159, Theorems 3.6 and 6.4"
+      },
+      {
+        "page": 451,
+        "text": "An exact energy eigenstate might still sit above another wave. To check that ours is lowest, subtract any multiple of it from a trial wave. Choose the multiple that gives the smallest cost. Whatever remains must pay at least the spectral gap times its squared distance from the ground ray.",
+        "status": "computed",
+        "checks": [
+          394,
+          395,
+          396
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 451,
+        "text": "For \\(\\psi\\in\\mathcal X\\), the identity that controls the whole construction is\n\\[\n \\begin{aligned}\n \\langle\\psi,(\\mathsf K_t^{\\rm bind}-E_*)\\psi\\rangle\n &=\\langle\\psi,C_t\\psi\\rangle\n       -\\frac{|\\langle r_t,\\psi\\rangle|^2}{m_t}\\\\\n &=\\min_{z\\in\\mathbb C}\\langle\\psi-z\\Omega,C_t(\\psi-z\\Omega)\\rangle .\n \\end{aligned}\n\\]\nExpand the last expression. Its linear part is \\(-2{\\rm Re}(\\bar z\\langle r_t,\\psi\\rangle)\\) and its quadratic term is \\(m_t |z|^2\\). The minimizer is \\(z=\\langle r_t,\\psi\\rangle/m_t\\). This uses only \\(C_t\\) on the stated domain.",
+        "status": "computed",
+        "checks": [
+          379,
+          382,
+          394,
+          395
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 451,
+        "text": "For each \\(z\\), the cost is at least \\(d_t\\|\\psi-z\\Omega\\|^2\\). Taking the minimum gives\n\\[\n \\mathsf K_t^{\\rm bind}-E_*\\ \\ge\\\n d_t(1-|\\Omega\\rangle\\langle\\Omega|).\n\\]\nThis bound holds on the entire operator domain. Since the operator is self-adjoint it also bounds its spectrum on the reducing orthogonal complement. Equality at the ground energy forces \\(\\psi\\) to be a multiple of \\(\\Omega\\). There is exactly one ground ray at every time, including when all regular preparation sectors are admitted.",
+        "status": "computed",
+        "checks": [
+          379,
+          394,
+          395,
+          396
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 451,
+        "text": "The energy origin is fixed throughout. The gap has a positive lower bound independent of \\(t\\) at fixed \\(h\\). The chosen ground energy itself diverges to negative infinity as \\(h\\downarrow0\\). This is consistent with the classical obstruction proved for the family of wide profiles. A scalar change of energy origin would also change the absolute energy comparison.",
+        "status": "computed",
+        "checks": [
+          379,
+          388,
+          394,
+          395,
+          400
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 452,
+        "text": "The new lowest level lies below the old energy range. Could the attraction also push down the next lowest energy? Remove the tiny ground component from old waves whose energies approach the old lower edge. They show that the rest of the spectrum starts at exactly that edge.",
+        "status": "computed",
+        "checks": [
+          382,
+          383,
+          395,
+          396
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 452,
+        "text": "At any fixed time choose unit vectors \\(\\psi_n\\) in the spectral subspaces of \\(A_t\\) for \\([\\lambda_t,\\lambda_t+1/n]\\). They exist because \\(\\lambda_t\\) is in the spectrum. These bounded windows give vectors in \\(\\mathcal X\\). The spectral projections onto the nested windows decrease strongly to the projection at \\(\\lambda_t\\), which is zero by absence of eigenvalues. Therefore \\(\\psi_n\\rightharpoonup0\\), since the component of any fixed test in these windows tends to zero.",
+        "status": "computed",
+        "checks": [
+          382,
+          383,
+          394,
+          395,
+          396
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 452,
+        "text": "Let \\(z_n=\\langle\\Omega,\\psi_n\\rangle\\to0\\). The expectation of \\(P_t\\) tends to zero because \\(r_t\\) is fixed. For large \\(n\\), the normalized orthogonal component has energy\n\\[\n \\frac{\\langle\\psi_n,\\mathsf K_t^{\\rm bind}\\psi_n\\rangle\n       -E_*|z_n|^2}{1-|z_n|^2}\\longrightarrow\\lambda_t .\n\\]\nCombined with the lower inequality, this proves\n\\[\n \\boxed{\\inf\\sigma(\\mathsf K_t^{\\rm bind}|_{\\Omega^\\perp})=\\lambda_t,\n \\qquad {\\rm gap}(t)=\\lambda_t-E_* .}\n\\]\nThe formula uses the old spectral infimum. A numerical value of that infimum for an arbitrary clock reading is \\textbf{NOT COMPUTED}.",
+        "status": "computed",
+        "checks": [
+          394,
+          395,
+          396
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 452,
+        "text": "\\textbf{Exact separation.} The dot is the new eigenvalue. The marked edge locates the infimum of the remaining spectrum. The arrow indicates increasing energy and makes no assertion about spectral gaps above that edge. Checks 382, 383 and 394 through 396.",
+        "figure": "ground-gap",
+        "tikz": "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\sffamily\\small]\n\\draw[ink,-{Stealth}](0,0)--(11.5,0)node[right]{energy};\n\\draw[slate,dotted,thick](7.8,-.28)--(7.8,1.1);\n\\fill[sea](1.2,0)circle(3pt);\n\\draw[sea,very thick](7.8,0)circle(3pt);\n\\draw[rust,thick,{Stealth}-{Stealth}](1.2,.63)--node[above]{\\(\\lambda_t-E_*\\ge H/h\\)}(7.8,.63);\n\\node[below]at(1.2,-.1){\\(E_*\\)};\n\\node[below]at(7.8,-.2){\\(\\lambda_t\\)};\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          382,
+          383,
+          394,
+          395,
+          396
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 453,
+        "text": "There are many ways to change a Hamiltonian. Suppose we allow only changes that lower or preserve the energy on every trial wave. Once the desired ground wave and its energy are fixed, our choice subtracts the smallest possible amount from each trial wave. We can also solve the shifted inverse problem with one scalar denominator.",
+        "status": "computed",
+        "checks": [
+          394,
+          395,
+          397,
+          407
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 453,
+        "text": "Let \\(Q_t\\ge0\\) be another bounded subtraction with \\((A_t-Q_t)\\Omega=E_*\\Omega\\). Necessarily \\(Q_t\\Omega=r_t\\). Cauchy--Schwarz on \\(Q_t^{1/2}\\Omega,Q_t^{1/2}\\psi\\) gives\n\\[\n |\\langle r_t,\\psi\\rangle|^2\n \\le m_t\\langle\\psi,Q_t\\psi\\rangle,\\qquad Q_t\\ge P_t .\n\\]\nThus \\(P_t\\) is the unique least element in the positive operator order for this prescribed pair. It is also the only rank-one positive solution, because its range must contain \\(r_t\\). The statement allows arbitrary trial vectors. It makes no comparison to sign-changing alterations or to a different target ray.",
+        "status": "computed",
+        "checks": [
+          394,
+          395,
+          397
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 453,
+        "text": "A second check comes from the resolvent, the inverse after shifting the energy. For \\(x>0\\) put \\(R_x=(C_t+x)^{-1}\\). Then\n\\[\n (\\mathsf K_t^{\\rm bind}-E_*+x)^{-1}\n =R_x+\\frac{|R_xr_t\\rangle\\langle R_xr_t|}\n {m_t-\\langle r_t,R_x r_t\\rangle}.\n\\]\nIndeed, multiplying on the left by \\(C_t+x-P_t\\) cancels the two extra rank-one terms. The denominator equals\n\\[\n x\\langle\\Omega,C_t(C_t+x)^{-1}\\Omega\\rangle>0.\n\\]\nHere \\(R_x r_t=\\Omega-xR_x\\Omega\\). Thus the denominator divided by \\(x\\) tends to one, while \\(\\|R_x\\|\\le1/d_t\\). Multiplying the inverse by \\(x\\) gives the norm limit \\(|\\Omega\\rangle\\langle\\Omega|\\) as \\(x\\downarrow0\\). This independently identifies the simple ground projection.",
+        "status": "computed",
+        "checks": [
+          394,
+          395,
+          407
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 454,
+        "text": "A commutator compares two possible orders of operations. The old phase test gave a nonzero answer in every state of its domain after taking a derivative. The new attraction changes exactly the term the test used. In the ground state, the two contributions to the expectation cancel.",
+        "status": "computed",
+        "checks": [
+          380,
+          381,
+          383,
+          394,
+          398
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 454,
+        "text": "For one channel put \\(M(k)=e^{ikX_1}\\). This unitary shifts \\(G_1\\) to \\(G_1-hk\\) under conjugation by \\(M(k)^*\\) on the left. It preserves \\(\\mathcal X\\), and \\(B_t\\) commutes with it. Thus for \\(k\\ne0\\),\n\\[\n \\frac{[A_t,M(k)]}{k}=2H M(k)\n \\frac{f_h(G_1-hk)-f_h(G_1)}{k}\n \\ \\longrightarrow\\ -2Hh f_h'(G_1)\n\\]\nstrongly after bounded extension, since \\(0<f_h'\\le1\\). The limiting expectation on \\(\\Omega\\) is strictly negative.",
+        "status": "computed",
+        "checks": [
+          377,
+          380,
+          381,
+          383,
+          398
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 454,
+        "text": "For the new interaction, \\(P_t\\Omega=(A_t-E_*)\\Omega\\). Self-adjointness on both sides gives for every real \\(k\\)\n\\[\n \\langle\\Omega,[P_t,M(k)]\\Omega\\rangle\n =\\langle\\Omega,[A_t,M(k)]\\Omega\\rangle .\n\\]\nIn this state the full commutator expectation is zero for every \\(k\\). The subtraction cannot commute with every \\(M(k)\\) because the divided expectation has a nonzero limit. We do not assert that the commutator itself vanishes or that the derivative of the new commutator exists in operator norm.",
+        "status": "computed",
+        "checks": [
+          383,
+          394,
+          398
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 454,
+        "text": "This loss of commutation concerns a physical modulation of endpoint phases. Changing the density used to write the same half-density vector still leaves the Hamiltonian well defined. All packet projections, inner products and the residual use the intrinsic Hilbert operations. A change of the actual packet is a change of the binding prescription.",
+        "status": "computed",
+        "checks": [
+          358,
+          380,
+          381,
+          394,
+          398
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 455,
+        "text": "A new photograph at each instant could show a different lowest-energy wave. Here the same wave appears in every photograph and the motion actually carries it from one time to the next. Its complex phase turns while its probabilities stay fixed.",
+        "status": "computed",
+        "checks": [
+          394,
+          395,
+          399
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 455,
+        "text": "On a compact time interval let \\(F(v)=e^{-ivD_h/h}\\) and \\(Y(t)=F(t)^*(B_t-P_t)F(t)\\). This strongly continuous bounded interaction has some common norm bound \\(b\\). Define\n\\[\n W(t,s)=1-\\tfrac ih\\int_s^t Y(v)W(v,s)\\,dv,\\qquad\n U_{\\rm bind}(t,s)=F(t)W(t,s)F(s)^* .\n\\]\nIteration bounds ordered terms by \\((b|t-s|/h)^j/j!\\). The series converges. Uniqueness follows by iterating the equation for a difference. Inner products are preserved by differentiation in the moving frame because \\(Y(t)\\) is self-adjoint. Reversing time gives the inverse. This proves a unique unitary mild evolution for all finite times, with strong equal-time derivative on \\(\\mathcal X\\).",
+        "status": "computed",
+        "checks": [
+          368,
+          378,
+          379,
+          384,
+          394,
+          399
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 455,
+        "text": "The vector \\(e^{-iE_*(t-s)/h}\\Omega\\) is a strong solution on \\(\\mathcal X\\) by direct differentiation. Its image in the moving frame solves the same integral equation. Hence\n\\[\n U_{\\rm bind}(t,s)\\Omega=e^{-iE_*(t-s)/h}\\Omega,\\qquad\n U_{\\rm bind}(t,s)\\Omega^\\perp=\\Omega^\\perp .\n\\]\nThis is exact at the specified expansion rate. There is no assumption of slow evolution.",
+        "status": "computed",
+        "checks": [
+          393,
+          394,
+          395,
+          399
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 455,
+        "text": "Conversely, any differentiable unit Schrödinger solution which is an instantaneous eigenvector at every time has derivative parallel to itself. Differentiating its rank-one projection gives zero because the eigenvalue is real. Its ray is constant. Thus a common ray is a substantive requirement if one wants exact transport by the same generator.",
+        "status": "computed",
+        "checks": [
+          395,
+          399,
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 456,
+        "text": "For the classical test we prepare waves close to fixed profiles. The bound state moves to larger outer coefficients as the quantum scale shrinks. Its direct overlap with each fixed test eventually vanishes. Each free term can spread one wave beyond its original range. It leaves the other wave where it was. Having two separated endpoints therefore gives an exact cancellation.",
+        "status": "computed",
+        "checks": [
+          357,
+          370,
+          385,
+          392,
+          394,
+          400,
+          403
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 456,
+        "text": "Let \\(\\psi\\in\\mathcal D\\) be a fixed unit test of bounded \\(C^2\\) support in both \\(w_i\\) variables. Set \\(\\Psi_h=L_{h,p}\\psi\\), with the earlier multiplication phase for smooth \\(p_i\\) vanishing near \\(u=1\\). Its support is unchanged. Take \\(M\\) bounding both \\(|\\zeta_i|\\) on the test and let \\(Q_M\\) project onto both inequalities \\(|\\zeta_i|\\le M\\). When \\(1+1/h>M\\), both packet factors of every summand of \\(\\Omega_h\\) are outside the respective ranges. The interaction \\(B_t\\) preserves the endpoint projections. Each \\(f_h(G_i)\\) leaves the opposite packet factor outside its range. Hence\n\\[\n Q_M r_t=0,\\qquad P_t\\Psi_h=0 .\n\\]\nThis is exact on each such test for all sufficiently small \\(h\\).",
+        "status": "computed",
+        "checks": [
+          357,
+          359,
+          370,
+          381,
+          385,
+          392,
+          393,
+          400,
+          403
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 456,
+        "text": "There is a useful weaker estimate if only one endpoint is bounded on a unit test. For small \\(h\\) the test is still orthogonal to \\(\\Omega_h\\), \\(B_t\\Omega_h\\) and both \\(G_i\\Omega_h\\), since the first scale derivatives retain the original supports. Only the nonlinear part of the dilation can contribute. Use the earlier scalar inequality \\(0\\le f_h(x)-x\\le4hx^2/27\\). Since the prepared packet has two scale derivatives, the spectral theorem gives\n\\[\n \\begin{aligned}\n |\\langle\\Psi_h,r_t\\rangle|\n &\\le \\frac{8Hh}{27}\\sum_i\\|G_i^2\\Omega_h\\|=O(h^3),\\\\\n 0\\le\\langle\\Psi_h,P_t\\Psi_h\\rangle\n &=|\\langle r_t,\\Psi_h\\rangle|^2/m_t=O(h^7).\n \\end{aligned}\n\\]\nThe constants use \\(m_t\\ge H/h\\) and the fixed packet norms. The estimate concerns these expectations. The interaction itself need not be small in norm.",
+        "status": "computed",
+        "checks": [
+          377,
+          381,
+          385,
+          392,
+          393,
+          394,
+          400
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 456,
+        "text": "At each fixed test width \\(\\epsilon\\) take \\(h\\downarrow0\\). Then localize in \\(C^1\\) by \\(\\epsilon\\downarrow0\\). The expectation of \\(\\mathsf K_t^{\\rm bind}\\) again converges to the full nonlinear \\(K_t^\\infty(q^0,p)\\) at every finite time. The Einstein interpretation requires the valid chart \\(\\min y>0\\). Convergence of classical trajectories is \\textbf{NOT COMPUTED}.",
+        "status": "computed",
+        "checks": [
+          313,
+          337,
+          361,
+          370,
+          372,
+          385,
+          388,
+          400
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 457,
+        "text": "The attraction eventually vanishes on each stated classical test as the quantum scale shrinks. Its strength over all possible states tells a different story. The surface energy of a fixed wave grows with the expanding cylinder. A wave that stays at the bottom must compete against arbitrarily quiet waves. That requires a growing alteration.",
+        "status": "computed",
+        "checks": [
+          373,
+          379,
+          391,
+          400,
+          401,
+          402,
+          403
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 457,
+        "text": "Fix \\(h\\), and put \\(D=2(1-e^{-V_0})\\), with \\(V_0\\) the spatial derivative energy of the two fields. Then \\(B_t/a(t)\\to D\\) in norm. The multiplier \\(D\\) is positive and bounded by two. Its kernel is zero. Indeed \\(V_0=0\\) forces both continuous derivatives to vanish off the axis, hence each profile is constant and by decay identically zero. Such profiles have \\(\\zeta_i=0\\), a null event for every state. Yet \\(\\inf\\sigma(D)=0\\) since regular unit tests can be localized in arbitrarily small \\(C^1\\) balls about zero and \\(V_0\\) is continuous there.",
+        "status": "computed",
+        "checks": [
+          359,
+          361,
+          373,
+          380,
+          391,
+          401,
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 457,
+        "text": "Consider any bounded self-adjoint change \\(J_t\\) at each finite time for which a fixed unit vector \\(\\omega\\in\\mathcal X\\) minimizes \\(A_t+J_t\\) at all late times. For every fixed unit test \\(\\chi\\in\\mathcal X\\),\n\\[\n 2\\|J_t\\|\\ge\\langle\\omega,A_t\\omega\\rangle-\n                    \\langle\\chi,A_t\\chi\\rangle .\n\\]\nDivide by \\(a(t)\\), take the lower limit, and then use the small tests. Since the fixed \\(D_h\\) expectations divided by \\(a(t)\\) vanish, we obtain\n\\[\n \\boxed{\\liminf_{t\\to\\infty}\\frac{\\|J_t\\|}{a(t)}\n \\ge\\tfrac12\\langle\\omega,D\\omega\\rangle>0.}\n\\]\nFor a purely attractive \\(J_t\\le0\\) the same argument replaces \\(2\\|J_t\\|\\) by \\(\\|J_t\\|\\).",
+        "status": "computed",
+        "checks": [
+          378,
+          379,
+          391,
+          394,
+          401,
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 457,
+        "text": "Thus no uniformly bounded perturbation of this parent has an exactly transported differentiable ground ray through the entire future. The argument uses the same Hilbert space and bounded differences at each time. It makes no assertion about a different gravitational reduction.",
+        "status": "computed",
+        "checks": [
+          391,
+          399,
+          401,
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 458,
+        "text": "As the cylinder expands, the wave that was bound at the start must remain fixed up to phase. The old surface signal would move that wave. A single extra term cancels its action there. On waves with disjoint endpoint ranges the old signal is still visible.",
+        "status": "computed",
+        "checks": [
+          391,
+          394,
+          399,
+          401,
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 458,
+        "text": "Let \\(\\mu_D=\\langle\\Omega,D\\Omega\\rangle>0\\). Then \\(r_t/a\\to D\\Omega\\) in norm and \\(m_t/a\\to\\mu_D\\). Continuity of rank-one products gives\n\\[\n \\frac{P_t}{a}\\longrightarrow P_\\infty=\n \\frac{|D\\Omega\\rangle\\langle D\\Omega|}{\\mu_D},\\qquad\n \\frac{\\|P_t\\|}{a}\\longrightarrow\n \\frac{\\|D\\Omega\\|^2}{\\mu_D}\\in[\\mu_D,2].\n\\]\nThe interval follows by Cauchy--Schwarz and \\(D^2\\le2D\\). Thus the order of growth required above is achieved. Put \\(D_*=D-P_\\infty\\). It is positive by the same completed square as for \\(C_t\\), and \\(D_*\\Omega=0\\).",
+        "status": "computed",
+        "checks": [
+          391,
+          394,
+          401,
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 458,
+        "text": "\\textbf{Asymptotic cost.} The diagram illustrates \\(\\mu_D=1\\) in dimensionless units. A signed bounded change needs at least half a unit in the lower limit. For a subtraction the bound doubles. The last bar shows the interval for this construction's limiting ratio. Checks 391, 401 and 402.",
+        "figure": "ground-cost",
+        "tikz": "\\begin{tikzpicture}[x=2.05cm,y=.72cm,font=\\sffamily\\small]\n\\node[left]at(-.12,2){any sign};\n\\node[left]at(-.12,1){attractive};\n\\node[left]at(-.12,0){constructed};\n\\draw[ink!30](0,-.55)--(4.38,-.55);\n\\foreach \\x/\\l in {0/0,1/{\\mu_D/2},2/{\\mu_D}}{\n\\draw[slate,dotted](\\x,-.5)--(\\x,2.28);\n\\node[below]at(\\x,-.55){\\(\\l\\)};}\n\\draw[thick,rust,-{Stealth}](1,2)--(4.38,2);\n\\draw[thick,rust,-{Stealth}](2,1)--(4.38,1);\n\\draw[very thick,sea](2,0)--(4,0);\n\\foreach \\x/\\y in {1/2,2/1,2/0,4/0}{\\fill[ink](\\x,\\y)circle(2pt);}\n\\node[right,sea]at(4,0){\\(2\\)};\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          391,
+          401,
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 458,
+        "text": "For \\(A=a(T)\\), \\(t=T+hs/A\\), reset the free frame at \\(T\\). The group \\(e^{-isD_h/A}\\to1\\) strongly, while \\((B_t-P_t)/A\\to D_*\\) in norm since \\(a(t)/A\\to1\\). The limits are uniform for bounded \\(s\\) on each fixed vector. Dominated convergence in the ordered series gives \\(U_{\\rm bind}(T+hs/A,T)\\to e^{-isD_*}\\) strongly. The old pulse is changed on the full space.",
+        "status": "computed",
+        "checks": [
+          384,
+          391,
+          399,
+          401
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 459,
+        "text": "The chosen ground wave already has correlated polarizations. This alone does not show that gravity can entangle two independently prepared waves. We run the previous four-shape experiment in a region where the new attraction contributes zero to its initial rate.",
+        "status": "computed",
+        "checks": [
+          373,
+          375,
+          390,
+          392,
+          403,
+          404
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 459,
+        "text": "Use the earlier disjoint narrow packets in the \\(w_i\\) variables, centered at \\(x,-x\\) for stretch and \\(z,0\\) for shear, with \\(0<x,z<1\\). Keep both \\(|\\zeta_i|<1\\) throughout these neighborhoods. Let \\(Q_<\\) be the corresponding two-channel endpoint projection onto both inequalities. Then\n\\[\n Q_<\\Omega=0,\\qquad Q_< B_t\\Omega=0,\\qquad Q_<D_h\\Omega=0 .\n\\]\nThe last equality requires care. A single \\(f_h(G_i)\\) can spread its own endpoint support, but leaves the other factor in the large-endpoint range. Hence \\(Q_<r_t=0\\) and \\(P_t Q_<=0\\). Invariance of this subspace under the entire evolution is not required.",
+        "status": "computed",
+        "checks": [
+          361,
+          373,
+          380,
+          381,
+          390,
+          392,
+          403
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 459,
+        "text": "Form normalized sums and differences \\(+,-\\) of each orthogonal pair. Starting with \\(|++\\rangle\\), denote the projected two by two amplitude matrix in these bases after duration \\(\\tau\\) by \\(Z_\\pm(\\tau)\\). As before the two single-channel free terms have zero mixed entry. Thus\n\\[\n \\left.\\frac d{d\\tau}\\det Z_\\pm(\\tau)\\right|_0\n =-\\frac ih\\langle --|B_t|++\\rangle .\n\\]\nFor sufficiently narrow fixed packets the old matrix element is real analytic with a nonzero late limit after division by \\(a\\). The same isolated-zero argument yields an entangling evolution inside every open time interval.",
+        "status": "computed",
+        "checks": [
+          373,
+          375,
+          390,
+          399,
+          403
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 459,
+        "text": "Since \\(D\\) is a multiplier, \\(Q_<\\) reduces \\(D_*\\) and \\(D_*=D\\) there. In the original packet bases the late pulse followed by narrowing therefore still gives \\(4|\\det Z|^2\\to\\sin^2(s\\Delta/2)\\), where \\(\\Delta=D(x,z)-D(x,0)-D(-x,z)+D(-x,0)\\) uses the constant profiles. The positive contrast \\(0<\\Delta<2\\) gives a nonzero witness at \\(s=1\\).",
+        "status": "computed",
+        "checks": [
+          373,
+          374,
+          391,
+          401,
+          403,
+          404
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 460,
+        "text": "Yes, if the ground wave is allowed to change with time. Here we choose a direction of attraction close to the old energy edge. A scalar equation determines which wave becomes bound. The price of this smaller change is that one evolving state cannot stay at the bottom throughout expansion.",
+        "status": "computed",
+        "checks": [
+          395,
+          399,
+          402,
+          405,
+          406
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 460,
+        "text": "As a comparison, set \\(\\delta=h^2\\) and choose a continuous family of unit vectors \\(v_t\\in\\mathcal X\\) with \\(\\langle v_t,(A_t-\\lambda_t)v_t\\rangle<\\delta\\). Take the alternative Hamiltonian\n\\[\n A_t^{\\rm weak}=A_t-2\\delta |v_t\\rangle\\langle v_t| .\n\\]\nThis is a separate dynamics. No target eigenvector or target energy is specified for it.",
+        "status": "assumed"
+      },
+      {
+        "page": 460,
+        "text": "To construct \\(v_t\\), subdivide each integer time interval into finitely many pieces so \\(\\|B_t-B_s\\|\\le\\delta/8\\) on each piece. At every node choose a unit vector in the bottom spectral window of \\(A_t\\) of width \\(\\delta/8\\). Adjust successive phases so adjacent real overlaps are nonnegative. Linearly interpolate and normalize. Each endpoint vector has energy excess at most \\(3\\delta/8\\) throughout its piece since \\(|\\lambda_t-\\lambda_s|\\le\\|B_t-B_s\\|\\). By convexity of the positive form this bound holds before normalization. The squared norm is at least \\(1/2\\), giving excess at most \\(3\\delta/4\\).",
+        "status": "computed",
+        "checks": [
+          379,
+          382,
+          384,
+          395,
+          405
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 460,
+        "text": "At fixed time let \\(T=A_t-\\lambda_t\\ge0\\). Seek energy \\(\\lambda_t-b\\), \\(b>0\\). Solving the eigenvector equation gives\n\\[\n 1=F(b)=2\\delta\\langle v_t,(T+b)^{-1}v_t\\rangle,\\qquad\n \\psi_b=\\frac{(T+b)^{-1}v_t}{\\|(T+b)^{-1}v_t\\|}.\n\\]\n\\(F\\) is continuous and strictly decreasing by the spectral integral. At \\(b=\\delta\\), Cauchy--Schwarz gives \\(F(\\delta)\\ge 2\\delta/(\\langle T\\rangle_{v_t}+\\delta)>1\\). At \\(2\\delta\\) it is at most one. Thus there is a unique root. The earlier minimum identity with target \\(\\psi_b\\) and \\(C=T+b\\) gives precisely the subtraction \\(2\\delta|v_t\\rangle\\langle v_t|\\). This proves global minimality, simplicity and gap at least \\(b>\\delta\\).",
+        "status": "computed",
+        "checks": [
+          379,
+          395,
+          405,
+          406,
+          407
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 461,
+        "text": "To see why the attraction need not be the final ground wave, start with two energy levels and pull equally on both. The resulting wave has unequal amplitudes. The lower original level contributes more. This small calculation checks the equation used in the infinite-dimensional construction.",
+        "status": "computed",
+        "checks": [
+          405,
+          406,
+          407
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 461,
+        "text": "For the comparison alone take \\(T={\\rm diag}(0,\\delta)\\), \\(v=(1,1)/\\sqrt2\\). Its excess is \\(\\delta/2\\). Direct multiplication gives\n\\[\n T-2\\delta|v\\rangle\\langle v|\n =\\delta\\begin{pmatrix}-1&-1\\\\-1&0\\end{pmatrix},\n \\quad \\det(x\\mathbf1-T+2\\delta|v\\rangle\\langle v|)=x^2+\\delta x-\\delta^2 .\n\\]\nWriting \\(u=b/\\delta\\), the scalar equation is \\(1=1/u+1/(1+u)\\). The positive root is \\(u_*=(1+\\sqrt5)/2\\). The normalized ground vector is \\((u_*,1)/\\sqrt{u_*^2+1}\\), which is not parallel to \\(v\\).",
+        "status": "computed",
+        "checks": [
+          405,
+          406
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 461,
+        "text": "\\textbf{Binding equation in the two-level test.} The descending curve crosses one between \\(1\\) and \\(2\\). Its endpoint values on that interval are \\(3/2\\) and \\(5/6\\). Checks 405 and 406.",
+        "figure": "ground-root",
+        "tikz": "\\begin{tikzpicture}[x=3.45cm,y=1.95cm,font=\\sffamily\\small]\n\\draw[ink,-{Stealth}](.57,.46)--(2.75,.46)node[right]{\\(u\\)};\n\\draw[ink,-{Stealth}](.57,.46)--(.57,2.15)node[above]{\\(F\\)};\n\\draw[slate,dashed](.57,1)node[left]{1}--(2.61,1);\n\\draw[sea,very thick,domain=.72:2.6,samples=90]plot(\\x,{1/\\x+1/(1+\\x)});\n\\foreach \\x/\\y/\\l in {1/1.5/1,1.618034/1/{u_*},2/.833333/2}{\n\\draw[slate,dotted](\\x,.46)node[below]{\\(\\l\\)}--(\\x,\\y);\n\\fill[rust](\\x,\\y)circle(2pt);}\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          405,
+          406
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 461,
+        "text": "For the infinite cylinder comparison the subtraction has norm \\(2h^2\\). Thus the change of energy expectation on every unit test in the operator domain is at most \\(2h^2\\). This preserves the classical expectation test. The ordered construction gives unitary evolution and the bounded interaction comparison yields \\(\\|U_{\\rm weak}(t,s)-U_{\\rm low}(t,s)\\|\\le2h|t-s|\\). The late cost bound excludes an exactly transported common ground ray for this weaker Hamiltonian. The two-level root illustrates the method. Its numerical value is not a prediction for the cylinder.",
+        "status": "computed",
+        "checks": [
+          369,
+          384,
+          385,
+          399,
+          402,
+          405,
+          406
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 462,
+        "text": "We checked the normalization, energy, gap and phase separately. The test with two levels checks a second way to bind a state. The tests of the pulse and the endpoint ranges ask whether the new state leaves room for the earlier wave experiment. The proofs explain which conclusions extend to all allowed waves.",
+        "status": "computed",
+        "checks": [
+          392,
+          393,
+          394,
+          395,
+          396,
+          397,
+          398,
+          399,
+          400,
+          401,
+          402,
+          403,
+          404,
+          405,
+          406,
+          407
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 462,
+        "text": "392 / Endpoint ranges and kernel derivatives / 53",
+        "status": "computed",
+        "checks": [
+          392
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "393 / Joint packet and purity / 168",
+        "status": "computed",
+        "checks": [
+          393
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "394 / Rank-one residual and norm / 768",
+        "status": "computed",
+        "checks": [
+          394
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "395 / Complex square and energy bound / 3,328",
+        "status": "computed",
+        "checks": [
+          395
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "396 / Complement and exact edge / 2,064",
+        "status": "computed",
+        "checks": [
+          396
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "397 / Least positive subtraction / 2,048",
+        "status": "computed",
+        "checks": [
+          397
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "398 / Commutator cancellation / 192",
+        "status": "computed",
+        "checks": [
+          398
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "399 / Evolution and phase / 524",
+        "status": "computed",
+        "checks": [
+          399
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "400 / Classical overlap and error / 5,232",
+        "status": "computed",
+        "checks": [
+          400
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "401 / Late surface change / 128",
+        "status": "computed",
+        "checks": [
+          401
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "402 / Cost of a fixed ray / 512",
+        "status": "computed",
+        "checks": [
+          402
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "403 / Two-endpoint support test / 8,704",
+        "status": "computed",
+        "checks": [
+          403
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "404 / Mixed pulse determinant / 512",
+        "status": "computed",
+        "checks": [
+          404
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "405 / Weak binding inequalities / 544",
+        "status": "computed",
+        "checks": [
+          405
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "406 / Independent two-level root / 176",
+        "status": "computed",
+        "checks": [
+          406
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "407 / Shifted inverse and gap / 192",
+        "status": "computed",
+        "checks": [
+          407
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 462,
+        "text": "Each of six implementations executed 25,145 additional comparisons and 548,529 overall. They use a common integer program. Independent symbolic tests include a complex Hermitian example, the kernel derivatives, phase, limits, tensor action, determinant, root and inverse. The totals exclude those symbolic calculations. Operator domains, limits and global assertions rely on proofs. There was no numerical time stepping.",
+        "status": "cited",
+        "reference": "Local comparison 7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "source_page": "Checks 392 through 407 and rerun of 1 through 391"
+      },
+      {
+        "page": 462,
+        "text": "Selection of a unique physical wave packet from the Einstein equations, experimental validation of the new interaction, stability under arbitrary changes of quantization and a vacuum of unreduced gravity are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 463,
+        "text": "I retained the two gravitational fields and asked for one wave that follows the evolution while remaining at the lowest energy. I prepared two correlated pairs of outer scales. I then used the error in the desired energy equation to define an attractive interaction. A second construction tests what can be achieved with a weaker alteration.",
+        "status": "cited",
+        "reference": "Owner request for a normalizable ground state",
+        "source_page": "25 December 2026. Packet and law in proposal pp. 364–366 and 376–377, master pp. 448–450 and 460–461"
+      },
+      {
+        "page": 463,
+        "text": "The earlier phase argument excludes a ground state for the unchanged Hamiltonian. The new attraction alters that argument. The common wave remains bound exactly, while the weaker construction guarantees a lowest state separately at every time.",
+        "status": "computed",
+        "checks": [
+          383,
+          392,
+          393,
+          394,
+          395,
+          398,
+          399,
+          401,
+          402,
+          405,
+          406
+        ],
+        "commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 463,
+        "text": "The starting revision and deterministic calculation snapshot are respectively\\par\\texttt{83120958328cf6a3a81878cd772b3fa7b7ea0c00}\\par\\texttt{7ad66690307fc311619657c3f33a03b9d3499bf4}. The first identifies the parent before publication. The second identifies the calculation sources and verified output. The open cylinder, regular representation and lower bound use checks 293 through 316, 337 and 356 through 391. The binding prescription, comparison law, gap and cost arguments are developed here with standard spectral tools. No priority claim is intended.",
+        "status": "cited",
+        "reference": "Previous energy bound and verified inputs",
+        "source_page": "Parent 83120958328cf6a3a81878cd772b3fa7b7ea0c00 and twelve-path calculation object 7ad66690307fc311619657c3f33a03b9d3499bf4"
+      },
+      {
+        "page": 463,
+        "text": "In this chapter \\(A_t\\) denotes the full previous clock operator, distinct from the exterior energy \\(A_{t,r}\\). \\(P_t\\) is the positive subtraction and \\(P_\\infty\\) its scaled late limit. \\(D_h\\) generates the free motion and \\(D_*\\) the modified late pulse. \\(E_*\\) is the prescribed ground energy, distinct from the exterior exponential \\(E_{t,r}\\). \\(X_i\\) is an endpoint logarithm, \\(T_i\\) the scale generator divided by \\(h\\), \\(I_j\\) an interval and \\(m_t\\) an expectation. \\(Q_<\\) is a projection and \\(Q\\) without a subscript the shear field.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 463,
+        "text": "Review distinguished the nested spectral windows from individual vectors and the kernel's three continuous derivatives from infinite smoothness. I specified the operator domain, endpoint multipliers and rank-one properties. I separated the tests for one and two bounded endpoints in checks 400 and 403 and specified the small-\\(h\\) condition for fixed bounds. I extended the tests of the mixture and weak energy comparison, corrected the review locators and repeated all six runs.",
+        "status": "cited",
+        "reference": "Correction history",
+        "source_page": "Independent review of the endpoint tests, proposal p. 372, master p. 456, checks 400 and 403"
+      },
+      {
+        "page": 463,
+        "text": "Activate \\texttt{source my-venv/bin/activate} from the repository root and run \\texttt{make verify}. The emitter \\texttt{checks/program.py} and \\texttt{scripts/verify.sh} test Rust through Cargo, C through CMake, C++, Python, Ruby and the installed Wolfram kernel. Regenerate with \\texttt{python scripts/documents.py --write}, then run \\texttt{make build} and \\texttt{make check}. The activity record contains the independent assignments and replies for /root/terminology, /root/record\\_audit and /root/master\\_audit.",
+        "status": "cited",
+        "reference": "Configured Mac comparison and review",
+        "source_page": "Calculation procedure and independent audit trail"
       }
     ],
     "quantum-gravity": [
@@ -66497,7 +68718,7 @@
         "source_page": "Repository organization",
         "section": "Context Builder",
         "page": 1,
-        "text": "A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the cylinder models on pages 268–361. The eight studies below preserve zero-Lambda controls."
+        "text": "A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the cylinder models on pages 268–379. The eight studies below preserve zero-Lambda controls."
       },
       {
         "status": "cited",
@@ -66614,23 +68835,23 @@
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Proposed context, pages 1–361 and master provenance, pages 334–445",
+        "source_page": "Proposed context, pages 1–379 and master provenance, pages 334–463",
         "section": "Reading paths",
         "page": 1,
-        "text": "**For Advanced Placement students.** Try the table on page 2, the graphs on page 4 and the two trees on page 5. Follow the square on page 26. For gravity, start with the revised model table on page 85 and the two horizons on page 87. For the quantum cylinder, start on page 268 and compare pages 288, 305, 324 and 346."
+        "text": "**For Advanced Placement students.** Try the table on page 2, the graphs on page 4 and the two trees on page 5. Follow the square on page 26. For gravity, start with the revised model table on page 85 and the two horizons on page 87. For the quantum cylinder, start on page 268 and compare pages 288, 305, 324, 346 and 362."
       },
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Proposed context, pages 1–361 and master provenance, pages 334–445",
+        "source_page": "Proposed context, pages 1–379 and master provenance, pages 334–463",
         "section": "Reading paths",
         "page": 1,
-        "text": "**For graduate students.** Pages 3–24 cover loops, translations and the no-go results. Pages 25–58 develop Loom and compare the models. Pages 59–84 give the field calculations, corrections and checks. Pages 85–102 revisit the eight studies with a positive cosmological constant. Pages 103–267 collect the original studies, provenance and comparisons at zero Lambda. Pages 268–287 develop the two-polarization quantum model in a cavity and on the open cylinder at fixed resolution. Pages 288–304 present a different measurement rule and test its sharp limit. Pages 305–323 construct the field Hamiltonian and derive a late quantum phase. Pages 324–345 give a different finite-time law using half-densities and bounded currents. Pages 346–361 construct a lower-bounded Hamiltonian and test its classical limit. The master records the revisions on pages 334–445."
+        "text": "**For graduate students.** Pages 3–24 cover loops, translations and the no-go results. Pages 25–58 develop Loom and pages 59–84 give field calculations and corrections. Compare the eight positive-Lambda studies on pages 85–102 with their zero-Lambda controls on pages 103–267. The cylinder sequence covers fixed resolution (268–287), the sharp limit (288–304), the field Hamiltonian (305–323), finite-time evolution (324–345), a lower bound (346–361) and a normalizable ground state (362–379). The master records the revisions on pages 334–463."
       },
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Proposed context, pages 1–361 and master provenance, pages 334–445",
+        "source_page": "Proposed context, pages 1–379 and master provenance, pages 334–463",
         "section": "Reading paths",
         "page": 1,
         "text": "[Master provenance](docs/MASTER-provenance.md)  ·  [PDF](docs/MASTER-provenance.pdf)  ·  [LaTeX source](docs/MASTER-provenance.tex)  ·  [Claims ledger](checks/evidence/claims.json)  ·  [Recorded results](checks/evidence/run.txt)"
@@ -67133,7 +69354,7 @@
   "positive_lambda": {
     "controls_at": "292e4598e551fdb31ca0b813d7938055f88056cb",
     "calculation_commit": "f04ec9062d6c01727ce349569735bf3af5dda4df",
-    "reverified_in": "bdd5e858ebf359d7c574d3772d8ff276f662ac16",
+    "reverified_in": "7ad66690307fc311619657c3f33a03b9d3499bf4",
     "proposal_pages": [
       85,
       102
@@ -67164,7 +69385,7 @@
   "nonlinear_cylinder": {
     "parent": "10e3aa617f804d963569148c9132862b11533d5d",
     "calculation_commit": "14550ba6acebe2b0fee691e69f0f92a0b8680ef4",
-    "reverified_in": "bdd5e858ebf359d7c574d3772d8ff276f662ac16",
+    "reverified_in": "7ad66690307fc311619657c3f33a03b9d3499bf4",
     "proposal_pages": [
       268,
       287
@@ -67203,7 +69424,7 @@
   "sharp_limit": {
     "parent": "5ef1469d922dde65c35134c686fd39c53c005232",
     "calculation_commit": "499c141e58abd4d6285bc943f67894bdb1efe178",
-    "reverified_in": "bdd5e858ebf359d7c574d3772d8ff276f662ac16",
+    "reverified_in": "7ad66690307fc311619657c3f33a03b9d3499bf4",
     "proposal_pages": [
       288,
       304
@@ -67237,7 +69458,7 @@
   "field_model": {
     "parent": "856a47044dbf56646fe417bd46665ff6e0e02aef",
     "calculation_commit": "992bd2bdc40cfc06a49f12d1441e486010450d37",
-    "reverified_in": "bdd5e858ebf359d7c574d3772d8ff276f662ac16",
+    "reverified_in": "7ad66690307fc311619657c3f33a03b9d3499bf4",
     "proposal_pages": [
       305,
       323
@@ -67272,7 +69493,7 @@
   "finite_model": {
     "parent": "578c779f7ea03d9c6775ed5104ca1cf6bcbf070c",
     "calculation_commit": "5f03cc88c6dbb5c450a8e4949219d9a31f4d52c9",
-    "reverified_in": "bdd5e858ebf359d7c574d3772d8ff276f662ac16",
+    "reverified_in": "7ad66690307fc311619657c3f33a03b9d3499bf4",
     "proposal_pages": [
       324,
       345
@@ -67307,6 +69528,7 @@
   "floor_model": {
     "parent": "2b29ea7ec72a4a2faa8d9487550ba165ed9b689d",
     "calculation_commit": "bdd5e858ebf359d7c574d3772d8ff276f662ac16",
+    "reverified_in": "7ad66690307fc311619657c3f33a03b9d3499bf4",
     "proposal_pages": [
       346,
       361
@@ -67334,9 +69556,39 @@
       "391": 2628
     }
   },
+  "ground_model": {
+    "parent": "83120958328cf6a3a81878cd772b3fa7b7ea0c00",
+    "calculation_commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
+    "proposal_pages": [
+      362,
+      379
+    ],
+    "master_pages": [
+      446,
+      463
+    ],
+    "checks": {
+      "392": 53,
+      "393": 168,
+      "394": 768,
+      "395": 3328,
+      "396": 2064,
+      "397": 2048,
+      "398": 192,
+      "399": 524,
+      "400": 5232,
+      "401": 128,
+      "402": 512,
+      "403": 8704,
+      "404": 512,
+      "405": 544,
+      "406": 176,
+      "407": 192
+    }
+  },
   "gravity_integration": {
     "source_commit": "292e4598e551fdb31ca0b813d7938055f88056cb",
-    "verified_in": "bdd5e858ebf359d7c574d3772d8ff276f662ac16",
+    "verified_in": "7ad66690307fc311619657c3f33a03b9d3499bf4",
     "comparisons_per_language": 94472,
     "editions": [
       {
