@@ -51,7 +51,8 @@ FINITE_FIGURES = ('finite-state', 'finite-rings', 'finite-sine', 'finite-pulse')
 FLOOR_FIGURES = ('floor-law', 'floor-shift', 'floor-classical', 'floor-mixing')
 GROUND_FIGURES = ('ground-packets', 'ground-gap', 'ground-cost', 'ground-root')
 FRAME_FIGURES = ('frame-balance', 'frame-response', 'frame-soft')
-FIGURES += FRAME_FIGURES + GROUND_FIGURES + FLOOR_FIGURES + FINITE_FIGURES + FIELD_FIGURES + SHARP_FIGURES + CYLINDER_FIGURES + LAMBDA_FIGURES + CELL_FIGURES + WAVE_FIGURES + METRIC_FIGURES + CORRELATION_FIGURES + TENSOR_FIGURES + NEUTRAL_FIGURES + ELASTIC_FIGURES + TRAPPING_FIGURES + GRAVITY_FIGURES + ENERGY_FIGURES + CONSTRAINT_FIGURES + FLOW_FIGURES + COLLAPSE_FIGURES
+QUANT_FIGURES = ('quant-frozen', 'quant-turn', 'quant-orders')
+FIGURES += QUANT_FIGURES + FRAME_FIGURES + GROUND_FIGURES + FLOOR_FIGURES + FINITE_FIGURES + FIELD_FIGURES + SHARP_FIGURES + CYLINDER_FIGURES + LAMBDA_FIGURES + CELL_FIGURES + WAVE_FIGURES + METRIC_FIGURES + CORRELATION_FIGURES + TENSOR_FIGURES + NEUTRAL_FIGURES + ELASTIC_FIGURES + TRAPPING_FIGURES + GRAVITY_FIGURES + ENERGY_FIGURES + CONSTRAINT_FIGURES + FLOW_FIGURES + COLLAPSE_FIGURES
 # The owner requested one folder for the collapse study and its assets.
 COLLAPSE_DIR = 'docs/locality-and-collapse'
 # Frozen distribution of the 118 registered files prior to packaging.

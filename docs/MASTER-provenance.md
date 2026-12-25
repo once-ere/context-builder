@@ -140,7 +140,7 @@
 
 **Deduction / Checks 63, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105**  For cases 1–10 and 12, the Loom grating model supplies eleven outcomes in one nonlocal, driven probe theory, using invariant sectors and controlled limits. Compactification occurs on a defect. No local relativistic completion is asserted.
 
-**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Moving frame” for the latest model. “Zero Lambda” marks controls.
+**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Quantum selection” for the latest tests. “Zero Lambda” marks controls.
 
 ### How to use the evidence
 
@@ -14239,5 +14239,583 @@ Its norm difference from the proposed operator on the common domain, extended by
 ### Reproduction and review
 
 **Source**  Review distinguished scalar and function names, proper radial spacing, square-root frequency weighting and the zero profile. I included finite-regularity limits in the compact sets, replaced a redundant comparison with a symmetric slot sum and tested a nonconstant integral. Where simplification left inequalities undecided I checked derivatives and endpoint values or the scaled identity. I repeated the six runs. Review also clarified squared norms, finite-energy labels, complex probes and the distinction between coordinate motion and physical evolution. I restored check numbers to the captions and specified the approximation in the history. Assignments and replies are in the activity record for /root/terminology, /root/record_audit and /root/master_audit.
+
+**Source**  From the project root run `source my-venv/bin/activate` and `make verify`. The emitter `checks/program.py` supplies Rust through Cargo, C through CMake, C++, Python, Ruby and the installed Wolfram kernel. Run `python scripts/documents.py --write`, then `make build` and `make check`.
+
+<a id="gravity-483"></a>
+
+**Quantum selection / Positive Lambda**
+
+## 483  What can Einstein gravity select?
+
+### For Advanced Placement students
+
+**Deduction / Checks 412, 414, 416, 427, 430, 432, 437, 440, 442, 443, 444, 445, 446**  Imagine two instructions. First, turn every classical reading of a wave into a quantum operation. Second, decide the order of operations when multiplying readings. The classical energy gives an important clue for both. It still admits different answers. We can see the difference even when both answers predict the same limiting energy for each admitted test wave as the quantum scale tends to zero.
+
+### For first-year graduate students
+
+**Deduction / Checks 412, 414, 416, 427, 428, 429, 430, 431, 432**  **Representation.** For the two gravitational polarizations of the open expanding cylinder, a frozen quadratic energy and explicit quantum ground-state conditions determine a cyclic representation of the labeled canonical observables. The proof derives its Gaussian characteristic function. Freezing at different times gives inequivalent representations when compared on the same labels.
+
+**Deduction / Checks 414, 416, 428, 431, 433, 434, 435, 436**  **Dynamics.** Requiring the actual linearized shear flow in the same coordinates to act exactly by a unitary on a single fixed Fock space fails for every bounded symplectic change of the reference realization considered here. A narrow range of frequencies suffices for the contradiction. The result concerns exact linear covariance.
+
+**Deduction / Checks 415, 417, 418, 419, 420, 421, 422, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446**  **Ordering.** For the full nonlinear classical generator we give three positive quantum forms. All have a normalizable instantaneous ground state and the same coherent-vector energy limit. Two keep the same vacuum throughout expansion yet give distinct matrix elements at $t=0$. An additional exact condition on coherent states selects one form once its coefficient is fixed.
+
+**Deduction / Checks 430, 432, 437, 440, 442, 443, 444, 445, 446**  **Answer.** A unique representation and ordering do not follow from the Einstein reduction and the stated correspondence test. Additional quantum input is needed for the conditional selections below.
+
+**Assumption**  A universal impossibility theorem covering every possible axiom for quantum gravity is **NOT COMPUTED**.
+
+## 484  Read the oscillators from the metric
+
+### For Advanced Placement students
+
+**Deduction / Checks 412, 414, 416, 427**  Try a very small wave near the empty cylinder. The energy starts with squares of its slope and momentum. Expansion changes the price of these squares differently for shear. To balance the two terms at a chosen instant, increase the weight of one reading and decrease the other by the reciprocal factor.
+
+### For first-year graduate students
+
+**Definition**  Use the two marked symmetries, regular axis, open end and dimensionless end-clock label $t$ with proper time $L_*t$ on $\mathbb R^2\times S^1$. Set $H=L_*\sqrt{\Lambda/3}>0$, $a_t=e^{Ht}$, $h=\hbar/C_*>0$, with length unit $L_*$ and action unit $C_*$. Write $X_i,U_i$ for the moving canonical profiles and scaled momenta in radial measures $\rho^{2i-1}d\rho$, for stretch $i=1$ and shear $i=2$. Use the radial Fourier transform in $2i$ auxiliary dimensions, $d\nu_i=k^{2i-1}dk$, $k>0$, and
+
+$$
+\mathfrak h=\bigoplus_i L^2(d\nu_i;\mathbb C),\qquad
+ Z_i=(k\widehat X_i+\mathrm i\widehat U_i)/\sqrt{2k}.
+$$
+
+Take $\langle\cdot,\cdot\rangle$ linear in its second slot. A label denotes the same reading in every representation.
+
+**Deduction / Checks 412, 414, 416, 427**  The exact Einstein generator is $\mathcal F_t=2a_t\int yE\,dr$, with positive radial reconstruction $y$ and nonnegative wave density $E$. Freeze its quadratic term at $t=\tau$ and put $c=a_\tau$. The resulting energy is
+
+$$
+\mathcal D_\tau=\frac1{2c}\int(k^2\widehat X_1^2+\widehat U_1^2)d\nu_1
+ +\frac1{2c}\int(c^2 k^2\widehat X_2^2+c^{-2}\widehat U_2^2)d\nu_2 .
+$$
+
+Let $S_c$ be identity on stretch and $(x,y_2)\mapsto(c x,y_2/c)$ on real and imaginary parts of shear. Then
+
+$$
+V=S_c Z,\qquad \mathcal D_\tau=\|\sqrt k V\|^2/c .
+$$
+
+The determinant on each real pair is one. Thus $2{\rm Im}\langle Z,Z'\rangle$ is preserved. Here and below $Z'$ denotes a second label when it occurs in the pairing.
+
+## 485  Keep the observables fixed
+
+### For Advanced Placement students
+
+**Deduction / Checks 416, 418, 427, 428, 432**  If a scale gives twice the old reading, divide its calibration by two when comparing the same physical quantity. We will compare the same tests of stretch and shear. Matching abstract lists of states without matching their measurements would miss the physical distinction.
+
+### For first-year graduate students
+
+**Definition**  Use the real pairing ${\rm Re}\langle f,Z\rangle$ for probes $f\in\mathfrak h$. The classical phase function for $f$ is $\exp(2\mathrm i\,{\rm Re}\langle f,Z\rangle)$. Write $R_c=(S_c^{-1})^{\mathsf T}$, transpose for the real pairing.
+
+**Deduction / Checks 416, 427, 428**  On shear $R_c(x,y_2)=(x/c,c y_2)$. Hence
+
+$$
+{\rm Re}\langle R_c f,S_c Z\rangle={\rm Re}\langle f,Z\rangle,\qquad
+ {\rm Im}\langle R_c f,R_c g\rangle={\rm Im}\langle f,g\rangle.
+$$
+
+The first equality fixes the reading, the second fixes the commutation phase.
+
+**Assumption**  Postulate regular unitary Weyl operators with
+
+$$
+W(f)W(g)=e^{-\mathrm i h\,{\rm Im}\langle f,g\rangle}W(f+g),
+ \quad W(0)=1,\qquad W(s f)=e^{\mathrm i s\Phi(f)}
+$$
+
+for real $s$. Regular means strong continuity on each such line. The underlying real symplectic form comes from the reduced Einstein action. The Weyl rule and $h$ as its quantum scale are quantum assumptions.
+
+**Deduction / Checks 418, 427, 428**  Let $W_h(f)=e^{\mathrm i\sqrt h(a^\dagger(f)+a(f))}$ on the symmetric Fock space over $\mathfrak h$, with creation and annihilation operators satisfying $[a(f),a^\dagger(g)]=\langle f,g\rangle$. Then $\pi_c(W(f))=W_h(R_c f)$ satisfies the same product. Antisymmetry gives the inverse, and bilinearity gives the same phase in either grouping of three factors.
+
+**Source**  We use the [regular irreducible Fock representation](https://arxiv.org/pdf/math-ph/0511030), scaling its real field argument by $\sqrt h$.
+
+## 486  What a frozen ground state would imply
+
+### For Advanced Placement students
+
+**Deduction / Checks 414, 427, 428, 429**  Pause the expansion coefficients at one reading of the clock. Each oscillator now turns at a fixed rate. Assume a quantum ground state for that frozen problem. Applying one field to the ground state can only move its energy upward or leave it unchanged. A part that would pick up a strictly negative frequency must disappear.
+
+### For first-year graduate students
+
+**Deduction / Checks 414, 416, 427, 428**  At the chosen $\tau$, Hamilton's equations in $V$ give $dV/du=-\mathrm i\omega V$, $\omega=k/c$, with $u$ elapsed time for this auxiliary frozen system. The dual probe rotates by $e^{\mathrm i u\omega}$. Use the relabeled operators $W_c(v)=W(R_c^{-1}v)$ and field $\Phi_c(v)$.
+
+**Assumption**  Require a unit vector $\Omega_*$ cyclic for the Weyl operators, meaning the span of their translates of it is dense. Assume $U(u)=e^{\mathrm i u L}$ with self-adjoint $L\ge0$, $U(u)\Omega_*=\Omega_*$, and
+
+$$
+U(u)W_c(v)U(u)^*=W_c(e^{\mathrm i u\omega}v).
+$$
+
+Require $\Omega_*$ in every field domain and $P(v)=\Phi_c(v)\Omega_*$ bounded real-linear as a map from the one-particle space. This bound is on the action on one vector. We do not assume Gaussian statistics.
+
+**Deduction / Checks 427, 428, 429**  Differentiating on each line gives $U(u)P(v)=P(e^{\mathrm i u\omega}v)$. Its conjugate-linear part
+
+$$
+N(v)=\tfrac12[P(v)+\mathrm i P(\mathrm i v)]
+$$
+
+obeys the same covariance. On a band $\alpha\le\omega\le\beta$ with $\alpha>0$, differentiation of the right side in norm proves $N(v)\in{\rm Dom}(L)$ and $L N(v)=-N(\omega v)$.
+
+**Deduction / Checks 429, 430**  Choose $\lambda=(\alpha+\beta)/2$. Positivity implies
+$\lambda\|N(v)\|\le\|(L+\lambda)N(v)\|\le\|N|_{\rm band}\|(\beta-\alpha)\|v\|/2$.
+Taking the supremum over unit vectors in the band forces its restricted norm to vanish. Exhaust all positive frequencies. Boundedness and absence of an atom at zero give $P(\mathrm i v)=\mathrm i P(v)$ everywhere.
+
+## 487  Derive the vacuum law
+
+### For Advanced Placement students
+
+**Deduction / Checks 418, 428, 429, 430**  The energy condition ties together what the two parts of a probe do to the empty state. The rule for interchanging two measurements then determines how the average phase changes with probe strength. Solving one differential equation determines the answer for every strength.
+
+### For first-year graduate students
+
+**Deduction / Checks 428, 429, 430**  Put $g(s)=\langle\Omega_*,W_c(sv)\Omega_*\rangle$. The Weyl relation gives
+
+$$
+W_c(t\mathrm i v)W_c(sv)W_c(-t\mathrm i v)
+   =e^{2\mathrm i hts\|v\|^2}W_c(sv).
+$$
+
+Differentiate the vacuum matrix element at $t=0$, moving the left unitary to the bra. Equivalently, in the weak commutator,
+
+$$
+\langle P(\mathrm i v),W_c(sv)\Omega_*\rangle
+ -\langle\Omega_*,W_c(sv)P(\mathrm i v)\rangle
+ =2hs\|v\|^2g(s).
+$$
+
+By $P(\mathrm i v)=\mathrm i P(v)$, conjugate linearity of the bra and the line derivative for $v$, the left side is $-2g'(s)$. No product of two unbounded fields on the vacuum is needed.
+
+**Deduction / Checks 418, 428, 429, 430**  Solving with $g(0)=1$ and restoring the original labels yields
+
+$$
+\boxed{\langle\Omega_*,W(f)\Omega_*\rangle
+ =\exp[-h\|R_c f\|^2/2].}
+$$
+
+This determines all Gram matrices of Weyl translates by the product rule. Send each translate to the corresponding Fock translate of the unit vacuum $\Omega$. Matching Gram matrices makes this an isometry, and cyclicity on both sides makes it onto. It intertwines every labeled Weyl operator.
+
+**Deduction / Checks 417, 418, 427, 428, 430**  Conversely the Fock vacuum and the frequency sum $L=d\Gamma(\omega)$, multiplication by $\sum_j\omega_j$ in each particle sector, satisfy the assumptions. On the vacuum $P(v)$ is the one-particle vector $\sqrt h\,v$. The frequency sum rotates each created wave with the required sign. This proves conditional existence and uniqueness at the specified instant.
+
+## 488  Two clock readings give inequivalent vacua
+
+### For Advanced Placement students
+
+**Deduction / Checks 418, 427, 430, 431, 432**  Take many shear tests in disjoint frequency ranges. Any fixed collection of ordinary waves has less and less overlap with later tests. A residual average remains. Its value depends on when the oscillator rule was frozen. A single change of state coordinates preserving all the readings cannot change this residual number.
+
+### For first-year graduate students
+
+**Deduction / Checks 418, 428, 431**  If $v_j\rightharpoonup0$ in $\mathfrak h$ and $\|v_j\|^2\to b$, then in the weak operator sense
+
+$$
+W_h(v_j)\ \longrightarrow\ e^{-hb/2}\mathbf1 .
+$$
+
+Indeed test between $W_h(p)\Omega$ and $W_h(q)\Omega$. The Weyl product leaves the probe $v_j+q-p$ whose squared norm tends to $b+\|q-p\|^2$. All extra phases involving $v_j$ tend to one. The result is the stated scalar times the overlap. Density of these spans and the common unitary norm bound finish the proof.
+
+**Deduction / Checks 427, 428, 430, 431, 432**  Choose real unit probes $f_j$ in the shear channel supported on disjoint subintervals of $1<k<2$. They are orthonormal and weakly null. The two fixed-label limits in $\pi_c$ are
+
+$$
+\pi_c(W(f_j))\longrightarrow e^{-h/(2c^2)}\mathbf1,\qquad
+ \pi_c(W(\mathrm i f_j))\longrightarrow e^{-hc^2/2}\mathbf1 .
+$$
+
+An intertwining unitary would preserve both scalar limits. Already the first distinguishes any two different positive $c$'s. Thus even within one bounded band there is a continuum of inequivalent labeled representations.
+
+![quant frozen](figures/quant-frozen.png)
+
+**Shear fluctuations.** Divide minus twice the logarithm of each limiting amplitude by $h$. The two results are $c^{-2}$ and $c^2$. Checks 427 and 430 through 432.
+
+## 489  Let expansion continue
+
+### For Advanced Placement students
+
+**Deduction / Checks 414, 427, 433, 434**  Freezing the coefficients is a thought experiment. For the actual small waves the weights keep changing. We can still solve their motion exactly. Rescale the two readings and add a multiple of the second to the first. The resulting pair rotates at constant speed in conformal time.
+
+### For first-year graduate students
+
+**Deduction / Checks 414, 416, 427, 433**  Use dimensionless end-clock labels $s<t$, proper times $L_*s,L_*t$, conformal time $\eta=-1/(Ha_t)$ with $d\eta=dt/a_t$, and $\ell_H=a_t H=-1/\eta$. Primes on time-dependent quantities here mean $\partial_\eta$. Keep a shear frequency $k>0$. Write $x=k\widehat X_2$, $p=\widehat U_2$. The two real components of $Z_2$ have the same extra divisor $\sqrt{2k}$, which cancels in the transfer matrix. The quadratic energy derived from the metric gives
+
+$$
+x'=k a_t^{-2}p,\qquad p'=-k a_t^2 x .
+$$
+
+Indeed the end-time equations are $\dot{\widehat X}_2=a_t^{-3}p$ and $\dot p=-a_t k^2\widehat X_2$. For $w=S_{a_t}(x,p)^{\mathsf T}$ on this channel,
+
+$$
+w'=\begin{pmatrix}\ell_H&k\\-k&-\ell_H\end{pmatrix}w .
+$$
+
+**Deduction / Checks 433, 434**  Define the shear matrix $B_t(k)$ and rotation $\mathsf R$ by
+
+$$
+B_t(k)=\begin{pmatrix}1&\ell_H/k\\0&1\end{pmatrix},\qquad
+ \mathsf R(\theta)=\begin{pmatrix}\cos\theta&\sin\theta\\-\sin\theta&\cos\theta\end{pmatrix}.
+$$
+
+For $v=B_t(k)w$, the component derivatives are $v_1'=k w_2+(\ell_H'-\ell_H^2)w_2/k=k v_2$, and $v_2'=-k v_1$. The cancellation uses the positive-$\Lambda$ expansion law. Thus $v(t)=\mathsf R(k(\eta_t-\eta_s))v(s)$. These are exact equations of the linearization. No higher order terms were evolved.
+
+## 490  A resonant test of the actual motion
+
+### For Advanced Placement students
+
+**Deduction / Checks 433, 434, 435, 436**  Choose a wave for which the rotating pair makes one full turn. The original pair need not come back. A pure configuration scales by $a_s/a_t$. A probe of momentum scales by the reciprocal $a_t/a_s$. Very narrow bands of ordinary waves can observe the effect without using an unnormalizable wave at a single frequency.
+
+### For first-year graduate students
+
+**Deduction / Checks 427, 433, 434, 435**  Undo the two time-dependent matrices. Put $a_s=e^{Hs}$, $\Delta\eta=\eta_t-\eta_s>0$. In the fixed canonical coordinates the transfer is
+
+$$
+M_{t,s}(k)=S_{a_t}^{-1}B_t(k)^{-1}\mathsf R(k\Delta\eta)B_s(k)S_{a_s}.
+$$
+
+The determinant is one and composition follows by cancellation. For $k_*=2\pi/\Delta\eta$ the rotation is the identity, giving
+
+$$
+\boxed{M_{t,s}(k_*)=
+ \begin{pmatrix}
+ a_s/a_t & (\ell_H(s)-\ell_H(t))/(k_*a_t a_s)\\
+ 0 & a_t/a_s
+ \end{pmatrix}.}
+$$
+
+The upper right entry survives. The pure configuration column is an eigenvector. Pulling back a reading uses the transpose of this real matrix. The pure momentum *probe* is therefore an eigenvector of the transpose with $\lambda=a_t/a_s>1$.
+
+![quant turn](figures/quant-turn.png)
+
+**One turn.** The upper path propagates the scaled pair. The lower path propagates the original field and momentum. The two vertical maps differ. Checks 433 through 435.
+
+**Deduction / Checks 431, 435, 436**  Let $f_j$ be imaginary shear unit probes on disjoint intervals approaching $k_*$ from above, for instance normalized indicators times $\mathrm i$ between $k_*+1/(j+1)$ and $k_*+1/j$. By continuity on this band $\|M_{t,s}^{\mathsf T} f_j-\lambda f_j\|\to0$. No eigenvector in the continuous spectrum is presumed.
+
+## 491  Why one fixed Fock frame fails this test
+
+### For Advanced Placement students
+
+**Deduction / Checks 428, 431, 432, 435, 436**  For ever narrower probes in a fixed state, the mean readings along a suitable subsequence approach a number that no change of quantum state coordinates can alter. Real expansion would change it by a definite amount. That rules out a particular request for a single quantum transformation implementing the linear motion on all these probes.
+
+### For first-year graduate students
+
+**Assumption**  Realize the fixed Weyl labels by $W_h(L_0 f)$ for any bounded real-linear symplectic isomorphism $L_0$ of $\mathfrak h$ with bounded inverse. This includes all $\pi_c$. Exact linear covariance would require a unitary $\mathcal U$ with
+
+$$
+\mathcal U^*W_h(L_0 f)\mathcal U
+   =W_h(L_0 M_{t,s}^{\mathsf T} f)
+$$
+
+at least for the indicated shear probes supported away from zero. This is the pullback of readings, with the momentum direction on the dual side.
+
+**Deduction / Checks 428, 431, 432, 435, 436**  Pass to a subsequence with $\|L_0 f_j\|^2\to b$. Since $\|L_0^{-1}\|^{-2}\le b\le\|L_0\|^2$, one has $b>0$. Both transformed label sequences are weakly null. Their difference after multiplying the first by $\lambda$ tends to zero in norm. Thus their squared norms tend to $b$ and $\lambda^2 b$, respectively. The weak operator limits would require
+
+$$
+\boxed{e^{-hb/2}=e^{-h\lambda^2 b/2},}
+$$
+
+impossible for $h>0,\ t>s,\ H>0$. This argument needs no assumption on the behavior of the transfer at $k=0$.
+
+**Deduction / Checks 419, 420, 433, 434, 435, 436**  The earlier unitary propagation was obtained from time-dependent positive quantum forms. It was never required to conjugate every Weyl operator exactly by this linearized classical map. Energy correspondence does not imply that covariance. The rotation of $v$ in the scaled coordinates also does not furnish a unitary for the fixed labels in this test.
+
+**Assumption**  The result leaves open other representations, different canonical observables and quantization on a family of time-dependent Hilbert spaces. A general obstruction to quantum evolution is **NOT COMPUTED**.
+
+## 492  Restore the entire nonlinear energy
+
+### For Advanced Placement students
+
+**Deduction / Checks 412, 415, 416, 422, 427, 432, 437, 442, 443**  Different oscillator choices could be dismissed if only one reproduced the energy of large waves. Each choice of $c>0$ here recovers the classical energy as the quantum scale tends to zero. We approximate the logarithm of the ratio of exact energy to oscillator energy in the chosen coordinates.
+
+### For first-year graduate students
+
+**Definition**  Fix any $c>0$. Take $V=S_c Z$ and write $d(V)=\|\sqrt k V\|^2=c\mathcal D_\tau$. On nonzero moving-frame data define
+
+$$
+L_c(t,V)=\log(\mathcal F_t/d(V)),\qquad \mathcal F_t=d(V)e^{L_c(t,V)} .
+$$
+
+The label $V$ determines the original profiles through $S_c^{-1}$ and the inverse Fourier map. Here $d(V)$ is a scalar energy, independent of the radial scale factor in the frame transformation.
+
+**Deduction / Checks 412, 413, 415, 416, 422, 424, 427, 437**  Use the compact sets of the moving-frame construction. In detail bound the time by $n$ in absolute value. Bound each $C^2$ norm plus the Lipschitz constant of the second derivative of each compactified profile by $n$. Each of $X_i,U_i$ has the form $(1-u)^3 w(u)$ with its own $w$, with $u=\rho^2/(1+\rho^2)$. Bound the radial scale factor, Jacobian, $y$ and $\mathcal D_0$ below by $1/n$. Include the separated-ring examples. The previous compactness proof applies. $S_c$ and its inverse are bounded also with the frequency weights $\sqrt k,k$. Thus $L_c$ is continuous on each such set.
+
+**Deduction / Checks 412, 415, 424, 427, 437**  Also adjoin two pure stretches at $t=0$, with momenta and shear zero. Take a nonzero smooth stretch supported on an interior annulus and scale it to $I=\tfrac14\int\rho(X_1')^2d\rho=\log 2$, then multiply its amplitude by $\sqrt2$. For these two profiles $\mathcal F_0=2(1-e^{-I})$, $d=2I$, independently of $c$. The ratios are $1/(2\log 2)$ and $3/(8\log 2)$. The log separation is $\log(4/3)>1/4$. This avoids any dependence on which channel has the larger squeezed energy.
+
+## 493  One coefficient for all three orders
+
+### For Advanced Placement students
+
+**Deduction / Checks 418, 422, 437, 438, 439**  For a fair comparison use the very same set of probes, the same coefficients and the same approximation accuracy. Only the placement of factors changes. We keep track of high frequencies because a probe can have small amplitude and still carry appreciable energy.
+
+### For first-year graduate students
+
+**Assumption**  For each $c$ choose a real trigonometric sum $b_n(t,V)$ approximating $L_c$ on the enlarged compact set with error below $1/(16n)$. Let
+
+$$
+b_n=\sum_f c_f(t)e^{2\mathrm i\,{\rm Re}\langle f,V\rangle},\qquad
+ B=\sum_f c_f(t)W_h(f),\qquad T=e^B,\quad R=e^{B/2}.
+$$
+
+Use paired terms $c_{-f}=\overline{c_f}$ with polynomial time dependence and complex step probes of bounded support away from zero. In this formula $f$ is a probe in the $V$ coordinates, hence reads the original label $R_c^{-1}f$. The operator $R$ has no subscript and acts on Fock vectors.
+
+**Deduction / Checks 416, 418, 422, 427, 428, 437**  These sums exist by the same separating-algebra argument. The image of the compact set is compact and injectively labeled, and the allowed probes are dense. One may use the earlier first-admissible enumeration. The errors at the two pure stretches sum to at most $1/8$, so $b_n(0,\cdot)$ is nonconstant for every $n$.
+
+**Definition**  For the $n$th sum let $M=\sum_f|c_f(t)|$, $M_n=\max_{|t|\le n}M$, and $P_n=\max_f\{\|f\|,\|\sqrt k f\|,\|k f\|\}$, including zero. Use
+
+$$
+C_n=e^{M_n}(1+M_n)^2(1+P_n)^2,\qquad
+ s_n=(n\max_{j\le n} C_j)^{-2}.
+$$
+
+Choose $n=n(h)$ largest with $h\le s_n$, or one if there is none.
+
+**Deduction / Checks 422, 438, 439, 443**  At each $h>0$ the index is fixed throughout the evolution. As $h\downarrow0$, $n\to\infty$ and eventually $\sqrt h C_n\le1/n$. This strengthened schedule controls all three orderings. Finite probes at a given $h$ remain a quantum choice.
+
+## 494  How a probe changes the energy domain
+
+### For Advanced Placement students
+
+**Deduction / Checks 417, 418, 421, 438, 439**  A phase operation moves a coherent wave by a known amount. A chain of such operations adds their displacements. We need to know that the moved wave still has finite energy, even after summing infinitely many terms of an exponential.
+
+### For first-year graduate students
+
+**Definition**  Write $\mathscr F$ for symmetric Fock space and $D=h\,d\Gamma(k)$ for the sum of the positive frequencies times $h$. On $\mathscr V={\rm Dom}(\sqrt D)$ write $A=A_h$ for the weighted removal map with $A^*A=D$,
+
+$$
+(A\psi)_m(\xi;\xi_1,\ldots,\xi_m)
+ =\sqrt{h k(\xi)(m+1)}\,\psi_{m+1}(\xi,\xi_1,\ldots,\xi_m),
+$$
+
+where $\xi$ includes channel and frequency with measure $\nu$.
+
+**Deduction / Checks 417, 418, 421, 438, 439**  For every allowed probe,
+
+$$
+A W_h(f)\psi=(1\otimes W_h(f))A\psi+
+                 \mathrm i h\sqrt k f\otimes W_h(f)\psi .
+$$
+
+Indeed commuting an annihilation operator through the exponential adds $\mathrm i\sqrt h\langle g,f\rangle$ on a test $g$. Equivalently check the identity by the coherent displacement formula on the coherent form core proved below, then use closedness of $A$. The right side is bounded in the graph norm as a map into the removal space. Replacing $f$ by $-f$ proves invariance in both directions.
+
+**Deduction / Checks 417, 418, 421, 438, 439**  A word of length $j$ displaces by the sum of its probes, of weighted norm at most $j P_n$. At degree $j$ in $T^\alpha$, $|\alpha|\le1$, the sum of absolute coefficients is at most $(|\alpha|M)^j/j!$. Thus
+
+$$
+\|A T^\alpha\psi\|\le e^{|\alpha|M}
+    (\|A\psi\|+h|\alpha|M P_n\|\psi\|).
+$$
+
+The same proof bounds the intertwining difference $A T^\alpha-(1\otimes T^\alpha)A$ by $h|\alpha|M P_n e^{|\alpha|M}$ in Hilbert norm. The sum is smooth in time in the graph norm operator topology because $B$ is a finite polynomial family of bounded operators on that space.
+
+## 495  Permute the same positive factors
+
+### For Advanced Placement students
+
+**Deduction / Checks 417, 419, 440, 441, 444, 445**  Apply two operations in one order and measure the squared length. Now exchange their order. In classical arithmetic the products agree. In the quantum problem even the state with zero energy can change. A third test removes a particle before applying the gravitational factor.
+
+### For first-year graduate students
+
+**Assumption**  For the same $h,t,c,n,B$, consider three quadratic forms on $\mathscr V$,
+
+$$
+\boxed{\begin{aligned}
+ Q_1[\psi]&=\|(1\otimes R) A\psi\|^2,\\
+ Q_2[\psi]&=\|R\sqrt D\,\psi\|^2,\\
+ Q_3[\psi]&=\|\sqrt D R\,\psi\|^2 .
+ \end{aligned}}
+$$
+
+Write $K_j$ for the positive operator of $Q_j$. The first uses the removal factorization of the oscillator energy. The last two literally permute $R$ and $\sqrt D$. Their classical expression at this resolution is $d(V)e^{b_n(t,V)}$.
+
+**Deduction / Checks 417, 418, 419, 440, 441**  For $j=1,2$, $e^{-M}\|A\psi\|^2\le Q_j[\psi]\le e^M\|A\psi\|^2$. For $Q_3$ use that $R$ and $R^{-1}$ are bounded both on $\mathscr F$ and on $\mathscr V$ with its graph norm. Thus each $(\|\psi\|^2+Q_j[\psi])^{1/2}$ is equivalent to the same complete norm. These dense closed forms define self-adjoint operators and
+
+$$
+\ker K_1=\ker K_2=\mathbb C\Omega,\qquad
+ \ker K_3=\mathbb C R^{-1}\Omega .
+$$
+
+In fact $A$ and $\sqrt D$ have kernel exactly the vacuum line. None of the three forms adds a vacuum projector or a potential to the classical energy.
+
+**Deduction / Checks 419, 420, 439, 440, 441**  The graphs, norm bounds and time smoothness give smooth inner products by polarizing $\|\psi\|^2+Q_j[\psi]/h$, locally uniformly equivalent in norm. The constant form domain theorem yields a unitary propagator for each order, after removal of the identity phase. The first two preserve the same vacuum. For the third we claim an instantaneous ground ray only.
+
+**Source**  Apply the [form representation and evolution theorems](https://arxiv.org/pdf/2112.11063) on each compact time interval.
+
+## 496  Same spectrum, different readings
+
+### For Advanced Placement students
+
+**Deduction / Checks 440, 441, 444**  A list of energy levels need not tell us which prepared state occupies the bottom level. The two reversed orders below have identical energy levels. In the two-dimensional example the same input state has mean energy zero in one experiment and one unit in the other.
+
+### For first-year graduate students
+
+**Deduction / Checks 417, 419, 420, 439, 440, 441, 444**  At a fixed time let $Y=\sqrt D R$, closed since $R$ is bounded and $\sqrt D$ closed. Then $Y^*=R\sqrt D$ on $\mathscr V$ by bounded invertibility of $R$. Hence $K_3=Y^*Y$, $K_2=YY^*$. In the polar decomposition the partial isometry sending $|Y|\psi$ to $Y\psi$ preserves lengths, intertwines the two operators off their kernels and extends to a unitary between the spaces by matching the two one-dimensional kernels. Thus they are isospectral. All three are gapless. For the first two, orthogonal one-particle trials on $0<k<\epsilon$ have energy at most $e^M h\epsilon$, and equivalence transfers the conclusion to the third.
+
+**Deduction / Checks 440, 441, 444**  For a finite arithmetic illustration take
+
+$$
+R=\begin{pmatrix}1&1\\1&2\end{pmatrix},\quad D=\operatorname{diag}(0,1),
+ \quad K_2=\begin{pmatrix}0&0\\0&5\end{pmatrix},\quad
+ K_3=\begin{pmatrix}1&2\\2&4\end{pmatrix}.
+$$
+
+Both spectra are $\{0,5\}$, but the first coordinate vector has expectations zero and one. The respective null directions are $(1,0)$ and $(2,-1)$.
+
+![quant orders](figures/quant-orders.png)
+
+**Two-dimensional illustration.** The arrows show the unit ground vectors with positive first coordinate. The dashed projection explains why the original preparation overlaps the second ground vector without coinciding with it. Checks 440, 441 and 444.
+
+## 497  Norm errors for the first two orders
+
+### For Advanced Placement students
+
+**Deduction / Checks 417, 418, 421, 422, 438, 439, 442**  An average can look right even when individual readings are widely scattered. We test both by subtracting the classical energy times the prepared state from the quantum energy applied to that state. If the length of the difference goes to zero, both the error in the average and the spread go to zero.
+
+### For first-year graduate students
+
+**Definition**  Write $\psi=\Psi_V$ for the unit coherent vector with entries $e^{-\|V\|^2/(2h)}(V/\sqrt h)^{\otimes m}/\sqrt{m!}$, $V,k V\in\mathfrak h$. Abbreviate $d=d(V)$, $P=P_n$, $b=b_n(t,V)$. Put $r_0=\sqrt h\|kV\|$.
+
+**Deduction / Checks 417, 418, 421, 438, 439, 442**  Summing the frequency weights on the symmetric products gives $\langle D\rangle=d$, $\|(D-d)\psi\|=r_0$. In the second moment, unequal slots give $d^2$ and the repeated slot gives $h\|kV\|^2$. The coherent phase estimate gives $\|(T-e^b)\psi\|\le e^M\sqrt h M P$. The previous removal calculation, now on $V$, gives
+
+$$
+\|(K_1-d e^b)\psi\|\le e^M[(\sqrt h+h M P)\|kV\|+d\sqrt h M P].
+$$
+
+Indeed $A\psi=\sqrt k V\otimes\psi$ and $A^*$ on the transformed tensor is $\sqrt h\,a^\dagger(kV)T\psi$. The displaced-word domains and bound established above apply to these step probes.
+
+**Deduction / Checks 417, 438, 439, 440, 442**  For order two write $\delta=(\sqrt D-\sqrt d)\psi$. Then $\|\delta\|\le2\sqrt d$ and $\|\sqrt D\delta\|\le r_0$, since $\sqrt x|\sqrt x-\sqrt d|\le|x-d|$ for $x\ge0$. Graph invariance gives $\psi\in{\rm Dom}(K_2)$. Its residual $(K_2-d e^b)\psi$ is
+
+$$
+\sqrt D T\delta+\sqrt d\,\sqrt D(T-e^b)\psi+\sqrt d\,e^b\delta .
+$$
+
+The first norm is at most $e^M(r_0+2\sqrt d\,hMP)$. For the second use $\|\sqrt D u\|=\|Au\|$, commute $A$ through $T$ and use $A\psi=\sqrt k V\otimes\psi$. The result is bounded by $d e^M\sqrt h M P+\sqrt d\,h M P e^M$. The third norm is at most $e^M r_0$ since $\sqrt d|\sqrt x-\sqrt d|\le|x-d|$.
+
+## 498  Test the reversed order
+
+### For Advanced Placement students
+
+**Deduction / Checks 421, 422, 437, 438, 439, 440, 443**  The reversed order moves the prepared wave before counting any energy. A longer sequence of probes can move it farther. We bound the extra energy by counting the number of moves and its square. The factorials in the exponential make both sums finite.
+
+### For first-year graduate students
+
+**Deduction / Checks 418, 421, 438, 439, 443**  The series for $R\psi$ consists of coherent vectors with labels $V'=V+\mathrm i h f_\Sigma$, up to phases. A word of length $j$ has $\|k f_\Sigma\|,\|\sqrt k f_\Sigma\|\le jP$. Hence
+
+$$
+\begin{aligned}
+ |d(V')-d|&\le 2h jP\|V\|+h^2j^2P^2,\\
+ \|(D-d)\Psi_{V'}\|&\le r_0+h^{3/2}jP+2h jP\|V\|+h^2j^2P^2 .
+\end{aligned}
+$$
+
+The first inequality moves $k$ onto $f_\Sigma$ in the cross term. The second uses the exact variance on the displaced state. Sum with weights $(M/2)^j/j!$. This proves convergence in the graph norm of $D$ by closedness, so $K_3\psi=RDR\psi$ is defined.
+
+**Deduction / Checks 419, 421, 439, 440, 443**  Put $u=M/2$. The first two weighted moments of $j$ are $u e^u$ and $(u+u^2)e^u$. Using $R(D-d)R\psi+d(T-e^b)\psi$ gives
+
+$$
+\|(K_3-d e^b)\psi\|\le e^M\left[
+  r_0+(h^{3/2}+2h\|V\|)uP+h^2(u+u^2)P^2+d\sqrt h M P\right].
+$$
+
+**Deduction / Checks 415, 416, 422, 427, 437, 438, 439, 442, 443**  On each fixed compact test set, $V,kV,d,\mathcal F_t$ are bounded. For $h\le1$ all three estimates are bounded by a set-dependent constant times $\sqrt h C_n$, eventually at most that constant divided by $n$. The scalar discrepancy is at most $\mathcal F_t(e^{1/(16n)}-1)$. Therefore for each fixed $c>0$,
+
+$$
+\boxed{\|(K_j-\mathcal F_t)\Psi_{S_c Z}\|\longrightarrow0,\qquad j=1,2,3.}
+$$
+
+At $Z=0$ use the vector estimates directly with $d=0$. For order three this is a limit, even though $\Omega$ need not minimize the energy at fixed $h$.
+
+## 499  Distinguish the orders on the cylinder
+
+### For Advanced Placement students
+
+**Deduction / Checks 418, 423, 437, 439, 440, 444, 445**  Use an extra wave in a frequency band missed by every probe. The added wave has positive energy. In one order its energy multiplies a transition directly. In another order the transition depends on the energy of the waves left behind as well. This distinguishes even the two rules that have exactly the same empty state.
+
+### For first-year graduate students
+
+**Deduction / Checks 418, 423, 437, 440, 444**  Fix $h,c>0$ and $t=0$. The finite sum $B$ contains a nonzero frequency after equal terms are combined. The vectors $W_h(f)\Omega$ for distinct $f$, including zero, are linearly independent. Indeed they have distinct coherent labels $\mathrm i h f$. Contract the first $m$ tensor sectors, starting at zero, with powers of one direction separating the $m$ labels. Removing the nonzero normalization factors gives a Vandermonde system. Thus $B\Omega\notin\mathbb C\Omega$. Functional calculus with the logarithm gives the same conclusion for $R$ and $T$. In particular $Q_3[\Omega]>0=Q_2[\Omega]$.
+
+**Deduction / Checks 417, 418, 423, 439, 440, 444, 445**  Split off a bounded positive frequency interval outside every probe support. Fock space factors over this orthogonal splitting by the coherent-vector product formula. On the remaining factor write $D_p,\Omega_p,T_p$ for energy, vacuum and coefficient. The full $T$ acts there alone. Pick a bounded interval $I$ separated from zero with $u=\mathbf1_I(D_p)T_p\Omega_p\ne0$. Such an interval exists by the kernel of $D_p$ and the preceding paragraph.
+
+**Deduction / Checks 417, 440, 444, 445**  Use ket $\Omega_p$ and bra $u$, each tensored with the same normalized one-particle wave in the extra interval. At spectator energy $x=hk>0$, the respective form integrands for $Q_1,Q_2$, before averaging with the particle probability, are
+
+$$
+x\|u\|^2,\qquad \sqrt x\,\langle u,\sqrt{D_p+x}\,u\rangle>x\|u\|^2 .
+$$
+
+Only spectator removal acts on the ket for the first. For the second the ket contributes $\sqrt x$, and the bra samples the strictly positive interval $I$. The difference survives integration. Polarization recovers it from energies of superpositions. Both forms vanish on the vacuum, excluding a scalar shift. Thus the common vacuum and the classical limit together still leave different predictions.
+
+## 500  What extra rule would fix the ordering?
+
+### For Advanced Placement students
+
+**Deduction / Checks 417, 419, 440, 442, 445, 446**  Demand an exact calibration on every coherent preparation, even at a finite quantum scale. Multiply the classical oscillator energy by the quantum average of the gravitational coefficient. Once that coefficient has been chosen, this extra instruction and continuity determine the energy on the common form domain. Ordinary classical agreement by itself asks for less.
+
+### For first-year graduate students
+
+**Assumption**  Fix the representation, $h,t$ and the coefficient $T$. Among Hermitian forms continuous on $\mathscr V$ in the graph norm require, for every $V\in\mathfrak h$ with $\sqrt k V\in\mathfrak h$,
+
+$$
+Q[\Psi_V]=d(V)\langle\Psi_V,T\Psi_V\rangle .
+$$
+
+This is a finite-$h$ postulate. It does not follow from the radial constraint.
+
+**Deduction / Checks 417, 418, 419, 440, 446**  Order one satisfies it by $A\Psi_V=\sqrt k V\otimes\Psi_V$. For uniqueness take the difference from $Q_1$. Replace normalized vectors by exponential vectors
+$\varepsilon(z)=\bigoplus_{m\ge0}z^{\otimes m}/\sqrt{m!}$
+using $z=V/\sqrt h$. Their squared graph norm is
+
+$$
+(1+h\|\sqrt k z\|^2)e^{\|z\|^2}.
+$$
+
+Indeed the particle contribution is the exponential series and the energy part counts each slot once. On every finite span of bounded-frequency directions the vector series and its derivatives converge locally uniformly in graph norm by the factorial bound.
+
+**Deduction / Checks 417, 440, 446**  The difference vanishes on the diagonal of these vectors. Differentiate in the complex coordinates and their conjugates at zero. Each pair of multi-indices extracts the corresponding matrix element between symmetric monomials, times a nonzero normalization. Thus every such element vanishes. The monomials are graph dense by truncation in particle count and frequency followed by tensor approximation within each bounded sector. Equivalently they are graph limits of finite differences of exponential vectors, proving also the coherent core used earlier. Continuity gives $Q=Q_1$.
+
+**Deduction / Checks 428, 430, 432, 437, 440, 444, 445, 446**  This selects $Q_1$ as a form. At $t=0$ the other two differ from it and fail this calibration. It leaves the frozen time, the choice of quantum observables and the approximation of the nonlinear coefficient open. The Einstein energy alone has supplied none of the additional quantum calibration conditions.
+
+## 501  Tests of quantum selection
+
+### For Advanced Placement students
+
+**Deduction / Checks 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446**  We asked three questions. Do different clock readings give the same probe statistics? Can one fixed quantum coordinate system track every linear reading? Do the energy operations agree when their order changes? The finite tests check the identities used in the proofs. The proofs explain how to pass to infinitely many waves.
+
+### For first-year graduate students
+
+| Check | Test | Per language |
+|---|---|---|
+| 427 | Frozen energy and dual probes | 1,200 |
+| 428 | Weyl phase and associativity | 1,200 |
+| 429 | Frequency separation | 3,600 |
+| 430 | Vacuum differential equation | 1,600 |
+| 431 | Disjoint frequency bins | 956 |
+| 432 | Reciprocal fluctuations | 900 |
+| 433 | Linearized shear generator | 2,400 |
+| 434 | Rotation in conformal time | 3,600 |
+| 435 | Direct and transposed resonance | 3,600 |
+| 436 | Limiting norm defect | 900 |
+| 437 | Nonlinear energy ratios | 1,025 |
+| 438 | Weighted displacement | 960 |
+| 439 | Exponential word bounds | 1,210 |
+| 440 | Three positive forms | 6,400 |
+| 441 | Kernels and polar factors | 3,400 |
+| 442 | Square-root residual | 2,960 |
+| 443 | Reversed product residual | 2,160 |
+| 444 | Distinct ground rays | 1,425 |
+| 445 | Spectator matrix element | 925 |
+| 446 | Coherent polarization | 925 |
+
+**Source**  Each of six implementations executed 41,346 new comparisons and 610,411 overall on one common exact integer program. Independent Wolfram calculations include the differential equation for the transfer matrix, the two eigenvector tests, exponent signs, factorial sums, spectral comparisons and coefficient extraction. They are outside these counts. No numerical time stepping was used.
+
+**Assumption**  A numerical fit of the Weyl sums to all compact test sets, convergence of full nonlinear histories, experimental selection of a representation and uniqueness in unrestricted quantum gravity are **NOT COMPUTED**.
+
+## 502  Provenance of the selection tests
+
+### For Advanced Placement students
+
+**Source**  I asked what the metric fixes before any quantum rule is chosen. I compared the same probes after freezing the clock at different times, solved the small shear wave without freezing it, and then changed the order of the same energy factors. I tested whether each order recovers the full nonlinear classical energy in the limit.
+
+### For first-year graduate students
+
+### Lineage and symbols
+
+**Source**  The parent is `52393ddef2ad85d6678d7f490659d66f6fc8b9f4`. The calculation object is `2469bbd5c58450cd134f2fca537ca6d5e8c110d8`. It identifies the exact source and output snapshot. The Einstein reduction uses checks 293 through 314 and 408 through 416. Checks 417 through 426 supply the earlier quantum comparison. In particular the diagnostic projector of check 426 changed the energy by addition. Check 440 records the new forms built by placement of factors alone. Standard mathematical tools are cited where used. No priority claim is intended.
+
+**Definition**  In this chapter $c=a_\tau$ labels a frozen instant, $S_c$ acts on amplitudes and $R_c$ acts on probes. $R=e^{B/2}$ acts on Fock vectors, $\mathsf R$ is a planar rotation, $B_t(k)$ is a shear matrix and $B$ without arguments is a log coefficient. $D$ is the oscillator energy operator, $d(V)$ its classical value and $A$ the removal map. $Q_j$ denotes a form and $K_j$ its operator. The subscript on the shear profile $X_2$ refers to a polarization.
+
+### Review and reproduction
+
+**Source**  Review clarified clock units and distinguished the direct configuration column from the momentum probe of the transpose, and frozen covariance from true evolution. I separated matrix and scalar uses in the symbolic tests, checked both phase signs and used exponent derivatives where simplification left a comparison undecided. A disjoint-bin test caught a two-coordinate helper applied to fourteen slots. Both operations now check all coordinates and require equal lengths. Review found my two-term split for order two omitted $\sqrt d\,e^b\delta$. I restored the term, bounded its norm by $e^M r_0$, and expanded check 442 to test the full identity with noncommuting matrices and both square-root bounds. I repeated all six runs. The activity record contains assignments and replies for /root/terminology, /root/record_audit and /root/master_audit.
 
 **Source**  From the project root run `source my-venv/bin/activate` and `make verify`. The emitter `checks/program.py` supplies Rust through Cargo, C through CMake, C++, Python, Ruby and the installed Wolfram kernel. Run `python scripts/documents.py --write`, then `make build` and `make check`.

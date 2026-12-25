@@ -6,7 +6,7 @@ from layout import FILES
 # Each statement has a locator in the repository or its previous main tree.
 sections = [
     ('Context Builder', 'Repository organization', [
-        'A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the cylinder models on pages 268–398. The eight studies below preserve zero-Lambda controls.',
+        'A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the cylinder models on pages 268–418. The eight studies below preserve zero-Lambda controls.',
         '[Read the proposal](docs/context-proposed.md)  ·  [Open the PDF](docs/context-proposed.pdf)  ·  [LaTeX source](docs/context-proposed.tex)',
     ]),
     ('A local quantum metric and its limits', 'All components and constraint tests', [
@@ -48,9 +48,9 @@ sections = [
     ('Quantum gravity at low energy', 'Standalone study and verification handoff', [
         '[Study](docs/quantum-gravity.md)  ·  [PDF](docs/quantum-gravity.pdf)  ·  [LaTeX](docs/quantum-gravity.tex)  ·  [Local verification handoff](docs/kernel-handoff.md)',
     ]),
-    ('Reading paths', 'Proposed context, pages 1–398 and master provenance, pages 334–482', [
-        '**For Advanced Placement students.** Try the table on page 2, the graphs on page 4 and the two trees on page 5. Follow the square on page 26. For gravity, start with the revised model table on page 85 and the two horizons on page 87. For the quantum cylinder, start on page 268 and compare pages 288, 305, 324, 346, 362 and 380.',
-        '**For graduate students.** Pages 3–24 cover loops, translations and the no-go results. Pages 25–58 develop Loom and pages 59–84 give field calculations and corrections. Compare the eight positive-Lambda studies on pages 85–102 with their zero-Lambda controls on pages 103–267. The cylinder sequence covers fixed resolution (268–287), the sharp limit (288–304), the field Hamiltonian (305–323), finite-time evolution (324–345), a lower bound (346–361), prescribed binding (362–379) and the moving canonical frame with its quantization choices (380–398). The master records the revisions on pages 334–482.',
+    ('Reading paths', 'Proposed context, pages 1–418 and master provenance, pages 334–502', [
+        '**For Advanced Placement students.** Try the table on page 2, the graphs on page 4 and the two trees on page 5. Follow the square on page 26. For gravity, start with the revised model table on page 85 and the two horizons on page 87. For the quantum cylinder, start on page 268 and compare pages 288, 305, 324, 346, 362, 380 and 399.',
+        '**For graduate students.** Pages 3–24 cover loops, translations and the no-go results. Pages 25–58 develop Loom and pages 59–84 give field calculations and corrections. Compare the eight positive-Lambda studies on pages 85–102 with their zero-Lambda controls on pages 103–267. The cylinder sequence covers fixed resolution (268–287), the sharp limit (288–304), the field Hamiltonian (305–323), finite-time evolution (324–345), a lower bound (346–361), prescribed binding (362–379), a moving canonical frame (380–398) and tests of representation and ordering (399–418). The master records the revisions on pages 334–502.',
         '[Master provenance](docs/MASTER-provenance.md)  ·  [PDF](docs/MASTER-provenance.pdf)  ·  [LaTeX source](docs/MASTER-provenance.tex)  ·  [Claims ledger](checks/evidence/claims.json)  ·  [Recorded results](checks/evidence/run.txt)',
     ]),
     ('Reproduce the work', 'Makefile, command targets, scripts/environment.sh and scripts/Publish-and-Verify.command', [

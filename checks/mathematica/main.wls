@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,426];
+  counts=ConstantArray[0,446];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,426}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,446}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -3480,5 +3480,125 @@ Module[{k,t,h,m,n,p,v,w,q},
  require[UnitVector[3,2].(m+h p).UnitVector[3,2]==k];
  require[Limit[k/.k->1/n,n->Infinity]==0];
  require[Limit[Norm[h p,"Frobenius"],h->0]==0]];
+(* 427--432. Freeze the Hessian, preserve the observable labels,
+   check the sign of the Weyl phase and the ground characteristic. *)
+Module[{a,k,x,y,p,q,m,t,u,w,r,s,v,h,f,b,c,j,l,d,g,n,z},
+ s=DiagonalMatrix[{a,1/a}];j={{0,1},{-1,0}};
+ require[Simplify[Transpose[s].j.s]==j];
+ require[Simplify[(Inverse[s].{p,q}).(s.{x,y})]==p*x+q*y];
+ require[Simplify[(s.{k x,y}).(s.{k x,y})/(2a)==(a k^2 x^2+y^2/a^3)/2]];
+ require[Simplify[s.{{0,k/a^3},{-k*a,0}}.Inverse[s]==(k/a)j]];
+ require[FullSimplify[Exp[-I h x]Exp[-I h y]==Exp[-I h(x+y)]]];
+ require[FullSimplify[Integrate[Exp[I(k+m)t],{t,0,2Pi}]==0,
+           Element[{k,m},Integers]&&k>0&&m>=0]];
+ require[FullSimplify[Limit[2/((k+m)t),t->Infinity]==0,k>0&&m>=0]];
+ require[Tr[j]==0&&j.j==-IdentityMatrix[2]];
+ require[Expand[({y,-x}.j.{x,y})-x^2-y^2]==0];
+ require[Expand[({-y,x}.j.{x,y})+x^2+y^2]==0];
+ s=.; g=Exp[-h (x^2+y^2)t^2/2];
+ require[Simplify[D[g,t]+h (x^2+y^2)t g]===0&& (g/.t->0)==1];
+ require[Simplify[-I(I h u s)-I(I h u s)==2h u s]];
+ require[FullSimplify[Limit[Exp[-h (s+1/n)/2],n->Infinity]==Exp[-h s/2]]];
+ require[FullSimplify[Limit[Exp[-h/(2a^2)+I x/n],n->Infinity]==Exp[-h/(2a^2)]]];
+ require[Simplify[D[Exp[x],x]>0,Element[x,Reals]]];
+ require[FullSimplify[D[-h/(2a^2),a]>0,a>0&&h>0]];
+ require[Simplify[Exp[-h/(2a^2)]/.a->2]==Exp[-h/8]];
+ require[Simplify[Exp[-h a^2/2]/.a->2]==Exp[-2h]];
+ require[Simplify[Exp[-h a^2/2] Exp[-h/(2a^2)]==
+   Exp[-h(a^2+a^(-2))/2]]]];
+(* 433--436. Exact shear evolution. Differentiate the fundamental
+   matrix, including the moving scale. Use the dual plane for tests. *)
+Module[{s,t,k,b,c,l,e,g,r,u,x,v,h,j,p,q,f,y,a,d,w,z},
+ a[t_]:=-1/(h t);l[t_]:=-1/t;
+ b[t_]:={{1,l[t]/k},{0,1}}; c[t_]:=DiagonalMatrix[{a[t],1/a[t]}];
+ r[x_]:={{Cos[x],Sin[x]},{-Sin[x],Cos[x]}};
+ f[t_]:=Inverse[c[t]].Inverse[b[t]].r[k(t-s)].b[s].c[s];
+ require[Simplify[D[l[t],t]==l[t]^2]];
+ require[Simplify[D[a[t],t]==l[t]a[t]]];
+ require[Simplify[D[f[t],t]-{{0,k/a[t]^2},{-k a[t]^2,0}}.f[t]]==ConstantArray[0,{2,2}]];
+ require[Simplify[f[s]]==IdentityMatrix[2]];
+ require[Simplify[Det[f[t]]]==1];
+ require[Simplify[r[x].r[y]==r[x+y]]];
+ require[Simplify[r[2Pi]]==IdentityMatrix[2]];
+ g=Inverse[c[t]].Inverse[b[t]].b[s].c[s];
+ require[Simplify[(f[t]-g)/.k->2Pi/(t-s)]==ConstantArray[0,{2,2}]];
+ require[Simplify[g.{1,0}]=={t/s,0}];
+ require[Simplify[Transpose[g].{0,1}]=={0,s/t}];
+ require[Simplify[g[[1,2]]==(l[s]-l[t])/(k a[t]a[s])]];
+ require[FullSimplify[s/t>1,s<t<0]];
+ require[FullSimplify[Limit[Exp[-h (s/t)^2 (q+x)/2],x->0]==Exp[-h (s/t)^2 q/2]]];
+ require[FullSimplify[-h q/2 > -h u^2 q/2,h>0&&q>0&&u>1]]];
+(* 437--439. The same nonlinear energy in each set of coordinates.
+   Weighted Weyl translation and exponential summations. *)
+Module[{a,x,v,f,r,p,c,w,k,h,t,q,z,j,m,s,g,n,l,y},
+ require[FullSimplify[Exp[Log[x/y]] y==x,x>0&&y>0]];
+ require[2(1-Exp[-Log[2]])==1&&2(1-Exp[-2Log[2]])==3/2];
+ require[FullSimplify[Log[4/3]>2/16]];
+ require[FullSimplify[k Abs[x+I y+I h(a+I p)]^2-k Abs[x+I y]^2==
+     k(2h(a y-x p)+h^2(a^2+p^2)),Element[{a,p,x,y,h,k},Reals]]];
+ require[FullSimplify[Sum[m^j/j!,{j,0,Infinity}]==Exp[m]]];
+ require[FullSimplify[Sum[j m^j/j!,{j,0,Infinity}]==m Exp[m]]];
+ require[FullSimplify[Sum[j^2 m^j/j!,{j,0,Infinity}]==(m+m^2)Exp[m]]];
+ require[FullSimplify[D[x-2(1-Exp[-x/2]),x]>=0,x>=0]];
+ require[2(1-Exp[0])==0]];
+(* 440--444. A literal factor permutation, not a fitted
+   scalar. Distinguish unitary equivalence of operators from
+   simultaneous equivalence with fixed observables. *)
+Module[{a,x,y,v,u,r,t,d,f,p,q,c,b,w,g,j,k,e,m,z,h,n,s,l},
+ r={{1,x},{x,1+x^2}}; t=r.r; s=DiagonalMatrix[{0,m}];
+ d=s.s; a={{0,m},{0,0}}; f=Transpose[a].t.a; p=s.t.s; q=r.d.r;
+ require[Det[r]==1&&Transpose[a].a==d];
+ require[Expand[Det[y IdentityMatrix[2]-p]-Det[y IdentityMatrix[2]-q]]===0];
+ require[Simplify[q.Inverse[r].{1,0}]=={0,0}];
+ require[f.{1,0}=={0,0}&&p.{1,0}=={0,0}];
+ require[q[[1,1]]==m^2*x^2];
+ require[Simplify[{f,p,q}/.{x->1,m->1}]=={{{0,0},{0,2}},{{0,0},{0,5}},{{1,2},{2,4}}}];
+ require[FullSimplify[Sqrt[x](Sqrt[x]-Sqrt[y])==x-Sqrt[x y],x>=0&&y>=0]];
+ require[FullSimplify[x(Sqrt[x]-Sqrt[y])^2<=(x-y)^2,x>=0&&y>=0]];
+ require[FullSimplify[Sum[(j-x)^2 Exp[-x] x^j/j!,{j,0,Infinity}]==x,x>0]];
+ require[Simplify[Limit[Sqrt[h](1+x)^2 Exp[x],h->0]==0]];
+ require[Simplify[(Exp[m](1+m)^2(1+p1)^2 Sqrt[h])^2/.
+   h->z Exp[-2m]/(n^2(1+m)^4(1+p1)^4)]==z/n^2];
+ require[Factor[Det[Table[u^(j-1),{u,{x,y,z}},{j,3}]]-
+                   (y-x)(z-x)(z-y)]===0]];
+(* 445--446. Matrix element with a spectator and uniqueness
+   of a continuous form on the coherent core by differentiation. *)
+Module[{x,y,r,m,t,z,w,b,f,c,d,s,n,k,g,u,v,j,a,h},
+ require[FullSimplify[Sqrt[x(x+y)]>x,x>0&&y>0]];
+ require[Sqrt[1(1+3)]-1==1];
+ require[FullSimplify[Sqrt[x(x+y)]-x==x y/(Sqrt[x(x+y)]+x),x>0&&y>0]];
+ g=Sum[c[j,k]z^j w^k/Sqrt[j! k!],{j,0,4},{k,0,4}];
+ Do[require[Simplify[(D[g,{z,m},{w,n}]/.{z->0,w->0})==
+             Sqrt[m! n!]c[m,n]]],{m,0,4},{n,0,4}];
+ require[Simplify[Sum[(1+j)x^j/j!,{j,0,Infinity}]==(1+x)Exp[x]]]];
+
+(* Correctly labeled spectator and graph checks. Check conjugate
+   eigen-axes, the two oscillator scales and a common positive gap
+   in the log ratios for the two pure stretch examples at t=0. *)
+Module[{t,x,y,m,n,z,p,q,b,l,d,w,u,a,k,r,s,g,h},
+ require[FullSimplify[Log[1/(2Log[2])]-Log[3/(8Log[2])]==Log[4/3]]];
+ require[FullSimplify[2 (1-Exp[-Log[2]])-2(1-Exp[-2Log[2]])==-1/2]];
+ require[FullSimplify[Exp[-Log[2]/4]==2^(-1/4)]];
+ require[FullSimplify[(1/a^2+a^2-2)==(a-1/a)^2,a>0]];
+ require[FullSimplify[Limit[Integrate[k^3,{k,x,x+1/n}],n->Infinity]==0]];
+ require[FullSimplify[Abs[Exp[I(t+x)n]]==1,Element[{t,x,n},Reals]]];
+ require[Limit[2/n,n->Infinity]==0];
+ r={{1,x},{x,1+x^2}}; s=DiagonalMatrix[{0,m}];
+ require[Simplify[(s.r).Transpose[s.r]==s.r.r.s]];
+ require[Simplify[Transpose[s.r].(s.r)==r.s.s.r]];
+ require[Simplify[Det[u IdentityMatrix[2]-r.s.s.r]-
+                  Det[u IdentityMatrix[2]-s.r.r.s]]==0];
+ require[FullSimplify[Limit[Exp[1/(16n)]-1,n->Infinity]==0]];
+ require[FullSimplify[Integrate[2 h x Exp[-h x^2],{x,0,Infinity}]==1,h>0]]];
+(* 442. Noncommuting three-by-three residual and both root bounds. *)
+Module[{c,t,v,m,w,delta,res,a,b,x,y},
+ c=Array[rc,{3,3}];t=Array[rt,{3,3}];v=Array[rv,3];
+ delta=c.v-m v;
+ res=c.t.c.v-m^2 w v;
+ a=c.t.delta;b=m c.(t-w IdentityMatrix[3]).v;
+ require[Expand[res-a-b-m w delta]=={0,0,0}];
+ require[Expand[res-a-b]==Expand[m w delta]];
+ require[FullSimplify[y(Sqrt[x]-Sqrt[y])^2<=(x-y)^2,x>=0&&y>=0]];
+ require[FullSimplify[x(Sqrt[x]-Sqrt[y])^2<=(x-y)^2,x>=0&&y>=0]]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

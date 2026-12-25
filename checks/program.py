@@ -5709,4 +5709,183 @@ for a,b,h0 in product(epos,repeat=3):
     check(426,mul(L,vac),scale(h0,vac))
     check(426,mul(L,diag([0,1,1])),F)
     check(426,h0*h0*(1+a*a+b*b)-h0*h0,h0*h0*(a*a+b*b))
+# 427--446. Frozen oscillators, actual shear transfer and the
+# ordering of a positive energy. Exact polynomial tests clear
+# positive denominators. The symbolic companion treats integrals,
+# unitaries and limits. All sampled complex pairs are (real,imag).
+qpos=list(map(input_value,[1,2,3,4]))
+qsig=list(map(input_value,[-2,-1,0,1,2]))
+def qdet(m): return m[0][0]*m[1][1]-m[0][1]*m[1][0]
+def qomega(v,w): return v[0]*w[1]-v[1]*w[0]
+def qdot(v,w): return sum(a*b for a,b in zip(v,w,strict=True))
+def qplus(v,w): return [a+b for a,b in zip(v,w,strict=True)]
+def qmul(v,w): return [qdot(v,[w[0],-w[1]]),v[0]*w[1]+v[1]*w[0]]
+for c,k,x,y in product(qpos,qpos,qsig,qsig):
+    v=[k*x,y]; u=[y,x]
+    # 427. Scale shear coordinates by (c,1/c), dual probes by
+    # (1/c,c) and compare Hessians after multiplying by 2c^3.
+    sv=[c*c*k*x,y]; ru=[y,c*c*x]
+    check(427,qdot(sv,sv),c*c*c*c*k*k*x*x+y*y)
+    check(427,qdot(sv,ru),c*c*qdot(v,u))
+    check(427,qomega(sv,[c*c*y,x]),c*c*qomega(v,u))
+    # 428. Weyl cocycle, dual symplectic form and inverse sign.
+    w=[x-k,c-y]
+    check(428,qomega(u,v)+qomega(qplus(u,v),w),
+          qomega(u,qplus(v,w))+qomega(v,w))
+    check(428,qomega(ru,[x-k,c*c*(c-y)]),c*c*qomega(u,w))
+    check(428,qomega(v,[-k*x,-y]),0)
+    # 429. Split a real-linear map into linear and antilinear
+    # parts. A positive frequency cannot equal -k/c.
+    L=[[x,y],[k,c]]; J=[[0,-1],[1,0]]
+    negpart=add(L,mul(J,L,J))
+    check(429,add(mul(negpart,J),mul(J,negpart)),[[0,0],[0,0]])
+    pospart=add(L,scale(-1,mul(J,L,J)))
+    check(429,bracket(pospart,J),[[0,0],[0,0]])
+    check(429,(c*x*x+k)*(c*y*y+k),
+          c*c*x*x*y*y+c*k*(x*x+y*y)+k*k)
+    # 430. Vacuum relation and ODE. The sign is fixed by
+    # Im <i v,v> = -norm(v)^2. Derivative of radial Gaussian.
+    check(430,qomega([-y,k*x],v),-qdot(v,v))
+    check(430,qmul([0,1],qmul([0,1],v)),[-k*x,-y])
+    check(430,(x+y)*(x+y)-x*x-y*y,2*x*y)
+    # 431. Adding an orthogonal test to a fixed label changes
+    # the real exponent by the square of the new amplitude.
+    check(431,(x-y)*(x-y)+k*k-x*x-y*y,k*k-2*x*y)
+    check(431,qomega(u,v)-qomega(v,u),2*qomega(u,v))
+    # 432. Inverse weights of the two conjugate quadratures.
+    check(432,(c*c-k*k)*(c*c+k*k),c*c*c*c-k*k*k*k)
+    check(432,c*c*(k*k*x*x)+y*y,(c*k*x)*(c*k*x)+y*y)
+# 433--436. Conformal shear equation, l'=l^2,
+# B(k)=[[1,l/k],[0,1]] and R=[[cos,sin],[-sin,cos]].
+for k,l,x,y in product(qpos,qpos,qsig,qsig):
+    F=[[l,k],[-k,-l]]
+    B=[[k,l],[0,k]]; inv=[[k,-l],[0,k]]
+    J=[[0,k],[-k,0]]; dB=[[0,l*l],[0,0]]
+    check(433,add(mul(transpose(F),J),mul(J,F)),[[0,0],[0,0]])
+    check(433,evaluate(F,[x,y]),[l*x+k*y,-k*x-l*y])
+    check(434,add(dB,mul(B,F)),mul(J,B))
+    check(434,mul(B,inv),diag([k*k,k*k]))
+    check(434,qdet([[x,y],[-y,x]]),x*x+y*y)
+    # 435. Resonance: S_t^-1 B_t^-1 B_s S_s after clearing
+    # denominators. c=a(t), b=a(s), l_t=Hc, l_s=Hb.
+    b,c,H=k,l,input_value(2)
+    A=mul(diag([1,c*c]),[[k,-H*c],[0,k]],[[k,H*b],[0,k]],diag([b*b,1]))
+    check(435,A,[[k*k*b*b,k*H*(b-c)],[0,c*c*k*k]])
+    check(435,evaluate(A,[x,0]),[k*k*b*b*x,0])
+    check(435,evaluate(transpose(A),[0,y]),[0,c*c*k*k*y])
+    check(435,qdet(A),c*c*b*b*k*k*k*k)
+    # 436. Norm defect for any bounded invertible realization.
+    check(436,(c*x+y)*(c*x+y)-c*c*x*x,2*c*x*y+y*y)
+    check(436,c*c*(x*x+y*y)-b*b*(x*x+y*y),(c-b)*(c+b)*(x*x+y*y))
+# Interaction and ordering. R is positive with det R=1;
+# D=diag(0,m^2), sqrt D=diag(0,m). The two orders exchange
+# identical square root factors without adding a counterterm.
+for x,y,m,h0 in product(qsig,qsig,qpos,qpos):
+    R=[[1,x],[x,1+x*x]];T=mul(R,R);D=diag([0,m*m]);S=diag([0,m])
+    # 437. Check the classical compression at exp(-I)=1/2
+    # and 1/4 after clearing denominator 4. Also the scaling
+    # of the log ratio under a change of the reference energy.
+    check(437,(m+h0)*(2*4-2*1)-2*(m+h0)*(2-1),4*(m+h0))
+    check(437,(m+h0)*(m+h0)-m*m,2*m*h0+h0*h0)
+    # 438. Displacement by i h f in one weighted bin.
+    check(438,m*((x-h0*y)*(x-h0*y)-x*x),
+          h0*h0*m*y*y-2*h0*m*x*y)
+    check(438,(m+1)*h0-m*h0,h0)
+    # 439. A word and its inverse. Slot variance uses the
+    # second factorial moment plus the first.
+    check(439,(x+h0*m*y)-h0*m*y,x)
+    check(439,m*m,m*(m-1)+m)
+    check(439,(x+y)*(x+y)+(x-y)*(x-y),2*(x*x+y*y))
+    # 440. Three forms, with A the removal map of the
+    # two-dimensional example. Check positivity and zero rays.
+    A=[[0,m],[0,0]]
+    L=mul(transpose(A),T,A); M=mul(S,T,S); N=mul(R,D,R)
+    check(440,mul(transpose(A),A),D)
+    check(440,L,diag([0,(1+x*x)*m*m]))
+    check(440,M,diag([0,m*m*(x*x+(1+x*x)*(1+x*x))]))
+    check(440,N,scale(m*m,[[x*x,x*(1+x*x)],[x*(1+x*x),(1+x*x)*(1+x*x)]]))
+    # 441. Equivalence of graph norms uses a bounded invertible
+    # operator on the form domain. The moving ray is proportional to R^-1 Omega.
+    check(441,evaluate(R,[1+x*x,-x]),[1,0])
+    check(441,evaluate(N,[1+x*x,-x]),[0,0])
+    check(441,mul([[1+x*x,-x],[-x,1]],R),diag([1,1]))
+    # 442. Square-root and full energy residuals at nonnegative
+    # frequencies m^2 and h0^2. Check the sign of the remainder.
+    check(442,(m*m-h0*h0)*(m*m-h0*h0)-m*m*(m-h0)*(m-h0),
+          (m-h0)*(m-h0)*(2*m*h0+h0*h0))
+    check(442,(x-y)*(x-y)+2*x*y,x*x+y*y)
+    # 443. Swapped order residual after splitting D-d.
+    check(443,add(N,scale(-h0,T)),mul(R,add(D,scale(-h0,diag([1,1]))),R))
+    check(443,(m+h0)*(m+h0)-h0*h0,m*m+2*m*h0)
+    # 444. Distinct vacuum response and exact ray overlap.
+    check(444,N[0][0]-M[0][0],m*m*x*x)
+    check(444,qdet(R),1)
+    check(444,(1+x*x)*(1+x*x)+x*x,1+3*x*x+x*x*x*x)
+    # 445. Spectator energy m^2, positive probe energy
+    # (m+h0)^2-m^2. Compare square root coupling with m^2.
+    check(445,m*(m+h0)*y-m*m*y,m*h0*y)
+    check(445,(m+h0)*(m+h0)-m*m,h0*(2*m+h0))
+    # 446. Polarization recovers the off-diagonal coefficient.
+    B=[[x,m],[m,y]]
+    check(446,qdot([1,1],evaluate(B,[1,1]))-x-y,2*m)
+    check(446,qdot([1,-1],evaluate(B,[1,-1]))-x-y,-2*m)
+# Explicit two-level table, x=m=1 and a unit spectator with
+# positive probe energy 3. The Vandermonde identities also test
+# separation of distinct probe displacements.
+one_q=input_value(1)
+for x,y,z in product(qsig,repeat=3):
+    check(444,y*z*z-z*y*y-x*(z*z-y*y)+x*x*(z-y),(y-x)*(z-x)*(z-y))
+    check(445,(one_q+one_q)*x-one_q*x,x)
+    check(437,4*one_q-3*one_q,1)
+    check(446,(x+y+z)*(x+y+z)-x*x-y*y-z*z,2*(x*y+y*z+z*x))
+
+# Paired Fock limits and orthogonal measurements. First N fixed
+# tests have zero overlap with a later disjoint bin. The arrays
+# check zero cross terms and additivity of squared norms.
+for n in range(1,13):
+    v=vector(14,n,input_value(n))
+    for j in range(n):
+        w=vector(14,j,input_value(1+j))
+        check(431,qdot(v,w),0)
+        u=qplus(v,w)
+        check(431,qdot(u,u),n*n+(1+j)*(1+j))
+for x,y,m in product(qsig,qsig,qpos):
+    # Tangent eigenvalues in a narrow band, endpoint dual ratios.
+    check(432,m*m*(x*x+y*y)-x*x-m*m*y*y,(m-1)*(m+1)*x*x)
+    check(436,(m*x+y)*(m*x+y)-m*m*x*x,2*m*x*y+y*y)
+    # Polar factorization: identical characteristic polynomials
+    # with generally distinct matrix elements on the same rays.
+    R=[[1,x],[x,1+x*x]]; S=diag([0,m]); X=mul(S,R)
+    A=mul(X,transpose(X)); B=mul(transpose(X),X)
+    check(441,trace(A),trace(B))
+    check(441,qdet(add(A,diag([y,y]))),qdet(add(B,diag([y,y]))))
+    check(444,B[0][0]-A[0][0],m*m*x*x)
+    # Log ratio of two pure stretches with doubled derivative
+    # energy: individual ratio / doubled ratio is exactly 4/3.
+    check(437,3*2*(2-1)*4*m,4*(4-1)*2*m)
+# The norm control for a sum of j displaced probes and the
+# first two moments of the exponential series, cleared by j!.
+for j in range(2,12):
+    x=input_value(j)
+    check(439,x*x,x+x*(j-1))
+    for a,b in product(qpos,repeat=2):
+        check(438,(x*a+b)*(x*a+b)-b*b,x*x*a*a+2*x*a*b)
+        check(442,(x*a+b)*(x*a+b)-x*a*x*a,2*x*a*b+b*b)
+        check(443,x*x*a*a+2*x*a*b+b*b,(x*a+b)*(x*a+b))
+# 442. Expand the entire order-two residual, including the last
+# scalar times the square-root residual. Do not commute C and T.
+# m represents sqrt(d), w represents exp(b) and C represents sqrt(D).
+for m,w,x,y in product(qpos,qpos,qsig,qsig):
+    C=diag([0,1+x*x]); T=[[1,y],[y,1+y*y]]
+    v=[[x],[1+y]]
+    delta=add(mul(C,v),scale(-m,v))
+    left=add(mul(C,T,C,v),scale(-m*m*w,v))
+    term1=mul(C,T,delta)
+    term2=scale(m,mul(C,add(T,diag([-w,-w])),v))
+    term3=scale(m*w,delta)
+    check(442,add(term1,term2,term3),left)
+    check(442,add(left,scale(-1,term1),scale(-1,term2)),term3)
+    u=1+x*x
+    check(442,(u*u-m*m)*(u*u-m*m)-m*m*(u-m)*(u-m),
+          u*(u+2*m)*(u-m)*(u-m))
 stream.close()
