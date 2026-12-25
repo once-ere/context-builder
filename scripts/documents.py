@@ -2,7 +2,7 @@
 Only --write creates a ledger. The build uses --gate, which cannot bless edited text.
 """
 from pathlib import Path
-from layout import CALCULATIONS, EDITIONS, FIGURES, GRAVITY_FIGURES, ENERGY_FIGURES, CONSTRAINT_FIGURES, FLOW_FIGURES, COLLAPSE_FIGURES, COLLAPSE_DIR, TRAPPING_FIGURES, TRAPPING_DIR, ELASTIC_FIGURES, ELASTIC_DIR, NEUTRAL_FIGURES, NEUTRAL_DIR, TENSOR_DIR, TENSOR_FIGURES, CORRELATION_DIR, CORRELATION_FIGURES, METRIC_DIR, METRIC_FIGURES, WAVE_DIR, WAVE_FIGURES, CELL_DIR, CELL_FIGURES, edition_path
+from layout import CALCULATIONS, EDITIONS, FIGURES, LAMBDA_FIGURES, GRAVITY_FIGURES, ENERGY_FIGURES, CONSTRAINT_FIGURES, FLOW_FIGURES, COLLAPSE_FIGURES, COLLAPSE_DIR, TRAPPING_FIGURES, TRAPPING_DIR, ELASTIC_FIGURES, ELASTIC_DIR, NEUTRAL_FIGURES, NEUTRAL_DIR, TENSOR_DIR, TENSOR_FIGURES, CORRELATION_DIR, CORRELATION_FIGURES, METRIC_DIR, METRIC_FIGURES, WAVE_DIR, WAVE_FIGURES, CELL_DIR, CELL_FIGURES, edition_path
 from guide import render_guide
 from policy import render_policy, RULEBOOK
 import re, sys, json, hashlib
@@ -21,6 +21,7 @@ correlation_commit='c899bee0f4b79ee64076c0db518f4649b4542811'
 metric_commit='8359424bb8821ba1804c2e857ebec430c5b7ea2f'
 wave_commit='973b290d7c155778f828192827a6beab31b5a3e8'
 cell_commit='247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05'
+lambda_commit='f04ec9062d6c01727ce349569735bf3af5dda4df'
 names=EDITIONS
 evidence=Path('checks/evidence/run.txt').read_text().splitlines()
 counts={}
@@ -30,9 +31,10 @@ for line in evidence:
         number,count=map(int,line.split())
         counts[engine][number]=count
 assert set(counts)=={'rust','c','cpp','python','ruby','mathematica'}
-assert all(r==counts['rust'] and set(r)==set(range(1,277)) and min(r.values())>0 for r in counts.values())
+assert all(r==counts['rust'] and set(r)==set(range(1,293)) and min(r.values())>0 for r in counts.values())
 # Only a short fixed set of markup commands is needed in the shared prose.
 def markdown(s):
+    s=re.sub(r'\\hyperlink\{page\.(\d+)\}\{([^{}]+)\}',r'[\2](#gravity-\1)',s)
     s=s.replace('~',' ') if r'\href{' not in s else re.sub(r'(?<!/)~',' ',s)
     s=re.sub(r'\\href\{([^{}]+)\}\{([^{}]+)\}',lambda m:'['+m[2]+']('+m[1].replace(r'\%','%').replace('(','%28').replace(')','%29')+')',s)
     s=re.sub(r'\\textbf\{([^{}]+)\}',r'**\1**',s)
@@ -108,10 +110,25 @@ def render(name,blocks):
                                'Context Builder'+r'\quad /\quad '+edition)
     records=[]
     page=0
+    boundaries=volume_headings(name)
     for item in blocks:
         if item[0]=='page':
             page+=1
             if page>1: tex.append(r'\clearpage')
+            if page in boundaries:
+                title=boundaries[page]
+                tex.append(r'\pdfbookmark[0]{'+title+r'}{part'+str(page)+'}')
+                if page>1:
+                    tex.append(r'\renewcommand{\edition}{'+title+'}')
+                    md.append(f'<a id="gravity-{page}"></a>\n\n**{title}**')
+            if (name,page) in ((names[0],85),(names[1],334)):
+                tex.append(r'\linespread{1.13}\selectfont\setlength{\parskip}{7pt}')
+            if name==names[0] and page==85+extra_pages:
+                tex.append(r'\linespread{1}\selectfont\setlength{\parskip}{5pt}')
+            if name==names[0] and page==87+extra_pages:
+                tex.append(r'\linespread{1.13}\selectfont\setlength{\parskip}{7pt}')
+            if (name,page) in ((names[0],247+extra_pages),(names[1],329)):
+                tex.append(r'\linespread{1}\selectfont\setlength{\parskip}{5pt}')
             if item[1]=='Can the order of creation affect gravity?' or (name in ('locality-and-collapse','trapped-surfaces','trapping-provenance','elastic-collapse','elastic-provenance','neutral-collapse','neutral-provenance','tensor-stability','tensor-provenance','correlated-gravity','correlation-provenance','quantum-metric','metric-provenance','wave-locality','wave-provenance','full-metric','cell-provenance') and page==1):
                 tex.append(r'\linespread{1.13}\selectfont\setlength{\parskip}{7pt}')
             tex.append(r'\topic{%02d}{%s}'%(page,item[1]))
@@ -124,7 +141,7 @@ def render(name,blocks):
             records.append(dict(page=page,text=caption,figure=key,tikz=art,**meta))
             tex.extend([r'\begin{center}',art,r'\end{center}',r'{\small\sffamily\color{slate}'+caption+r'\par}'])
             figure_folder='locality-and-collapse/figures/' if master and key in COLLAPSE_FIGURES else 'figures/'
-            if key in TRAPPING_FIGURES+ELASTIC_FIGURES+NEUTRAL_FIGURES+TENSOR_FIGURES+CORRELATION_FIGURES+METRIC_FIGURES+WAVE_FIGURES+CELL_FIGURES and not master:
+            if key in TRAPPING_FIGURES+ELASTIC_FIGURES+NEUTRAL_FIGURES+TENSOR_FIGURES+CORRELATION_FIGURES+METRIC_FIGURES+WAVE_FIGURES+CELL_FIGURES and name not in names[:2]:
                 figure_folder='../figures/'
             md.append('!['+key.replace('-',' ')+']('+figure_folder+key+'.png)\n\n'+markdown(caption))
         elif item[0]=='table':
@@ -150,6 +167,7 @@ def render(name,blocks):
     return '\n'.join(tex)+'\n','\n\n'.join(md)+'\n',records
 
 def checked_revision(numbers):
+    if max(numbers)>=277: return lambda_commit
     if max(numbers)>=263: return cell_commit
     if max(numbers)>=249: return wave_commit
     if max(numbers)>=235: return metric_commit
@@ -322,7 +340,7 @@ def validate_definitions(records):
         question=questions[row['case']-1]
         assert all(row[k]==question[k] for k in ('reference','source_page'))
         assert 98 in row['checks']
-    assert {r['figure'] for r in records if 'figure' in r}==set(FIGURES)-set(GRAVITY_FIGURES)-set(ENERGY_FIGURES)-set(CONSTRAINT_FIGURES)-set(FLOW_FIGURES)-set(COLLAPSE_FIGURES)-set(TRAPPING_FIGURES)-set(ELASTIC_FIGURES)-set(NEUTRAL_FIGURES)-set(TENSOR_FIGURES)-set(CORRELATION_FIGURES)-set(METRIC_FIGURES)-set(WAVE_FIGURES)-set(CELL_FIGURES)
+    assert {r['figure'] for r in records if 'figure' in r}==set(FIGURES)-set(LAMBDA_FIGURES)-set(GRAVITY_FIGURES)-set(ENERGY_FIGURES)-set(CONSTRAINT_FIGURES)-set(FLOW_FIGURES)-set(COLLAPSE_FIGURES)-set(TRAPPING_FIGURES)-set(ELASTIC_FIGURES)-set(NEUTRAL_FIGURES)-set(TENSOR_FIGURES)-set(CORRELATION_FIGURES)-set(METRIC_FIGURES)-set(WAVE_FIGURES)-set(CELL_FIGURES)
     assert set(range(1,106))=={k for r in records for k in r.get('checks',[])}
 
 def calculation_revision(paths):
@@ -354,17 +372,17 @@ def calculation_revision(paths):
         parent[path.name]=path
     identity='Context Builder <evidence@localhost> 1798070400 +0000'
     payload=(f'tree {tree(root).hex()}\nauthor {identity}\ncommitter {identity}\n\n'
-             'Exact calculation inputs and results for checks 1-276\n')
+             'Exact calculation inputs and results for checks 1-292\n')
     return object_id('commit',payload.encode()).hex()
 
 def finish(versions):
     paths=CALCULATIONS
-    if calculation_revision(paths)!=cell_commit:
+    if calculation_revision(paths)!=lambda_commit:
         raise SystemExit("Calculation snapshot mismatch. Verify and review the calculation revision.")
     for path,record in inputs.items():
         if Path(path).exists() and digest(path)!=record['sha256']:
             raise SystemExit('Input version changed. Review the comparison with '+path)
-    ledger=dict(inputs=inputs,calculation_commit=cell_commit,wave_calculation_commit=wave_commit,metric_calculation_commit=metric_commit,correlation_calculation_commit=correlation_commit,tensor_calculation_commit=tensor_commit,neutral_calculation_commit=neutral_commit,elastic_calculation_commit=elastic_commit,trapping_calculation_commit=trapping_commit,collapse_calculation_commit=collapse_commit,flow_calculation_commit=flow_commit,constraint_calculation_commit=constraint_commit,energy_calculation_commit=energy_commit,gravity_calculation_commit=gravity_commit,prior_calculation_commit=commit,sources={p:digest(p) for p in sorted(paths)},results=counts['rust'],documents={})
+    ledger=dict(inputs=inputs,calculation_commit=lambda_commit,cell_calculation_commit=cell_commit,wave_calculation_commit=wave_commit,metric_calculation_commit=metric_commit,correlation_calculation_commit=correlation_commit,tensor_calculation_commit=tensor_commit,neutral_calculation_commit=neutral_commit,elastic_calculation_commit=elastic_commit,trapping_calculation_commit=trapping_commit,collapse_calculation_commit=collapse_commit,flow_calculation_commit=flow_commit,constraint_calculation_commit=constraint_commit,energy_calculation_commit=energy_commit,gravity_calculation_commit=gravity_commit,prior_calculation_commit=commit,sources={p:digest(p) for p in sorted(paths)},results=counts['rust'],documents={})
     outputs={}
     for name,blocks in zip(names,versions,strict=True):
         tex,md,records=render(name,blocks)
@@ -521,16 +539,87 @@ def finish(versions):
             assert records and all(r['status']=='cited' for r in records)
             assert any('360-second' in r['text'] for r in records)
         ledger['documents'][name]=records
-    master_rows=ledger['documents']['MASTER-provenance']
-    pages=84
+    # The first 84 pages of either volume retain their original tests.
+    # Require the complete proofs AND all eight complete provenance records.
+    # Every claim, locator, check, status and original figure must match.
+    proposal_rows=ledger['documents'][names[0]]
+    master_rows=ledger['documents'][names[1]]
+    def at(rows,a,b):
+        return [r for r in rows if a<=r['page']<b]
+    def shifted(rows,offset):
+        return [dict(row,page=row['page']+offset) for row in rows]
+    cursor=84
     for extra in names[2:]:
         rows=ledger['documents'][extra]
-        shifted=[dict(r,page=r['page']+pages) for r in rows]
-        assert [r for r in master_rows if pages<r['page']<=shifted[-1]['page']]==shifted
-        pages=shifted[-1]['page']
-    assert pages==master_rows[-1]['page']
+        last=cursor+rows[-1]['page']
+        if at(master_rows,cursor+1,last+1)!=shifted(rows,cursor):
+            raise SystemExit('Incomplete study in master: '+extra)
+        cursor=last
+    pages=cursor  # Original final study, before the additional review pages.
+    assert pages==328 and master_rows[-1]['page']==333+extra_pages and proposal_rows[-1]['page']==249+extra_pages
     assert {r['figure'] for r in master_rows if 'figure' in r}==set(FIGURES)
     assert {k for r in master_rows for k in r.get('checks',[])}==set(counts['rust'])
+    def sections(tex):
+        return [(n,s.split(r'\clearpage',1)[0].split(r'\end{document}',1)[0])
+                for n,s in re.findall(r'\\topic\{(\d+)\}(.*?)(?=\\topic\{|\Z)',tex,re.S)]
+    printed={v:sections(outputs[edition_path(v)+'.tex']) for v in names[:2]}
+    manifest=[]
+    for idx,part in enumerate(names[8:]):
+        study_id=idx//2+1
+        start,record,after=volume_pages[names[0]][study_id]
+        left,right=(record,after) if idx%2 else (start,record)
+        master_left=volume_pages[names[1]][study_id][idx%2]
+        original=ledger['documents'][part]
+        if at(proposal_rows,left,right)!=shifted(original,left-1):
+            raise SystemExit('Incomplete gravity edition in proposed context: '+part)
+        # Include headings as well as paragraphs. A missing instructional
+        # label would not otherwise change the row-level comparison.
+        raw=outputs[edition_path(part)+'.tex']
+        expected=[s for _,s in sections(raw)]
+        for vol,index in [(names[0],left),(names[1],master_left)]:
+            if expected!=[s for _,s in printed[vol][index-1:index-1+right-left]]:
+                raise SystemExit('Study text differs in '+vol+': '+part)
+        manifest.append(dict(edition=part,source=edition_path(part)+'.tex',
+                             sha256=hashlib.sha256(raw.encode()).hexdigest(),
+                             proposal_pages=[left,right-1],
+                             master_pages=[master_left,master_left+right-left-1],
+                             claims=len(original)))
+    n=extra_pages
+    updated=at(proposal_rows,85,85+n)
+    if shifted(updated,249)!=at(master_rows,334,334+n):
+        raise SystemExit('Inconsistent positive Lambda chapters')
+    if [s for _,s in printed[names[0]][84:84+n]]!=[s for _,s in printed[names[1]][333:]]:
+        raise SystemExit('Inconsistent positive Lambda headings or text')
+    assert {r['figure'] for r in updated if 'figure' in r}==set(LAMBDA_FIGURES)
+    assert {i for r in updated for i in r.get('checks',[]) if i>=277}==set(range(277,293))
+    for phrase,number in [(r'f=1-\frac{2M}{r}+\frac{Q^2}{r^2}-H^2r^2',277),
+                          ('27d=9',278),(r'\frac{399}{625}',281),('27/32',283),
+                          (r'-\Box_h W/W',287),(r'6d\epsilon(1-\epsilon)-24\epsilon',292)]:
+        if not any(phrase in r['text'] and number in r.get('checks',[]) for r in updated):
+            raise SystemExit('Missing positive Lambda result: '+phrase)
+    ledger['positive_lambda']=dict(controls_at=gravity_source,calculation_commit=lambda_commit,
+        proposal_pages=[85,84+n],master_pages=[334,333+n],
+        checks={str(i):counts['rust'][i] for i in range(277,293)})
+    if at(master_rows,331,334)!=shifted(at(proposal_rows,247+n,250+n),84-n):
+        raise SystemExit('Gravity comparison record differs across volumes')
+    for vol,rows in [(names[0],proposal_rows),(names[1],master_rows)]:
+        assert [r['study'] for r in rows if r.get('kind')=='gravity index']==list(range(1,9))
+        assert len([r for r in rows if r.get('kind')=='gravity check register'])==8
+        assert [int(n) for n,_ in printed[vol]]==list(range(1,rows[-1]['page']+1))
+        comparison_rows=(at(rows,85+n,87+n)+at(rows,247+n,250+n) if vol==names[0]
+                         else at(rows,329,334))
+        for phrase,number in [(r'C_{\rm pk}^3=',180),(r'R_x/L\ge13/16',196),
+                              (r'\mathbb E D(A)-D(\bar A)=\mathbb E D(B)',222),
+                              (r'p=E-H',249),(r'M^2{\cal C}=-384/35',273)]:
+            if not any(phrase in r['text'] and number in r.get('checks',[])
+                       for r in comparison_rows):
+                raise SystemExit('Missing gravity comparison: '+phrase)
+    paired=at(proposal_rows,87+n,247+n)
+    assert {n for row in paired for n in row.get('checks',[])}==set(range(167,277))
+    assert len([row for row in paired if 'figure' in row])==26
+    ledger['gravity_integration']=dict(source_commit=gravity_source,verified_in=lambda_commit,
+                comparisons_per_language=sum(counts['rust'][i] for i in range(167,277)),
+                editions=manifest)
     guide, ledger['documents']['README'] = render_guide(preamble)
     outputs.update(guide)
     policy, rules = render_policy(preamble, commit)
@@ -540,55 +629,55 @@ def finish(versions):
     ledger['documents']['agent-instructions'] = [row for row in rules if row['rule'].startswith('K')]
     # Keep the local study reproducible without duplicating the full project ledger.
     portable = dict(edition='locality-and-collapse',
-                    calculation_commit=collapse_commit, reverified_in=cell_commit, programs=sorted(paths),
+                    calculation_commit=collapse_commit, reverified_in=lambda_commit, programs=sorted(paths),
                     checks={str(i):counts['rust'][i] for i in range(153,167)},
                     sha256={name:ledger['sources'][name] for name in sorted(paths)},
                     pages_in_master=[152,151+ledger['documents']['locality-and-collapse'][-1]['page']],
                     claims=ledger['documents']['locality-and-collapse'])
     outputs[COLLAPSE_DIR+'/provenance.json']=json.dumps(portable,indent=2,ensure_ascii=False)+'\n'
-    detailed=dict(edition='trapped-surfaces',calculation_commit=trapping_commit,reverified_in=cell_commit,
+    detailed=dict(edition='trapped-surfaces',calculation_commit=trapping_commit,reverified_in=lambda_commit,
                   checks={str(i):counts['rust'][i] for i in range(167,182)},
                   sha256={n:ledger['sources'][n] for n in sorted(paths)},
                   master_pages=[169,187],claims=ledger['documents']['trapped-surfaces'],
                   provenance=ledger['documents']['trapping-provenance'])
     outputs[TRAPPING_DIR+'/checks.json']=json.dumps(detailed,indent=2,ensure_ascii=False)+'\n'
-    elastic=dict(edition='elastic-collapse',calculation_commit=elastic_commit,reverified_in=cell_commit,
+    elastic=dict(edition='elastic-collapse',calculation_commit=elastic_commit,reverified_in=lambda_commit,
                  checks={str(i):counts['rust'][i] for i in [167,168,*range(182,192)]},
                  sha256={n:ledger['sources'][n] for n in sorted(paths)},
                  master_pages=[188,204],claims=ledger['documents']['elastic-collapse'],
                  provenance=ledger['documents']['elastic-provenance'])
     outputs[ELASTIC_DIR+'/checks.json']=json.dumps(elastic,indent=2,ensure_ascii=False)+'\n'
-    neutral=dict(edition='neutral-collapse',calculation_commit=neutral_commit,reverified_in=cell_commit,
+    neutral=dict(edition='neutral-collapse',calculation_commit=neutral_commit,reverified_in=lambda_commit,
                  checks={str(i):counts['rust'][i] for i in range(192,207)},
                  sha256={n:ledger['sources'][n] for n in sorted(paths)},
                  master_pages=[205,224],claims=ledger['documents']['neutral-collapse'],
                  provenance=ledger['documents']['neutral-provenance'])
     outputs[NEUTRAL_DIR+'/checks.json']=json.dumps(neutral,indent=2,ensure_ascii=False)+'\n'
-    tensor=dict(edition='tensor-stability',calculation_commit=tensor_commit,reverified_in=cell_commit,
+    tensor=dict(edition='tensor-stability',calculation_commit=tensor_commit,reverified_in=lambda_commit,
                 checks={str(i):counts['rust'][i] for i in range(207,220)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[225,245],claims=ledger['documents']['tensor-stability'],
                 provenance=ledger['documents']['tensor-provenance'])
     outputs[TENSOR_DIR+'/checks.json']=json.dumps(tensor,indent=2,ensure_ascii=False)+'\n'
-    correlation=dict(edition='correlated-gravity',calculation_commit=correlation_commit,reverified_in=cell_commit,
+    correlation=dict(edition='correlated-gravity',calculation_commit=correlation_commit,reverified_in=lambda_commit,
                 checks={str(i):counts['rust'][i] for i in range(220,235)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[246,268],claims=ledger['documents']['correlated-gravity'],
                 provenance=ledger['documents']['correlation-provenance'])
     outputs[CORRELATION_DIR+'/checks.json']=json.dumps(correlation,indent=2,ensure_ascii=False)+'\n'
-    metric=dict(edition='quantum-metric',calculation_commit=metric_commit,reverified_in=cell_commit,
+    metric=dict(edition='quantum-metric',calculation_commit=metric_commit,reverified_in=lambda_commit,
                 checks={str(i):counts['rust'][i] for i in range(235,249)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[269,288],claims=ledger['documents']['quantum-metric'],
                 provenance=ledger['documents']['metric-provenance'])
     outputs[METRIC_DIR+'/checks.json']=json.dumps(metric,indent=2,ensure_ascii=False)+'\n'
-    wave=dict(edition='wave-locality',calculation_commit=wave_commit,reverified_in=cell_commit,
+    wave=dict(edition='wave-locality',calculation_commit=wave_commit,reverified_in=lambda_commit,
               checks={str(i):counts['rust'][i] for i in range(249,263)},
               sha256={n:ledger['sources'][n] for n in sorted(paths)},
               master_pages=[289,308],claims=ledger['documents']['wave-locality'],
               provenance=ledger['documents']['wave-provenance'])
     outputs[WAVE_DIR+'/checks.json']=json.dumps(wave,indent=2,ensure_ascii=False)+'\n'
-    cell=dict(edition='full-metric',calculation_commit=cell_commit,
+    cell=dict(edition='full-metric',calculation_commit=cell_commit,reverified_in=lambda_commit,
               checks={str(i):counts['rust'][i] for i in range(263,277)},
               sha256={n:ledger['sources'][n] for n in sorted(paths)},
               master_pages=[309,pages],claims=ledger['documents']['full-metric'],
@@ -638,6 +727,7 @@ level('A spacetime built from the associator')
 consequence('75 76 77 78 79 81 91',r'''Loom spacetime has three spatial directions, one time direction and complete geodesics. A square of area one quarter shifts a circle coordinate by one half. A transport model on this geometry gives a detector that stays dark and then fires. Its energy is unbounded below. A separate driven model below has nonnegative instantaneous energy.''')
 consequence('63 65 88 89 91 92 95',r'''The Loom detector array combines a delayed internal response with sharp site projections in one system. A joint realization of all twelve outcomes is impossible with positive physical norms. The eleventh test explicitly asks for a negative physical squared norm. ''')
 consequence('63 96 97 98 99 100 101 102 103 104 105',r'''For cases 1--10 and 12, the Loom grating model supplies eleven outcomes in one nonlocal, driven probe theory, using invariant sectors and controlled limits. Compactification occurs on a defect. No local relativistic completion is asserted.''')
+source('Integration of the gravity studies','Study index in this edition',r"""\textbf{Eight gravity studies.} Use “Positive Lambda” for the revised analysis. “Zero Lambda” marks historical controls.""")
 level('How to use the evidence')
 assume(r"""Specify the field, dimension, metric signs, index order, transformations and varied quantities. Distinguish definitions from equations of motion. The loop name confers no supersymmetry.""")
 original('12--18',r"""\textbf{The original loop alone establishes no physical evasion.} The abstract overstates the result. A physical exception from the original loop alone is \textbf{NOT COMPUTED}.""")
@@ -2587,9 +2677,9 @@ source('Project review activity, resumed turn','Terminology reviewer creation an
 source('Input inventory, exact versions by SHA-256','All pages, extraction and selected visual comparisons',r"""The original input consisted of a six-page guide and ten research papers totaling 267 pages, together with the five pages of project rules and the original manuscript. The review used full-page text extraction, optical character recognition for scanned text and visual inspection of selected equations. This is not a character-by-character verification of every scan.""")
 history=body[:]
 body=[]
-section('Reproducing the evidence')
+section('Reproducing checks 1 to 105')
 school()
-source('Local execution record at '+commit,'All six output blocks',r"""The calculation version is identified by the following Git commit. Each implementation reads the same integer instructions. This tests agreement in arithmetic and evaluation. Separate matrix and polynomial calculations check selected formulas by another route.""")
+source('Local execution record at '+commit,'All six output blocks',r"""This Git commit identifies the original calculation for checks 1 through 105. Each implementation reads the same integer instructions. This tests agreement in arithmetic and evaluation. Separate matrix and polynomial calculations check selected formulas by another route.""")
 source('Git commit of the verification programs','Root tree of '+commit,r"""\texttt{"""+commit+'}')
 source('Project execution procedure','Verification commands',r"""In the project directory on the specified Mac, run \texttt{make verify} outside the sandbox. It uses the local Python environment, builds and runs Rust through Cargo, builds C with CMake, and also runs C++, Python, Ruby and the local Wolfram kernel. Rule D3 names four languages and requires six. C++ and Ruby complete the six. This is exact algebra. No differential equation integrator is needed.""")
 graduate()
@@ -7505,7 +7595,7 @@ source('Local execution','Method',r"""Six programs evaluate the same integer ins
 graduate()
 cell_topics=['Exterior mass and coframe','Translated oscillator profiles','Ten symmetric directions','Signature and inverse bounds','Optical crossing time','Spacelike commutators','Timelike vacuum phase','Translation generator','Boundary time evolution','Ground state derivative','Hamiltonian residual','Cutoff and field derivatives','Profile and inverse changes','Trace estimates']
 table([('Check','Test','Per run')]+[(str(i),cell_topics[i-263],format(counts['rust'][i],',')) for i in range(263,277)],[computed([i]) for i in range(263,277)])
-source('Evidence '+cell_commit,'Local calculation paths',r"""Each of Rust, C, C++, Python, Ruby and Wolfram Language recorded \textbf{"""+format(sum(counts['rust'][i] for i in range(263,277)),',')+r"""} new comparisons and \textbf{"""+format(sum(counts['rust'].values()),',')+r"""} overall. The deterministic calculation commit covering twelve registered paths is\par \texttt{"""+cell_commit+r"""}""")
+source('Evidence '+cell_commit,'Local calculation paths',r"""Each of Rust, C, C++, Python, Ruby and Wolfram Language recorded \textbf{"""+format(sum(counts['rust'][i] for i in range(263,277)),',')+r"""} new comparisons and \textbf{"""+format(sum(counts['rust'][i] for i in range(1,277)),',')+r"""} overall. The deterministic calculation commit covering twelve registered paths is\par \texttt{"""+cell_commit+r"""}""")
 source('Calculation corrections','Local reruns',r"""A large integer literal exceeded the C++ reader's input range. I factored the integer into smaller operands before evaluation. I clarified the cutoff regularity, the interval of possible overlap, the squared norm, the commutator order and the curvature contraction. All six ran again. Document review clarified the spacelike region, channel labels, Gaussian variables and hypotheses of the ground state test.""")
 source('Review assignments','Conversation activity',r"""Match /root/cell\_terms for terminology and /root/cell\_paper, /root/cell\_record and /root/cell\_master for text and ledger checks. These are internal reviews.""")
 
@@ -7526,5 +7616,543 @@ source('Transport','Publication procedure',r"""The initial Git request failed to
 cell_record=body[:]
 
 
-finish([proposal,master+study+handoff+energy_study+constraint_study+flow_study+collapse_study+trapping_study+trapping_record+elastic_study+elastic_record+neutral_study+neutral_record+tensor_study+tensor_record+correlation_study+correlation_record+metric_study+metric_record+wave_study+wave_record+cell_study+cell_record,
-        study,handoff,energy_study,constraint_study,flow_study,collapse_study,trapping_study,trapping_record,elastic_study,elastic_record,neutral_study,neutral_record,tensor_study,tensor_record,correlation_study,correlation_record,metric_study,metric_record,wave_study,wave_record,cell_study,cell_record])
+# The sixteen editions below are the reviewed sources of the new part.
+# Use their blocks directly so prose, proof steps, figures and check IDs
+# cannot drift between the two collected editions and the separate ones.
+gravity_pairs = (
+    ('Trapped surfaces', 'Original geometries and modified sources', 167,181,
+     trapping_study,trapping_record),
+    ('Elastic collapse', 'Charge, shear and the turning radius',182,191,
+     elastic_study,elastic_record),
+    ('Neutral collapse', 'Radial stability and quantum noise',192,206,
+     neutral_study,neutral_record),
+    ('Tensor stability', 'Six components and the mixture test',207,219,
+     tensor_study,tensor_record),
+    ('Correlated gravity', 'Joint outcomes and classical evolution',220,234,
+     correlation_study,correlation_record),
+    ('Quantum metric', 'A cylindrical wave with an energy limit',235,248,
+     metric_study,metric_record),
+    ('Wave locality', 'Local waves and the radial obstruction',249,262,
+     wave_study,wave_record),
+    ('Full metric', 'Ten entries and a failed vacuum constraint',263,276,
+     cell_study,cell_record),
+)
+gravity_source = '292e4598e551fdb31ca0b813d7938055f88056cb'
+gravity_parts = [blocks for *_,paper_blocks,notes in gravity_pairs
+                 for blocks in (paper_blocks,notes)]
+def page_count(blocks):
+    return sum(item[0]=='page' for item in blocks)
+
+# Keys are *printed* page numbers. Preserve both historical page schemes.
+# The master already contains the full collected sequence on pages 169-328.
+def gravity_ranges(first):
+    result={}
+    for index,(short,_,lo,hi,paper_blocks,notes) in enumerate(gravity_pairs,1):
+        record=first+page_count(paper_blocks)
+        after=record+page_count(notes)
+        result[index]=(first,record,after)
+        first=after
+    return result
+# These pages supersede the zero-Lambda studies for physical applications.
+body=[]
+section('Gravity with a positive cosmological constant')
+school()
+consequence('277 278 279 287 292',r"""Imagine two rulers. One is set by the mass of a star. The other measures the scale of cosmic expansion. The earlier comparison discarded the second. That changes which spheres can hold a stationary observer, even when the correction near the star is tiny. It also changes the equation a proposed quantum metric must pass.""")
+source('Owner correction, 25 December 2026','Cosmological constant and the eight-study integration',r"""\textbf{Reading order.} Use this chapter for the eight answers. The parts marked “Zero Lambda” preserve the old problems and derivations for comparison only. Never transfer a condition at infinity or a numerical threshold from those controls without rederiving it.""")
+graduate()
+assume(r"""Use four dimensions, signature \((-+++)\), light speed and reduced Planck constant one, Newton constant \(G>0\), stress tensor \(T_{ab}\) and Einstein tensor \(G_{ab}=\mathrm{Ric}_{ab}-g_{ab}\mathcal R/2\) with spacetime scalar curvature \(\mathcal R\). Fix
+\[
+ G_{ab}+\Lambda g_{ab}=\kappa T_{ab},\qquad
+ \kappa=8\pi G,\qquad H=\sqrt{\Lambda/3}>0.
+\]
+Here \(H\) is an inverse length. For spherical examples let \(M>0\) be a mass length and take \(0<d=H^2M^2\le10^{-5}\), except when deriving the general horizon criterion. This is a sufficient domain chosen for proofs. No fit of \(H\) is attempted.""")
+source('Planck Collaboration, Planck 2018 results VI, arXiv:1807.06209v4','Abstract, p. 1',r"""The \href{https://arxiv.org/abs/1807.06209}{Planck 2018 cosmological parameters}, abstract, report consistency with a spatially flat cosmological model containing a cosmological constant and cold dark matter.""")
+source('DESI Collaboration, DESI DR2 Results II, arXiv:2503.14738v3','Abstract, results combining surveys',r"""The \href{https://arxiv.org/abs/2503.14738}{DESI DR2 distance analysis}, abstract, reports a preference for evolving dark energy in some combined data sets. Positive constant \(\Lambda\) is a model choice here. The data do not uniquely identify that law.""")
+level('What changes in each study')
+table([('Study','Revised problem','Result and checks'),
+       ('1','Vacuum, dust and a density cap','Local tests 277--280'),
+       ('2','Charged solid and field energy','Two turns 277, 281'),
+       ('3','Neutral star with adjusted stress','Radial bound 282--283'),
+       ('4, 5','Tensor motion and joint outcomes','Local control 284--286'),
+       ('6, 7','Expanding cylinder and wave support','Linear tests 287--290'),
+       ('8','Delayed quantum metric in a static patch','Failure 291--292')],
+       [computed(ids) for ids in ([277,278,279,280],[277,281],[282,283],[284,285,286],[287,288,289,290],[291,292])])
+
+section('Solve for the exterior before using it')
+school()
+consequence('277 278',r"""Radius \(r\) labels spheres of area \(4\pi r^2\). Keep the star fixed and double \(r\). The mass correction halves, while the cosmic correction grows fourfold. Dropping the growing term and then taking the radius to infinity changes the question.""")
+graduate()
+define(r"""Write \(d\Omega^2=d\theta^2+\sin^2\theta\,d\phi^2\) for unit sphere geometry. On a static spherical interval take
+\[
+ ds^2=-e^{2\psi(r)} f(r)\,dT^2+dr^2/f(r)+r^2 d\Omega^2,\quad f>0.
+\]
+A prime denotes \(d/dr\). Set \(\mu(r)=r[1-f(r)-H^2r^2]/2\). This subtracts the cosmological contribution from the geometric spherical mass length \(r(1-\nabla r\cdot\nabla r)/2\).""")
+consequence('171 184 277 284',r"""For lapse \(N=e^\psi\sqrt f\), the radial connections are \(\Gamma^T_{Tr}=N'/N,\ \Gamma^r_{TT}=fNN',\ \Gamma^r_{rr}=-f'/(2f),\ \Gamma^r_{\theta\theta}=-rf,\ \Gamma^\theta_{\theta r}=1/r\), with analogous azimuthal factors. Contracting gives
+\[
+ G^T{}_T=\frac{rf'+f-1}{r^2},\qquad
+ G^r{}_r-G^T{}_T=\frac{2f\psi'}r,\qquad
+ \kappa\rho=\frac{2\mu'}{r^2},
+\]
+where \(\rho=-T^T{}_T\). Vacuum and radial electric fields both have \(T^r{}_r=-\rho\). Thus \(\psi\) is constant and can be absorbed into \(T\). Then \(G^\theta{}_\theta=f''/2+f'/r\), also the azimuthal value.""")
+tested('184 277 281',r"""For vacuum put \(Q=0\). For geometrized charge \(Q\) take field \(F_{Tr}=Q/r^2\), so \(\partial_r(r^2 F^{Tr})=0\), with \(\kappa T^a{}_b=Q^2 r^{-4}\operatorname{diag}(-1,-1,1,1)\). Integrate \(2\mu'=Q^2/r^2\), calling the constant \(M\). The answer is
+\[
+ \boxed{\mu=M-\frac{Q^2}{2r},\qquad f=1-\frac{2M}{r}+\frac{Q^2}{r^2}-H^2r^2.}
+\]
+Indeed \(G^T{}_T+3H^2=-Q^2/r^4\) and \(G^\theta{}_\theta+3H^2=Q^2/r^4\).""")
+consequence('277 278',r"""For \(Q=0\) this is the Kottler or Schwarzschild--de Sitter solution. The curvature contraction \(R_{abcd}R^{abcd}=(f'')^2+4(f'/r)^2+4[(1-f)/r^2]^2=48M^2/r^6+24H^4\) stays finite at positive roots. A regular null chart distinguishes these roots from the central singularity. This derivation fixes the static family up to clock normalization.""")
+assume(r"""Use the local parameter \(M\) of the solved exterior. No asymptotically flat mass or clock at infinity is assumed.""")
+
+section('Study 1. Two horizons and one static region')
+school()
+consequence('277 278',r"""A positive \(f\) permits a clock at fixed radius. The mass term excludes such clocks near the center. The cosmic term excludes them again far away. Watch the area of an outgoing flash to test the future black-hole region.""")
+graduate()
+consequence('277 278',r"""Put \(x=r/M\) in neutral vacuum. The unique maximum of \(f=1-2/x-dx^2\) occurs at \(x=d^{-1/3}\), with value \(1-3d^{1/3}\). Both ends have negative sign. There are two simple positive roots \(r_b<r_c\) precisely when
+\[
+ 27d=9\Lambda M^2<1.
+\]
+Equality gives a double root at \(3M\). Above it there is no static interval in this family. Under the example bound \(f(2M)<0,\ f(3M)>0,\ f(12M)>0\), hence \(2M<r_b<3M<12M<r_c\). Arbitrarily increasing \(M\) at fixed \(\Lambda\) loses the patch.""")
+figure('lambda-horizons','277 278',r"""\textbf{Two roots.} With \(y=Hr\), a horizon satisfies \(y-y^3=2HM\). The shaded interval has positive lapse squared. The dashed line is the critical level. For visibility the lower line illustrates \(2HM=1/5\) outside the small-\(d\) examples. Checks 277 and 278.""",r"""
+\begin{tikzpicture}[x=10.5cm,y=8cm,font=\sffamily\small]
+\fill[mist] (.20915,.2) -- plot[domain=.20915:.87888,samples=70](\x,{\x-\x*\x*\x}) -- cycle;
+\draw[->,slate](0,0)--(1.09,0)node[right]{$y$};
+\draw[->,slate](0,0)--(0,.475)node[above]{$y-y^3$};
+\draw[slate,dashed](0,.3849)--(1,.3849)node[right]{$2/(3\sqrt3)$};
+\draw[rust,thick](0,.2)--(1,.2)node[right]{$2HM$};
+\draw[sea,very thick]plot[domain=0:1,samples=80](\x,{\x-\x*\x*\x});
+\foreach \p/\l in {.20915/b,.87888/c}{\draw[ink,dotted](\p,.2)--(\p,0)node[below]{$Hr_\l$};\fill[ink](\p,.2)circle(2pt);}
+\node[ink]at(.55,.277){static};
+\node[below] at(1,0){$1$};
+\end{tikzpicture}""")
+consequence('167 278',r"""Use \(dv=dT+dr/f\) and the regular continuation with radial metric \(-f\,dv^2+2\,dv\,dr\), determinant \(-1\). Continue the future direction inward from \(r_b<r<r_c\) across the future black-hole horizon. For \(\ell=\partial_v+(f/2)\partial_r,\ n=-\partial_r\), both null with \(\ell\cdot n=-1\), expansion is fractional area change, \(\theta_k=2k(r)/r\). Thus \(\theta_\ell=f/r,\ \theta_n=-2/r\). Below \(r_b\) both are negative. A time-reversed extension would reverse the verdict. No future-trapping conclusion at the far horizon follows from the sign of \(f\) alone.""")
+
+section('Study 1. Let a dust star fall')
+school()
+consequence('278 279',r"""Start a dust ball at rest. The extra outward acceleration shifts its starting radius. The surface still falls through the smaller horizon. A moment later even a slightly smaller sphere in the dust traps light.""")
+graduate()
+assume(r"""Use proper time \(\tau\) and a homogeneous closed interior
+\(ds^2=-d\tau^2+a(\tau)^2(d\chi^2+\sin^2\chi\,d\Omega^2)\).
+Let \(s=\sin\chi_b\), \(0<\chi_b<\pi/2\), \(R=as\) at the boundary. A dot denotes \(d/d\tau\). Match to \(f=1-C,\ C(r)=2\mu(r)/r+H^2r^2\) with \(\psi=0\). Here \(\mu\) can include exterior matter.""")
+consequence('168 171 174 175 277 279',r"""The normal and spatial Einstein equations are \(3(\dot a^2+1)/a^2=\kappa\rho+3H^2\) and \(2\ddot a/a+(\dot a^2+1)/a^2=3H^2-\kappa P\). Equating the squared radial gradients at the join and differentiating on moving arcs gives
+\[
+ \dot R^2=C(R)-s^2,\quad \ddot R=C'(R)/2,\quad
+ \kappa\rho=\frac{6\mu(R)}{R^3},\qquad \kappa P=-\frac{2\mu'(R)}{R^2}.
+\]
+The acceleration equation continues through a simple turn and enforces the spatial equation there. Differentiation gives \(\dot\rho+3\dot R(\rho+P)/R=0\). Outside, \(\kappa p_r=-2\mu'/r^2,\ \kappa p_\perp=-\mu''/r\), so radial traction agrees.""")
+consequence('175 184 186 279',r"""The induced geometry is \(-d\tau^2+R^2d\Omega^2\). The outward normal derivative of radius equals \(\cos\chi_b=\sqrt{f+\dot R^2}\) on both sides. The two normal accelerations are zero and \((\ddot R+f'/2)/\cos\chi_b=0\). These fix both independent components of the boundary bending, hence there is no thin gravitational shell. At a future crossing the ingoing chart gives \(\dot v=1/(\cos\chi_b-\dot R)\), finite.""")
+consequence('168 278 279',r"""For dust take \(\mu=M,\ s=1/2\). On \(1\le x=R/M\le9\), \(C=2/x+dx^2\) strictly decreases since \(dx^3<1\). At 8 it exceeds \(1/4\), at 9 it falls below. The inner rest point lies between them. The collapsing branch reaches \(r_b\) in finite proper time by integrating \(dR/\sqrt{C-s^2}\) in reverse radial order. The endpoint singularity is an integrable inverse square root. At the surface the signs of the expansions are those of \(\dot R\pm\cos\chi_b\). Just below \(r_b\) both are negative, also on nearby inner spheres by continuity.""")
+
+section('Study 1. A density cap changes the answer')
+school()
+consequence('170 173 279 280',r"""Spread a fixed mass over a core whose central density stays finite. If the strength of gravity peaks low enough the ball bounces while light can still escape through the surface. We must check the whole region out to the chosen wall.""")
+graduate()
+assume(r"""Assign \(\mu(r)=Mr^3/(r^2+b^2)^{3/2}\) with core length \(b=M\). This is the saturated response \(D/[1+(D/\rho_*)^{2/3}]^{3/2}\) to \(D=3M/(4\pi G r^3)\), with \(\rho_*=3M/(4\pi G b^3)\), multiplied by \(4\pi G r^3/3\). This prescription changes the source. Set \(s^2=1/2\) in the moving ball.""")
+consequence('170 172 173 279 280',r"""With \(x=r/M\), \(C=C_0+dx^2,\ C_0=2x^2/(1+x^2)^{3/2}\). The maximum of \(C_0\) at \(\sqrt2\) is \(4/(3\sqrt3)<4/5\). Thus \(C<4/5+144/10^5<1\) on \(0\le x\le12\). At the center \(\mu=O(r^3)\) makes the static geometry regular. For the moving ball internal compactness is \(C(R)(\sin\chi/s)^2\).""")
+consequence('174 176 279 280',r"""The level \(1/2\) is crossed once in \((0,1)\) and once in \((2,5)\). Indeed \(C(1),C(2)>1/2>C(5)\) in dimensionless radius. On \([1,2]\) the minimum of \(C_0\) is at an endpoint. The derivative divided by \(2x\) is \((2-x^2)/(1+x^2)^{5/2}+d\), positive up to 1 and negative on \([2,5]\) since \(2/26^{5/2}>10^{-5}\). The inner allowed component has two simple turns.""")
+figure('lambda-core','279 280',r"""\textbf{Two different tests.} At \(d=10^{-5}\) motion requires \(C\ge s^2\). A round horizon would require the higher line. Only the interval shown is tested. Checks 279 and 280.""",r"""
+\begin{tikzpicture}[x=.9cm,y=3cm,font=\sffamily\small]
+\draw[slate,->](0,0)--(12.7,0)node[right]{$r/M$};\draw[slate,->](0,0)--(0,1.22)node[above]{$C$};
+\foreach \i in {1,2,5,8,12}{\draw[slate](\i,0)--(\i,-.04)node[below]{\i};}
+\draw[rust,thick](0,1)--(12,1)node[right]{$1$};
+\draw[ink,dashed](0,.5)--(12,.5)node[right]{$s^2$};
+\draw[sea,very thick]plot[domain=0:12,samples=105](\x,{2*\x*\x/((1+\x*\x)*sqrt(1+\x*\x))+.00001*\x*\x});
+\end{tikzpicture}""")
+consequence('173 180 181 280',r"""At fixed \(\rho_*\), however, \(M/b\) grows like \(M^{2/3}\). The cap does not give this bound for every mass. For \(X=(D/\rho_*)^{2/3}\), differentiating the specified response \(\rho(D)\) and \(P=D\rho_D-\rho\) yields \(dP/d\rho=-5X/[3(1+X)]<0\). This instability of the fluid law survives adding \(\Lambda\) to the field equations.""")
+
+section('Study 2. A charged ball with two turns')
+school()
+consequence('277 279 281',r"""Charge stores energy between spheres. Use a second sphere at a finite radius to count it. The earlier stationary observer at infinity has no place in this geometry. The new orbit can still oscillate between two turning radii.""")
+graduate()
+assume(r"""Put charge on a comoving boundary, with zero interior electric field, a jump in electric flux and no surface stress. Impose this idealization independently of the matter model. Use the solved exterior with \(Q/M=5/4\). Write \(x=Q^2/(MR)\) on the orbit and \(s^2=399/625\).""")
+consequence('182 183 184 186 277 279 281',r"""The jump supplies surface charge \(Q/(4\pi R^2)\) in flux units. The interior uses \(\mu(R)=M-Q^2/(2R)\), giving \(\kappa P=-Q^2/R^4\), the exterior radial tension. With \(R<B<12M\) the exterior mass increment is
+\[
+ \mu(B)-\mu(R)=\int_R^B\frac{Q^2}{2r^2}\,dr
+ =\frac{Q^2}2(1/R-1/B).
+\]
+This is the spherical mass balance. A level with assigned energy \(\mu(R)/G\) plus this increment divided by \(G\) gives \(\mu(B)/G\). Equating it to \(M/G\) at finite \(B\) omits \(Q^2/(2GB)\).""")
+tested('277 279 281',r"""The motion obeys
+\[
+ \dot R^2=\frac{16}{25}\big[1-(x-1)^2\big]+d\,\frac{(25/16)^2}{x^2}-\frac{399}{625}.
+\]
+This is negative at \(9/10,11/10\), positive at 1. The second derivative \(-32/25+6d(25/16)^2/x^4\) is negative throughout this interval. Hence the two roots are simple and unique there. For both bouncing examples, writing \(R_-<R_+\) for the turns, the exact proper period is \(2\int_{R_-}^{R_+}dR/\sqrt{C(R)-s^2}\). The charged exterior has \(C\le16/25+144d<1\) up to \(12M\).""")
+consequence('183 187 188 189 281',r"""With \(D=3M/(4\pi GR^3)\), \(\rho=D(1-x/2)\), \(P=-Dx/6\), prescribe shear modulus \(3(\rho+P)/4\). Differentiation along the fixed-charge material law gives \(dP/d\rho=-2x/[3(3-2x)]\). Shear adds \(4/3\) times the squared transverse speed \(3/4\) to this derivative. Thus \(1/12\le c_L^2=1-2x/[3(3-2x)]\le1/2\) by monotonicity. These are short-wave speeds. Charged surface microphysics and full stability are \textbf{NOT COMPUTED}.""")
+
+figure('lambda-charge','279 281',r''' \textbf{Allowed orbit.} Positive squared speed lies between the two zero crossings. The vertical scale is magnified by a thousand at \(d=10^{-5}\). Checks 279 and 281.''',r'''
+\begin{tikzpicture}[x=5cm,y=.42cm,font=\sffamily\small]
+\draw[slate,->](-1.1,0)--(1.16,0)node[right]{$x$};
+\draw[slate,->](0,-5.4)--(0,2.65)node[right]{$10^3\dot R^2$};
+\foreach \i/\labelx in {-1/0.90,0/1.00,1/1.10}{\draw[slate](\i,-.12)--(\i,.12);\node[below]at(\i,-5.45){\labelx};}
+\draw[sea,very thick]plot[domain=-1:1,samples=61](\x,{1.6-6.4*\x*\x+.0244140625/((1+.1*\x)*(1+.1*\x))});
+\foreach \j in {-4,-2,1}{\draw[slate](0,\j)--(-.02,\j)node[left]{\j};}
+\draw[slate,dotted](-1,-5.3)--(-1,0)(1,-5.3)--(1,0);
+\end{tikzpicture}''')
+
+section('Study 3. Rebuild the neutral pressure law')
+school()
+consequence('192 195 282 283',r"""The cosmological term accelerates each layer outward. Keeping the old pressure would leave an extra push. I reduce the supporting force by precisely that amount. This choice recovers a solvable motion, with clocks that still depend on the cosmic term.""")
+graduate()
+define(r"""Use shell label \(0\le x\le1\), metric \(-N^2dt^2+A^2dx^2+R^2d\Omega^2\), \(D=N^{-1}\partial_t,\ E=A^{-1}\partial_x,\ U=DR,\ \Gamma=ER,\ c=E\log N\). Prime means \(\partial_x|_t\). Choose \(L=8M,\ a=M/L=1/8,\ \mu=Mx^3\). The center follows by smooth limits.""")
+consequence('193 194 282',r"""For zero radial pressure and flux use
+\[
+ \Gamma^2=1+U^2-2\mu/R-H^2 R^2,\quad A=R'/\Gamma,\quad
+ DU=-\mu/R^2+H^2R+c\Gamma,\quad D\Gamma=cU .
+\]
+The last equation follows by differentiating the first. The \(D,E\) frame Hessian of \(R\) has \(H_{00}=DU-c\Gamma,\ H_{01}=D\Gamma-cU=0,\ H_{11}=E\Gamma-wU\), where \(w=D\log A=U'/R'\). Hence
+\[
+ H_{00}=-\mu/R^2+H^2R,\qquad H_{11}=\mu/R^2-\mu'/(RR')-H^2R.
+\]
+Set \(B_0=(1+U^2-\Gamma^2)/R^2\). The Einstein components \(G_{00}=B_0-2H_{11}/R,\ G_{11}=-B_0-2H_{00}/R,\ G_{01}=-2H_{01}/R\) give \(\kappa\rho=2\mu'/(R^2R')\), \(p_r=0\) and zero flux after including \(\Lambda\).""")
+consequence('193 194 282',r"""For the angular component differentiate \(w\) to get \(Dw+w^2=(DU)'/R'+c(DU-Uw)/\Gamma\). Substitute \(DU\) and the \(x\) derivative of \(\Gamma^2\) into the radial plane curvature
+\[
+ K=Dw+w^2-Ec-c^2=\frac{2\mu}{R^3}-\frac{\mu'}{R^2 R'}+H^2-\frac{c\mu'}{\Gamma RR'} .
+\]
+Then \(G_{22}+\Lambda=(H_{11}-H_{00})/R-K+3H^2=c\mu'/(\Gamma RR')=\kappa p_\perp\), also in the other angular direction. Thus \(2p_\perp/\rho=cR/\Gamma\).""")
+assume(r"""Postulate \(R=LxZ,\ U=x\sqrt a V,\ J=R'/L,\ \beta=H^2L^2/a=512d\) and
+\[
+ F=Z^{-2}+1-Z-2V-\beta Z,\qquad
+ p_\perp/\rho=x^2aZF/(2\Gamma^2).
+\]
+This is a tuned material prescription. No microscopic derivation is assumed.""")
+
+section('Study 3. Keep adjacent shells apart')
+school()
+consequence('192 195 196 282 283',r"""Two neighboring shells can reach their turns at different times. We need a positive lower bound on their spacing at the same coordinate time. That is why the estimate includes a clock derivative.""")
+graduate()
+tested('192 195 282 283',r"""Let \(Ds=\sqrt a/L,\ s(0,x)=0\). Then \(c=xaF/(L\Gamma)\) and \(N'/N=xaFJ/\Gamma^2\). The outward term in \(DU\) cancels the new term in \(F\). One gets
+\[
+ Z_s=V,\quad V_s=1-Z-2V,\quad
+ \Gamma^2=1+x^2a(V^2-2/Z-\beta Z^2).
+\]
+For smooth center-even initial values \(Z=1+p(x), V=q(x)\),
+\[
+ Z=1+[p+(p+q)s]e^{-s},\qquad V=[q-(p+q)s]e^{-s}.
+\]
+The derivative of \((Z-1)^2+V^2\) in \(s\) is \(-4V^2\).""")
+consequence('192 195 196 283',r"""Let \(\delta=\sup_x\max(|p|,|q|,|p'|,|q'|)\le1/32\). Denote fixed-phase derivatives by a vertical bar. The absolute values of \(Z-1,V,Z_{|x},V_{|x}\) are bounded by \(\delta E_0\) with \(E_0=(1+2s)e^{-s}\). Both \(E_0,sE_0\le2\), using \(e^s\ge1+s\) and \(2(1+s+s^2/2+s^3/6)-s(1+2s)=2+s[(2s-3)^2+3]/12\). Thus \(15/16\le Z\le17/16\). Using \(\beta<1/100\) gives \(4/5<\Gamma<6/5,\ 1/2<F<3/2\).""")
+consequence('195 196 282 283',r"""Set \(B=s'\). Differentiate \(s_t=N\sqrt a/L\) across shells. Using \(\Gamma_s/\Gamma=x^2aVF/\Gamma^2\) to cancel the \(B\) term gives
+\[
+ J=Z+x Z_{|x}+xVB,\qquad
+ B=\Gamma\int_0^s\frac{xaF(Z+xZ_{|x})}{\Gamma^3}\,ds'.
+\]
+Hence \(|B|\le(6/5)(1/8)(3/2)(18/16)(5/4)^3s<s/2\) for \(s>0\). Solve \(s'=B(s,x)\) from \(s(t,0)=t\sqrt a/L\). Growth is at most linear, so the solution extends to 1 and \(s\ge e^{-1/2}s(t,0)\). The variation \(s_t\) stays positive by \((s_t)'=B_s s_t\). This recovers \(N\) and fixes the clock.""")
+consequence('192 196 283',r"""In particular \(J\ge15/16-1/16-1/32=27/32\). Since \(Z_s=V\) and \(V_s=1-Z-2V\), spatial derivatives at fixed time have error at most \(\delta(1+3s/2)E_0\). They tend uniformly to zero together with \(Z-1,V\). This proves nonlinear radial stability in the stated first-derivative norm for the revised law.""")
+
+section('Studies 1 to 3. Test a surface of any shape')
+school()
+consequence('163 165 279 280 281 282 283',r"""Picture every outward light front labeled by the time it reaches the edge. A closed surface has a smallest label. If the surface were trapped, its bending at that point would force the label to curve down, contradicting a minimum.""")
+graduate()
+consequence('192 195 204 282 283',r"""First allow a finite neutral pulse \(p=0,q=-1\). Now \(Z=1-se^{-s}>5/8,\ V=(s-1)e^{-s}\). Since \(-1\le V\le e^{-2}\), \(0<F<5,\ 3/4<\Gamma<9/8\). Thus \(0\le B\le(9/8)(1/8)5(4/3)^3s=5s/3\). Before \(s=1\), \(x|VB|\le5s(1-s)/3\le5/12\). Later \(VB\ge0\). So \(J>5/8-5/12>0\). Both data families have \(\Gamma^2-U^2=1-ax^2(2/Z+\beta Z^2)>0\). At \(x=1\) the Kottler normal derivative is \(\sqrt{f+U^2}=\Gamma\), and normal acceleration \((DU+f'/2)/\Gamma=c\), with \(f'=df/dr\). The join has matching first and second fundamental forms.""")
+consequence('161 163 164 165 175 279 280 281 282 283',r"""Restrict to the open region \(r<12M\) of the capped, charged and neutral examples, including their interiors, during the stated future evolutions. Throughout, the future outgoing radial null vector \(k\) has \(k(r)>0\) by the compactness bounds and regular center orientation. Use retarded time \(u=T-\int dr/f\) outside. Its derivative along the boundary is \(1/(\sqrt{f+\dot R^2}+\dot R)>0\). Extend it inward by constancy along outgoing rays. In the homogeneous case \(d\chi/d\tau=1/a\) is bounded below. In the neutral case \(dx/dt=N\Gamma/(LJ)\) is bounded below since \(J\) is bounded and positive and \(N'/N\ge0,\ N(t,0)=1\). Thus rays reach the edge in finite time. For the static cap use retarded time directly.""")
+consequence('163 164 165 279 282',r"""Smooth dependence gives \(\nabla u=-\alpha k,\ \alpha>0\). In boundary normal coordinates the metric is \(C^1\). Tangential derivatives and the outgoing null condition fix the first derivatives on both sides. Differentiate these along the edge, then differentiate the null condition normally. The remaining second derivative agrees by transversality. At the regular center a spatial radial cusp \(-\mathrm{const}\,|{\bf x}|\) excludes a minimum along a spacelike tangent with zero time component.""")
+consequence('163 165 279 282',r"""At a minimum on a compact spacelike two-surface without boundary its tangents project isometrically to the angular plane modulo \(k\). The intrinsic Laplacian is \(-2\alpha k(r)/r+\nabla u\cdot\mathcal H\), where \(\mathcal H\) is the trace of its normal second fundamental form. Both future expansions nonpositive imply \(\mathcal H\) past causal or zero since \(\theta_n=-n\cdot\mathcal H\). The sum is strictly negative, impossible at a minimum. This excludes even weak future trapping wholly in the tube.""")
+
+section('Studies 4 and 5. A regular reference star')
+school()
+consequence('284 285',r"""A star can be supported by stress along spherical layers. Choose its density so that it tapers smoothly to zero at the surface. Then tilt a clock slightly toward earlier readings at larger radii. Its curvature will test surfaces even after the star loses spherical symmetry.""")
+graduate()
+assume(r"""Work on the tube \(0\le r<12M\), with bounds obtained on its closure. Let \(L=8M,\ x=r/L\). Set \(\mu=M P(x)\), where \(P=(35x^3-42x^5+15x^7)/8\) for \(x\le1\) and \(P=1\) outside. Take zero radial pressure, time-independent spatial metric \(h_0=dr^2/f+r^2d\Omega^2\) with \(f=1-2\mu/r-H^2r^2\), and lapse \(N(L)=\sqrt{f(L)}\).""")
+consequence('277 284',r"""Inside, \(P'=105x^2(1-x^2)^2/8\), with \(P(1)=1\) and first two derivatives zero there. For \(y=x^2\in[0,1]\), \(2\mu/r=(35y-42y^2+15y^3)/32<1/2\) by testing endpoints and the derivative roots. Outside \(2M/r\le1/4\). Thus \(f>0.49\) throughout. The radial Einstein equation with the cosmic term determines
+\[
+ \frac{d\log N}{dr}=\frac{\mu/r^2-H^2r}{f},\quad
+ \kappa\rho=\frac{2\mu'}{r^2},\qquad p_\perp=\frac{r\rho}{2}\frac{d\log N}{dr}.
+\]
+Here \(\mu'=d\mu/dr\). The angular equation gives the last expression by substitution. The lapse is the exponential of an integral with regular integrand at zero and equals \(\sqrt f\) outside. The joins are \(C^2\).""")
+consequence('211 212 284 285',r"""Use proper radial distance \(l\), write primes now for \(d/dl\), and set \(u=t-\epsilon W(l)\) with \(W'=r/N^2,\ W(0)=0\). This is smooth at the center. Let \(w=\epsilon^2r^2/N^2\). For small \(\epsilon>0,\ w<1\), so \(du\) is timelike. Identify a spatial vector \(X\) with \(X+\epsilon\,dW(X)\partial_t\) in \(\ker du\). On this plane \(-\nabla^2u/\epsilon\) pulls back to
+\[
+ \mathrm{Hess}_{h_0}W+2\,\mathrm{sym}(d\log N\otimes dW)
+ -\epsilon^2 N\langle dN,dW\rangle_{h_0}dW\otimes dW ,
+\]
+where sym averages the two orders. Its radial and angular eigenvalues relative to \(h_0\) are \([r'-(rN'/N)w]/N^2\) and \(r'/N^2\). Since \(r'=\sqrt f\), both have a uniform positive lower bound for sufficiently small fixed tilt.""")
+
+section('Studies 4 and 5. Perturb and then average')
+school()
+consequence('214 217 222 285 286',r"""Give equal weight to two runs with opposite nonzero velocities and identical shape. Their average velocity is zero. The average squared velocity stays positive. Compare the average energy with the energy computed from the average velocity. The cosmic term shifts both by the same amount.""")
+graduate()
+assume(r"""Write \(s=t/L\ge0,\ {\bf y}={\bf x}/L\) in Cartesian areal coordinates. In a smooth spatial orthonormal frame set \(h=h_0(I+Q+Q^2)\), \(Q=\chi Y\) symmetric, with smooth mask \(\chi\) supported strictly inside an annulus in the core. Keep lapse \(N\) and zero shift. On all auxiliary \(\mathbb R^3\) prescribe
+\[
+ Y_{ss}+2Y_s+Y=v^2\Delta_{\bf y}Y .
+\]
+Choose \(v=0\) in study 4 and fixed \(v>0\) in study 5. This is an imposed response for six components. Take smooth small data in \(H^k\times H^k,\ k\ge5\), using the square-integrable spatial derivative norm through order \(k\).""")
+consequence('208 214 215 225 226 284 285',r"""For \(Y=e^{-s}Z\), \(Z\) solves the wave equation. Each Fourier component of \(Z\) is \(Z_0\cos(\omega s)+Z'_0\sin(\omega s)/\omega,\ \omega=v|{\bf k}|\), with quotient \(s\) at zero, \(Z'_0=Y_s(0)+Y(0)\). The multipliers are bounded by 1 and \(s\). Differentiating costs at most one spatial derivative each time. Fourier Cauchy--Schwarz with integrable \((1+|{\bf k}|^2)^{-k+2}\) bounds all derivatives through order two by a constant times the data norm times \((1+s)e^{-s}\). The fixed mask preserves this estimate. The spatial eigenvalue factor \(1+q+q^2\ge3/4\) preserves signature.""")
+consequence('163 211 214 225 284 285',r"""The strict clock inequalities are open in uniform \(C^1\) metric norm by the inverse and connection formulas. At a minimum of \(u\) on a closed weakly future trapped surface, its tangents lie in \(\ker du\). The negative Hessian trace and past timelike gradient paired with past causal or zero mean curvature contradict the Laplacian test. Thus small data preserve exclusion in the tube. Outside the mask the original geometry persists. Defining \(T=(G_{ab}+\Lambda g_{ab})/\kappa\) componentwise enforces conservation by the contracted Bianchi identity. This constructs a stress response. Evolution for independent matter is \textbf{NOT COMPUTED}.""")
+consequence('217 219 220 221 222 223 286',r"""For each joint outcome let \(A=h^{-1}h_t/(2N)\), \(D(A)=[(\mathrm{tr}A)^2-\mathrm{tr}(A^2)]/2\). Normal energy obeys \(\kappa\rho_n={}^{(3)}R/2+D(A)-\Lambda\). At fixed shape the signed difference in \(\kappa\rho_n\) from using the mean velocity is \(\mathbb E D(A-\mathbb EA)\) by expansion. Equal opposite \(A=\pm aI/(2NL)\) give \(3a^2/(4N^2L^2)\) for dimensionless amplitude \(a\). Here the joint distribution must be given. Varying shapes also require averaging their intrinsic curvatures.""")
+
+consequence('207 210 220 221 222 285 286',r'''In study 4 use means of \((C_i+C_i^*)/2\) for prefix isometries \(C_i\) on words to select small initial profiles. In study 5 take first-letter readings \(\sigma_z=\operatorname{diag}(1,-1)\) and the swap \(\sigma_x\), both zero on the empty word. Use effects \([I+(\sigma\,\sigma_z+\tau\,\sigma_x)/\sqrt2]/4\) for signs \(\sigma,\tau\). Anticommutation gives eigenvalues \(0,1/2\) on the pair. The effects are positive and sum to identity. Tensor products with a specified state supply a joint law for assigning profiles. The estimates hold for every outcome obeying the same smallness bound.''')
+
+section('Studies 6 and 7. The old cylinder fails')
+school()
+consequence('235 236 287 288',r"""The old coordinates used the area of a cylindrical band as the distance label on a time and distance grid with the same local scale factor on both axes. The grid forces one curvature sum to be zero. Positive \(\Lambda\) requires a positive sum. Let the band grow with the cosmic scale and the contradiction disappears.""")
+graduate()
+assume(r"""Take two symmetry directions, angle \(\theta\) of period \(2\pi\) and length coordinate \(z\) of period \(\ell\). In the diagonal background write the metric as \(h+e^{2P}d\theta^2+e^{2Q}dz^2\), with two-dimensional Lorentzian base \(h\), functions \(P,Q\) on that base, and orbit area factor \(W=e^{P+Q}\). Use vacuum or minimally coupled massless scalars constant on each orbit, with no potential. Work off the axis.""")
+consequence('235 236 287',r"""Write \(\Box_h=\nabla_a\nabla^a\) for the base wave operator. The mixed connections for orbit \(i\) of log radius \(P_i\) are \(\Gamma^i_{ai}=\partial_aP_i,\ \Gamma^a_{ii}=-e^{2P_i}\nabla^aP_i\). Contracting yields \(\mathrm{Ric}^i{}_i=-\Box_h P_i-\nabla P_i\cdot\nabla\log W\) without a sum. The trace-reversed scalar terms have zero orbit components. Consequently
+\[
+ \boxed{-\Box_h W/W=\mathrm{Ric}^\theta{}_\theta+\mathrm{Ric}^z{}_z=2\Lambda.}
+\]
+In the old reduction \(W=R\) and \(h=e^{2b}(-dT^2+dR^2)\). Its wave operator on \(R\) is \(e^{-2b}(-\partial_T^2+\partial_R^2)R=0\) for every \(b\). This is an exact obstruction to that simultaneous choice. A new boundary clock alone cannot fix the bulk equation.""")
+tested('287 288',r"""An exact vacuum replacement away from \(r=0\) is
+\[
+ ds_0^2=A^2(-d\eta^2+dr^2+\alpha^2r^2d\theta^2+dz^2),
+ \quad A=-1/(H\eta),\quad \eta<0,\quad 0<\alpha\le1.
+\]
+Here \(W=\alpha r A^2\), so \((W_{\eta\eta}-W_{rr})/(A^2W)=6H^2\). Direct contraction gives \(\mathrm{Ric}_{ab}=3H^2g_{ab}\). At fixed time the circumference to proper radius ratio is \(2\pi\alpha\). For \(\alpha=1\) the axis is regular. For \(\alpha<1\) the axis is excluded and its source is unspecified.""")
+assume(r"""Hold \(\alpha\) fixed. The old conical-end mass, energy split and nonlinear length estimates are withdrawn here. An analogous conserved quantum charge for this expanding boundary is \textbf{NOT COMPUTED}.""")
+
+section('A gravitational wave on the expanding cylinder')
+school()
+consequence('288 289',r"""Draw a square with one side running around a cylinder and one along it. A shear changes the angle between the sides. Its first-order change in area is zero. The wave below measures this change of angle. Expansion changes how its amplitude depends on time.""")
+graduate()
+assume(r"""Use the regular axis \(\alpha=1\) for the quantum calculation. Keep only the coefficient linear in a perturbation parameter. Set \(\delta g_{\theta z}=\delta g_{z\theta}=A^2r\,u(\eta,r)\), all other variations zero. Impose the regular angular harmonic condition \(u=O(r)\) with \(u/r\) smooth and even at the origin. Fix the positive normalization of the reduced field by the quadratic action below.""")
+consequence('287 288',r"""In Cartesian transverse coordinates the spatial perturbation divided by \(A^2\) has mixed \(z\) entries \((-y,x)u/r\). Its trace and divergence vanish. Differentiating the Christoffel formula, \(\delta\Gamma^a_{bc}=g^{ad}(\nabla_b\delta g_{dc}+\nabla_c\delta g_{db}-\nabla_d\delta g_{bc})/2\), then taking \(\nabla_a\delta\Gamma^a_{bc}-\nabla_c\delta\Gamma^a_{ba}\), gives zero for all entries of \(\delta(\mathrm{Ric}-\Lambda g)\) except the symmetric pair. Each of those equals \(r/2\) times
+\[
+ u_{\eta\eta}-2u_\eta/\eta-u_{rr}-u_r/r+u/r^2 .
+\]
+The last term comes from differentiating the direction \((-y,x)/r\). This cross polarization differs from the old diagonal mode.""")
+define(r"""Use action \(\frac12\int A^2 r(u_\eta^2-u_r^2-u^2/r^2)\,dr\,d\eta\) and real radial basis \(J_1(kr)\) with measure \(k\,dk,\ k>0\). Here \(J_1(z)=\sum_{j\ge0}(-1)^j(z/2)^{2j+1}/[j!(j+1)!]\).""")
+tested('288 289 290',r"""Variation gives the displayed wave equation set to zero. The Bessel equation supplies the spatial eigenvalue \(k^2\). For
+\[
+ v_k(\eta)=\frac{H(1+ik\eta)e^{-ik\eta}}{\sqrt{2k^3}},\quad
+ v_k''-2v_k'/\eta+k^2v_k=0,\qquad
+ A^2(v_k\bar v_k'-\bar v_k v_k')=i .
+\]
+Indeed the derivative of the numerator is \(Hk^2\eta e^{-ik\eta}\). The last equality normalizes the conjugate momentum \(A^2r u_\eta\).""")
+consequence('250 254 288 289 290',r"""On symmetric Fock space over \(L^2(k\,dk)\), integrate \(J_1(kr)[v_k a(k)+\bar v_k a^\dagger(k)]k\,dk\), with \([a(k),a^\dagger(l)]=\delta(k-l)I/k\). Smear with smooth compact ring tests in \(r\,dr\) away from zero. The squared norm near zero is bounded by a constant times \(\int_0^1 k\, k^2 k^{-3}\,dk\). Repeated spatial integration by parts gains \(k^{-2}\) each time at infinity. This defines the linear field on finite particle vectors.""")
+
+section('Studies 6 and 7. Which waves commute?')
+school()
+consequence('289 290',r"""Removing short wavelengths smooths an initially sharp pulse. Its tails can then reach another ring immediately. With the full range of wavelengths, signals from a localized pulse cannot reach another ring before light can.""")
+graduate()
+consequence('288 289 290',r"""\textbf{Study 6.} Replace the old energy budget by a sharp wave number cutoff \(0<k\le K\) as a controlled test. These are distinct restrictions. At equal times the field commutator vanishes. Its derivative in the second time variable is
+\[
+ \left.\partial_\sigma[u(\eta,r),u(\sigma,s)]\right|_{\sigma=\eta}
+   =\frac{iI}{A^2}\int_0^K kJ_1(kr)J_1(ks)\,dk .
+\]
+Choose disjoint rings in \(0<r,s<1/K\). For \(0<z\le1\), successive absolute terms in \(J_1(z)\) have ratio \(z^2/[4(j+1)(j+2)]\le1/8\). Thus \(J_1(z)\ge z/2-z^3/16>0\). The derivative survives nonnegative nonzero smearing. At sufficiently small nonzero delay the commutator is nonzero while the rings are still spacelike.""")
+consequence('250 253 288 289 290',r"""\textbf{Study 7.} Use the full half-line. Apply the unitary plane Fourier transform to \(e^{i\theta}h(r)\). Expanding the angular exponential and integrating selects the first harmonic, giving \(-i e^{i\phi}\int J_1(kr)h(r)r\,dr\), with \(\phi\) the frequency angle. Fourier inversion therefore gives \(\int kJ_1(kr)J_1(ks)\,dk=\delta(r-s)/r\) distributionally. The equal-time derivative is local.""")
+consequence('288 289 290',r"""After smearing the first field, multiply the resulting radial commutator by \(e^{i\theta}\) to obtain a planar wave \(w\) with \(w_{\eta\eta}-\Delta w=2w_\eta/\eta\). Its initial displacement is zero and its velocity is supported on the first ring. On a shrinking disk of radius decreasing at unit speed, differentiate \(\int(|w_\eta|^2+|\nabla w|^2)/2\). The boundary contribution is minus half the integral of \(|w_\eta-\partial_n w|^2+|\nabla_{\rm tan}w|^2\), with \(n\) outward. The volume term is bounded by \(4/|\eta|\) times the energy. On any compact time interval below zero, zero initial energy remains zero by integration of the differential inequality. The zero initial value fixes the constant.""")
+consequence('250 253 289 290',r"""This proves zero commutator for rings separated by more than the conformal time delay. The Weyl relations then give commuting exponentials. A nonlinear quantum metric, its radial constraint and its boundary generator for this replacement are \textbf{NOT COMPUTED}.""")
+
+figure('lambda-signals','288 289 290',r'''\textbf{Earliest signal.} The shaded region is the causal future in conformal coordinates of initial data on a ring. The sharp cutoff gives a response outside that region. The time interval shown ends before \(\eta=0\). Checks 288--290.''',r'''
+\begin{tikzpicture}[x=1cm,y=.85cm,font=\sffamily\small]
+\fill[mist](3,0)--(.65,2.35)--(5.35,2.35)--cycle;
+\draw[sea,very thick](.65,2.35)--(3,0)--(5.35,2.35);
+\draw[slate,->](0,0)--(10,0)node[right]{$r$};
+\draw[slate,->](0,0)--(0,2.7)node[above]{$\Delta\eta$};
+\draw[slate,dashed](7,0)--(7,2.38);
+\fill[rust](7,.6)circle(2pt)node[right]{cutoff tail};
+\node[ink]at(3,1.8){causal future};
+\node[below]at(3,0){first ring};\node[below]at(7,0){second ring};
+\end{tikzpicture}''')
+
+section('Study 8. A laboratory between the horizons')
+school()
+consequence('264 268 278 291',r"""One profile can overlap the other’s delayed copy only after a separation greater than \(4M\) in static coordinate time. Even the slowest crossing along a straight chord needs less time. Light could already have connected the events before the two readings can fail to commute.""")
+graduate()
+define(r"""Use the static time \(t=T\) of neutral Kottler and Cartesian areal coordinates \({\bf x}\) with \(r=|{\bf x}|\). The active ball has center \({\bf x}_0=(10M,0,0)\), radius \(M\), weight \(w=(1-|{\bf x}-{\bf x}_0|^2/M^2)_+^6\) where the subscript means positive part. Use the static orthonormal frame and flat frame matrix \(\eta_0=\operatorname{diag}(-1,1,1,1)\).""")
+consequence('267 278 291',r"""The whole chord between any two points has \(9M\le r\le11M\). Thus \(f\ge1-2/9-121d>3/4\). Along it,
+\[
+ dt_{\rm null}^2=f^{-2}dr^2+f^{-1}(|d{\bf x}|^2-dr^2)
+ \le f^{-2}|d{\bf x}|^2,\qquad \Delta t_{\rm null}\le 8M/3 .
+\]
+Any longer delay allows a timelike connection.""")
+assume(r"""For real unit profiles \(p\) with support in \([-M/2,M/2]\), use bosonic Fock space over \(L^2(\mathbb R;\mathbb C^{10})\). With \(p_t(u)=p(u-t)\) define \(X_p(t)=a^\dagger(z)+a(z)\), \(z=p_t+i p_{t-5M}\), with annihilation antilinear. Place ten sines of these fields in a symmetric four by four matrix \(S\), one per independent entry. Set \(L=\eta_0-\epsilon w(I_4+S/8)\), \(0<\epsilon\le1/4\).""")
+consequence('264 265 266 268 270 275 276 291',r"""The commutator is \(2iI(\langle p_t,q_{s-5M}\rangle-\langle p_{t-5M},q_s\rangle)\). Both overlaps vanish for \(|s-t|\le4M\). Spacelike pairs in the ball satisfy that bound. Elsewhere the metric is prescribed. Weyl commutation extends this to the metric and inverse by spectral calculus. Since \(\|S\|\le4\) on each joint spectrum, \(I_4+S/8\) lies between \(I_4/2\) and \(3I_4/2\). The cones widen, signature persists, \(\|L^{-1}\|\le8/5\), and the inverse difference bound follows by multiplying the entry perturbation on both sides by the two inverses. Translation of profiles still has frequencies of either sign, unbounded below.""")
+consequence('277 278 291',r"""A surrounding unperturbed annulus determines \(M\) by the subtracted mass formula. There is no static spatial infinity in this patch. The previous asymptotically flat mass interpretation is withdrawn.""")
+
+section('Study 8. The corrected vacuum test')
+school()
+consequence('273 277 292',r"""Space already has curvature before we change the metric. First subtract what the cosmological term requires. Then ask whether the deformation leaves an excess or a deficit. A negative residual remains, so the proposed metric fails this vacuum test.""")
+graduate()
+consequence('264 268 269 273 274 292',r"""Use orthogonal channel vectors with normalized profiles proportional to \((1-4u^2/M^2)_+^6\). The field and its derivative at one time commute by the open interval of commutation. In the vacuum their joint law is Gaussian, with variances \(2,2\|p'\|^2>0\) and cross term zero by integration by parts. Thus simultaneous zero values and derivatives belong to the support. At those data, shift and spatial velocity vanish, so extrinsic curvature \(K\) is zero. The spatial metric is \(h=(1-\epsilon w)h_0\), with \(h_0\) the Kottler slice.""")
+consequence('273 277 286 292',r"""Write \(\mathcal C={}^{(3)}R(h)+(\mathrm{tr}K)^2-|K|^2-2\Lambda\), which must equal \(2\kappa\rho_n\). The static background has \({}^{(3)}R(h_0)=2\Lambda\). For \(b=1-\epsilon w\), the three-dimensional conformal curvature law is
+\[
+ {}^{(3)}R(bh_0)=b^{-1}{}^{(3)}R(h_0)-2b^{-2}\Delta_0 b
+                  +\tfrac32 b^{-3}|\nabla b|_0^2 .
+\]
+At the center the gradient is zero and \(\partial_i\partial_j b=12\epsilon\delta_{ij}/M^2\). The eigenvalues of the background inverse \(h_0^{-1}\) relative to the Euclidean metric are \(f,1,1\), with \(f=4/5-100d\). Contract the Hessian with this inverse.""")
+tested('277 292',r"""Subtract the background contribution to obtain
+\[
+ \boxed{M^2\mathcal C=
+ \frac{6d\epsilon(1-\epsilon)-24\epsilon(14/5-100d)}{(1-\epsilon)^2}<0.}
+\]
+At \(\epsilon=1/8\), multiplication by \(64/49\) gives \(M^2\mathcal C=-384/35+(19242/49)d\).""")
+consequence('273 274 292',r"""The sign follows already from \(6d\le6/10^5\) and \(14/5-100d\ge14/5-1/1000\). At zero amplitude the residual vanishes. With positive amplitude the failure persists on a neighborhood of support data by continuity and hence has positive probability. It is not necessary to assign nonzero probability to one exact configuration. This is a classical constraint test on commuting data. An operator ordering prescription for an unrestricted quantum gravity theory is \textbf{NOT COMPUTED}.""")
+
+figure('lambda-laboratory','277 292',r'''\textbf{Vacuum deficit at fixed amplitude.} With \(\epsilon=1/8\) the graph shows the change from the old residual, magnified by a thousand. This correction is positive. The full residual stays negative. The open endpoint is a limiting value. Checks 277 and 292.''',r'''
+\begin{tikzpicture}[x=.95cm,y=.8cm,font=\sffamily\small]
+\draw[slate,->](0,0)--(11.4,0)node[right]{$10^6d$};
+\draw[slate,->](0,0)--(0,4.55)node[right]{$10^3(M^2\mathcal C+384/35)$};
+\draw[sea,very thick](0,0)--(10,{19.242/4.9});
+\draw[slate,dotted](10,0)--(10,{19.242/4.9})--(0,{19.242/4.9});
+\draw[sea,fill=white](0,0)circle(2.1pt);
+\fill[sea](10,{19.242/4.9})circle(2pt);
+\foreach \i in {0,5,10}{\node[below]at(\i,0){\i};}
+\foreach \i in {1,2,3,4}{\draw[slate](0,\i)--(-.08,\i)node[left]{\i};}
+\end{tikzpicture}''')
+
+section('What was corrected and how to check it')
+school()
+source('Owner correction and activity record','Eight studies at '+gravity_source+', 25 December 2026',r"""I carried the earlier zero cosmological constant into the collected analysis without first solving the revised exterior. The correction starts with the exterior and changes each affected interior, boundary or test. The old calculations remain as controls. For example, the same vacuum test on the same laboratory needs a different reference curvature.""")
+consequence('278 279 280 281 283 285 287 289 290 292',r"""The dust crossing survives. The safe bouncing examples require chosen matter laws and a restricted region. The cylinder needs a different wave problem. The laboratory still fails the field equation. These are separate tests. Passing one does not establish a theory of quantum gravity.""")
+graduate()
+level('Program checks and mathematical scope')
+lambda_topics=['Vacuum, electric field and curvature','Null directions and horizon signs',
+               'Dust and homogeneous matching','Density cap and turning margins',
+               'Electric boundary, orbit and speeds','Moving shells and angular stress',
+               'Clock cancellation and spacing','Regular density and lapse',
+               'Tilted clock and tensor evolution','Joint kinetic term and common shift',
+               'Orbit area and expansion','Background and linear Ricci tensor',
+               'Time modes and normalization','Bessel bound and wave flux',
+               'Chord bound and time windows','Vacuum residual from metric derivatives']
+table([('Check','Equation or test','Per language')]+[(str(i),lambda_topics[i-277],format(counts['rust'][i],',')) for i in range(277,293)],[computed([i]) for i in range(277,293)])
+source('New local evidence at '+lambda_commit,'Checks 277 through 292 and complete rerun',r"""Each of Rust, C, C++, Python, Ruby and Wolfram Language reported """+format(sum(counts['rust'][i] for i in range(277,293)),',')+r""" new component comparisons and """+format(sum(counts['rust'].values()),',')+r""" overall. Shared integer instructions test identities and margins. Independent Wolfram expressions also contract the expanding metric to first order and the laboratory metric at the center. The proofs supply the continuum, limiting and global arguments. Counts are not independent proofs.""")
+source('Calculation identity and scope','Checks 1 through 292 and control tree '+gravity_source,r"""The deterministic calculation identifier is\par\texttt{"""+lambda_commit+r"""}. The controls use the public source revision\par\texttt{"""+gravity_source+r"""}.""")
+
+section('Notation, assumptions and review trail')
+school()
+consequence('277 278 279 281 287 292',r"""Ask which mass, which clock and which boundary a claim uses. A sphere can measure a mass parameter locally. A star can carry a clock on its edge. Neither measurement requires a stationary observer infinitely far away. For an expanding cylinder we instead specify how a ring changes with time.""")
+graduate()
+define(r"""In this chapter \(H=\sqrt{\Lambda/3}\) always has dimensions of inverse length. It never denotes a Hamiltonian or the evolving expansion rate of a star. The scale \(d=H^2M^2\) is dimensionless. \(M\) labels the exterior integration constant or the cap normalization. \(\mu\) excludes the cosmological contribution. \(Q\) denotes electric charge in study 2, a spatial tensor in studies 4 and 5 and the log scale of the axial direction in studies 6 and 7. \(K\) is radial curvature in study 3, a wave number cutoff in study 6 and extrinsic curvature in study 8.""")
+define(r"""For studies 1 and 2, \(s\) is a boundary sine. In studies 3 to 5 it is a time variable. In the wave commutator it is a second radius. In the laboratory commutator it denotes a second time. The charged variable \(x\) is inverse radius, the neutral \(x\) labels a shell and the regular star uses \(x=r/L\). The wave scale \(A\) differs from the neutral radial metric factor. The laboratory matrix \(L\) differs from the length \(8M\). Each historical study resets its own notation.""")
+assume(r"""Use the revised equations only in the stated domains. The earlier flat vacuum and flat scattering calculations are conditional reference problems. Their extension to a cosmological scattering theory, a derivation from Loom spacetime and an observational determination of the proposed matter laws are \textbf{NOT COMPUTED}.""")
+level('Reproduction and review')
+source('Local code and execution log','25 December 2026, checks 277 through 292',r"""From the project root on the configured Mac run \texttt{source my-venv/bin/activate} and \texttt{make verify}. The emitter \texttt{checks/program.py} writes integer instructions. \texttt{scripts/verify.sh} builds Rust with Cargo and C with CMake, runs all six implementations and compares outputs before retaining them. The first extended run exposed a C++ input width limit. Reading literals at signed register width fixed it. The tests use exact expressions, without time stepping.""")
+source('Review assignments and corrections','25 December 2026, B4 and E5 activity entries',r"""The terminology review corrected the powers of radius in curvature comments, distinguished a fixed sample of \(\Gamma\) from the general identity, separated the scaled force parameters and clarified area factors, angular order and the laboratory normalization. Text review corrected a denominator description, the dust and damping citations, the sign convention for the mixture difference and the wave propagation claim, the sign notation and a figure citation. The checks were rerun. Match the assignments and replies for /root/terminology, /root/record\_audit and /root/master\_audit in the activity record. Use \texttt{make check} for the source and ledger gate and \texttt{make build} for the printed editions.""")
+lambda_part=body[:]
+extra_pages=page_count(lambda_part)
+assert extra_pages==18
+
+
+volume_pages={names[0]:gravity_ranges(87+extra_pages),names[1]:gravity_ranges(169)}
+def volume_headings(name):
+    """Mark part boundaries for the running heads, PDF outline and Markdown."""
+    if name not in volume_pages:
+        return {}
+    starts={1:'Loops, fields and gravitation'}
+    for i,(first,record,_) in volume_pages[name].items():
+        title='Zero Lambda / '+str(i)+' / '+gravity_pairs[i-1][0]
+        starts[first]=title
+        starts[record]=title+' / Provenance'
+    if name==names[0]:
+        starts.update({85:'Positive Lambda',85+extra_pages:'Zero Lambda / Eight gravity studies',247+extra_pages:'Zero Lambda / Comparisons'})
+    else:
+        starts.update({85:'Earlier gravity studies',329:'Zero Lambda / Eight gravity studies',334:'Positive Lambda'})
+    return starts
+
+def gravity_guide(name):
+    """Route readers to each proof and its own dated evidence in this volume."""
+    global body
+    body=[]
+    section('Eight earlier studies at zero Lambda')
+    school()
+    consequence('167 168 192 195 196 199 200 203 206',r"""If a star and a black hole have the same mass, must they trap light in the same way? In a collapsing dust star, both flashes from a sphere can lose area. A star with stresses that slow its layers can stay outside that region. Measuring the mass alone leaves out the motion and the stresses.""")
+    consequence('217 219 222 237 241 249 253 268 273',r"""A second question concerns what we measure. Averaging a collection of classical histories can hide the effect of opposite velocities. Quantum waves and quantum rulers also require a test of whether changing the order of two readings matters. The last example passes a test for distant measurements but fails an equation for the initial shape of space.""")
+    graduate()
+    level('Where to find each proof and its provenance')
+    rows=[('Study','Question and model','Proof / record pages')]
+    entries=[]
+    for i,(title,question,lo,hi,_,_) in enumerate(gravity_pairs,1):
+        a,b,c=volume_pages[name][i]
+        def span(start,end):
+            return r'\hyperlink{page.'+str(start)+'}{'+str(start)+'--'+str(end)+'}'
+        rows.append((str(i),r'\textbf{'+title+r'}\newline '+question,
+                     span(a,b-1)+' / '+span(b,c-1)))
+        entries.append(dict(citation('Collected gravity studies at '+gravity_source,
+                    f'{title}, study 1-{b-a} and record 1-{c-b}'),kind='gravity index',study=i))
+    table(rows,entries)
+    level('How to use these results')
+    assume(r"""These comparisons set \(\Lambda=0\). Use “Positive Lambda” for revised results. Keep each result with its original hypotheses. Treat a modified source, boundary clock or measurement rule as an assumption wherever introduced. Deriving these eight models from the Lorentz super-loop or the Loom grating Hamiltonian is \textbf{NOT COMPUTED}.""")
+    consequence('171 184 193 215 221 225 238 241 250 265',r"""The first five studies concern classical geometries, some with quantum inputs. The last three assign operators to gravitational quantities.""")
+    source('Editorial organization of the gravity sequence at '+gravity_source,'Study and provenance pairs in their original order',r"""Each record preserves the original calculation and review history. Statements about pending publication describe the time of that study.""")
+
+    section('Mass, collapse and the shape of a surface')
+    school()
+    consequence('167 168 173 180 190 199 200',r"""To compare a series of heavier stars, ask what changes along with the mass. Holding a density limit fixed, increasing a charge and making a neutral star larger are three different experiments. A second distinction matters too. Checking every round sphere still leaves open the question of a tilted or bent surface.""")
+    graduate()
+    define(r"""In the spherical comparisons \(G>0\) is Newton's constant, \(m\) is the total mass, \(M=Gm\) is a length and \(r\) is the radius inferred from area \(4\pi r^2\). Take light speed one. Define \(C=1-g^{ab}\partial_a r\,\partial_b r\), using inverse metric \(g^{ab}\) of signature \((-+++)\). Strict future trapping means both future null area expansions are negative. The weak test allows zero.""")
+    level('Three different mass scalings')
+    consequence('167 168 173 176 180 181',r"""In study 1 the unmodified collapsing dust surface is strictly trapped below \(2M\). In the alternative source law, a density cap \(\rho_*>0\) sets a core radius \(b\). Substitution gives the peak compactness
+\[
+ b^3=\frac{3M}{4\pi G\rho_*},\qquad
+ C_{\rm pk}=\frac{4M}{3\sqrt3\,b},\qquad
+ C_{\rm pk}^3=\frac{256\pi G\rho_* M^2}{243\sqrt3}.
+\]
+Thus \(C_{\rm pk}<1\) eventually fails at fixed cap. Choosing \(b=M\) instead requires a cap varying as \(M^{-2}\). The separate acoustic instability assumes a local fluid with pressure determined by density alone.""")
+    consequence('184 185 187 189 190 191',r"""In study 2 the corresponding length is set by charge. Let \(Q\) be geometrized electric charge, \(\lambda=Q/M>1\), \(y=Q^2/(Mr)\). Completing the square gives
+\[
+ C_{\rm ext}=\frac{2M}{r}-\frac{Q^2}{r^2}
+             =\lambda^{-2}[1-(1-y)^2]\le\lambda^{-2}<1 .
+\]
+The interior compactness is the surface value times the squared fractional radius. The bound survives scaling at fixed \(\lambda\). The short-wavelength speed calculation has its own amplitude restriction.""")
+    consequence('192 193 195 196 199 200 205 206',r"""Study 3 uses neutral layers. Write \(x\) for the layer label, \(R\) for its radius, \(L\) for the relaxed outer radius and \(\xi\) for the enclosed mass fraction. The small-data estimates \(R_x/L\ge13/16\) and \(2M\xi/R\le4/15\) control layer ordering and compactness separately. Dust can conserve the same type of mass fraction and still trap light.""")
+    consequence('173 177 178 179 190 191 198 199 200 212 213 229 230',r"""For a smooth compact spacelike two-surface without boundary, the clock proofs use a minimum of a continuous time label. At a smooth minimum the intrinsic Laplacian is nonnegative. The clock estimates and trapping signs force it to be negative. At a radial cusp a separate argument excludes a central minimum. The wholly static case of study 1 uses a different proof. Strict trapping would make the surface divergence of the tangential part of the future timelike Killing field positive everywhere, whereas its integral is zero.""")
+    return body[:]
+
+body=[]
+section('Why averaging the geometry loses information')
+school()
+consequence('215 217 219 221 222',r"""Imagine two equally likely motions of an initially identical patch of space. One expands as fast as the other contracts. The mean velocity is zero. Squaring the velocities before averaging gives a positive number. Studies 4 and 5 locate exactly where that choice enters Einstein's equation.""")
+graduate()
+level('A common initial slice')
+define(r"""Use a common spatial metric \(h\), zero shift, lapse \(N>0\), future unit normal \(n\) and time coordinate \(t\). Set \(K=\partial_t h/(2N)\), \(A=h^{-1}K\), \(\kappa=8\pi G\). Write \(\rho=T(n,n)\) for normal energy density and \(R^{(3)}(h)\) for the scalar curvature of this slice. Let \(\mathbb E\) denote expectation over preparations.""")
+consequence('215 219 222',r"""The Hamiltonian constraint reads
+\[
+ \kappa\rho=\tfrac12 R^{(3)}(h)+D(A),\qquad
+ D(A)=\tfrac12\big[(\operatorname{tr} A)^2-\operatorname{tr}(A^2)\big].
+\]
+Put \(\bar A=\mathbb E A,\ B=A-\bar A\). Both mixed terms in the quadratic expansion have expectation zero because \(\mathbb E B=0\). Consequently
+\[
+ \mathbb E D(A)-D(\bar A)=\mathbb E D(B).
+\]
+For two preparations with probabilities \(p,1-p\) the right side is \(p(1-p)D(A_1-A_2)\).""")
+consequence('217 219 221 222',r"""Take \(A_\pm=\pm a I_3/(2NL)\) with \(a>0\) dimensionless, \(I_3\) the identity and \(L\) the length scale. At equal weights \(\bar A=0\). The squared trace contributes nine times the squared scalar coefficient and the trace of the square contributes three times that coefficient squared. Hence
+\[
+ \mathbb E D(A)=\frac{3a^2}{4N^2L^2},\qquad D(\bar A)=0 .
+\]
+A single state-independent density observable is affine under mixing. Its mean cannot agree with the constraint evaluated on the mean geometry for both endpoints and their mixture.""")
+level('Which rule changes?')
+consequence('210 214 215 216 217 219 220 221 222 223 225 226 227 233',r"""Study 4 reconstructs a source for prescribed decay of six spatial components. Its density on the mean geometry need not be affine. Study 5 chooses a joint outcome, evaluates the constraint in that history and then averages. This restores the displayed term. A calculation using only separate one-mode statistics can miss the sign of the correction. The resulting histories are classical. Their stability estimates use the specified stresses, norms and allowed disturbances.""")
+assume(r"""An independently derived relativistic matter theory for these stresses and unrestricted nonlinear Einstein stability are \textbf{NOT COMPUTED}.""")
+
+section('Which gravitational quantities commute?')
+school()
+consequence('237 244 249 253 256 257 268 269 273',r"""A wave at one place, a ruler built from all the energy farther out, and a metric reading in a small laboratory are different measurements. Passing the light travel test for one leaves the others to be checked. The laboratory example also shows why one must test gravity's equations separately.""")
+graduate()
+level('One boundary charge, two choices of clock')
+consequence('235 236 237 238 239 240 241 244 246 249 250 254 261',r"""Studies 6 and 7 use a polarized cylinder with a compact direction of period \(\ell\). Write \(g=G/\ell\) for the reduced coupling. With wave energy \(H\ge0\), clock momentum \(p\) and auxiliary total \(E\), the conical mass \(m\) obeys
+\[
+ E=p+H,\qquad m=\frac{1-e^{-4gE}}{4g}.
+\]
+At fixed \(\ell\), fixing \(m\) fixes \(E\). The extra premise \(p\ge0\) gives \(H\le E\). In study 6 the bounded, time-independent self-adjoint generator \(H\) of relative time makes each matrix element of \([A_R,e^{iHz}A_S e^{-iHz}]\) entire in complex time \(z\) for bounded wave observables \(A_R=\psi(0,R)\) at radii \(R>0\). If it vanished for \(|t|<|R-S|\) for every distinct pair, the identity theorem would give zero for all times. Continuity in radius in operator norm lets \(S\to R\). The derivative at \(t=0\) would then be zero, contradicting the nonzero vacuum expectation of \([A_R,i[H,A_R]]\) for this wave.""")
+consequence('249 250 251 252 253 254 255 256 257 258 259 261 262',r"""Study 7 permits \(p=E-H\) with no lower bound. The wave spectrum is no longer cut off. The wave commutator has causal support in the reduced geometry. The absolute radial potential includes exterior energy, so a spacelike commutator survives. A difference of two potentials cancels the shared exterior term. The bound on orbit lengths uses smeared observables and a weighted state norm.""")
+level('A different exterior and a separate constraint')
+consequence('263 264 265 266 267 268 269',r"""Study 8 fixes the Arnowitt--Deser--Misner mass \(m\) at spatial infinity of a Schwarzschild exterior, with \(M=Gm\). The delayed windows require \(\big||s-t|-5M\big|<M\) for a nonzero field commutator at times \(s,t\). Reference-spacelike events in the ball have \(|s-t|\le18M/7<4M\). These ranges are disjoint. Spectral commutativity extends the zero to every entry of the metric and its inverse. A timelike test remains nonzero.""")
+consequence('263 264 265 266 268 269 270 271 272 273 274 275 276',r"""The time generator has no lower bound. The joint support includes zero field and time derivative in every channel. For these time-symmetric data at the center of the ball, amplitude \(\epsilon=1/8\) gives vacuum constraint residual \(M^2{\cal C}=-384/35\), where \({\cal C}\) is the spatial scalar curvature at these data. The required vacuum value is zero. Stability of the expected entries in a fixed frame cannot repair this discrepancy.""")
+assume(r"""Combining the three models into a positive-energy quantum Einstein theory is \textbf{NOT COMPUTED}.""")
+
+section('Evidence for the eight studies')
+school()
+source('Publication and verification history, 25 December 2026','Original editions at '+gravity_source,r"""Each study includes its derivations followed by its calculation record. A test can verify a formula at many inputs. A claim for every mass, every surface or every time still needs an argument showing why the conclusion follows throughout its stated range. The comparison pages keep those hypotheses with the results.""")
+graduate()
+level('Comparison counts per implementation')
+rows=[('Checks','What the tests cover','Comparisons')]
+entries=[]
+for short,_,lo,hi,_,_ in gravity_pairs:
+    numbers=list(range(lo,hi+1))
+    rows.append((f'{lo}--{hi}',short,format(sum(counts['rust'][i] for i in numbers),',')))
+    entries.append(dict(computed(numbers),kind='gravity check register'))
+table(rows,entries)
+source('Six local execution records and calculation revision '+cell_commit,'Checks 167 through 276 and complete rerun, 25 December 2026',r"""The eight groups contain 110 checks and """+format(sum(counts['rust'][i] for i in range(167,277)),',')+r""" comparisons per implementation. Shared checks 167 and 168 are counted only once. The original 276 checks give """+format(sum(counts['rust'][i] for i in range(1,277)),',')+r""" comparisons per implementation. Rust, C, C++, Python, Ruby and Wolfram Language use the same integer instructions. Separate Wolfram calculations test selected symbolic identities. The six totals measure agreement on the instructions.""")
+level('Source and review history')
+source('Collected editions, source control','Public tree and deterministic calculation identifier',r"""The first identifier below is the public source revision of the eight studies and their records. The second is the reproducible calculation identifier through check 276. Earlier identifiers inside each record describe that stage. The calculation identifiers need not be public branch tips.\par \texttt{"""+gravity_source+r"""}\par \texttt{"""+cell_commit+r"""}""")
+source('Integration activity and edition generator','Source comparison, compilation and reviewer assignments, 25 December 2026',r"""Each pair retains its own notation and source locators. Review separated the proof for a static geometry from the clock argument on a surface without boundary. It also identified the need to specify the bounded generator, the interval of zeros for every pair of radii, and continuity in operator norm. The revised comparison supplies these hypotheses and the associated wave checks. For the review trail match /root/terminology, /root/record\_audit and /root/master\_audit to the assignments and replies in the activity record.""")
+source('Reproduction in the project environment','Verification, source gate and typesetting',r"""In the project root on the configured Mac, activate \texttt{source my-venv/bin/activate}. Run \texttt{make verify}, \texttt{make check} and \texttt{make build}. The build compares every study and record with the collected text and ledger entries after adjusting page numbers. No time integrator is needed.""")
+gravity_comparison=body[:]
+gravity_chapters=[item for part in gravity_parts for item in part]
+prior_studies=[study,handoff,energy_study,constraint_study,flow_study,collapse_study]
+proposal_guide=gravity_guide(names[0])
+master_guide=gravity_guide(names[1])
+assert page_count(proposal)==page_count(master)==84
+assert page_count(proposal_guide)==page_count(master_guide)==2
+assert page_count(gravity_comparison)==3 and page_count(gravity_chapters)==160
+finish([proposal+lambda_part+proposal_guide+gravity_chapters+gravity_comparison,
+        master+sum(prior_studies,[])+gravity_chapters+master_guide+gravity_comparison+lambda_part,
+        *prior_studies,*gravity_parts])

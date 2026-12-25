@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,276];
+  counts=ConstantArray[0,292];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,276}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,292}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -2506,5 +2506,144 @@ Module[{z,y,t},
  require[FullSimplify[Abs[z+I y]^2==z^2+y^2,Element[{z,y},Reals]]];
  require[FullSimplify[1/(1-3t/2)<=8/5,0<=t<=1/4]]];
 
+(* 277--281. Independent areal-radius and matching equations. *)
+Module[{r,m,q,h,d,x,u,f,g,b,c,ff,j,y,mu,l,p},
+ f=1-2m/r+q^2/r^2-h r^2;
+ require[Together[(r D[f,r]+f-1)/r^2+3h+q^2/r^4]===0];
+ require[Together[D[f,{r,2}]/2+D[f,r]/r+3h-q^2/r^4]===0];
+ require[Together[(D[f,{r,2}]^2+4(D[f,r]/r)^2+4((1-f)/r^2)^2/.q->0)
+    -48m^2/r^6-24h^2]===0];
+ g=1-2/x-d x^2;
+ require[Simplify[(g/.x->d^(-1/3))==1-3d^(1/3),d>0]];
+ require[({g,D[g,x]}/.{x->3,d->1/27})=={0,0}];
+ require[And@@Thread[({g/.x->3,g/.x->12,-g/.x->2}/.d->1/100000)>0]];
+ c=2mu[r]/r+h r^2;
+ require[Together[3c/r^2-3h-6mu[r]/r^3]===0];
+ require[Together[-D[c,r]/r-c/r^2+3h+2mu'[r]/r^2]===0];
+ require[Together[-D[c,{r,2}]/2-D[c,r]/r+3h+mu''[r]/r]===0];
+ require[Together[D[c,r]+D[1-c,r]]===0];
+ require[Together[(1-u)-(c-u)-(1-c)]===0];
+ require[8/9+4 9^2/100000<1];
+ b=2x^2/(1+x^2)^(3/2);
+ require[Simplify[D[b,x]==2x(2-x^2)/(1+x^2)^(5/2),x>0]];
+ require[4/(3Sqrt[3])+144/100000<1 && 2/26^(5/2)>1/100000];
+ require[(b/.x->1)>1/2&&(b/.x->2)>1/2&&(b/.x->5)+25/100000<1/2];
+ ff=16/25 (1-(x-1)^2)+d (25/16)^2/x^2-399/625;
+ require[And@@Table[(ff/.{x->y,d->1/100000})<0,{y,{9/10,11/10}}]];
+ require[(ff/.{x->1,d->0})>0&&(D[ff,{x,2}]/.{x->9/10,d->1/100000})<0];
+ require[16/25+144/100000<1];
+ l=1-2x/(3(3-2x));
+ require[Simplify[D[l,x]<0,9/10<=x<=11/10]];
+ require[1/12<=(l/.x->11/10)&&(l/.x->9/10)<=1/2]];
+(* 282--283. Shell equations without specializing the jets. Here t=H^2 L^2/a. *)
+Module[{r,j,b,m,c,g,u,h,k,du,dg,p,q,s,v,z,f,a,x,t,w,y},
+ du=-m/r^2+h r+c g; dg=c u;
+ require[Together[2g dg-2u du-2m u/r^2+2h r u]===0];
+ k=2m/r^3-b/(r^2 j)+h+c(u w+m/r^2-b/(r j)-h r)/g+c(du-u w)/g-c^2;
+ require[Together[(2m/r^2-b/(r j)-2h r)/r-k+3h-c b/(g r j)]===0];
+ require[Together[du+m/r^2-h r-c g]===0];
+ z=1+(p+(p+q)s)Exp[-s];v=D[z,s];f=z^-2+1-z-2v-t z;
+ require[Simplify[D[v,s]+z+2v]==1];
+ require[Together[D[1+a x^2(v^2-2/z-t z^2),s]-2a x^2 v f]===0];
+ require[Simplify[D[(z-1)^2+v^2,s]==-4v^2]];
+ require[512/100000<1/100&&1-1/8(2/(15/16)+1/100(17/16)^2)>(4/5)^2];
+ require[(16/17)^2-3/16-17/1600>1/2&&(16/15)^2+3/16<3/2];
+ require[6/5 1/8 3/2 18/16 (5/4)^3<1/2&&15/16-1/16-1/32==27/32];
+ require[1-1/E>5/8 && 1-(16/5+1/100)/8>(3/4)^2 && 1+1/8<(9/8)^2];
+ require[9/8 1/8 5 (4/3)^3<=5/3 && 5/8-5/12>0];
+ require[(8/5)^2+3/8+2<5 && 1-2/Exp[2]-1/100>0]];
+(* 284--286. Regular star, time function and variance. *)
+Module[{x,p,r,m,h,f,b,l,n,c,e,u,w,a,z,k,y},
+ p=(35x^3-42x^5+15x^7)/8;
+ require[Expand[D[p,x]-105x^2(1-x^2)^2/8]===0];
+ require[({p,D[p,x],D[p,{x,2}]}/.x->1)=={1,0,0}];
+ require[MaxValue[{(35x^2-42x^4+15x^6)/32,0<=x<=1},x]<1/2];
+ f=1-2m[r]/r-h r^2;b=(m[r]/r^2-h r)/f;
+ require[Together[(f-1)/r^2+2f b/r+3h]===0];
+ require[Together[f(D[b,r]+b^2+b/r)+D[f,r](b+1/r)/2+3h-m'[r] b/r]===0];
+ w=r[l]/n[l]^2;
+ require[Together[D[w,l]+2n'[l]w/n[l]-e^2 n[l]n'[l]w^3-
+     (r'[l]-r[l] n'[l]/n[l] e^2 r[l]^2/n[l]^2)/n[l]^2]===0];
+ require[Together[w r'[l]/r[l]-r'[l]/n[l]^2]===0];
+ y=Exp[-x]u[x];require[Simplify[D[y,{x,2}]+2D[y,x]+y==Exp[-x]u''[x]]];
+ require[Expand[1+x+x^2-(x+1/2)^2]==3/4];
+ k[a_]:=(Total[a]^2-a.a)/2-3h;
+ require[Simplify[(k[{x,x,x}]+k[{-x,-x,-x}])/2-k[{0,0,0}]==3x^2]]];
+(* 287--289. Compute first-order Ricci directly from the metric.
+   Work off the axis with t=conformal time. Test every component. *)
+Module[{t,r,a,z,h,b,co,g,dg,j,dj,con,dc,ric,i,k,l,m,u,w,op,v},
+ co={t,r,a,z}; g=DiagonalMatrix[{-1,1,b^2 r^2,1}]/(h t)^2;
+ dg=ConstantArray[0,{4,4}];dg[[3,4]]=dg[[4,3]]=b r u[t,r]/(h t)^2;
+ j=Inverse[g];dj=-j.dg.j;
+ con[v_,w_]:=Table[Sum[v[[i,l]](D[w[[l,k]],co[[m]]]+D[w[[l,m]],co[[k]]]-
+       D[w[[m,k]],co[[l]]])/2,{l,4}],{i,4},{k,4},{m,4}];
+ dc=con[dj,g]+con[j,dg];j=con[j,g];
+ ric[v_,w_]:=Table[Sum[D[v[[i,k,m]],co[[i]]]-D[v[[i,i,k]],co[[m]]]+
+    Sum[v[[i,i,l]]w[[l,k,m]]-v[[i,m,l]]w[[l,i,k]],{l,4}],{i,4}],{k,4},{m,4}];
+ require[Simplify[ric[j,j]-3h^2 g]==0g];
+ op=D[u[t,r],{t,2}]-2D[u[t,r],t]/t-D[u[t,r],{r,2}]-D[u[t,r],r]/r+u[t,r]/r^2;
+ require[Simplify[ric[dc,j]+ric[j+dc,j+dc]-ric[j,j]-ric[dc,j+dc]-3h^2 dg-
+     (dg/.u[t,r]->(h t)^2 op/2)]==0g];
+ w=b r/(h t)^2;
+ require[Together[(h t)^2(D[w,{t,2}]-D[w,{r,2}])/w-6h^2]===0];
+ require[(D[r,{t,2}]-D[r,{r,2}])===0];
+ v=(1+I k t) Exp[-I k t];
+ require[Simplify[D[v,{t,2}]-2D[v,t]/t+k^2 v]==0];
+ require[Simplify[v Conjugate[D[v,t]]-Conjugate[v]D[v,t]==2 I k^3 t^2,Element[{k,t},Reals]]];
+ require[FullSimplify[D[BesselJ[1,k r],{r,2}]+D[BesselJ[1,k r],r]/r+
+   (k^2-1/r^2) BesselJ[1,k r]]==0]];
+(* 290--292. Flux, optical bound and the actual constraint at the ball.
+   In the last four-metric test M=1 and lam=d=Lambda M^2/3. *)
+Module[{x,y,z,d,e,t,u},
+ require[Expand[x^2+y^2+z^2+2x y-(x+y)^2-z^2]===0];
+ require[Normal[Series[BesselJ[1,x],{x,0,3}]]==x/2-x^3/16];
+ require[1-2/9-121/100000>3/4&&2/(3/4)<4&&8/3<4];
+ require[Reduce[Abs[t]<=8/3&&Abs[Abs[t]-5]<1,t,Reals]===False]];
+Module[{t,r,a,b,co,f,w,h,g,site,d,dd,con,dc,ric,jn,e,ans,ii,jj,kk,ll,lam},
+ co={t,r,a,b};site={r->10,a->Pi/2,b->0};f=1-2/r-lam r^2;
+ w=(1-(r^2+100-20r Sin[a] Cos[b]))^6;
+ g={-(1+e w)f,(1-e w)/f,(1-e w)r^2,(1-e w)r^2 Sin[a]^2};
+ h=Simplify[g/.site];
+ d=Table[D[g[[ii]],co[[jj]]]/.site,{ii,4},{jj,4}];
+ dd=Table[D[g[[ii]],co[[jj]],co[[kk]]]/.site,{ii,4},{jj,4},{kk,4}];
+ con[ii_,jj_,kk_]:=(KroneckerDelta[ii,kk]d[[ii,jj]]+KroneckerDelta[ii,jj]d[[ii,kk]]-
+                     KroneckerDelta[jj,kk]d[[jj,ii]])/(2h[[ii]]);
+ dc[ii_,jj_,kk_,ll_]:=(KroneckerDelta[ii,kk]dd[[ii,jj,ll]]+KroneckerDelta[ii,jj]dd[[ii,kk,ll]]-
+                     KroneckerDelta[jj,kk]dd[[jj,ii,ll]])/(2h[[ii]])-
+                     con[ii,jj,kk]d[[ii,ll]]/h[[ii]];
+ ric=Table[Total[Table[dc[ii,jj,jj,ii]-dc[ii,jj,ii,jj]+
+       Total[Table[con[ii,ii,kk]con[kk,jj,jj]-con[ii,jj,kk]con[kk,jj,ii],{kk,4}]],{ii,4}]],{jj,4}];
+ ans=Together[-2ric[[1]]/h[[1]]+Total[ric/h]];
+ require[Together[ans-6lam-(6lam e(1-e)-24e(14/5-100lam))/(1-e)^2]===0];
+ require[Together[(ans/.e->0)-6lam]===0];
+ require[Together[(ans/.e->1/8)-6lam+384/35-19242lam/49]===0];
+ require[Simplify[(ans/.e->1/8)-6lam<0,0<lam<=1/100000]]];
+
+(* Null directions, pressure, damping and the sharp radial cutoff. *)
+Module[{f,g,v,n,r,m,q,w,x,y,t,e,s,p,h,a,b},
+ g={{-f,1},{1,0}};v={1,f/2};n={0,-1};
+ require[Simplify[{Det[g],v.g.v,n.g.n,v.g.n,2v[[2]]/r,2n[[2]]/r}==
+      {-1,0,0,-1,f/r,-2/r}]];
+ require[Together[-2D[m-q^2/(2r),r]/r^2+q^2/r^4]===0];
+ require[Together[Integrate[q^2/(2r^2),r] + q^2/(2r)]===0];
+ require[Simplify[D[x^3/(1+x^2)^(3/2),x]==3x^2/(1+x^2)^(5/2),x>0]];
+ require[Together[D[Exp[-s](a+(a+b)s),s]-Exp[-s](b-(a+b)s)]===0];
+ require[FullSimplify[Limit[BesselJ[1,x]/x,x->0]==1/2]];
+ require[Simplify[D[(x^2+y^2)/2,x] y-D[x y,y] y==0]];
+ require[Expand[2(1+s+s^2/2+s^3/6)-s(1+2s)-2-s((2s-3)^2+3)/12]===0]];
+(* 278, 283, 287 and 290. Check graph brackets, shell-clock
+   integrating factor, logarithmic orbit identity and moving-disk flux. *)
+Module[{x,y,r,t,z,a,b,k,f,u,p,q},
+ f[x_]:=x-x^3-1/5;
+ require[Sign[f/@({20914,20915,87888,87889}/100000)]=={-1,1,1,-1}];
+ require[Together[(x a f[x](z+x k+x u b)/y^2-b x^2 a u f[x]/y^2)/y-
+        x a f[x](z+x k)/y^3]===0];
+ require[Expand[1-((1/8)(16/5+1/100 (17/16)^2))]>0];
+ require[Simplify[D[Exp[p[x]+q[x]],{x,2}]/Exp[p[x]+q[x]]==
+    p''[x]+q''[x]+(p'[x]+q'[x])^2]];
+ require[Expand[2t x-t^2-x^2-y^2+(t-x)^2+y^2]===0];
+ require[Simplify[D[(D[u[t,r],t]^2+D[u[t,r],r]^2)/2,t]-
+   D[D[u[t,r],t]D[u[t,r],r],r]-
+   D[u[t,r],t](D[u[t,r],{t,2}]-D[u[t,r],{r,2}])]==0]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

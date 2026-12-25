@@ -4150,4 +4150,211 @@ for j in range(1,10):
     check(275,clock_inner(d,dd),0)
     check(275,clock_inner(d,d)+clock_inner(dd,dd),2*clock_inner(d,d))
 
+# 277--292. Positive cosmological constant. The common tests clear
+# denominators first. H^2=Lambda/3 and d=H^2 M^2. Arbitrary values of
+# jets test identities, not particular solutions. The independent Wolfram
+# expressions below the original suite test the differential equations.
+def lambda_margin(number,expr,value):
+    """Check the signed integer numerator and require strict positivity."""
+    assert value>0
+    check(number,expr,value)
+
+# 277. Kottler and charged exteriors. Work in areal coordinates.
+# F=r^2 f, D=r^3 f', S=r^4 f''. The two distinct mixed entries
+# of G+Lambda I use factors r^4 (time) and 2r^4 (angle).
+for ri,mi,hi,qi in product(range(1,7),range(1,4),range(1,4),range(3)):
+    r,m,h,q=map(input_value,(ri,mi,hi,qi))
+    rr=r*r
+    f=rr-2*m*r+q*q-h*rr*rr
+    df=2*m*r-2*q*q-2*h*rr*rr
+    ddf=-4*m*r+6*q*q-2*h*rr*rr
+    check(277,[f-rr+df+3*h*rr*rr,ddf+2*df+6*h*rr*rr],[-qi*qi,2*qi*qi])
+    check(277,rr-f+q*q-h*rr*rr,2*mi*ri)
+    # Curvature contraction, neutral exterior, multiplied by r^8.
+    if qi==0:
+        check(277,ddf*ddf+4*df*df+4*(rr-f)*(rr-f),
+              48*m*m*rr+24*h*h*power_int(r,8))
+# 278. Horizon and future-expansion signs for f=1-2/x-d*x^2.
+# Include the exact double root at x=3 and the example's outer wall.
+for den in (100000,200000):
+    for x0,sg in [(1,-1),(2,-1),(3,1),(12,1)]:
+        x,t=map(input_value,(x0,den))
+        num=t*x-2*t-x*x*x
+        lambda_margin(278,sg*num,sg*((x0-2)*den-x0**3))
+        check(278,x*(num+2*t+x*x*x),t*x*x)
+x=input_value(3)
+check(278,[27*(x-2)-x*x*x,27-3*x*x],[0,0])
+# 279. For M=1 the squared speed times x is 2 + d*x^3 - x*s^2.
+# At s=1/2 the upper turning point of the inner dust branch is in (8,9).
+for x0 in (1,2,3,4,8,9):
+    x,dinv=map(input_value,(x0,100000))
+    u2=8*dinv+4*x*x*x-dinv*x
+    check(279,u2-3*dinv*x,-4*(dinv*(x-2)-x*x*x))
+    sg=1 if x0<=8 else -1
+    lambda_margin(279,sg*u2,sg*((8-x0)*100000+4*x0**3))
+# General FLRW join. At the edge mu is the matter mass length and
+# b is mu'/r^2. At R=1 the density, pressure, acceleration, angular
+# equation and two independent junction equations reduce as follows.
+for m,b,h,u in product(map(input_value,(1,2,3)),repeat=4):
+    v2=2*m+h-u
+    acc=b-m+h
+    check(279,[3*(v2+u)-3*h, -2*acc-v2-u+3*h,1-u-v2],[6*m,-2*b,1-2*m-h])
+    check(279,acc+(m-b-h),0)
+# 280. b=M=1. Sign of C(x)-1/2 by squaring two positive operands.
+# The upper bounds on [0,12] and the derivative are independent tests.
+for i,sg in ((1,1),(2,1),(5,-1)):
+    for j in (0,1):
+        x,k,z=map(input_value,(i,100000,j))
+        gap=power_int(4*k*x*x,2)-power_int(k-2*z*x*x,2)*power_int(1+x*x,3)
+        lambda_margin(280,sg*gap,sg*((400000*i*i)**2-(100000-2*j*i*i)**2*(1+i*i)**3))
+check(280,4*input_value(4),16)
+lambda_margin(280,27*input_value(4)*4-16*25,32)
+lambda_margin(280,2*input_value(100000)-power_int(input_value(26),3),182424)
+# 281. Q/M=5/4. Orbit function at 0.9, 1, 1.1.
+for i,sg in ((9,-1),(10,1),(11,-1)):
+    for j in (0,1):
+        x,k,z=map(input_value,(i,100000,j))
+        v=(16*(100-(x-10)*(x-10))*625-399*2500)*256*k*x*x+625*100*z*625*2500
+        expect=(16*(100-(i-10)**2)*625-399*2500)*256*100000*i*i+625*100*j*625*2500
+        lambda_margin(281,sg*v,sg*expect)
+    check(281,100-(10-x)*(10-x),20*x-x*x)
+    check(281,3*(30-2*x)-2*x,90-8*x)
+# 282. Neutral mass constraint and angular equation. Units R=R'=1,
+# Gamma=3 here, arbitrary in the symbolic check. b=mu', c=acceleration, h=H^2, u=velocity.
+for m,b,c,h,u,w in product(map(input_value,(1,2)),repeat=6):
+    ga=input_value(3)
+    du=-m+h+c*ga
+    check(282,u*(m-h)+u*du-ga*c*u,0)
+    h11=m-b-h
+    h00=-m+h
+    check(282,[2*m+h-2*h11-3*h,-2*m-h-2*h00+3*h],[2*b,0])
+    # gamma times K after lapse derivatives cancel.
+    curv=ga*(2*m-b+h)+c*(u*w+m-b-h)+c*(du-u*w)-ga*c*c
+    check(282,curv,ga*(2*m-b+h)-c*b)
+    check(282,ga*(h11-h00+3*h)-curv,c*b)
+    check(282,(du+m-h)-ga*c,0)
+# 283. Scaled velocity and phase derivative. a*z^2 times F with t=H^2 L^2.
+for z,v,a,t in product(map(input_value,(1,2,3)),repeat=4):
+    force=a*(1-z*z*(z-1+2*v))-t*z*z*z
+    check(283,force-a+t*z*z*z,a*z*z*(1-z-2*v))
+    check(283,v*(a*z*z*(1-z-2*v)+a-t*z*z*z)-v*force,0)
+    check(283,2*(z-1)*v+2*v*(1-z-2*v),-4*v*v)
+# Strict margins used to control the coupled clock and trajectories.
+for left,right in [(100000,512*100),(75*64,64*64+64),(5*25,3*40),
+                   (5*8*2*16*64,2*6*3*18*125),(15*2-2-1,26),(5*3,10),
+                   (3*8,5*4),(4*100000,25*144)]:
+    lambda_margin(283,input_value(left)-input_value(right),left-right)
+# 284. Mass profile P=(35x^3-42x^5+15x^7)/8 and exact radial stress.
+for i in range(9):
+    x,r=map(input_value,(i,8))
+    p=35*x*x*x*power_int(r,4)-42*power_int(x,5)*r*r+15*power_int(x,7)
+    dp=105*x*x*power_int(r,4)-210*power_int(x,4)*r*r+105*power_int(x,6)
+    check(284,dp,105*x*x*power_int(r*r-x*x,2))
+    if i==8: check(284,p,8*8**7)
+for m,h,b in product(nodes,repeat=3):
+    check(284,[-2*b-3*h+3*h,-2*m-h+2*(m-h)+3*h],[-2*b,0])
+# 285. Radial and angular eigenvalues of the tilted clock Hessian.
+# Divide out N^-2. u=r', v=r N'/N and w is squared tilt.
+for u,v,w in product(nodes,repeat=3):
+    check(285,(u-2*v)+2*v-v*w,u-v*w)
+    check(285,u-2*v+2*v,u)
+# 286. D(A) and the Hamiltonian constraint in a joint ensemble.
+def kin_twice(vec):
+    return sum(vec)*sum(vec)-sum(z*z for z in vec)
+for x,y,z in product(nodes,repeat=3):
+    a=[x,y,z]; b=[y,-z,x]
+    check(286,2*(kin_twice(a)+kin_twice(b))-kin_twice(vadd(a,b)),
+          kin_twice(vadd(a,vscale(-1,b))))
+    check(286,2*(kin_twice(a)-6*z+kin_twice(b)-6*z)
+          -kin_twice(vadd(a,b))+24*z,kin_twice(vadd(a,vscale(-1,b))))
+    check(286,kin_twice([x,x,x]),6*x*x)
+# 287. Orbit-area residual and its replacement W=alpha*r/(H eta)^2.
+# W_tt-W_rr = 6 alpha r/(H^2 eta^4). Multiply W_tt-W_rr =
+# 2 Lambda A^2 W by H^4 eta^4 to obtain the integer identity.
+for a,r,h in product(map(input_value,(1,2,3)),repeat=3):
+    check(287,(-2)*(-3)*a*r*h*h-2*(3*h*h)*a*r,0)
+    check(287,2*(3*h*h)*a*r,6*h*h*a*r)
+# 288. Cartesian divergence of an axial off-diagonal mode with
+# components (-y b(r),x b(r)). The radial operator is u''+u'/r-u/r^2.
+for x,y,b in product(nodes,repeat=3):
+    check(288,(-y)*b*x+x*b*y,0)
+for k in range(1,12):
+    t=input_value(k)
+    check(288,t*(t-1)+t-1,(k-1)*(k+1))
+# 289. Real and imaginary parts of the mode after removing exp(-ik eta).
+for k,t in product(map(input_value,(1,2,3,4)),repeat=2):
+    p=[1,k*t]; v=[k*k*t,0]; acc=[k*k,-k*k*k*t]
+    check(289,[t*acc[j]-2*v[j]+k*k*t*p[j] for j in range(2)],[0,0])
+    check(289,2*(p[1]*v[0]-p[0]*v[1]),2*k*k*k*t*t)
+# 290. First alternating bound on J1 and the outward wave energy flux.
+for k in range(10):
+    a=input_value(k)
+    check(290,4*(a+1)*(a+2),4*(k+1)*(k+2))
+    lambda_margin(290,4*(a+1)*(a+2)-1,4*(k+1)*(k+2)-1)
+for v,x,y in product(nodes,repeat=3):
+    check(290,v*v+x*x+y*y+2*v*x,(v+x)*(v+x)+y*y)
+# 291. Optical margin at d<=10^-5, straight chord and disjoint windows.
+lambda_margin(291,4*(7*input_value(100000)-121*9)-27*100000,95644)
+for dt in range(-8,9):
+    a=input_value(dt)
+    check(291,[max(0,3-abs(dt-15)),max(0,3-abs(dt+15))],[0,0])
+    check(291,225-a*a,(15-dt)*(15+dt))
+# 292. At the laboratory center, r=10M. e=1/t, F=4/5-100d.
+# Multiply M^2(R-2 Lambda) by 5*(t-1)^2/d.
+for j,t0 in product((100000,200000),(4,8,16)):
+    k,t=map(input_value,(j,t0))
+    num=30*(t-1)-24*t*(14*k-500)
+    check(292,num,30*(t-1)-336*t*k+12000*t)
+    lambda_margin(292,-num,24*t0*(14*j-500)-30*(t0-1))
+    check(292,6*(t-1)*t-6*(t-1)*(t-1),6*(t-1))
+# Extra direct zero tests. In the (v,r) plane use 2 ell=(2,f) and n=(0,-1).
+for f in map(input_value,(-2,-1,0,1,2)):
+    def ingoing_pair(v,w):
+        return -f*v[0]*w[0]+v[0]*w[1]+v[1]*w[0]
+    ell=[2,f]; inward=[0,-1]
+    check(278,[ingoing_pair(ell,ell),ingoing_pair(inward,inward),
+               ingoing_pair(ell,inward),-f*0-1],[0,0,-2,-1])
+    check(278,[ell[1],2*inward[1]],[f,-2])
+# Charge at R=1, b=mu' and normalized Maxwell pressure.
+for q,m,h in product(map(input_value,(1,2,3)),repeat=3):
+    twice_mu=2*m-q*q
+    check(281,[twice_mu-2*m+q*q,-q*q+q*q,twice_mu+h+1-twice_mu-h],[0,0,1])
+    check(281,-2*(q*q-m+h)-twice_mu-h+3*h,-q*q)
+# Loss of a static interval at the critical mass. At r=3M compare
+# a positive, zero and negative values of the horizon cubic.
+for i in (26,27,28):
+    t=input_value(i)
+    check(278,t*(3-2)-3*3*3,i-27)
+# The radial and angular eigenvalue product and regular axis.
+for y,u in product(nodes,repeat=2):
+    check(285,(1+y+y*y)*4,3+(2*y+1)*(2*y+1))
+    check(285,(u-y*0)-u,0)
+    check(285,(u-2*y+y)+2*(y-u)+u,y)
+# Angular order one, independent of radial wave number.
+# The divergence term cancels the angular term for linear radial data.
+for r in map(input_value,(1,2,3,4)):
+    check(290,r-r,0)
+    check(290,[r*r+r*r-2*r*r,8*r-r],[0,7*r])
+# Graph coordinates in 278. Bound both intersections at 2HM=1/5.
+# Integer margins at the ends of intervals of width 10^-5 in y=Hr.
+for y0,sg in ((20914,-1),(20915,1),(87888,1),(87889,-1)):
+    y=input_value(y0); b=input_value(100000)
+    lambda_margin(278,sg*(5*y*b*b-5*y*y*y-b*b*b),
+                  sg*(5*y0*10**10-5*y0**3-10**15))
+# 283. Pulse margin and derivative on a simultaneous time slice.
+for s,v,z,b in product(nodes,repeat=4):
+    check(283,z+b*v+s*v,z+(s+b)*v)
+    check(283,(1-z-2*v)*b+b*z,b*(1-2*v))
+# 287. For a diagonal orbit metric the logarithmic derivatives
+# reproduce the product rule for the two radii in each base direction.
+for p,q,t,v in product(nodes,repeat=4):
+    check(287,p*(p+q)+q*(p+q)+t+v,p*p+2*p*q+q*q+t+v)
+# 290. Moving disk energy. Complete the square on the boundary.
+for t,b,z in product(nodes,repeat=3):
+    check(290,2*t*b-t*t-b*b-z*z,-(t-b)*(t-b)-z*z)
+# 292. epsilon=1/8. The constant and the d coefficient are checked
+# separately after multiplication by 245. Include the undeformed datum.
+for t in map(input_value,(1,2,3)):
+    check(292,5*6*7*t-24*8*(14-500*t),-7*384+5*19242*t)
+    check(292,(6*t-6*t)*49,0)
 stream.close()

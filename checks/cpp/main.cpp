@@ -8,7 +8,8 @@ int verify(const std::string& path) {
     std::ifstream source(path);
     std::vector<long long> values{0};
     std::map<int,int> counts;
-    int op,a,b;
+    int op;
+    long long a,b;  // A literal may use the full signed register width.
     while (source >> op >> a >> b) {
         if (!op) { values.push_back(a); continue; }
         auto x=values.at(a), y=values.at(b);
