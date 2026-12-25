@@ -17,7 +17,7 @@ CALCULATIONS = {
     'checks/rust/Cargo.toml', 'checks/rust/Cargo.lock',
     'checks/evidence/run.txt', 'scripts/verify.sh'
 }
-EDITIONS = ('context-proposed', 'MASTER-provenance', 'quantum-gravity', 'kernel-handoff', 'all-energy-gravity', 'constraint-repair', 'einstein-evolution', 'locality-and-collapse')
+EDITIONS = ('context-proposed', 'MASTER-provenance', 'quantum-gravity', 'kernel-handoff', 'all-energy-gravity', 'constraint-repair', 'einstein-evolution', 'locality-and-collapse', 'trapped-surfaces', 'trapping-provenance', 'elastic-collapse', 'elastic-provenance', 'neutral-collapse', 'neutral-provenance', 'tensor-stability', 'tensor-provenance', 'correlated-gravity', 'correlation-provenance', 'quantum-metric', 'metric-provenance', 'wave-locality', 'wave-provenance', 'full-metric', 'cell-provenance')
 FIGURES = ('division-table', 'norm-sections', 'bracketings', 'spin-actions', 'energy-reflection',
            'loom-lift', 'loom-curvature', 'loom-detector', 'loom-exchange', 'loom-range', 'loom-seam',
            'loom-norm', 'loom-warp', 'loom-physical-form', 'loom-array', 'loom-pulse',
@@ -27,7 +27,23 @@ ENERGY_FIGURES = ('energy-spectrum', 'energy-constraint', 'energy-response')
 CONSTRAINT_FIGURES = ('constraint-flat', 'constraint-wave', 'constraint-clock')
 FLOW_FIGURES = ('flow-kasner', 'flow-source', 'flow-tide')
 COLLAPSE_FIGURES = ('collapse-pairs', 'collapse-rays', 'collapse-bound')
-FIGURES += GRAVITY_FIGURES + ENERGY_FIGURES + CONSTRAINT_FIGURES + FLOW_FIGURES + COLLAPSE_FIGURES
+TRAPPING_FIGURES = ('trap-branches', 'trap-response', 'trap-phase')
+TRAPPING_DIR = 'docs/trapped-surfaces'
+ELASTIC_FIGURES = ('elastic-orbit', 'elastic-waves', 'elastic-scale')
+ELASTIC_DIR = 'docs/elastic-collapse'
+NEUTRAL_FIGURES = ('neutral-pulse', 'neutral-spacing', 'neutral-noise')
+NEUTRAL_DIR = 'docs/neutral-collapse'
+TENSOR_FIGURES = ('tensor-decay', 'tensor-slice', 'tensor-mixture')
+TENSOR_DIR = 'docs/tensor-stability'
+CORRELATION_FIGURES = ('correlation-wave', 'correlation-moments', 'correlation-bell')
+CORRELATION_DIR = 'docs/correlated-gravity'
+METRIC_FIGURES = ('metric-mass', 'metric-budget', 'metric-locality')
+METRIC_DIR = 'docs/quantum-metric'
+WAVE_FIGURES = ('wave-clock', 'wave-cone', 'wave-support', 'wave-stability')
+WAVE_DIR = 'docs/wave-locality'
+CELL_FIGURES = ('cell-domain', 'cell-delay', 'cell-energy', 'cell-residual')
+CELL_DIR = 'docs/full-metric'
+FIGURES += CELL_FIGURES + WAVE_FIGURES + METRIC_FIGURES + CORRELATION_FIGURES + TENSOR_FIGURES + NEUTRAL_FIGURES + ELASTIC_FIGURES + TRAPPING_FIGURES + GRAVITY_FIGURES + ENERGY_FIGURES + CONSTRAINT_FIGURES + FLOW_FIGURES + COLLAPSE_FIGURES
 # The owner requested one folder for the collapse study and its assets.
 COLLAPSE_DIR = 'docs/locality-and-collapse'
 # Frozen distribution of the 118 registered files prior to packaging.
@@ -35,6 +51,22 @@ COLLAPSE_DIR = 'docs/locality-and-collapse'
 SNAPSHOT = f'{COLLAPSE_DIR}/context-builder-main-e884a5677b0b.zip'
 SNAPSHOT_SHA256 = '3e2e17afb20ee8d6b47cfbe72cffb63fd542b20241dda319a706dc97f5f7db6f'
 def edition_path(name):
+    if name in ('full-metric','cell-provenance'):
+        return f'{CELL_DIR}/{name}'
+    if name in ('wave-locality','wave-provenance'):
+        return f'{WAVE_DIR}/{name}'
+    if name in ('quantum-metric','metric-provenance'):
+        return f'{METRIC_DIR}/{name}'
+    if name in ('correlated-gravity','correlation-provenance'):
+        return f'{CORRELATION_DIR}/{name}'
+    if name in ('tensor-stability','tensor-provenance'):
+        return f'{TENSOR_DIR}/{name}'
+    if name in ('neutral-collapse','neutral-provenance'):
+        return f'{NEUTRAL_DIR}/{name}'
+    if name in ('elastic-collapse','elastic-provenance'):
+        return f'{ELASTIC_DIR}/{name}'
+    if name in ('trapped-surfaces','trapping-provenance'):
+        return f'{TRAPPING_DIR}/{name}'
     return f'{COLLAPSE_DIR}/{name}' if name=='locality-and-collapse' else f'docs/{name}'
 def figure_path(name):
     folder = COLLAPSE_DIR if name in COLLAPSE_FIGURES else 'docs'
@@ -57,7 +89,7 @@ FILES = CALCULATIONS | ROOT_FILES | {
     'scripts/push_to_main.sh', 'scripts/auto_push_every_60s.sh',
     *(f'{edition_path(name)}.{ext}' for name in EDITIONS for ext in ('tex', 'md', 'pdf')),
     *(figure_path(name) for name in FIGURES),
-    f'{COLLAPSE_DIR}/provenance.json',
+    f'{COLLAPSE_DIR}/provenance.json', f'{TRAPPING_DIR}/checks.json', f'{ELASTIC_DIR}/checks.json', f'{NEUTRAL_DIR}/checks.json', f'{TENSOR_DIR}/checks.json', f'{CORRELATION_DIR}/checks.json', f'{METRIC_DIR}/checks.json', f'{WAVE_DIR}/checks.json', f'{CELL_DIR}/checks.json',
     *(f'archive/2026-12-24-{event}-stop/{name}' for event in ('amplitude','translation') for name in
       ('STOP-provenance.md','STOP-provenance.tex','STOP-provenance.pdf','stop-claims.json','stop-record.py')),
     *(f'{ARCHIVE}/STOP-provenance.{ext}' for ext in ('tex', 'md', 'pdf')),

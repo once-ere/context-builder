@@ -94,11 +94,11 @@ $$
  \mathcal S_{\mu\nu}=\langle T_{\mu\nu}\rangle_+-\langle T_{\mu\nu}\rangle_- .
 $$
 
-Here $\mathcal G_{\mu\nu}={}^{4}R_{\mu\nu}-g_{\mu\nu}{}^{4}R/2$ is the Einstein tensor. Other matter is conserved within each smooth region. At an interface require continuity of the total normal stress-energy flux. Restrict the difference to a finite sum
+Here $\mathcal G_{\mu\nu}={}^{4}R_{\mu\nu}-g_{\mu\nu}{}^{4}R/2$ is the Einstein tensor. Other matter is conserved within each smooth region. At an interface require continuity of the total normal stress-energy flux. Restrict the difference to a finite sum of $n_{\rm s}$ terms
 
 $$
 D(x,y)=W_+(x,y)-W_-(x,y)
-       =\sum_{\alpha=1}^m\epsilon_\alpha u_\alpha(x)u_\alpha(y),\quad
+       =\sum_{\alpha=1}^{n_{\rm s}}\epsilon_\alpha u_\alpha(x)u_\alpha(y),\quad
  \epsilon_\alpha=\pm1,\qquad \Box_g u_\alpha=0
 $$
 
@@ -215,7 +215,7 @@ $$
  \frac{R^2}{4}\theta_+\theta_-=\frac{A\sin^2\chi}{a}-1 .
 $$
 
-**Deduction / Checks 159, 161**  Define the spherical mass $m$ by $1-2Gm/R=\nabla R\cdot\nabla R$. Thus $2Gm=A\sin^3\chi$. For $0<\chi\le\chi_b$ and $\dot a<0$ the ingoing expansion is negative. Both are strictly negative, making a future trapped sphere, exactly when $R<2Gm$. Any positive rescaling of a null normal preserves this sign.
+**Deduction / Checks 159, 161**  Define the enclosed mass $m_{\rm enc}$ by $1-2Gm_{\rm enc}/R=\nabla R\cdot\nabla R$. Thus $2Gm_{\rm enc}=A\sin^3\chi$. For $0<\chi\le\chi_b$ and $\dot a<0$ the ingoing expansion is negative. Both are strictly negative, making a future trapped sphere, exactly when $R<2Gm_{\rm enc}$. Any positive rescaling of a null normal preserves this sign.
 
 **Check 159**  For $\chi_b=\pi/6$ the outgoing expansion reaches zero at $a=A/4$, $\eta=2\pi/3$, $\tau=A(\pi/3+\sqrt3/4)<\pi A/2$. At $a=A/8$ the two values $R\theta_\pm=-\sqrt7\pm\sqrt3$ are negative. Nearby interior spheres also pass this strict test. Exact reproduction of this dust spacetime and removal of its trapped surfaces are incompatible.
 
@@ -261,7 +261,7 @@ This checks the motion as well as the energy balance.
 
 ### For first-year graduate students
 
-**Definition**  Set $s=\sin\chi_b$, $y=a/A$, $\lambda=B/A^4$ and $h_*(y)=1/y-\lambda/y^4$. The symbol $h_*$ denotes a dimensionless function, distinct from the wave $h$. Write $\mathcal C=2Gm/R$ for compactness.
+**Definition**  Set $s=\sin\chi_b$, $y=a/A$, $\lambda=B/A^4$ and $h_*(y)=1/y-\lambda/y^4$. The symbol $h_*$ denotes a dimensionless function, distinct from the wave $h$. Write $\mathcal C=2Gm_{\rm enc}/R$ for compactness.
 
 **Deduction / Checks 158, 159, 164**  For $\lambda>0$, $\dot a^2=h_*-1$ and
 
@@ -309,7 +309,7 @@ $$
 
 The acceleration $L\ddot a$ at $x=1,4$ is $57/14,-27/224$, respectively. The travel time $L\int_1^4 dx/\sqrt{\dot a^2(x)}$ is finite because each endpoint is a simple root of the squared speed. The smooth acceleration equation continues the motion through each turn. Time reversal and uniqueness yield repeated cycles.
 
-**Deduction / Checks 160, 161, 164**  The peak is at $x_*=(256/85)^{1/3}>1$, with $\mathcal C_{\rm max}=255/(336x_*)<1$. The minimum radius $L/2$ is below $2M=85L/168$. The relevant mass at a sphere is the enclosed mass $m$, which changes when pressure does work.
+**Deduction / Checks 160, 161, 164**  The peak is at $x_*=(256/85)^{1/3}>1$, with $\mathcal C_{\rm max}=255/(336x_*)<1$. The minimum radius $L/2$ is below $2M=85L/168$. The relevant mass at a sphere is the enclosed mass $m_{\rm enc}$, which changes when pressure does work.
 
 ![collapse bound](figures/collapse-bound.png)
 
@@ -369,11 +369,11 @@ $$
 
 The density $\rho_e=3Q/(\kappa r^6)$ gives radial pressure $p_r=-\rho_e$ and angular pressure $p_t=2\rho_e$. Radial conservation reduces to $p_r'+2(p_r-p_t)/r=0$, since $\rho_e+p_r=0$.
 
-**Deduction / Checks 158, 161, 162**  The time-radial block is proportional to the metric, so its flux $T(V,n_b)$ vanishes. Its normal stress is $-3Q/(\kappa R_b^6)=-3B/(\kappa a^6)=p$, exactly the interior pressure. The mass and work relations are
+**Deduction / Checks 158, 161, 162**  The time-radial block is proportional to the metric, so its flux $T(V,n_b)$ vanishes. Its normal stress is $-3Q/(\kappa R_b^6)=-3B/(\kappa a^6)=p$, exactly the interior pressure. For the enclosed mass $m_{{\rm enc},b}$ at the moving edge and fixed total mass length $M$,
 
 $$
-Gm_b=M-\frac{Q}{2R_b^3},\qquad
- \frac{d m_b}{d\tau}=-4\pi R_b^2p\,\dot R_b .
+Gm_{{\rm enc},b}=M-\frac{Q}{2R_b^3},\qquad
+ \frac{d m_{{\rm enc},b}}{d\tau}=-4\pi R_b^2p\,\dot R_b .
 $$
 
 The normal stress mismatch with vacuum would be nonzero for $B>0$. The boundary match is part of the solution.
@@ -491,7 +491,7 @@ The inequality uses $f=c_b^2-w^2>0$. Values and first derivatives match. Inside,
 
 ### Conventions
 
-**Definition**  The two signs on a quantum state label independent fields. The signs on $\theta_\pm$ label outward and inward light. $T_{\mu\nu}$ denotes stress and $T$ the exterior time coordinate. $R$ in the Cauchy equations is the spatial curvature scalar. From section 7 it is areal radius. $M$ is a length, $m$ a physical enclosed mass, and $Q$ an exterior metric coefficient. The dust parameter $\eta$ is fixed by the cycloid. In the new interior its counterpart is defined by integrating $d\tau/a$. $v$ denotes the normal derivative of the scalar in sections 5–6, a tangent component in section 14 and the plotted contraction speed only in section 15.
+**Definition**  The two signs on a quantum state label independent fields. The signs on $\theta_\pm$ label outward and inward light. $T_{\mu\nu}$ denotes stress and $T$ the exterior time coordinate. $R$ in the Cauchy equations is the spatial curvature scalar. From section 7 it is areal radius. $M$ is a length, $m_{\rm enc}$ a physical enclosed mass, and $Q$ an exterior metric coefficient. The dust parameter $\eta$ is fixed by the cycloid. In the new interior its counterpart is defined by integrating $d\tau/a$. $v$ denotes the normal derivative of the scalar in sections 5–6, a tangent component in section 14 and the plotted contraction speed only in section 15.
 
 ### Commands on the configured Mac
 

@@ -1,0 +1,1316 @@
+{
+  "edition": "neutral-collapse",
+  "calculation_commit": "651a4cb163b8a28082b92c9143810f513429c526",
+  "reverified_in": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+  "checks": {
+    "192": 3645,
+    "193": 3750,
+    "194": 1875,
+    "195": 1080,
+    "196": 10,
+    "197": 2500,
+    "198": 847,
+    "199": 1452,
+    "200": 1690,
+    "201": 2016,
+    "202": 1978,
+    "203": 160,
+    "204": 79,
+    "205": 728,
+    "206": 1242
+  },
+  "sha256": {
+    "checks/c/CMakeLists.txt": "ae78c9ac873314a2288f48f3a86158bbfe7deb97a7132b7191a48dcec77951b5",
+    "checks/c/main.c": "609a8b59a6c8132e07b7f6dc2e155f0692bccb1c0d37867f8d4c902ff8031253",
+    "checks/cpp/main.cpp": "12d1e312fecf1a197e70b86d3d94e5c2d251333b18e13d2517c5d33fc289f9f6",
+    "checks/evidence/run.txt": "b41482ae118ac787003f3c470a87d7ee4e2df0d9e868db5bf24a95493c056aa3",
+    "checks/mathematica/main.wls": "fd145e8e4ee7ebe631d7d24847ff4cc112ab6a3b6977704077cd6698fa4cc1c7",
+    "checks/program.py": "ec73aad2dd8fdccca78825143f524ed07f8cdf3c0e1f821d4e32b5d852094139",
+    "checks/python/main.py": "3f4211b130abaed42f353e9eb76ad977487c231d29fe44d8c2e47e11a140c028",
+    "checks/ruby/main.rb": "695c77d49a06080a7a6c6683841a0821095ecb9481810887577d0e9dca67db98",
+    "checks/rust/Cargo.lock": "da31357580b782f0a0ab790e5621ad5abcba26d63f27d953d4c1c928a1af728e",
+    "checks/rust/Cargo.toml": "8e5f9648ed13ad78367e4ba95ee10a848f870b220c10cca532ff65dcb0777a68",
+    "checks/rust/src/main.rs": "0fa4d3125b94a673dad9609699e97781037187e8e2de63e4492d60229108d2af",
+    "scripts/verify.sh": "3262707883fe0d22b2ce76626927ead977a0029d3bd6d7835069e57926f248cb"
+  },
+  "master_pages": [
+    205,
+    224
+  ],
+  "claims": [
+    {
+      "page": 1,
+      "text": "\\textbf{Yes, for a particular material.} A neutral ball can shrink, rebound and settle without enclosing a trapped surface anywhere in its future. On a trapped surface, both inward and outward light fronts start shrinking in area. The total mass stays fixed. The material pushes along the surfaces of its spherical layers. I choose how that stress responds to compression and motion. A proof must also show that faster and slower layers never overtake each other.",
+      "status": "computed",
+      "checks": [
+        192,
+        193,
+        195,
+        196,
+        197,
+        199,
+        200,
+        204,
+        205
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "In one example each moving layer loses \\(1/\\mathrm e\\) of its initial radius, about 37 percent, before it turns. The mass has no upper limit in this family. A more massive member starts with a correspondingly larger radius.",
+      "status": "computed",
+      "checks": [
+        192,
+        199,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "Use classical Einstein gravity \\(G_{\\mu\\nu}=8\\pi G T_{\\mu\\nu}\\) with zero cosmological constant, Newton constant \\(G>0\\), signature \\((-+++)\\), light speed and reduced Planck constant one. No charge, electric field or rotation is present. The matter consists of comoving spherical layers with a prescribed relaxed radius and a dissipative tangential pressure. This is a phenomenological assumption.",
+      "status": "assumed"
+    },
+    {
+      "page": 1,
+      "text": "\\textbf{Theorem.} For the stress law and small initial data specified below, the future spherical solution exists for all central proper times. The equilibrium is nonlinearly asymptotically stable for radial perturbations at fixed material profile in a scaled \\(C^1\\) norm. The boundary joins to a Schwarzschild exterior. Fix the total mass \\(m>0\\) and set \\(M=Gm\\). With \\(\\xi\\) the fixed fraction inside a marked layer and \\(R\\) its areal radius,\n\\[\n \\boxed{\\quad R_x/L\\ge13/16,\\qquad 2M\\xi/R\\le4/15\\quad}\n\\]\ninside, where \\(x\\) labels a layer and \\(L\\) is the relaxed surface radius. No smooth compact strictly future trapped two-surface without boundary exists in this future region. The surface itself need not be spherical.",
+      "status": "computed",
+      "checks": [
+        192,
+        193,
+        194,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        205
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "The damped quantum mode needs noise. For the proposed one-mode dynamics the stationary Gaussian position distribution extends beyond the small-data displacement bound. A neutral Schwarzschild black hole also supplies a direct obstruction to a universal claim that keeps all Einstein geometries.",
+      "status": "computed",
+      "checks": [
+        192,
+        196,
+        201,
+        202,
+        203
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "A microscopic derivation, stability against nonspherical matter or metric perturbations, and a quantum-gravity unification valid at every energy are \\textbf{NOT COMPUTED}.",
+      "status": "assumed"
+    },
+    {
+      "page": 2,
+      "text": "Give each material layer a preferred radius. When displaced it tends to return. Motion is damped. Sliding one layer past another would spoil the description, so the actual radii must remain in order throughout the motion.",
+      "status": "computed",
+      "checks": [
+        192,
+        193,
+        195
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "Take \\(0\\le x\\le1\\), with relaxed radius \\(Lx\\), \\(L>0\\). A dot and prime denote partial derivatives with respect to central proper time \\(t\\) and \\(x\\) at fixed \\(t\\), respectively. Use\n\\[\n g=-N^2dt^2+A^2dx^2+R^2d\\Omega^2,\\qquad\n D=N^{-1}\\partial_t,\\quad E=A^{-1}\\partial_x .\n\\]\n\\(d\\Omega^2\\) is the unit sphere metric, \\(N(t,0)=1\\), and \\(4\\pi R^2\\) is the area. Define \\(U=DR,\\ \\Gamma=ER>0,\\ J=R'/L\\), and \\(2M\\xi/R=1+U^2-\\Gamma^2\\). Use the continuous central limits of ratios.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 2,
+      "text": "Fix a smooth positive material profile \\(a(x)\\), even at the center, and set \\(L=Gm/a(1)\\). Use the fixed material label \\(\\xi=x^3a(x)/a(1)\\). Thus \\(\\xi(0)=0,\\ \\xi(1)=1\\) and \\(M\\xi=Lx^3a(x)\\). Set\n\\[\n 0<a\\le1/8,\\qquad |a'/(2a)|\\le1/4,\\qquad\n \\omega=\\sqrt a/L,\\quad Z=R/(Lx),\\quad V=U/(x\\sqrt a).\n\\]\nHere \\(\\omega^2=M\\xi/(Lx)^3\\). Assume zero radial pressure and zero comoving energy flux. For energy density \\(\\rho\\) and equal tangential principal pressures \\(p_\\perp\\) use the orthonormal components\n\\[\n T_{\\hat\\mu\\hat\\nu}=\\operatorname{diag}(\\rho,0,p_\\perp,p_\\perp),\\quad\n F=Z^{-2}-(Z-1)-2V,\\qquad\n \\boxed{\\ \\frac{p_\\perp}{\\rho}=\\frac{x^2aZF}{2\\Gamma^2}\\ }.\n\\]",
+      "status": "assumed"
+    },
+    {
+      "page": 2,
+      "text": "This law was designed by solving the radial force equation for the stress that gives a critically damped motion. It explicitly contains the support needed to oppose gravity. The term proportional to \\(-2V\\) damps the motion. The engineering of this response is the central limitation of the example.",
+      "status": "computed",
+      "checks": [
+        193,
+        194,
+        195
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "Gravity must see the correct energy density and pressure in every direction. A radial equation alone cannot check this. The following calculation keeps the clock rate and the changing radial distance between layers separate.",
+      "status": "computed",
+      "checks": [
+        193,
+        194
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "Let \\(c=E\\log N\\) be the signed radial component of the comoving four-acceleration, \\(d=D\\log A\\) the radial expansion rate, \\(\\kappa=8\\pi G\\) and \\(H_{ij}\\) the Hessian of \\(R\\) on the time and radial plane in the orthonormal frame \\((D,E)\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 3,
+      "text": "Direct evaluation of the metric connection and curvature gives\n\\[\n H_{00}=DU-c\\Gamma,\\qquad H_{01}=D\\Gamma-cU,\\qquad H_{11}=E\\Gamma-dU,\n \\qquad K=Dd+d^2-Ec-c^2 ,\n\\]\nwhere \\(K\\) is half the scalar curvature of the radial time metric. The nontrivial orthonormal Einstein components are\n\\[\n \\begin{aligned}\n G_{00}&=2M\\xi/R^3-2H_{11}/R,& G_{01}&=-2H_{01}/R,\\\\\n G_{11}&=-2M\\xi/R^3-2H_{00}/R,&\n G_{22}=G_{33}&=(H_{11}-H_{00})/R-K .\n \\end{aligned}\n\\]\nApart from \\(G_{10}=G_{01}\\), the remaining off-diagonal entries vanish. The time component is the Hamiltonian constraint and the three time-space components give the momentum constraints in this frame.",
+      "status": "computed",
+      "checks": [
+        193,
+        194
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 3,
+      "text": "The radial pressure equation and the radial momentum equation become\n\\[\n DU=-M\\xi/R^2+c\\Gamma,\\qquad D\\Gamma=cU.\n\\]\nThey preserve the mass inside each marked layer. Differentiating \\(2M\\xi=R(1+U^2-\\Gamma^2)\\) gives \\(D(M\\xi)=0\\). From \\(D R'=U'+(N'/N)U\\) and \\(A=R'/\\Gamma\\) one gets \\(d=U'/R'\\). The lapse term is essential. Differentiating \\(\\Gamma^2=1+U^2-2M\\xi/R\\) in \\(x\\) now gives\n\\[\n H_{11}=M\\xi/R^2-\\frac{M\\xi'}{RR'},\\qquad\n \\kappa\\rho=\\frac{2M\\xi'}{R^2R'} .\n\\]\nNo division by \\(U\\) was used. These equations apply at a turning point.",
+      "status": "computed",
+      "checks": [
+        193,
+        194
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "Pressure along each curved layer changes its radial motion. The pressure also changes how clocks at neighboring layers compare. Both effects must come from the same stress.",
+      "status": "computed",
+      "checks": [
+        193,
+        194,
+        195
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "From \\(d=U'/R'\\) and \\(N'/N=cR'/\\Gamma\\),\n\\[\n Dd+d^2=\\frac{(DU)'}{R'}+\\frac{c}{\\Gamma}(DU-Ud),\\qquad\n \\Gamma\\Gamma'=UU'-M\\xi'/R+M\\xi R'/R^2.\n\\]\nSubstitute \\(DU=-M\\xi/R^2+c\\Gamma\\) in the first equation. The \\(c'\\) term cancels \\(Ec\\), and the \\(c^2\\) terms cancel. This leaves\n\\[\n K=\\frac{2M\\xi}{R^3}-\\frac{M\\xi'}{R^2R'}-\\frac{cM\\xi'}{\\Gamma RR'},\\qquad\n G_{22}=G_{33}=\\frac{cM\\xi'}{\\Gamma RR'}.\n\\]\nConsequently the angular equation \\(\\kappa p_\\perp=G_{22}\\) requires \\(2p_\\perp/\\rho=cR/\\Gamma\\). The conservation equations agree,\n\\[\n c\\rho=2\\Gamma p_\\perp/R,\\qquad D\\rho+d\\rho+2U(\\rho+p_\\perp)/R=0 .\n\\]",
+      "status": "computed",
+      "checks": [
+        193,
+        194
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "The chosen pressure and the clock equation supply\n\\[\n c=\\frac{xaF}{L\\Gamma},\\qquad\n \\partial_x\\log N=\\frac{xaFJ}{\\Gamma^2},\\qquad\n DU=\\frac{xa}{L}(1-Z-2V).\n\\]\nIn particular \\(F=1\\) at \\(Z=1,V=0\\), so the equilibrium is supported by nonzero tangential pressure away from the center. The radial pressure is zero right up to the free edge.",
+      "status": "computed",
+      "checks": [
+        192,
+        193,
+        194,
+        195
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "Use dimensionless local proper phase \\(s\\) with \\(Ds=\\omega,\\ s(0,x)=0\\). A subscript \\(s\\) denotes differentiation on one material line. Write \\(Z_{|x}\\) for a derivative at fixed \\(s\\). A prime continues to mean a derivative at fixed \\(t\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 4,
+      "text": "The full nonlinear substitution reduces the motion on each layer to\n\\[\n Z_s=V,\\qquad V_s=1-Z-2V,\\qquad\n \\Gamma^2=1+x^2a(V^2-2/Z).\n\\]\nThe clock and radial distance equations are still coupled.",
+      "status": "computed",
+      "checks": [
+        192,
+        195
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 5,
+      "text": "The initial displacement and speed can vary with the layer. Each displacement fades according to its own clock. The next step is to prove that their spatial variations also fade on one shared time slice.",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        196
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 5,
+      "text": "Prescribe smooth center-even functions \\(p(x)=Z(0,x)-1\\) and \\(q(x)=V(0,x)\\). Here \\(p\\) is an initial displacement. The pressure has the subscript \\(\\perp\\). Use the norm\n\\[\n \\delta=\\max_{[0,1]}\\max\\{|p|,|q|,|p'|,|q'|\\}\\le1/32 .\n\\]\nThe norm here and below is the maximum over the two functions and their first spatial derivatives.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 5,
+      "text": "The unique solution in phase and the exact energy identity are\n\\[\n Z=1+[p+(p+q)s]e^{-s},\\qquad\n V=[q-(p+q)s]e^{-s},\\qquad\n \\partial_s[(Z-1)^2+V^2]=-4V^2.\n\\]\nFor \\(s\\ge0\\) write \\(E_0(s)=(1+2s)e^{-s}\\). The absolute values of \\(Z-1,V,Z_{|x},V_{|x}\\) are each bounded by \\(\\delta E_0(s)\\).",
+      "status": "computed",
+      "checks": [
+        192
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 5,
+      "text": "Two useful bounds are \\(E_0(s)\\le2\\) and \\(sE_0(s)\\le2\\). The first uses \\(e^s\\ge1+s\\). For the second use the cubic lower bound for the exponential and the identity\n\\[\n 2(1+s+s^2/2+s^3/6)-s(1+2s)\n =2+\\frac{s}{12}\\big[(2s-3)^2+3\\big]\\ge0.\n\\]\nThus \\(15/16\\le Z\\le17/16\\) and \\(|V|\\le1/16\\). Since \\(x^2a\\le1/8\\),\n\\[\n 16/25<11/15\\le\\Gamma^2\\le 1+1/2048<36/25,\\qquad\n 1/2<256/289-3/16\\le F\\le256/225+3/16<3/2 .\n\\]\nThese are uniform bounds in local phase. They do not yet exclude crossing.",
+      "status": "computed",
+      "checks": [
+        192,
+        196
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 6,
+      "text": "Two clocks can separate farther and farther in their readings. What matters for layer crossing is the clock difference multiplied by a speed that decays. A cancellation makes that product controllable.",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        196
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 6,
+      "text": "Let \\(B=\\partial_xs|_t\\) and \\(k=a'/(2a)\\). The scaled areal-radius derivative is \\(J=Z+x Z_{|x}+xVB\\). The variable \\(B\\) is a field of derivatives, evaluated below as a function of \\(s,x\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 6,
+      "text": "Differentiate \\(s_t=\\omega N\\) across layers and divide by \\(s_t\\). The lapse and radial metric give\n\\[\n B_s=k+\\frac{xaF}{\\Gamma^2}(Z+x Z_{|x}+xVB),\n \\qquad \\frac{\\Gamma_s}{\\Gamma}=\\frac{x^2aVF}{\\Gamma^2}.\n\\]\nThe coefficient of \\(B\\) is exactly the logarithmic derivative of \\(\\Gamma\\). With \\(B(0,x)=0\\), integration gives\n\\[\n \\boxed{\\ B(s,x)=\\Gamma(s,x)\\int_0^s\n \\left[\\frac{k}{\\Gamma}+\\frac{xaF(Z+xZ_{|x})}{\\Gamma^3}\\right]\\!(u,x)\\,du.\\ }\n\\]",
+      "status": "computed",
+      "checks": [
+        192,
+        195
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 6,
+      "text": "Construct \\(s(t,x)\\) by solving the scalar initial value problem in space,\n\\[\n \\partial_xs=B(s,x),\\quad s(t,0)=\\omega(0)t.\n\\]\nIndeed, the integral is smooth on finite phase intervals. Since \\(|Z+xZ_{|x}|\\le9/8\\),\n\\[\n |B|\\le\\frac{6/5}{4/5}\\left(\\frac14+\n \\frac18\\frac32\\frac98\\frac{25}{16}\\right)s\n =\\frac{3561}{4096}s<s\\quad(s>0).\n\\]\nAt \\(s=0\\) both sides of the non-strict bound vanish. Integration of \\(|\\partial_x\\log s|\\le1\\) for \\(t>0\\) yields\n\\[\n \\mathrm e^{-1}\\omega(0)t\\le s(t,x)\\le \\mathrm e\\,\\omega(0)t.\n\\]\nThe solution extends to the whole interval. Differentiating in \\(t\\) gives \\(\\partial_xs_t=B_s s_t\\). Hence \\(s_t>0\\). Taking \\(N=s_t/\\omega\\) recovers the required lapse with \\(N(t,0)=1\\). This proves existence and uniqueness in the stated comoving gauge.",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        196
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 7,
+      "text": "Even after allowing the clocks to drift, adjacent layers keep at least thirteen sixteenths of their relaxed separation in areal radius. The estimate works for arbitrary sufficiently small smooth radial changes of both position and velocity. No term in the Einstein equations was dropped.",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        196,
+        197
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 7,
+      "text": "For every central time \\(t\\ge0\\),\n\\[\n |J-1|\\le\\delta(2+s)E_0(s)\\le6\\delta,\\qquad\n \\boxed{13/16\\le J\\le19/16}.\n\\]\nIn particular \\(R'>0\\), so no shell crossing occurs. Also \\(0\\le p_\\perp/\\rho\\le1275/8192<1/6\\). Since \\(M\\xi'=Lx^2(3a+xa')\\) and \\(|a'|\\le a/2\\), the density is positive. With zero radial pressure, the energy density dominates each absolute principal pressure.",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        196
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 7,
+      "text": "For a common \\(t\\), \\(Z'=Z_{|x}+VB\\) and \\(V'=V_{|x}+(1-Z-2V)B\\). In the same maximum norm as for the initial data,\n\\[\n \\|(Z-1,V)(t)\\|_{C^1}\n \\le\\delta\\sup_{s\\ge \\omega(0)t/\\mathrm e}(1+3s)(1+2s)e^{-s}\n \\le 8\\delta .\n\\]\nThe supremum tends to zero. This proves Lyapunov stability and attraction at fixed \\(a,L\\) for the nonlinear radial initial value problem. The time scale grows with \\(L\\).",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        196,
+        197
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 7,
+      "text": "\\textbf{Guaranteed spacing. Checks 192, 195, 196 and 197.} The shaded envelope is \\(1\\pm(2+s)(1+2s)e^{-s}/32\\) on each layer. The dashed line is the coarser uniform lower bound for the full star.",
+      "figure": "neutral-spacing",
+      "tikz": "\\begin{tikzpicture}[x=1.53cm,y=8cm,font=\\small\\sffamily]\n\\fill[mist] plot[domain=0:8,samples=101](\\x,{1+(2+\\x)*(1+2*\\x)*exp(-\\x)/32})\n -- plot[domain=8:0,samples=101](\\x,{1-(2+\\x)*(1+2*\\x)*exp(-\\x)/32})--cycle;\n\\draw[ink](0,1.18)--(0,.76)--(8,.76);\n\\foreach \\x in {0,2,4,6,8}{\\draw[ink](\\x,.76)--++(0,-.012)node[below]{\\x};}\n\\foreach \\y/\\lab in {.8125/{13/16},1/{1},1.125/{9/8}}{\\node[left]at(0,\\y){$\\lab$};}\n\\draw[slate,dotted](0,1)--(8,1);\n\\draw[rust,dashed](0,.8125)--(8,.8125);\n\\foreach \\sgn in {1,-1}{\\draw[sea,thick,domain=0:8,samples=101]plot(\\x,{1+\\sgn*(2+\\x)*(1+2*\\x)*exp(-\\x)/32});}\n\\node[sea] at (5.9,1.11){Allowed spacing};\n\\node[rust,above]at(5.9,.8125){Uniform lower bound};\n\\node[rotate=90]at(-.87,.975){$J=R'/L$};\n\\node at(4,.64){Local phase $s$};\n\\end{tikzpicture}",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        196,
+        197
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 8,
+      "text": "The estimate also controls density and physical distance. No layer is squeezed into zero volume. The center remains regular and time continues to advance everywhere. The equilibrium is a neutral ball held up by tangential pressure.",
+      "status": "computed",
+      "checks": [
+        193,
+        195,
+        196,
+        197
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 8,
+      "text": "Set \\(C=2M\\xi/R\\), and denote equilibrium values by the subscript \\(0\\) on \\(\\Gamma_0,\\rho_0,N_0\\). Then\n\\[\n \\Gamma_0=\\sqrt{1-2x^2a},\\qquad\n \\rho=\\frac{3a+xa'}{4\\pi G L^2 Z^2J}=\\frac{\\rho_0}{Z^2J},\\qquad\n \\Gamma^2-\\Gamma_0^2=x^2a[V^2+2(Z-1)/Z].\n\\]\nThe identities\n\\[\n Z^2J-1=(Z-1)(Z+1)J+J-1,\\quad\n \\frac{J}{\\Gamma}-\\frac1{\\Gamma_0}\n =\\frac{J-1}{\\Gamma}+\n \\frac{\\Gamma_0^2-\\Gamma^2}{\\Gamma\\Gamma_0(\\Gamma+\\Gamma_0)}\n\\]\nshow uniform convergence of \\(\\rho\\) and \\(A/L=J/\\Gamma\\) to their static values as the displacement and its spatial derivative decay.",
+      "status": "computed",
+      "checks": [
+        193,
+        195,
+        197
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 8,
+      "text": "The bounded ratios keep \\(0\\le\\partial_x\\log N<1/2\\), hence \\(1\\le N\\le\\exp(1/2)\\). The lapse converges uniformly, since its logarithmic derivative converges uniformly to \\(xa/(1-2x^2a)\\) and its central normalization is fixed. The same substitutions give convergence of \\(p_\\perp\\). In particular, the initial profile \\(a(x)\\) need not be constant.",
+      "status": "computed",
+      "checks": [
+        193,
+        194,
+        195,
+        196,
+        197
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 8,
+      "text": "Smooth even data make \\(B\\) odd under reflection through the center, so the phase is even by uniqueness. Then \\(R\\) is odd, \\(\\Gamma=1+O(x^2)\\), \\(A(t,0)=R'(t,0)>0\\) and \\(p_\\perp=O(x^2)\\). The ratio \\(M\\xi/R^3=a/(L^2 Z^3)\\) remains bounded. The directional stress thus extends regularly to the center. The estimates concern the named norm and observables, with no claim about every higher derivative.",
+      "status": "computed",
+      "checks": [
+        193,
+        195,
+        196,
+        197
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 9,
+      "text": "Give every layer an inward speed proportional to its relaxed radius. The layers reach their smallest size at the same reading of their own dimensionless clocks. They need not stop simultaneously according to the central clock.",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 9,
+      "text": "Take \\(a=1/8,\\ p=0,\\ q=-1\\). This finite pulse lies outside the preceding small-data neighborhood. Write \\(\\mathrm e=\\exp(1)\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 9,
+      "text": "The exact solution gives \\(Z=1-se^{-s},\\ V=(s-1)e^{-s}\\). The minimum \\(Z=1-1/\\mathrm e>5/8\\) occurs at \\(s=1\\). Thus \\(-1\\le V\\le\\mathrm e^{-2}<1/7\\), \\(3/5\\le\\Gamma^2\\le1\\), and \\(0<F<5\\).",
+      "status": "computed",
+      "checks": [
+        192,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 9,
+      "text": "\\textbf{An inward pulse. Checks 192, 195, 199 and 204.} Radius is measured in units of the relaxed radius. The lower curve gives the surface compactness \\(1/(4Z)\\) at its own phase. The minimum radius remains above the horizon radius.",
+      "figure": "neutral-pulse",
+      "tikz": "\\begin{tikzpicture}[x=1.55cm,y=3.8cm,font=\\small\\sffamily]\n\\draw[ink](0,1.12)--(0,.05)--(8,.05);\n\\foreach \\x in {0,1,2,4,6,8}{\\draw[ink](\\x,.05)--++(0,-.025)node[below]{\\x};}\n\\foreach \\y in {.25,.50,.75,1}{\\draw[slate!25](0,\\y)--(8,\\y);\\node[left]at(0,\\y){\\y};}\n\\draw[slate,dashed](1,.05)--(1,.63212);\n\\draw[sea,very thick,domain=0:8,samples=161]plot(\\x,{1-\\x*exp(-\\x)});\n\\draw[rust,very thick,domain=0:8,samples=161]plot(\\x,{.25/(1-\\x*exp(-\\x))});\n\\fill[sea](1,.63212)circle(2pt);\n\\node[sea,above]at(1.15,.685){Turn};\n\\node[sea]at(5.9,.85){Radius ratio $Z$};\n\\node[rust]at(5.9,.40){Surface compactness};\n\\node at(4,-.19){Local phase $s$};\n\\end{tikzpicture}",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        199,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 9,
+      "text": "Here \\(k=Z_{|x}=0\\). The clock integral gives \\(0\\le B\\le(5/8)(5/3)^{3/2}s<3s/2\\) for \\(s>0\\). Before the bounce, \\(x|VB|\\le3s(1-s)/2\\le3/8\\), hence \\(J\\ge1/4\\). Afterwards \\(VB\\ge0\\), so \\(J\\ge5/8\\). The same spatial construction extends to all future times. The pulse satisfies\n\\[\n C\\le2/5,\\qquad 0\\le p_\\perp/\\rho\\le25/48 .\n\\]\nSince \\(sV\\to0\\), the spacing also returns to one.",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        199,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 10,
+      "text": "The outside is the ordinary vacuum field of a neutral sphere. There is no electric field and no extra material sheet at the edge. The exterior begins outside the radius where the Schwarzschild horizon would be. It does not include the vacuum black hole interior.",
+      "status": "computed",
+      "checks": [
+        193,
+        194,
+        198,
+        199,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 10,
+      "text": "The total mass \\(m=M/G\\) and its length \\(M=La(1)\\) are constants. At the boundary \\(R_b=R(t,1)\\) use the proper time \\(\\tau\\) of the edge. In the exterior \\(r\\ge R_b\\) put \\(f=1-2M/r\\) and\n\\[\n g=-f\\,dT^2+dr^2/f+r^2d\\Omega^2.\n\\]",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 10,
+      "text": "The exterior Ricci tensor is zero. At the boundary write \\(U,\\Gamma,c\\) for the interior values there, so \\(f=\\Gamma^2-U^2\\). With \\(dR_b/d\\tau=U\\), the exterior unit tangent and outward unit normal in \\((T,r)\\) components are\n\\[\n u=(\\Gamma/f,U),\\qquad n=(U/f,\\Gamma).\n\\]\nThey have squared norms \\(-1,1\\) and inner product zero. Using \\(D\\Gamma=cU,\\ DU=c\\Gamma-M/R_b^2\\) gives \\(\\nabla_u u=c n\\) in exterior coordinates. The same acceleration holds on the inside.",
+      "status": "computed",
+      "checks": [
+        193,
+        198,
+        199
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 10,
+      "text": "The induced metric is \\(-d\\tau^2+R_b^2 d\\Omega^2\\). With the convention \\(K_b(X,Y)=g(\\nabla_X n,Y)\\), the independent entries in an orthonormal frame of the boundary are \\(-c,\\Gamma/R_b,\\Gamma/R_b\\) on either side. These agree also at rest. The normal flux and radial pressure are zero. In normal coordinates the induced metric and its first normal derivative therefore match. This yields a continuously differentiable metric with smooth pieces and no surface stress term. A density jump is allowed.",
+      "status": "computed",
+      "checks": [
+        193,
+        194,
+        198,
+        199,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 10,
+      "text": "For \\(Z\\ge15/16\\), interior compactness obeys \\(C=2x^2a/Z\\le4/15\\). For the finite pulse the bound is \\(2/5\\). Outside, \\(2M/r\\) decreases with \\(r\\). Any \\(M>0\\) can be obtained with \\(L=M/a(1)\\). Comparing different stars by scaling \\(L,t,R,M\\) together preserves all dimensionless bounds. Density at fixed phase scales as \\(L^{-2}\\). This mechanism works even at low density for large objects.",
+      "status": "computed",
+      "checks": [
+        195,
+        196,
+        197,
+        199,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 11,
+      "text": "\\textbf{The total mass \\(m\\) stays constant.} Every sphere centered on the star in the vacuum exterior surrounds the entire star. A sphere halfway through the material surrounds only part of it. Follow a marked layer as it moves. In this model its share of the total never changes. Comparing different layers is a different experiment.",
+      "status": "computed",
+      "checks": [
+        193,
+        198,
+        199,
+        205
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 11,
+      "text": "Let \\(M=Gm=La(1)\\). In the vacuum exterior, \\(f=1-2M/r\\) gives\n\\[\n \\frac r2(1-f)=M,\\qquad \\frac{d}{dr}\\left[\\frac r2(1-f)\\right]\n =\\frac{1-f-r\\,df/dr}{2}=0 .\n\\]\nAt the surface \\(R_b(t)\\), the same identity gives \\(R_b(1-f(R_b))/2=M\\), even during motion. Inside, the Hamiltonian constraint and zero radial pressure give\n\\[\n 4\\pi G\\rho R^2 R'=M\\xi',\\qquad D(M\\xi)=0,\\qquad\n \\int_0^1 4\\pi G\\rho R^2 R'\\,dx=M .\n\\]\nThe integral uses the areal radius differential. Dividing this integral by \\(G\\) gives the gravitational mass \\(m\\), which need not equal a proper-volume integral of rest energy.",
+      "status": "computed",
+      "checks": [
+        193,
+        194,
+        198,
+        199,
+        205
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 11,
+      "text": "Setting \\(\\xi=1\\) on every interior sphere would force \\(\\rho=0\\) wherever \\(R,R'>0\\). Regularity at the center requires \\(R(1+U^2-\\Gamma^2)/2\\to0\\), whereas the proposed substitution would keep it equal to \\(M>0\\). An everywhere identical positive enclosed mass is incompatible with a smooth filled ball under these equations.",
+      "status": "computed",
+      "checks": [
+        193,
+        197,
+        203,
+        205
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 11,
+      "text": "Compare a closed dust interior with metric \\(-d\\tau^2+b_{\\rm d}^2(d\\chi^2+\\sin^2\\chi\\,d\\Omega^2)\\), edge \\(0<\\chi_b<\\pi/2\\), proper time \\(\\tau\\), areal radius \\(R=b_{\\rm d}\\sin\\chi\\) and initial scale \\(b_0\\) at rest. Here \\(v_{\\rm d}=db_{\\rm d}/d\\tau\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 11,
+      "text": "Dust has zero pressure and comoving flux. Each shell preserves \\(R(1+U^2-\\Gamma^2)/2\\). Here \\(U=v_{\\rm d}\\sin\\chi\\) and \\(\\Gamma=\\cos\\chi\\), so comparison with rest gives \\(b_{\\rm d}(1+v_{\\rm d}^2)=b_0\\).",
+      "status": "computed",
+      "checks": [
+        193,
+        205,
+        206
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 11,
+      "text": "On the collapsing branch \\(v_{\\rm d}=-\\sqrt{b_0/b_{\\rm d}-1}\\). Thus\n\\[\n \\frac R2(1+v_{\\rm d}^2\\sin^2\\chi-\\cos^2\\chi)\n =\\frac{b_0}2\\sin^3\\chi\n = M\\left(\\frac{\\sin\\chi}{\\sin\\chi_b}\\right)^3,\\quad\n M=\\frac{b_0}2\\sin^3\\chi_b .\n\\]\nNeither the total nor any marked shell's share depends on the instantaneous scale. At \\(\\chi=\\chi_b=\\pi/6,\\ b_{\\rm d}=b_0/8\\) one has \\(R=M\\). Along the future null normals \\(\\partial_\\tau\\pm b_{\\rm d}^{-1}\\partial_\\chi\\), the fractional area rates satisfy\n\\[\n R\\theta_\\pm=2(v_{\\rm d}\\sin\\chi_b\\pm\\cos\\chi_b)=-\\sqrt7\\pm\\sqrt3<0 .\n\\]",
+      "status": "computed",
+      "checks": [
+        206
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 11,
+      "text": "The dust sphere is trapped with constant mass. In the rebounding solution the tangential stress changes the motion while preserving the same total mass.",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        199,
+        204,
+        205,
+        206
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 12,
+      "text": "Every outgoing spherical light flash spreads, but a bent surface might cross many different layers. To test it, assign an increasing time label to the outgoing light fronts. A closed surface has an earliest label. If the surface were trapped, its label would have to bend downward there, which is impossible at a minimum.",
+      "status": "computed",
+      "checks": [
+        195,
+        198,
+        199,
+        200,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 12,
+      "text": "A strictly future trapped surface is a compact smooth spacelike two-surface without boundary whose two future null expansions are everywhere negative. Work in the future development from the initial ball and a spacelike exterior continuation. Set \\(u_{\\rm ret}=T-r_*(r)\\) outside, with \\(dr_*/dr=1/f\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 12,
+      "text": "Outgoing rays expand since \\(\\Gamma>|U|\\) and \\((D+E)R=U+\\Gamma>0\\). The exterior also has \\(f>0\\). Inside follow \\(dt/dx=A/N\\) out to the boundary and assign the exterior label there. Every ray exits in finite central time because \\(J,\\Gamma^{-1}\\) are bounded and \\(N\\ge1\\). For the pulse use \\(J=Z+xVB\\) and bounded \\(sV\\). Smooth dependence on starting time has a positive derivative, the exponential of the integral of \\(\\partial_t(A/N)\\) over the ray. At the edge\n\\[\n u(u_{\\rm ret})=1/(\\Gamma+U),\\qquad n(u_{\\rm ret})=-1/(\\Gamma+U).\n\\]\nThe derivatives from inside agree by continuity along the edge and the outgoing null equation. Thus \\(k_{\\rm out}=-\\nabla u_{\\rm ret}\\) is future outgoing null off the center. Tangential differentiation leaves only a possible Hessian jump proportional to \\(n^\\flat\\otimes n^\\flat\\), with \\(n^\\flat=g(n,\\cdot)\\). The null equation forces this jump to annihilate \\(\\nabla u_{\\rm ret}\\). Its normal component is nonzero, so the jump vanishes.",
+      "status": "computed",
+      "checks": [
+        193,
+        195,
+        196,
+        198,
+        199,
+        200,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 12,
+      "text": "At an off-center minimum on a candidate surface \\(S\\), \\(k_{\\rm out}\\) is normal. Let \\(\\mathcal H\\) be the tangent trace of \\((\\nabla_XY)^\\perp\\). Strict trapping makes it past timelike because the expansion of a future null normal \\(\\ell\\) is \\(-g(\\ell,\\mathcal H)\\). Tangent vectors differ from their angular projections by multiples of \\(k_{\\rm out}\\), which the Hessian annihilates. Tracing the angular derivatives of \\(r^2d\\Omega^2\\) with \\(r=R\\) inside gives\n\\[\n 0\\le\\Delta_S u_{\\rm ret}=-2k_{\\rm out}(r)/r+g(\\nabla u_{\\rm ret},\\mathcal H)<0.\n\\]\nAt the center, in a local inertial frame \\((t_c,y)\\), the label has leading change \\(b_c(dt_c-|dy|)\\) with \\(b_c>0\\), by outgoing transport and regularity. A spacelike tangent has \\(|dt_c|<|dy|\\). The label decreases along it. A minimum is impossible there too.",
+      "status": "computed",
+      "checks": [
+        198,
+        199,
+        200
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 13,
+      "text": "A classical ripple can die away entirely. A quantum oscillator has two observables that cannot both be squeezed to a point. Simply damping both operators would change their commutator. An open quantum evolution can reproduce the means, but it introduces fluctuations.",
+      "status": "computed",
+      "checks": [
+        192,
+        201,
+        202
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 13,
+      "text": "Try a bosonic mode for one layer, with dimensionless quadratures \\(Q,P\\), \\([Q,P]=iI\\), and \\(b=(Q+iP)/\\sqrt2\\). Identify only the means with \\(Z-1\\) and \\(Z-1+V\\), respectively. This canonical choice and its normalization are postulates. The time variable is the local phase \\(s\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 13,
+      "text": "For \\(X=(Q,P)^{\\mathsf T}\\) the desired mean drift is\n\\[\n A_q=\\begin{pmatrix}-1&1\\\\0&-1\\end{pmatrix},\\qquad\n S_s=e^{-s}\\begin{pmatrix}1&s\\\\0&1\\end{pmatrix},\\qquad\n \\Omega=\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}.\n\\]\nIt satisfies \\(S_s\\Omega S_s^{\\mathsf T}=e^{-2s}\\Omega\\). Therefore \\(X\\mapsto S_s X\\) alone cannot be a unitary Heisenberg evolution of the canonical pair for \\(s>0\\). Unitary conjugation preserves the central commutator.",
+      "status": "computed",
+      "checks": [
+        192,
+        201
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 13,
+      "text": "Take a Gaussian open evolution with Hamiltonian \\(P^2/2\\) and loss operator \\(\\sqrt2\\,b\\). Its adjoint generator on an observable \\(O\\) is\n\\[\n \\mathcal L^*(O)=i[P^2/2,O]+2b^\\dagger O b-b^\\dagger b O-O b^\\dagger b .\n\\]\nThe reduced evolution allows an environment. No microscopic reservoir has been derived from the gravitational system.",
+      "status": "assumed"
+    },
+    {
+      "page": 13,
+      "text": "For symmetrized centered covariance \\(\\Sigma_{ij}=\\langle\\{\\Delta X_i,\\Delta X_j\\}\\rangle/2\\), where \\(\\Delta X_i=X_i-\\langle X_i\\rangle\\),\n\\[\n \\frac{d\\langle X\\rangle}{ds}=A_q\\langle X\\rangle,\\qquad\n \\frac{d\\Sigma}{ds}=A_q\\Sigma+\\Sigma A_q^{\\mathsf T}+I .\n\\]\nThe identity term is the diffusion. The adjoint evolution of a product generally differs from the product of the separately evolved operators.",
+      "status": "computed",
+      "checks": [
+        201,
+        202
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 14,
+      "text": "The mean can return to equilibrium even while measurements remain spread out. The classical proof needs every layer to stay inside a narrow range. A good equation for the average cannot guarantee that.",
+      "status": "computed",
+      "checks": [
+        201,
+        202
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 14,
+      "text": "Solving the matrix equation gives\n\\[\n \\Sigma_*=\\frac14\\begin{pmatrix}3&1\\\\1&2\\end{pmatrix},\\quad\n Y_s=\\int_0^s S_u S_u^{\\mathsf T}\\,du=\\Sigma_*-S_s\\Sigma_* S_s^{\\mathsf T},\n \\qquad \\Sigma(s)=S_s\\Sigma(0)S_s^{\\mathsf T}+Y_s .\n\\]\nThe stationary determinant is \\(5/16>1/4\\). The noise obeys the composition law \\(Y_{s+t}=Y_s+S_sY_t S_s^{\\mathsf T}\\). The Gaussian positivity matrix satisfies\n\\[\n Y_s+\\tfrac i2(\\Omega-S_s\\Omega S_s^{\\mathsf T})\n =\\int_0^s S_u(I+i\\Omega)S_u^{\\mathsf T}du\\succeq0\n\\]\nbecause \\(I+i\\Omega\\) has eigenvalues zero and two.",
+      "status": "computed",
+      "checks": [
+        201,
+        202
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 14,
+      "text": "\\textbf{Damping and noise. Checks 201 and 202.} The shrinking area factor is \\(e^{-2s}\\). The added position variance is \\((Y_s)_{11}=3/4-e^{-2s}(3+2s+2s^2)/4\\). The two dimensionless quantities have different meanings.",
+      "figure": "neutral-noise",
+      "tikz": "\\begin{tikzpicture}[x=3cm,y=3.6cm,font=\\small\\sffamily]\n\\draw[ink](0,1.08)--(0,0)--(4,0);\n\\foreach \\x in {0,1,2,3,4}{\\draw[ink](\\x,0)--++(0,-.025)node[below]{\\x};}\n\\foreach \\y in {.25,.5,.75,1}{\\draw[slate!20](0,\\y)--(4,\\y);\\node[left]at(0,\\y){\\y};}\n\\draw[slate,dashed](0,.75)--(4,.75);\n\\draw[rust,very thick,domain=0:4,samples=101]plot(\\x,{exp(-2*\\x)});\n\\draw[sea,very thick,domain=0:4,samples=101]plot(\\x,{.75-exp(-2*\\x)*(3+2*\\x+2*\\x*\\x)/4});\n\\node[sea,above]at(2.85,.77){Added variance};\n\\node[rust]at(1.62,.22){Area factor};\n\\node at(2,-.24){Local phase $s$};\n\\end{tikzpicture}",
+      "status": "computed",
+      "checks": [
+        201,
+        202
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 14,
+      "text": "For this normalization a stationary Gaussian has position variance \\(3/4\\). A variable supported on \\([-1/16,1/16]\\) has variance at most \\(1/256\\). Even the stationary second moment rules out that support. Rescaling a nondegenerate Gaussian changes its width but never gives compact support. A theorem for classical means therefore cannot establish a quantum prohibition of trapping.",
+      "status": "computed",
+      "checks": [
+        192,
+        196,
+        201,
+        202
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 14,
+      "text": "A quantum metric, common constraint algebra and causal local field evolution on overlapping spacetime regions are \\textbf{NOT COMPUTED}.",
+      "status": "assumed"
+    },
+    {
+      "page": 15,
+      "text": "Our material changes which part of the Schwarzschild geometry occurs. If the ordinary black hole interior is retained, a sphere there can still trap light. At the same fraction of the horizon radius, the curvature can be made arbitrarily small by increasing the mass.",
+      "status": "computed",
+      "checks": [
+        199,
+        203
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 15,
+      "text": "Take the future Schwarzschild interior with mass length \\(M>0\\). In ingoing coordinates \\((v,r)\\) use\n\\[\n g=-f\\,dv^2+2\\,dv\\,dr+r^2d\\Omega^2,\\qquad\n f=1-2M/r,\\quad\n \\ell=\\partial_v+(f/2)\\partial_r,\\quad n_{\\rm in}=-\\partial_r.\n\\]\nFor a radial null normal \\(w\\), define \\(\\theta_w=2w(r)/r\\), the fractional rate of change of the area.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 15,
+      "text": "The two normals are future null and \\(g(\\ell,n_{\\rm in})=-1\\). At \\(r=M\\),\n\\[\n (r\\theta_\\ell,r\\theta_{n_{\\rm in}})=(-1,-2),\\qquad\n R_{\\alpha\\beta\\gamma\\delta}R^{\\alpha\\beta\\gamma\\delta}\n =\\left.\\frac{48M^2}{r^6}\\right|_{r=M}=\\frac{48}{M^4}.\n\\]\nBoth signs persist under changes of absolute size less than one in each scaled expansion with this choice of normalization.",
+      "status": "computed",
+      "checks": [
+        203
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 15,
+      "text": "Consequently no theory can both retain these spheres with those small errors for arbitrarily large \\(M\\) and exclude every strictly trapped surface. This conditional contradiction does not forbid a theory that changes the permitted states or their evolution before the relevant spheres occur. The neutral construction avoids the region through its matter law. A rule activated only above a high local curvature scale would have to explain how the low-curvature initial evolution changes.",
+      "status": "computed",
+      "checks": [
+        199,
+        200,
+        203
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 15,
+      "text": "The exact classical result is future stability in the stated radial norm and exclusion of all shapes of closed strictly future trapped surfaces in that family. The one-mode quantum evolution reproduces a drift and fails the sharp support test. The classical proof applies to arbitrarily large neutral masses in the family.",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        196,
+        197,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 15,
+      "text": "General nonlinear stability, a covariant quantum source for the stress law, and unification at all energies remain \\textbf{NOT COMPUTED}. No literature search was performed. No priority claim is made.",
+      "status": "assumed"
+    }
+  ],
+  "provenance": [
+    {
+      "page": 1,
+      "text": "The task was to remove electric support, test nonlinear stability and decide whether the result could apply at all energies. The following model is a proposed material law. No web or literature search was performed. A charge-free example and a universal theory have different proof requirements.",
+      "status": "cited",
+      "reference": "Question and derivation history",
+      "source_page": "Neutral gravity and stability request"
+    },
+    {
+      "page": 1,
+      "text": "The total mass stays fixed. Each marked layer encloses the same share as it moves. A falling ball of dust also keeps its total mass, yet both inward and outward light fronts can shrink.",
+      "status": "computed",
+      "checks": [
+        193,
+        205,
+        206
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "The material resists compression and damps motion. Each layer has its own clock. Controlling the change of clock readings from one layer to the next keeps each pair of distinct layers in order, with a lower bound on the fraction of their relaxed separation in areal radius.",
+      "status": "computed",
+      "checks": [
+        192,
+        193,
+        194,
+        195,
+        196,
+        197
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "Use light speed and reduced Planck constant one, signature \\((-+++)\\), zero cosmological constant, Newton constant \\(G\\) and \\(\\kappa=8\\pi G\\). Central proper time is \\(t\\). The metric is \\(-N^2dt^2+A^2dx^2+R^2d\\Omega^2\\), with central lapse \\(N(t,0)=1\\), unit sphere metric \\(d\\Omega^2\\), areal radius \\(R\\) and comoving label \\(x\\in[0,1]\\). Set \\(D=N^{-1}\\partial_t,\\ E=A^{-1}\\partial_x,\\ U=DR,\\ \\Gamma=ER>0\\). A prime means \\(\\partial_x\\) at fixed \\(t\\). Use smooth limits at the center for the quotients below.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 1,
+      "text": "Give the material relaxed radius \\(Lx,\\ L>0\\), constant total mass \\(m>0\\), mass length \\(M=Gm=La(1)\\) and fixed fractional label \\(\\xi=x^3a(x)/a(1)\\), with \\(0<a\\le1/8,\\ |a'/(2a)|\\le1/4\\). Use smooth center-even profiles. With \\(Z=R/(Lx)\\), \\(V=U/(x\\sqrt a)\\), density \\(\\rho\\), tangential pressure \\(p_\\perp\\), zero radial pressure and no flux, prescribe\n\\[\n F=Z^{-2}-(Z-1)-2V,\\qquad\n p_\\perp/\\rho=x^2 a Z F/(2\\Gamma^2).\n\\]\nThis formula is engineered to produce a damped radial response. The matter has no charge or electromagnetic field.",
+      "status": "assumed"
+    },
+    {
+      "page": 1,
+      "text": "The orthonormal Einstein equations for stress \\(\\operatorname{diag}(\\rho,0,p_\\perp,p_\\perp)\\) give, with \\(c=E\\log N\\),\n\\[\n \\begin{aligned}\n \\Gamma^2&=1+U^2-2M\\xi/R,& \\kappa\\rho&=2M\\xi'/(R^2R'),\\\\\n DU&=-M\\xi/R^2+c\\Gamma,& D\\Gamma&=cU,\\qquad cR=2\\Gamma p_\\perp/\\rho.\n \\end{aligned}\n\\]\nThe last pressure relation checks the angular equation separately. The normal and mixed components include the four constraints. No series approximation in velocity is used.",
+      "status": "computed",
+      "checks": [
+        193,
+        194,
+        195,
+        205
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 1,
+      "text": "The mass check keeps \\(m\\) fixed in time and space. In Schwarzschild vacuum \\(r(1-f)/2=M\\) at every \\(r\\), with \\(f=1-2M/r\\). Each moving layer keeps \\(D(M\\xi)=0\\). Integrating \\(4\\pi G\\rho R^2R'=M\\xi'\\) gives \\(M\\) from center to edge. Setting \\(\\xi=1\\) everywhere forces zero density away from the center and contradicts the regular central limit for \\(M>0\\).",
+      "status": "computed",
+      "checks": [
+        193,
+        197,
+        199,
+        205
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "In Oppenheimer--Snyder dust take scale \\(b_{\\rm d}\\), initial scale \\(b_0\\) at rest, polar coordinate \\(\\chi\\) and edge \\(\\chi_b\\). For proper time \\(\\tau\\), \\(db_{\\rm d}/d\\tau=-\\sqrt{b_0/b_{\\rm d}-1}\\). A sphere at \\(R=b_{\\rm d}\\sin\\chi\\) has enclosed mass length \\(b_0\\sin^3\\chi/2\\), fixed along the motion. At \\(\\chi=\\chi_b=\\pi/6,\\ b_{\\rm d}=b_0/8\\), \\(R=M=b_0/16\\). The fractional area rates along \\(\\partial_\\tau\\pm b_{\\rm d}^{-1}\\partial_\\chi\\), multiplied by \\(R\\), equal \\(-\\sqrt7\\pm\\sqrt3<0\\).",
+      "status": "computed",
+      "checks": [
+        206
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 2,
+      "text": "After a small disturbance the areal-radius difference between two layers stays at least thirteen sixteenths of their relaxed difference. A separate example with a large inward kick keeps at least one quarter of that difference.",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        196,
+        197,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "Use local phase \\(Ds=\\sqrt a/L,\\ s(0,x)=0\\), and \\(p=Z(0,x)-1,\\ q=V(0,x)\\). Write \\(B=\\partial_xs|_t,\\ J=R'/L,\\ Z_{|x}=\\partial_xZ|_s\\). Set \\(\\delta=\\max_x\\max(|p|,|q|,|p'|,|q'|)\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 2,
+      "text": "The exact solution of \\(Z_s=V,\\ V_s=1-Z-2V\\) is \\(Z=1+[p+(p+q)s]e^{-s}\\), \\(V=[q-(p+q)s]e^{-s}\\). Using \\(N'/N=xaFJ/\\Gamma^2\\) and \\(J=Z+x Z_{|x}+xVB\\) gives\n\\[\n \\partial_s(B/\\Gamma)=\\frac{a'}{2a\\Gamma}+\n \\frac{xaF(Z+x Z_{|x})}{\\Gamma^3},\\qquad B(0,x)=0.\n\\]",
+      "status": "computed",
+      "checks": [
+        192,
+        195
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 2,
+      "text": "For \\(\\delta\\le1/32\\), \\(H=(1+2s)e^{-s}\\) bounds each of \\(|Z-1|,|V|,|Z_{|x}|,|V_{|x}|\\) after multiplication by \\(\\delta\\). Both \\(H,sH\\le2\\). Hence \\(15/16\\le Z\\le17/16,\\ 4/5<\\Gamma<6/5,\\ 1/2<F<3/2\\). The integral gives \\(|B|\\le(3561/4096)s\\). The spatial clock equation \\(s'=B\\) with \\(s(t,0)=t\\sqrt{a(0)}/L\\) therefore extends to every \\(x\\), with \\(s\\ge s(t,0)/\\mathrm e\\). The time derivative is positive by the spatial variational equation.",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        196,
+        197
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "Now \\(|J-1|\\le6\\delta\\). The maximum of the scaled displacement \\(Z-1\\), velocity \\(V\\) and their first spatial derivatives in absolute value is bounded by \\(\\delta\\sup_{s\\ge s(t,0)/\\mathrm e}(1+3s)H\\le8\\delta\\), tending to zero. This is nonlinear asymptotic stability at fixed \\(a,L\\) under radial perturbations. The identity \\(\\kappa\\rho=2(3a+xa')/(L^2Z^2J)\\) also gives uniform density convergence.",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        196,
+        197
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "For \\(a=1/8,\\ p=0,\\ q=-1\\), \\(Z=1-se^{-s}\\ge1-1/\\mathrm e>5/8\\). Here \\(3/5\\le\\Gamma^2\\le1,\\ 0<F<5,\\ 0\\le B\\le3s/2\\). For \\(0\\le s\\le1\\), \\(x|VB|\\le3s(1-s)/2\\le3/8\\). Later \\(VB\\ge0\\). Thus \\(J\\ge1/4\\) for this finite pulse.",
+      "status": "computed",
+      "checks": [
+        192,
+        195,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "The neutral star stays outside the trapping threshold. The Schwarzschild black hole in the comparison still contains trapped spheres. A damped oscillator can reproduce the mean motion of one layer, but its quantum uncertainty prevents a sharp bound on that layer by this argument.",
+      "status": "computed",
+      "checks": [
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "Join at \\(x=1\\) to the vacuum Schwarzschild metric \\(-f\\,dT^2+dr^2/f+r^2d\\Omega^2\\), \\(M=La(1)\\), \\(f=1-2M/r\\). At \\(r=R(t,1)\\) the tangent and normal have components \\((\\Gamma/f,U),(U/f,\\Gamma)\\) in \\((T,r)\\). Both sides have equal induced metric and extrinsic curvature entries \\(-c,\\Gamma/r,\\Gamma/r\\) in a unit frame with outward normal. No thin shell is needed. Inside \\(2M\\xi/R=2x^2a/Z\\le4/15\\) for small data and at most \\(2/5\\) for the pulse. Outside \\(2M/r\\) decreases. The bounds hold for every \\(L>0\\).",
+      "status": "computed",
+      "checks": [
+        193,
+        194,
+        198,
+        199,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "Extend \\(u_{\\rm ret}=T-\\int dr/f\\) inside along outgoing rays \\(dt/dx=A/N\\). Bounded travel time and positive time derivative give a label everywhere. At the join tangent and outward normal derivatives are \\(1/(\\Gamma+U),-1/(\\Gamma+U)\\). The differentiated null equation removes the possible normal Hessian jump. At an off-center minimum on a smooth closed strictly future trapped surface, \\(k_{\\rm out}=-\\nabla u_{\\rm ret}\\) is future outgoing with \\(k_{\\rm out}(r)>0\\), where \\(r=R\\) inside. Projecting the tangent plane onto the angular plane gives intrinsic Laplacian \\(-2k_{\\rm out}(r)/r+g(\\nabla u_{\\rm ret},\\mathcal H)<0\\), since the tangent trace \\(\\mathcal H\\) of the normal second derivative is past timelike. This contradicts minimality. At the center the radial cusp decreases along a spacelike tangent. The proof is analytic.",
+      "status": "computed",
+      "checks": [
+        195,
+        196,
+        198,
+        199,
+        200,
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "As a separate control, in the Schwarzschild future interior at \\(r=M\\), the two area expansions multiplied by \\(r\\) equal \\((-1,-2)\\) for the ingoing-coordinate null pair \\((\\partial_v+f\\partial_r/2,-\\partial_r)\\) with advanced time \\(v\\). The squared Riemann tensor is \\(48/M^4\\). Retaining these signs is incompatible with universal exclusion.",
+      "status": "computed",
+      "checks": [
+        203
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 3,
+      "text": "For one layer use canonical \\([Q,P]=iI\\), means \\(Z-1,Z-1+V\\), Hamiltonian \\(P^2/2\\) and loss operator \\(Q+iP\\) in local phase.",
+      "status": "assumed"
+    },
+    {
+      "page": 3,
+      "text": "The mean propagator is \\(e^{-s}\\left(\\begin{smallmatrix}1&s\\\\0&1\\end{smallmatrix}\\right)\\). Its determinant \\(e^{-2s}\\) would shrink the canonical commutator acting alone. Quantum diffusion \\(I\\) gives stationary symmetrized covariance \\(\\left(\\begin{smallmatrix}3&1\\\\1&2\\end{smallmatrix}\\right)/4\\). Its position variance exceeds \\(1/256\\), the maximum for support in \\([-1/16,1/16]\\).",
+      "status": "computed",
+      "checks": [
+        201,
+        202
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 3,
+      "text": "Microscopic stress, general nonlinear stability and all-energy quantum gravity are \\textbf{NOT COMPUTED}.",
+      "status": "assumed"
+    },
+    {
+      "page": 4,
+      "text": "The same integer instructions ran in six languages. Agreement tests implementation consistency. A separate symbolic calculation checks the geometry and the quantum mode. The estimates for every time and mass depend on analytic reasoning.",
+      "status": "cited",
+      "reference": "Local execution and comparison",
+      "source_page": "Six-language run procedure"
+    },
+    {
+      "page": 4,
+      "text": "192 / Proper phase and tail bounds / 3,645",
+      "status": "computed",
+      "checks": [
+        192
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "193 / Time and radial Einstein equations / 3,750",
+      "status": "computed",
+      "checks": [
+        193
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "194 / Angular equation and conservation / 1,875",
+      "status": "computed",
+      "checks": [
+        194
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "195 / Clock integrating factor / 1,080",
+      "status": "computed",
+      "checks": [
+        195
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "196 / Uniform rational bounds / 10",
+      "status": "computed",
+      "checks": [
+        196
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "197 / Density and metric convergence / 2,500",
+      "status": "computed",
+      "checks": [
+        197
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "198 / Schwarzschild boundary matching / 847",
+      "status": "computed",
+      "checks": [
+        198
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "199 / Compactness and mass scaling / 1,452",
+      "status": "computed",
+      "checks": [
+        199
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "200 / Null Hessian and screen trace / 1,690",
+      "status": "computed",
+      "checks": [
+        200
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "201 / Canonical drift and commutator / 2,016",
+      "status": "computed",
+      "checks": [
+        201
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "202 / Diffusion and stationary covariance / 1,978",
+      "status": "computed",
+      "checks": [
+        202
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "203 / Neutral black hole counterexample / 160",
+      "status": "computed",
+      "checks": [
+        203
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "204 / Finite inward pulse / 79",
+      "status": "computed",
+      "checks": [
+        204
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "205 / Constant total and shell fractions / 728",
+      "status": "computed",
+      "checks": [
+        205
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "206 / Constant mass in collapsing dust / 1,242",
+      "status": "computed",
+      "checks": [
+        206
+      ],
+      "commit": "651a4cb163b8a28082b92c9143810f513429c526"
+    },
+    {
+      "page": 4,
+      "text": "Rust, C, C++, Python, Ruby and Wolfram Language each completed \\textbf{23,052} new comparisons, bringing the full suite to \\textbf{382,944} comparisons per language. The local calculation commit is\\par \\texttt{651a4cb163b8a28082b92c9143810f513429c526}\\par It identifies inputs and results independently of GitHub publication.",
+      "status": "cited",
+      "reference": "Local calculation at 651a4cb163b8a28082b92c9143810f513429c526",
+      "source_page": "Twelve source and output paths with fixed identity and date"
+    },
+    {
+      "page": 4,
+      "text": "The symbolic path computes Einstein components from the connection with arbitrary spherical metric functions. It contracts the Schwarzschild Riemann tensor directly. The ladder test uses an eight-state block of twelve-state matrices to avoid endpoint artifacts. The exact oscillator moment identities also follow from the canonical commutator. No numerical time integrator was used.",
+      "status": "cited",
+      "reference": "Separate symbolic checks",
+      "source_page": "Checks 192--206"
+    },
+    {
+      "page": 4,
+      "text": "Match assignments and replies for /root/neutral\\_terms, /root/neutral\\_paper, /root/neutral\\_record and /root/neutral\\_master. The source review corrected the cleared clock coefficient to \\(3561/4096\\), separated the finite-pulse counts and included the lapse cancellation explicitly. All six runs were repeated. Review separated displacement from velocity, aligned the ray notation, specified an off-center minimum and corrected the operator product statement. No literature search was made.",
+      "status": "cited",
+      "reference": "Independent reviewers",
+      "source_page": "Activity record for the neutral study"
+    },
+    {
+      "page": 4,
+      "text": "Review distinguished mass from mass length and restricted the exterior claim to centered spheres. The total is now \\(m\\), its length is \\(M=Gm\\), and an enclosed quantity carries the subscript \\({\\rm enc}\\) or the explicit fraction \\(\\xi\\). A symbolic test caught stale names during the revision. The corrected expressions passed the complete rerun.",
+      "status": "cited",
+      "reference": "Notation revision",
+      "source_page": "Total mass and enclosed fractions"
+    },
+    {
+      "page": 5,
+      "text": "The calculation identifier describes the inputs and recorded results. A local Git tree identifies the exact files prepared for publication. Only a separate successful comparison with GitHub can establish what reached the remote branch.",
+      "status": "cited",
+      "reference": "Local workflow",
+      "source_page": "Inventory and verification stages"
+    },
+    {
+      "page": 5,
+      "text": "The second command runs all six implementations using the installed Wolfram kernel. The next six commands separately reproduce the Rust run. The final commands validate and compile the editions and test local staging.",
+      "status": "cited",
+      "reference": "Local reproduction",
+      "source_page": "Commands from the project root"
+    },
+    {
+      "page": 5,
+      "text": "\\texttt{source my-venv/bin/activate}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 5,
+      "text": "\\texttt{DIRECT\\_WOLFRAM\\_KERNEL=1 make verify}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 5,
+      "text": "\\texttt{work=\\$(mktemp -d)}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 5,
+      "text": "\\texttt{python checks/program.py \"\\$work/ops\"}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 5,
+      "text": "\\texttt{cd checks/rust}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 5,
+      "text": "\\texttt{/Users/nsh/.cargo/bin/cargo build --offline}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 5,
+      "text": "\\texttt{/Users/nsh/.cargo/bin/cargo run --offline -- \"\\$work/ops\"}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 5,
+      "text": "\\texttt{cd ../..}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 5,
+      "text": "\\texttt{make check}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 5,
+      "text": "\\texttt{make build}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 5,
+      "text": "\\texttt{scripts/Publish-and-Verify.command --preflight}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 5,
+      "text": "On the networked Mac, run \\texttt{scripts/Publish-and-Verify.command} from the project root to request publication. The launcher checks the base, runs the publisher for a recognized base, and compares the reported commit, remote contents and GitHub Actions result. A changed, unrecognized tip triggers a read-only comparison. The staging test alone makes no GitHub request.",
+      "status": "cited",
+      "reference": "Publisher behavior",
+      "source_page": "Mac launcher and temporary validation tag"
+    },
+    {
+      "page": 5,
+      "text": "The first inventory change named ten neutral files before generation. This interrupted the local launcher. I restored the prior complete set, tested its staging, and prepared the new edition separately. Using the selected Python interpreter in the clean staging clone removed a dependency on a writable global package cache. The session reported disabled network access and Git could not resolve github.com during the initial remote check. This record makes no claim of remote publication.",
+      "status": "cited",
+      "reference": "Local incident record",
+      "source_page": "Inventory check and network diagnosis"
+    }
+  ]
+}

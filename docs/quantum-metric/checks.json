@@ -1,0 +1,1211 @@
+{
+  "edition": "quantum-metric",
+  "calculation_commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+  "reverified_in": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+  "checks": {
+    "235": 496,
+    "236": 114,
+    "237": 45,
+    "238": 262,
+    "239": 266,
+    "240": 428,
+    "241": 2890,
+    "242": 156,
+    "243": 52,
+    "244": 54,
+    "245": 45,
+    "246": 315,
+    "247": 104,
+    "248": 144
+  },
+  "sha256": {
+    "checks/c/CMakeLists.txt": "ae78c9ac873314a2288f48f3a86158bbfe7deb97a7132b7191a48dcec77951b5",
+    "checks/c/main.c": "609a8b59a6c8132e07b7f6dc2e155f0692bccb1c0d37867f8d4c902ff8031253",
+    "checks/cpp/main.cpp": "12d1e312fecf1a197e70b86d3d94e5c2d251333b18e13d2517c5d33fc289f9f6",
+    "checks/evidence/run.txt": "b41482ae118ac787003f3c470a87d7ee4e2df0d9e868db5bf24a95493c056aa3",
+    "checks/mathematica/main.wls": "fd145e8e4ee7ebe631d7d24847ff4cc112ab6a3b6977704077cd6698fa4cc1c7",
+    "checks/program.py": "ec73aad2dd8fdccca78825143f524ed07f8cdf3c0e1f821d4e32b5d852094139",
+    "checks/python/main.py": "3f4211b130abaed42f353e9eb76ad977487c231d29fe44d8c2e47e11a140c028",
+    "checks/ruby/main.rb": "695c77d49a06080a7a6c6683841a0821095ecb9481810887577d0e9dca67db98",
+    "checks/rust/Cargo.lock": "da31357580b782f0a0ab790e5621ad5abcba26d63f27d953d4c1c928a1af728e",
+    "checks/rust/Cargo.toml": "8e5f9648ed13ad78367e4ba95ee10a848f870b220c10cca532ff65dcb0777a68",
+    "checks/rust/src/main.rs": "0fa4d3125b94a673dad9609699e97781037187e8e2de63e4492d60229108d2af",
+    "scripts/verify.sh": "3262707883fe0d22b2ce76626927ead977a0029d3bd6d7835069e57926f248cb"
+  },
+  "master_pages": [
+    269,
+    288
+  ],
+  "claims": [
+    {
+      "page": 1,
+      "text": "\\textbf{Yes, in a restricted model.} One gravitational wave changes the length of a closed spatial direction. I represent that length by a positive operator. The wave and its rate of change do not commute. They act directly on quantum states. No initial measurement chooses a classical spacetime.",
+      "status": "computed",
+      "checks": [
+        235,
+        238,
+        239,
+        240,
+        241,
+        248
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "A wave quantum costs energy. A boundary clock gives up exactly that amount when the quantum is created. Keeping the total fixed has a cost of its own. Two field operators can fail to commute even at points too far apart for light to travel between them.",
+      "status": "computed",
+      "checks": [
+        237,
+        238,
+        243,
+        244,
+        246
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "Use four dimensions, signature \\((-+++)\\), light speed and reduced Planck constant one, Newton constant \\(G>0\\), zero cosmological constant and no electric charge. Impose two commuting spacelike symmetries and a single polarization. Compactify the axial direction with period \\(\\ell\\), set \\(g=G/\\ell\\), and fix the conical mass \\(m>0\\) with \\(4gm<1\\). The mass length \\(M=Gm\\) satisfies \\(4M<\\ell\\). Allow an axial defect. Its auxiliary energy supplies a clock.",
+      "status": "assumed"
+    },
+    {
+      "page": 1,
+      "text": "I first reduce the Einstein and scalar equations. I quantize the remaining gravitational amplitude and matter together, using a projected creation rule and an explicit order for products. The reduced equations hold as operator identities. The diagonal metric components and their inverses are bounded at each positive radius. I prove uniform nonlinear stability estimates within that model.",
+      "status": "computed",
+      "checks": [
+        235,
+        236,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        247
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "The mass is constant. It is the boundary charge of a conical end with a compact direction. This changes the boundary conditions from an isolated star with three noncompact spatial directions. The restricted generator is bounded, and a direct spacelike commutator rules out exact locality for these observables.",
+      "status": "computed",
+      "checks": [
+        237,
+        244,
+        246
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "Stability for arbitrary four-dimensional perturbations, an unrestricted quantum constraint algebra and unification at all energies are \\textbf{NOT COMPUTED}. No claim of historical priority is made.",
+      "status": "assumed"
+    },
+    {
+      "page": 2,
+      "text": "Imagine a circular tube with its ends identified. The tube has two closed directions. One can stretch as the other shrinks. Their product fixes the area. The changing ratio is a gravitational wave. Additional scalar waves have their own initial data and contribute to the geometry.",
+      "status": "computed",
+      "checks": [
+        235,
+        236
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "Let \\(T\\) be auxiliary time, \\(R>0\\) the area coordinate, \\(\\theta\\) an angle of period \\(2\\pi\\) and \\(z\\) a coordinate of period \\(\\ell\\). For real functions of \\(T,R\\) take\n\\[\n ds^2=e^{2(\\gamma-\\psi)}(-dT^2+dR^2)+R^2e^{-2\\psi}d\\theta^2+e^{2\\psi}dz^2 .\n\\]\nThe orbit area is \\(2\\pi\\ell R\\). Let \\(q=(\\psi,\\chi,\\sigma,\\rho)\\). Only the last three entries are matter. Each is a massless scalar multiplied by \\(\\sqrt{4\\pi G}\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 2,
+      "text": "Use the trace-reversed Einstein equation \\(\\mathrm{Ric}_{ab}=2\\sum_{u=\\chi,\\sigma,\\rho}\\partial_a u\\,\\partial_b u\\) and the scalar wave equations. The defect at \\(R=0\\) is a boundary condition. We impose the bulk equations at \\(R>0\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 2,
+      "text": "The equations for every component follow from the system\n\\[\n q_{TT}=q_{RR}+R^{-1}q_R,\\qquad\n \\gamma_R=R(|q_T|^2+|q_R|^2),\\qquad \\gamma_T=2R\\,q_T\\cdot q_R .\n\\]\nIndeed the scalar divergence uses \\(\\sqrt{|\\det{\\bf g}|}\\,{\\bf g}^{RR}=R\\) and its negative in time, where \\({\\bf g}\\) denotes the spacetime metric. The wave equation gives \\(\\gamma_{RR}-\\gamma_{TT}=|q_T|^2-|q_R|^2\\). Substitution in Ricci cancels the gravitational terms and leaves precisely the three matter dyads. Each wave contributes additively.",
+      "status": "computed",
+      "checks": [
+        235,
+        236
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 2,
+      "text": "Differentiating \\(\\gamma_R\\) in time and \\(\\gamma_T\\) in radius gives the same result. Two normal projections of the field equations determine the radial and time derivatives of \\(\\gamma\\). The other two momentum projections vanish by symmetry.",
+      "status": "computed",
+      "checks": [
+        235,
+        236
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "A very large circle has less circumference than a flat circle at the same proper distance. The missing angle determines one mass for the whole space. The energy used to generate waves adds in a different way. The two quantities are related by an exponential.",
+      "status": "computed",
+      "checks": [
+        235,
+        237,
+        240
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "Take \\(\\psi\\to0\\), \\(\\gamma\\to\\gamma_\\infty\\) at large radius. Use the angle deficit divided by \\(8\\pi g\\) as the mass convention. Introduce a boundary degree of freedom with nonnegative auxiliary energy \\(p\\) and impose \\(\\gamma(0)=4gp\\). This is a proposed clock and defect model, with no derivation of a material string core.",
+      "status": "assumed"
+    },
+    {
+      "page": 3,
+      "text": "The circumference divided by the large proper radius tends to \\(2\\pi e^{-\\gamma_\\infty}\\). With auxiliary wave energy \\(H=\\int_0^\\infty R(|q_T|^2+|q_R|^2)\\,dR/(4g)\\), integration yields\n\\[\n E=p+H,\\qquad \\gamma_\\infty=4gE,\\qquad\n m=\\frac{1-e^{-4gE}}{4g},\\qquad E=\\frac{-\\log(1-4gm)}{4g}.\n\\]\nAll histories in a sector have the same \\(E\\). Increasing the allowed mass without bound requires changing \\(\\ell\\) across the family, for example \\(\\ell=8Gm\\). At fixed \\(\\ell\\) the mass is bounded.",
+      "status": "computed",
+      "checks": [
+        235,
+        237,
+        240
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 3,
+      "text": "\\textbf{Two energy scales.} The horizontal axis gives total auxiliary energy in units of \\(1/(4g)\\). The vertical coordinate \\(4gm\\) approaches one from below. Each point is a different sector. Checks 237 and 240.",
+      "figure": "metric-mass",
+      "tikz": "\\begin{tikzpicture}[x=2cm,y=3.5cm,font=\\sffamily\\small]\n\\foreach \\y in {0,.25,.5,.75,1}{\\draw[slate!22](0,\\y)--(5,\\y);\\node[left] at(0,\\y){\\y};}\n\\draw[ink](0,1.06)--(0,0)--(5,0);\n\\foreach \\x in {0,1,2,3,4,5}{\\node[below] at(\\x,0){\\x};}\n\\draw[rust,dashed](0,1)--(5,1);\n\\draw[sea,very thick,domain=0:5,samples=100]plot(\\x,{1-exp(-\\x)});\n\\node[sea] at (3.25,.61){\\(4gm=1-e^{-4gE}\\)};\n\\node at (2.5,-.24){Total \\(4gE\\)};\n\\end{tikzpicture}",
+      "status": "computed",
+      "checks": [
+        237,
+        240
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 4,
+      "text": "Pair the gravitational wave with one scalar wave. Two more scalar waves make a second pair. The members of each pair are the real and imaginary parts of a single complex wave. Keeping one sign of frequency ties the members together. Each mode then contributes its frequency times the squared magnitude of its amplitude to the wave energy.",
+      "status": "computed",
+      "checks": [
+        235,
+        236,
+        240
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "Restrict to positive-frequency complex pairs \\(F_0=\\psi+i\\chi\\) and \\(F_1=\\sigma+i\\rho\\). This selects a subspace of classical data. Independent opposite-frequency modes are omitted. Normalize the amplitudes \\(a_j(k)\\), \\(j=0,1\\), by\n\\[\n F_j(T,R)=\\sqrt{2g}\\int_0^\\infty J_0(kR)e^{-ikT}a_j(k)\\,dk .\n\\]\nHere \\(k>0\\) is radial wavenumber and \\(J_\\nu\\) denotes the Bessel function of the first kind of order \\(\\nu\\). Initially use smooth amplitudes supported away from both zero and infinity.",
+      "status": "assumed"
+    },
+    {
+      "page": 4,
+      "text": "The Bessel equation gives the radial wave equation. A time derivative multiplies the kernel by \\(-ik\\). A radial derivative replaces \\(J_0\\) by \\(-kJ_1\\). The finite normalization identity for either \\(\\nu=0,1\\) is\n\\[\n \\int_0^R rJ_\\nu(kr)^2\\,dr\n =\\frac{R^2}{2}[J_\\nu(kR)^2-J_{\\nu-1}(kR)J_{\\nu+1}(kR)] .\n\\]",
+      "status": "computed",
+      "checks": [
+        236,
+        240
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 4,
+      "text": "Use Fourier Plancherel on the plane with the unitary normalization \\(1/(2\\pi)\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 4,
+      "text": "Angular harmonics of orders zero and one reduce this identity to the isometries \\(f\\mapsto\\int k J_\\nu(kR) f(k)\\,dk\\) from \\(L^2(k\\,dk)\\) to \\(L^2(R\\,dR)\\). Indeed integration over the momentum angle gives \\(2\\pi i^\\nu J_\\nu(kR)\\) times the spatial angular harmonic. Each derivative contributes \\(2g\\int k|a_j|^2dk\\). Thus \\(H=\\sum_j\\int k|a_j|^2dk\\). No single plane wave was assigned a finite norm.",
+      "status": "computed",
+      "checks": [
+        236,
+        240
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 5,
+      "text": "A creation operation adds a wave quantum and subtracts its energy from the clock. If a proposed operation exceeds either the available energy or a separate allowance for long waves, it gives zero. Reversing an allowed operation restores the clock energy.",
+      "status": "computed",
+      "checks": [
+        237,
+        238,
+        239,
+        248
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 5,
+      "text": "Start with symmetric Fock space over \\(L^2((0,\\infty),dk;\\mathbb C^2)\\) and a clock with measure \\(dp\\) on \\(p>0\\). On an occupation configuration \\((k_i,j_i)\\) let \\(H=\\sum_i k_i\\). Change variable from \\(p\\) to \\(E=p+H\\) with Jacobian one. Select the direct integral fibre at the prescribed \\(E\\). The fibre norm is conditional. A delta function in total energy has no finite norm in the ambient space.",
+      "status": "assumed"
+    },
+    {
+      "page": 5,
+      "text": "Fix \\(B\\ge1\\) and use the diagonal projection \\(P\\) on wave Fock space defined by\n\\[\n H<E,\\qquad C=\\sum_i\\sqrt{k_i/E}\\le B .\n\\]\nOn \\({\\cal K}=P{\\cal F}\\) put \\(p=EI-H\\). Here \\({\\cal F}\\) is wave Fock space and \\(I\\) denotes the appropriate identity. The second restriction is a new postulate to control soft quanta of small \\(k\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 5,
+      "text": "For ordinary bosonic annihilation \\(a(f)\\) smeared by a two-component test function \\(f\\), define \\(b(f)=P a(f)P\\), \\(b^\\dagger(f)=P a^\\dagger(f)P\\). The admissible set is closed under removal. On finite-particle vectors in \\({\\cal K}\\)\n\\[\n [b(f),b^\\dagger(h)]=\\langle f,h\\rangle I-P a(f)(I-P)a^\\dagger(h)P .\n\\]\nThe inner product is linear in \\(h\\). In the energy representation adding wavenumber \\(k\\) increases \\(H\\) by \\(k\\) and decreases \\(p\\) by \\(k\\). Thus it preserves \\(p+H\\) on the fibre.",
+      "status": "computed",
+      "checks": [
+        238,
+        239,
+        248
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "Choose relative clock phase \\(e^{ipT}\\). Removing \\(e^{iET}\\) leaves the unitary \\(e^{-iHT}\\). Ordinary evolution by \\(mI\\) alone gives just a common phase. The clock prescription defines the time used here.",
+      "status": "computed",
+      "checks": [
+        237,
+        238,
+        241
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 6,
+      "text": "Energy alone limits the cost of the waves, but a large number of very inexpensive quanta can build up a large change in the logarithm of length. The extra rule charges more for a low frequency relative to its energy. The number of quanta can still grow without bound.",
+      "status": "computed",
+      "checks": [
+        238,
+        239,
+        243
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 6,
+      "text": "Temporarily remove the soft restriction on \\(C\\). Fix \\(R>0\\), \\(T=0\\), and \\(0<\\epsilon<E\\) with \\(\\epsilon R\\le1\\). On each disjoint band \\(I_j=[\\epsilon4^{-j}/2,\\epsilon4^{-j}]\\), \\(j\\ge1\\), use the normalized constant packet in channel zero. Prepare \\((|N_j\\rangle+|N_j-1\\rangle)/\\sqrt2\\) per packet, where\n\\[\n N_j=\\left\\lfloor\\frac{4^j}{4j^2}\\right\\rfloor .\n\\]\nTake finite products through \\(j=J\\). Every component has energy at most \\(\\epsilon\\sum_{j\\ge1}1/(4j^2)=\\epsilon\\pi^2/24<E\\). The inequality \\(4^j\\ge4j^2\\) follows by induction. The floor therefore leaves at least half the unrounded value.",
+      "status": "computed",
+      "checks": [
+        239,
+        243
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 6,
+      "text": "The mean lowering amplitude is \\(\\sqrt{N_j}/2\\). Since \\(J_0(kR)\\ge3/4\\), each band contributes at least \\(3\\sqrt{2g}\\sqrt{N_j|I_j|}/8\\) to the real field with the normalization above. But \\(\\sqrt{N_j|I_j|}\\ge\\sqrt\\epsilon/(4j)\\). The means grow without limit as \\(J\\) increases. This refutes a uniform absolute field bound under the energy cut alone.",
+      "status": "computed",
+      "checks": [
+        239,
+        241,
+        243,
+        244
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 6,
+      "text": "With the new restriction one may still place \\(n\\ge2\\) particles in a packet supported below \\(E/n^2\\). Then \\(H<E/n\\) and \\(C\\le1\\). No fixed maximum particle number was introduced.",
+      "status": "computed",
+      "checks": [
+        238,
+        239
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 6,
+      "text": "\\textbf{Cost per quantum.} For fraction \\(x=k/E\\), energy uses \\(x\\) and the additional sum uses \\(\\sqrt{x}\\). Checks 238, 239 and 243.",
+      "figure": "metric-budget",
+      "tikz": "\\begin{tikzpicture}[x=8.6cm,y=2.65cm,font=\\sffamily\\small]\n\\foreach \\y in {0,.5,1}{\\draw[slate!20](0,\\y)--(1,\\y);\\node[left] at (0,\\y){\\y};}\n\\draw[ink](0,1)--(0,0)--(1,0);\n\\foreach \\x in {0,.25,.5,.75,1}{\\node[below] at(\\x,0){\\x};}\n\\draw[sea,very thick,domain=0:1,samples=100]plot({\\x*\\x},\\x);\n\\draw[rust,very thick](0,0)--(1,1);\n\\node[sea] at (.14,.84){\\(\\sqrt{x}\\)};\n\\node[rust] at (.81,.24){\\(x\\)};\n\\end{tikzpicture}",
+      "status": "computed",
+      "checks": [
+        238,
+        239,
+        243
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 7,
+      "text": "The quantum operator \\(\\psi\\) measures the logarithm of the axial length relative to its reference value. A second operator gives the rate of change of that logarithm times a known factor. Even in the empty state, interchanging their order changes the result. A random choice of two classical numbers could never do that.",
+      "status": "computed",
+      "checks": [
+        239,
+        241
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 7,
+      "text": "Use the same wave integral with \\(a_j(k)\\) replaced by the projected annihilation distribution \\(b_j(k)\\). All kernels now have \\(0<k<E\\). Set \\(\\psi=(F_0+F_0^\\dagger)/2\\), \\(\\chi=(F_0-F_0^\\dagger)/(2i)\\) and define \\(\\sigma,\\rho\\) from \\(F_1\\) in the same way. Use the reduced momentum convention \\(\\Pi_\\psi=R\\psi_T/(2g)\\). This is the velocity momentum of the real wave before imposing the pairing restriction. We do not assume an unprojected canonical commutator.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 7,
+      "text": "For a unit vector \\(\\xi\\), the occupation formula gives \\(\\sum_j\\int\\sqrt{k/E}\\,\\|b_j(k)\\xi\\|^2dk=\\langle C\\rangle_\\xi\\le B\\). Angular averaging gives \\(|J_0|\\le1\\). Weighted Cauchy--Schwarz and \\(\\int_0^E\\sqrt{E/k}\\,dk=2E\\) yield\n\\[\n \\|\\psi\\|\\le\\|F_0\\|\\le 2\\sqrt{gEB}=:D .\n\\]\nThe same bound times \\(E^n\\) controls a derivative of total order \\(n\\), using the angular integral for spatial derivatives. This defines bounded fields on the whole fibre.",
+      "status": "computed",
+      "checks": [
+        236,
+        238,
+        239
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 7,
+      "text": "Every single quantum below \\(E\\) fits. In the vacuum \\(\\Omega\\), only lowering after raising contributes to a two-point function. Hence\n\\[\n \\langle\\Omega,[\\psi(T,R),\\Pi_\\psi(T,R)]\\Omega\\rangle\n =\\frac{iR}{2}\\int_0^E kJ_0(kR)^2\\,dk\\ne0 .\n\\]\nThe integral is positive near zero frequency for every \\(R>0\\). The actual axial length is \\(\\ell e^\\psi\\). Commutation of that bounded positive length with the momentum would also imply commutation of its logarithm by functional calculus.",
+      "status": "computed",
+      "checks": [
+        238,
+        239,
+        241,
+        244
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 8,
+      "text": "The wave contributes energy at each radius and carries it between radii. I use an operator square for the local energy. Its integral plus the clock contribution has exactly the same value far away for every quantum state in the sector.",
+      "status": "computed",
+      "checks": [
+        236,
+        238,
+        240
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 8,
+      "text": "Choose the following operator order after reduction. Put \\(A_j=\\partial_T F_j\\), \\(D_j=\\partial_R F_j\\), and define\n\\[\n {\\cal U}=R\\sum_j(A_j^\\dagger A_j+D_j^\\dagger D_j),\\qquad\n {\\cal V}=R\\sum_j(A_j^\\dagger D_j+D_j^\\dagger A_j).\n\\]\nThis is a choice of normal order for the paired fields. It agrees with the complex norm and flux for commuting classical amplitudes.",
+      "status": "assumed"
+    },
+    {
+      "page": 8,
+      "text": "The wave equation implies \\(A_{j,T}=D_{j,R}+D_j/R\\), \\(D_{j,T}=A_{j,R}\\). The product rule in the displayed order gives \\(\\partial_T{\\cal U}=\\partial_R{\\cal V}\\). In particular \\({\\cal U}\\pm{\\cal V}=R\\sum_j(A_j\\pm D_j)^\\dagger(A_j\\pm D_j)\\ge0\\). Define\n\\[\n \\Gamma(T,R)=4g(EI-H)+\\int_0^R{\\cal U}(T,r)\\,dr .\n\\]\nAs the flux starts at zero and \\(H\\) is constant in relative time, \\(\\Gamma_R={\\cal U}\\) and \\(\\Gamma_T={\\cal V}\\).",
+      "status": "computed",
+      "checks": [
+        236,
+        238,
+        240
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 8,
+      "text": "For each \\(\\xi\\) apply the two radial isometries to the vector-valued functions \\(b_j(k)\\xi\\). Removal stays inside the fibre. Thus\n\\[\n \\int_0^\\infty\\langle\\xi,{\\cal U}\\xi\\rangle\\,dR\n =4g\\sum_j\\int k\\|b_j(k)\\xi\\|^2dk=4g\\langle\\xi,H\\xi\\rangle .\n\\]\nPolarization and positivity give \\(0\\le\\Gamma\\le4gE I\\). The increasing integral tends strongly to \\(4gH\\), since the bounded positive tail squared is at most \\(4gE\\) times the tail. Thus \\(\\Gamma_\\infty=4gE I\\) and the mass operator is \\(mI\\).",
+      "status": "computed",
+      "checks": [
+        236,
+        237,
+        238,
+        239,
+        240
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 9,
+      "text": "The model assigns a positive length to every spatial direction. Products of the operators need care. Differentiating a product means inserting the derivative in each position. Putting it only at the two ends can change the answer.",
+      "status": "computed",
+      "checks": [
+        239,
+        240,
+        241,
+        247
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 9,
+      "text": "Reconstruct the diagonal metric using the indicated exponentials of self-adjoint operators,\n\\[\n {\\bf g}_{TT}=-e^{2(\\Gamma-\\psi)},\\quad\n {\\bf g}_{RR}=e^{2(\\Gamma-\\psi)},\\quad\n {\\bf g}_{\\theta\\theta}=R^2 e^{-2\\psi},\\quad {\\bf g}_{zz}=e^{2\\psi}.\n\\]\nEach exponential of a difference is evaluated as a single function of that difference.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 9,
+      "text": "After removing the angular coordinate factor \\(R^2\\), the positive magnitudes and their inverses have norm at most \\(e^{8gE+2D}\\). The product of the angular and axial components is exactly \\(R^2 I\\). At large \\(R\\) the bound on \\(F_0\\) can retain \\(|J_0(kR)|^2\\) in the integrable weight \\(\\sqrt{E/k}\\). For fixed \\(k>0\\) this Bessel function tends to zero by its angular integral, after changing variable to the cosine and using Fourier decay for integrable functions. Dominated convergence therefore gives \\(\\psi\\to0\\) in norm. The conical limit is consistent with the boundary charge.",
+      "status": "computed",
+      "checks": [
+        237,
+        239,
+        240,
+        241
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 9,
+      "text": "For a differentiable operator \\(X\\) with derivative \\(Y\\), the identity\n\\[\n \\tfrac32(X^2Y+YX^2)-(X^3)'=\\tfrac12[X,[X,Y]]\n\\]\nhas a nonzero right side for \\(X=\\mathrm{diag}(1,-1)\\) and \\(Y\\) the two-state swap. This example tests a proposed order of factors in the chain rule. A specific quantum Einstein anomaly is outside this calculation.",
+      "status": "computed",
+      "checks": [
+        247
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 9,
+      "text": "The operator equations are the ordered, symmetry-reduced equations. Equality to a separately quantized four-dimensional Einstein tensor, and closure of an unreduced algebra of four local gauge constraints, are \\textbf{NOT COMPUTED}.",
+      "status": "assumed"
+    },
+    {
+      "page": 10,
+      "text": "I compare two full sets of wave amplitudes and follow them for any length of time. The distance between the waves is unchanged. The nonlinear change in the reconstructed geometry stays bounded by a constant times the initial difference. The waves need not die away.",
+      "status": "computed",
+      "checks": [
+        239,
+        240,
+        242
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 10,
+      "text": "Write \\({\\cal A}\\xi=(b_j(k)\\xi)_j\\), an operator into vector-valued functions of \\(k\\). For any such map \\(Z\\), let \\(\\|Z\\|_h\\) and \\(\\|Z\\|_c\\) be its operator norms into \\(L^2\\) with weights \\(k\\) and \\(\\sqrt{k/E}\\), respectively. Compare maps \\({\\cal A},\\widetilde{\\cal A}\\) on a common space with output supported in \\(0<k<E\\). Use energies \\(H={\\cal A}^* k{\\cal A}\\) in quadratic form notation and \\(\\widetilde H\\). Both maps obey the same bounds \\(\\sqrt E,\\sqrt B\\). Denote the two norms of their difference by \\(d_h,d_c\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 10,
+      "text": "Evolve both maps by multiplication by \\(e^{-ikT}\\), preserving both difference norms. For the projected annihilators this is Heisenberg evolution because removal lowers \\(H\\) by \\(k\\). For general maps we only estimate the reconstruction under this phase law. The field estimate gives \\(\\|\\delta\\psi\\|\\le2\\sqrt{gE}\\,d_c\\). Let \\(Z_R\\) map a vector to both derivative fields on radii above \\(R\\), with measure \\(r\\,dr\\) and both species included. The radial isometries give\n\\[\n \\|Z_R\\|\\le2\\sqrt{gE},\\quad \\|\\delta Z_R\\|\\le2\\sqrt g\\,d_h,\\qquad\n \\Gamma=4gE I-Z_R^*Z_R.\n\\]\nSubtract the two squares, changing one factor at a time. Then \\(\\|\\delta\\Gamma\\|\\le8g\\sqrt E\\,d_h\\). The weaker constant \\(16g\\sqrt E\\) also follows by estimating the clock and interior terms separately.",
+      "status": "computed",
+      "checks": [
+        236,
+        238,
+        239,
+        240,
+        241,
+        242
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 10,
+      "text": "For bounded self-adjoint \\(X,Y\\), integrate the derivative of \\(e^{(1-v)X}e^{vY}\\) from zero to one. The exponential difference is at most \\(e^{\\max(\\|X\\|,\\|Y\\|)}\\|X-Y\\|\\). Each normalized metric magnitude and its inverse therefore differs by at most\n\\[\n e^{8gE+2D}\\big(16g\\sqrt E\\,d_h+4\\sqrt{gE}\\,d_c\\big)\n\\]\nfor all \\(T,R\\). These are conditional estimates on admissible input maps, with fixed \\(g,E,B\\).",
+      "status": "computed",
+      "checks": [
+        239,
+        240,
+        242
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 11,
+      "text": "The gravitational and matter modes both draw from the clock. Suppose each of two quanta costs more than half the available energy but less than the whole amount. Either fits alone. They cannot fit together. The order of removing one and adding the other matters.",
+      "status": "computed",
+      "checks": [
+        239,
+        240,
+        242,
+        248
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 11,
+      "text": "Within the given dynamics, any two density operators \\(\\varrho_1,\\varrho_2\\) on the fibre retain their trace distance under unitary evolution. Indeed conjugation leaves singular values unchanged. For every normalized metric magnitude \\(O\\) just bounded, if \\(\\|A\\|_1=\\mathrm{Tr}\\sqrt{A^\\dagger A}\\), trace duality gives\n\\[\n |\\mathrm{Tr}[(\\varrho_1-\\varrho_2)O(T,R)]|\n \\le e^{8gE+2D}\\|\\varrho_1-\\varrho_2\\|_1 .\n\\]\nTogether with the previous estimate this controls changes in preparations and wave amplitudes. The constants need not be uniform as the mass approaches its upper limit or \\(B\\) grows.",
+      "status": "computed",
+      "checks": [
+        238,
+        239,
+        240,
+        242
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 11,
+      "text": "Take normalized packets \\(f,h\\) in channels zero and one, each supported in \\(E/2<k<E\\). Write \\(|f\\rangle=b^\\dagger(f)\\Omega\\) and likewise for \\(h\\). The two-particle state is forbidden. Orthogonality and the vacuum rule give\n\\[\n [b(f),b^\\dagger(h)]|f\\rangle=-|h\\rangle .\n\\]\nThe first order of operations attempts a forbidden creation. The other removes \\(f\\) first and frees the required amount. This is the effect of projection onto a common energy sector.",
+      "status": "computed",
+      "checks": [
+        238,
+        248
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 11,
+      "text": "No matter scattering amplitude is inferred from that commutator. Formation of the defect, evolution out of cylindrical symmetry, a second gravitational polarization and general nonlinear stability for independent four-dimensional initial data are \\textbf{NOT COMPUTED}.",
+      "status": "assumed"
+    },
+    {
+      "page": 12,
+      "text": "The vacuum gives a direct test of locality. Choose different cylindrical orbits and leave too little time for light to travel between them. The two orders of the field operators give different vacuum averages. This is a failure of exact spacelike commutativity for the proposed field.",
+      "status": "computed",
+      "checks": [
+        235,
+        241,
+        244
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 12,
+      "text": "Use radii \\(0<R<S\\), a positive delay \\(t<S-R\\), and \\(ES\\le1\\). The two orbits are spacelike separated in the classical cylindrical ansatz since causal curves satisfy \\(|dR|\\le|dT|\\). The one-particle contribution gives\n\\[\n \\langle\\Omega,[\\psi(0,R),\\psi(t,S)]\\Omega\\rangle\n =ig\\int_0^E J_0(kR)J_0(kS)\\sin(kt)\\,dk .\n\\]",
+      "status": "computed",
+      "checks": [
+        235,
+        238,
+        241,
+        244
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 12,
+      "text": "The angular mean of \\(\\cos(x\\cos\\theta)\\) equals \\(J_0(x)\\). Expand the cosine and keep the constant Fourier term \\(\\binom{2j}{j}/4^j\\) of \\(\\cos^{2j}\\theta\\). The resulting coefficient of \\(x^{2j}\\) is \\((-1)^j/[4^j(j!)^2]\\). For \\(0\\le x\\le1\\), \\(\\cos v\\ge1-v^2/2\\) gives \\(J_0(x)\\ge1-x^2/4\\ge3/4\\). Integrating the cosine bound gives \\(\\sin x\\ge x-x^3/6\\ge x/2\\). Therefore\n\\[\n \\boxed{\\ |\\langle\\Omega,[\\psi(0,R),\\psi(t,S)]\\Omega\\rangle|\n \\ge 9gE^2t/64>0 .\\ }\n\\]\nCommuting positive axial metric components would have commuting logarithms. This test therefore also rules out commutativity of those components.",
+      "status": "computed",
+      "checks": [
+        236,
+        241,
+        244
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 12,
+      "text": "\\textbf{A strict lower bound.} Divide the commutator magnitude by \\(gE\\). The plotted bound holds for \\(ER=1/4,\\ ES=1\\) and \\(0<Et<3/4\\). The dashed line marks null separation. Checks 241 and 244.",
+      "figure": "metric-locality",
+      "tikz": "\\begin{tikzpicture}[x=12cm,y=24cm,font=\\sffamily\\small]\n\\foreach \\y in {0,.05,.10}{\\draw[slate!22](0,\\y)--(.75,\\y);\\node[left] at(0,\\y){\\y};}\n\\draw[ink](0,.12)--(0,0)--(.75,0);\n\\foreach \\x in {0,.25,.5,.75}{\\node[below] at(\\x,0){\\x};}\n\\draw[sea,very thick](0,0)--(.75,.10546875);\n\\draw[rust,dashed](.75,0)--(.75,.119);\n\\filldraw[fill=white,draw=sea](.75,.10546875) circle(2pt);\n\\node[sea] at (.20,.083){\\(9Et/64\\)};\n\\node at (.375,-.031){Delay \\(Et\\)};\n\\end{tikzpicture}",
+      "status": "computed",
+      "checks": [
+        241,
+        244
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 13,
+      "text": "A finite energy band forces strong smoothness in time. If the commutator vanished for an open time interval for every pair of distinct radii, it would vanish for all times for each pair. Bringing the radii together would then erase the quantum effect we calculated.",
+      "status": "computed",
+      "checks": [
+        239,
+        241,
+        244,
+        246
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 13,
+      "text": "Consider a time-independent bounded self-adjoint generator \\(H\\), bounded observables \\(A_R\\) depending continuously on \\(R>0\\) in operator norm, and \\(A_R(t)=e^{iHt}A_R e^{-iHt}\\). Require \\([A_R,A_S(t)]=0\\) whenever \\(|t|<|R-S|\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 13,
+      "text": "For fixed distinct radii, each matrix element of\n\\[\n [A_R,e^{iHz}A_S e^{-iHz}]\n\\]\nis analytic on the entire complex plane. Indeed the power series for the two exponentials converge in norm, or one can bound the \\(n\\)th iterated commutator with \\(H\\) by \\((2\\|H\\|)^n\\|A_S\\|\\). Vanishing on the stated open real interval forces every coefficient of the Taylor series at zero to vanish. Thus the commutator is zero at every time.",
+      "status": "computed",
+      "checks": [
+        241,
+        244,
+        246
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 13,
+      "text": "Send \\(S\\) to \\(R\\) at fixed real time. Norm continuity gives \\([A_R,A_R(t)]=0\\). Differentiating at zero yields\n\\[\n [A_R,i[H,A_R]]=0 .\n\\]\nFor \\(A_R=\\psi(0,R)\\) the derivative bound supplies continuity and the vacuum momentum calculation contradicts this identity. Changing the weights cannot restore locality while preserving these hypotheses and the nonzero commutator with the time derivative.",
+      "status": "computed",
+      "checks": [
+        239,
+        241,
+        246
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 13,
+      "text": "The hypothesis \\(0\\le H\\le E I\\) here comes from the nonnegative clock energy and the additive auxiliary energy split. Constant physical mass by itself need not imply it. The argument concerns continuous families of bounded orbit observables. It proves no impossibility theorem for unbounded fields, different clocks or other notions of localization.",
+      "status": "computed",
+      "checks": [
+        237,
+        238,
+        244,
+        246
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 14,
+      "text": "Classically an outgoing radial flash increases the product of the two orbit lengths. There is a stronger test for a surface that bends around the cylinder. At its earliest outgoing clock reading, the surface cannot have both future light fronts shrinking. The proof needs a smooth spacetime outside the axis.",
+      "status": "computed",
+      "checks": [
+        235,
+        245
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 14,
+      "text": "In any classical metric of the stated form, put \\(u=T-R\\) and \\(c_*=\\gamma-\\psi\\). For a smooth compact spacelike two-surface without boundary let \\({\\cal H}\\) denote the trace of the normal part of \\(\\nabla_XY\\) on tangents. A weakly future trapped surface has \\(-{\\bf g}(k,{\\cal H})\\le0\\) for both future null normals \\(k\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 14,
+      "text": "The gradient \\(\\nabla u=-e^{-2c_*}(\\partial_T+\\partial_R)\\) is past null. Its Hessian annihilates this gradient by differentiation of the null norm. Any spacelike two-plane in \\(\\ker du\\) projects invertibly onto the two orbit directions since the discarded direction is null. Adding multiples of that null direction changes neither the induced metric nor the restricted Hessian. Their trace is therefore\n\\[\n \\mathrm{tr}_{\\rm plane}\\nabla^2u\n =-e^{-2c_*}(\\partial_T+\\partial_R)\\log R=-e^{-2c_*}/R .\n\\]\nHere \\(R\\) is the orbit area factor. At the minimum of \\(u\\) on the surface the tangent plane lies in the kernel. If both expansions were nonpositive, \\({\\cal H}\\) would be past causal or zero by decomposition in the two future null normals. The intrinsic Laplacian would then be at most this negative trace, contradicting a minimum. This excludes such weakly trapped classical surfaces entirely in \\(R>0\\).",
+      "status": "computed",
+      "checks": [
+        235,
+        245
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 14,
+      "text": "A quantum definition and exclusion of trapped surfaces, removal of the axial defect, and consequences for spherical collapse are \\textbf{NOT COMPUTED}.",
+      "status": "assumed"
+    },
+    {
+      "page": 14,
+      "text": "The gravitational degree of freedom is quantum. The mass stays fixed and the reduced evolution is stable in explicit norms. Exact spacelike commutativity fails. The construction supplies neither general nonlinear stability nor a relativistic quantum theory of gravity at every energy.",
+      "status": "computed",
+      "checks": [
+        235,
+        237,
+        238,
+        239,
+        240,
+        241,
+        242,
+        244,
+        246,
+        247
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    }
+  ],
+  "provenance": [
+    {
+      "page": 1,
+      "text": "I sought a model where the length of a spatial direction is itself a quantum observable. I chose a cylindrical geometry and a boundary clock. These choices restrict the physical problem. No web or literature search was performed. I make no historical priority claim.",
+      "status": "cited",
+      "reference": "Problem statement",
+      "source_page": "Requested fixed mass and quantum gravity"
+    },
+    {
+      "page": 1,
+      "text": "The spacetime has two closed directions. Their area is fixed by the radius, but a gravitational wave can stretch one direction and shorten the other. Distant circles measure one total mass through their missing angle.",
+      "status": "computed",
+      "checks": [
+        235,
+        236,
+        237
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "Use signature \\((-+++)\\), light speed and reduced Planck constant one, Newton constant \\(G>0\\), zero cosmological constant and no electric charge. Let \\(T\\) be auxiliary time, \\(R>0\\) the area coordinate, and \\(\\theta,z\\) periodic with periods \\(2\\pi,\\ell\\). Write \\(g=G/\\ell\\) and keep \\(m>0,\\ 4gm<1\\) fixed. Define the mass length \\(M=Gm\\). Put\n\\[\n ds^2=e^{2(\\gamma-\\psi)}(-dT^2+dR^2)+R^2e^{-2\\psi}d\\theta^2+e^{2\\psi}dz^2.\n\\]\nUse the trace-reversed Einstein equation with source \\(2\\sum_{u=\\chi,\\sigma,\\rho}du\\otimes du\\), where each \\(u\\) is a massless scalar multiplied by \\(\\sqrt{4\\pi G}\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 1,
+      "text": "For \\(q=(\\psi,\\chi,\\sigma,\\rho)\\) take \\(q_{TT}=q_{RR}+q_R/R\\), \\(\\gamma_R=R(|q_T|^2+|q_R|^2)\\), \\(\\gamma_T=2R\\,q_T\\cdot q_R\\). Substitution gives the required Ricci tensor, and the two mixed derivatives of \\(\\gamma\\) agree.",
+      "status": "computed",
+      "checks": [
+        235,
+        236
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 1,
+      "text": "Choose an axial defect with clock energy \\(p\\ge0\\), \\(\\gamma(0)=4gp\\). Define conical mass by the asymptotic deficit angle divided by \\(8\\pi g\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 1,
+      "text": "With \\(H=\\int_0^\\infty\\gamma_R\\,dR/(4g)\\), set \\(E=p+H\\). For vanishing asymptotic \\(\\psi\\), \\(\\gamma_\\infty=4gE\\) gives \\(m=(1-e^{-4gE})/(4g)\\). This is an end with one compact direction and a mass ceiling at fixed \\(\\ell\\).",
+      "status": "computed",
+      "checks": [
+        235,
+        237,
+        240
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "The clock gives up energy when a wave quantum appears. A separate allowance limits the combined effect of low frequencies while permitting arbitrarily many quanta. All states have the same mass. The clock and waves divide the auxiliary energy between them.",
+      "status": "computed",
+      "checks": [
+        237,
+        238,
+        239,
+        243,
+        248
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "Retain two positive-frequency complex pairs \\(F_0=\\psi+i\\chi\\), \\(F_1=\\sigma+i\\rho\\). Use symmetric Fock space over two copies of \\(L^2(dk)\\), \\(k>0\\). The energy \\(H=\\sum k_i\\) counts all wave modes. Include clock measure \\(dp\\) for \\(p>0\\) and fix a fibre of \\(E=p+H\\) by this linear change of variable. Define the projection \\(P\\) by\n\\[\n H<E,\\qquad C=\\sum_i\\sqrt{k_i/E}\\le B,\\qquad B\\ge1 .\n\\]\nUse \\(e^{ipT}\\) as relative clock phase.",
+      "status": "assumed"
+    },
+    {
+      "page": 2,
+      "text": "Removing \\(e^{iET}\\) leaves \\(e^{-iHT}\\) since \\(p=E-H\\).",
+      "status": "computed",
+      "checks": [
+        237,
+        238,
+        241
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "For the ordinary annihilator \\(a(f)\\) on a packet \\(f\\), put \\(b(f)=P a(f)P\\). Removal remains allowed. On finite-particle vectors in the retained space, with \\(I\\) the identity on the indicated space (full Fock space in \\(I-P\\)),\n\\[\n [b(f),b^\\dagger(h)]=\\langle f,h\\rangle I-P a(f)(I-P)a^\\dagger(h)P .\n\\]\nFor normalized packets in different channels supported above \\(E/2\\) and below \\(E\\), this commutator sends the single \\(f\\) state to minus the single \\(h\\) state. Both cannot be created together.",
+      "status": "computed",
+      "checks": [
+        238,
+        248
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 2,
+      "text": "To see the need for a soft bound, omit \\(C\\le B\\). Take bands \\([\\epsilon4^{-j}/2,\\epsilon4^{-j}]\\), \\(j=1,\\ldots,J\\), with \\(0<\\epsilon<E\\) and \\(\\epsilon R\\le1\\). In channel zero use normalized constant packets and superpose occupations \\(n_j=\\lfloor4^j/(4j^2)\\rfloor\\) and \\(n_j-1\\) with equal positive amplitudes. Energy stays below \\(\\epsilon\\pi^2/24\\). The lowering expectation is \\(\\sqrt{n_j}/2\\). At \\(T=0\\), the real field with kernel \\(\\sqrt{2g}J_0(kR)\\) receives a positive contribution at least \\(3\\sqrt{2g\\epsilon}/(32j)\\). The harmonic sum diverges. With the cut one can still put \\(n\\) quanta below \\(E/n^2\\).",
+      "status": "computed",
+      "checks": [
+        238,
+        239,
+        243,
+        244
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "I form the gravitational length directly from wave operators. At each radius I subtract the exterior wave contribution from a constant to control one metric exponent. A separate estimate controls the wave itself. The bound holds at every time without requiring the waves to fade away.",
+      "status": "computed",
+      "checks": [
+        236,
+        239,
+        240,
+        241,
+        242
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "Use the Bessel function \\(J_\\nu\\) of order \\(\\nu\\), the projected annihilation distribution \\(b_j(k)\\), and set\n\\[\n F_j=\\sqrt{2g}\\int_0^E J_0(kR)e^{-ikT}b_j(k)\\,dk .\n\\]\nReal and imaginary parts mean \\((F+F^\\dagger)/2\\) and \\((F-F^\\dagger)/(2i)\\). Set \\(A_j=F_{j,T}\\), \\(D_j=F_{j,R}\\). Adopt the ordered density \\({\\cal U}=R\\sum(A_j^\\dagger A_j+D_j^\\dagger D_j)\\) and flux \\({\\cal V}=R\\sum(A_j^\\dagger D_j+D_j^\\dagger A_j)\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 3,
+      "text": "Use the radial Fourier isometries of orders zero and one with measures \\(k\\,dk\\) and \\(R\\,dR\\). Exponentiate each bounded self-adjoint exponent as a whole.",
+      "status": "assumed"
+    },
+    {
+      "page": 3,
+      "text": "The Bessel equation gives the radial wave law, implying \\({\\cal U}_T={\\cal V}_R\\). The isometries give \\(\\int_0^\\infty{\\cal U}\\,dR=4gH\\). Thus \\(\\Gamma=4g(EI-H)+\\int_0^R{\\cal U}\\,dr\\) obeys both reduced constraints and tends strongly to \\(4gE I\\). Weighted Cauchy--Schwarz gives \\(\\|\\psi\\|^2\\le2gB\\int_0^E J_0(kR)^2\\sqrt{E/k}\\,dk\\). The integral tends to zero by dominated convergence since \\(J_0\\) is bounded by one and decays at infinity. Thus the boundary mass is \\(mI\\).",
+      "status": "computed",
+      "checks": [
+        236,
+        237,
+        238,
+        239,
+        240
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "On a common space compare the maps supported in \\(0<k<E\\), \\(\\xi\\mapsto(b_j(k)\\xi)_j\\) in the two weighted \\(L^2\\) operator norms with weights \\(k,\\sqrt{k/E}\\). Their norms are at most \\(\\sqrt E,\\sqrt B\\). Write \\(d_h,d_c\\) for norms of the difference. The prescribed phases \\(e^{-ikT}\\) preserve both. Weighted Cauchy--Schwarz gives \\(\\|\\psi\\|\\le D=2\\sqrt{gEB}\\), \\(\\|\\delta\\psi\\|\\le2\\sqrt{gE}d_c\\). The derivative map on radii above \\(R\\) has norm at most \\(2\\sqrt{gE}\\) and changes by at most \\(2\\sqrt g d_h\\). Subtracting its operator squares gives \\(\\|\\delta\\Gamma\\|\\le8g\\sqrt E d_h\\).",
+      "status": "computed",
+      "checks": [
+        239,
+        240,
+        242
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "For each normalized metric magnitude, removing the angular \\(R^2\\) factor, integrate the exponential difference along \\(e^{(1-v)X}e^{vY}\\) for its two exponents \\(X,Y\\). The uniform change is at most \\(e^{8gE+2D}(16g\\sqrt E\\,d_h+4\\sqrt{gE}\\,d_c)\\).",
+      "status": "computed",
+      "checks": [
+        239,
+        240,
+        242
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "Reversing a product of operators can change its vacuum average. For a wave and its momentum this is a quantum effect. For two fields outside light contact it violates spacelike commutativity.",
+      "status": "computed",
+      "checks": [
+        241,
+        244,
+        246
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "For the vacuum \\(\\Omega\\) and reduced momentum \\(\\Pi=R\\psi_T/(2g)\\), the expected equal-event commutator is \\(iR\\int_0^E kJ_0(kR)^2dk/2\\ne0\\). For \\(0<R<S\\), \\(ES\\le1\\), and \\(0<t<S-R\\), the expected commutator of \\(\\psi(0,R)\\) with \\(\\psi(t,S)\\) is\n\\[\n ig\\int_0^E J_0(kR)J_0(kS)\\sin(kt)\\,dk .\n\\]\nAngular averaging of the cosine yields \\(J_0(x)\\ge1-x^2/4\\). For \\(0\\le x\\le1\\), \\(\\sin x\\ge x/2\\). The magnitude is at least \\(9gE^2t/64\\).",
+      "status": "computed",
+      "checks": [
+        238,
+        239,
+        241,
+        244
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 4,
+      "text": "With bounded \\(H\\), the relative time evolution of a bounded operator extends analytically to all complex times by the exponential series. If every pair of distinct radii had an open spacelike interval of commutativity, each pair would commute at all times. Taking the radii together by norm continuity and differentiating would contradict the momentum commutator.",
+      "status": "computed",
+      "checks": [
+        239,
+        241,
+        244,
+        246
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "For \\(Y=X'\\) the difference \\(\\tfrac32(X^2Y+YX^2)-(X^3)'\\) is \\([X,[X,Y]]/2\\). Reduction followed by ordering therefore needs its own justification before identification with a quantized four-dimensional tensor.",
+      "status": "computed",
+      "checks": [
+        247
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 4,
+      "text": "For the classical metric, the null clock \\(T-R\\) has Hessian annihilating its gradient. Any spacelike two-plane tangent to a level of that clock projects invertibly onto the orbit directions since the kernel of projection there is null. The Hessian trace is \\(-e^{-2(\\gamma-\\psi)}/R\\) from the area factor \\(R\\). Use the trace of the normal part of \\(\\nabla_X Y\\) as mean curvature vector. If both future expansions are nonpositive it is past causal or zero. At a minimum on a compact spacelike surface without boundary the tangent plane lies in the clock level. The intrinsic Laplacian is the negative trace value plus a nonpositive inner product, a contradiction away from the axis.",
+      "status": "computed",
+      "checks": [
+        235,
+        245
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "A smooth replacement for the defect, a quantum trapped-surface theorem, general stability and unification at all energies are \\textbf{NOT COMPUTED}.",
+      "status": "assumed"
+    },
+    {
+      "page": 5,
+      "text": "All six programs evaluated the same exact integer instructions. Independent symbolic calculations tested key equations. The proofs also use continuous mathematics. A finite test cannot establish a result for every state by itself.",
+      "status": "cited",
+      "reference": "Local arithmetic record",
+      "source_page": "Procedure"
+    },
+    {
+      "page": 5,
+      "text": "235 / Cylindrical Einstein equations / 496",
+      "status": "computed",
+      "checks": [
+        235
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "236 / Wave and flux identities / 114",
+      "status": "computed",
+      "checks": [
+        236
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "237 / Conical mass / 45",
+      "status": "computed",
+      "checks": [
+        237
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "238 / Projected creation rule / 262",
+      "status": "computed",
+      "checks": [
+        238
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "239 / Soft allowance / 266",
+      "status": "computed",
+      "checks": [
+        239
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "240 / Radial energy integral / 428",
+      "status": "computed",
+      "checks": [
+        240
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "241 / Vacuum and momentum / 2,890",
+      "status": "computed",
+      "checks": [
+        241
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "242 / Nonlinear stability estimates / 156",
+      "status": "computed",
+      "checks": [
+        242
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "243 / Soft packet sequence / 52",
+      "status": "computed",
+      "checks": [
+        243
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "244 / Spacelike lower bound / 54",
+      "status": "computed",
+      "checks": [
+        244
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "245 / Null screen trace / 45",
+      "status": "computed",
+      "checks": [
+        245
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "246 / Time analyticity / 315",
+      "status": "computed",
+      "checks": [
+        246
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "247 / Ordering test / 104",
+      "status": "computed",
+      "checks": [
+        247
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "248 / Two species and one budget / 144",
+      "status": "computed",
+      "checks": [
+        248
+      ],
+      "commit": "8359424bb8821ba1804c2e857ebec430c5b7ea2f"
+    },
+    {
+      "page": 5,
+      "text": "Rust, C, C++, Python, Ruby and Wolfram Language each recorded \\textbf{5,371} new comparisons and \\textbf{404,370} in total. The deterministic identifier for the twelve calculation paths is\\par \\texttt{8359424bb8821ba1804c2e857ebec430c5b7ea2f}",
+      "status": "cited",
+      "reference": "Evidence 8359424bb8821ba1804c2e857ebec430c5b7ea2f",
+      "source_page": "Local input and result commit"
+    },
+    {
+      "page": 5,
+      "text": "The initial examples reached only one budget. I added independent boundary cases, the projected two-species test, the null screen contraction and finite Bessel norm checks. I checked the angular series coefficients and simplified the screen trace over a common denominator. Review led to tests of trace duality and of the condition that each packet cost lies between half and all the available energy. All six programs ran again.",
+      "status": "cited",
+      "reference": "Review corrections",
+      "source_page": "Arithmetic and symbolic scope"
+    },
+    {
+      "page": 5,
+      "text": "Match /root/metric\\_terms for terminology and /root/metric\\_paper, /root/metric\\_record and /root/metric\\_master for text and ledger review. Review also clarified the logarithmic rate, soft allowance, energy split, operator domains, the full identity in the discarded projection, dependence on every distinct pair of radii and restriction of tangent planes to a null level. These are internal reviews.",
+      "status": "cited",
+      "reference": "Reviewer assignments",
+      "source_page": "Conversation activity record"
+    },
+    {
+      "page": 6,
+      "text": "The full verification runs all six programs. The additional Rust commands show how to repeat one implementation. The local preflight compares every registered file without contacting the remote server.",
+      "status": "cited",
+      "reference": "Local execution",
+      "source_page": "Purpose"
+    },
+    {
+      "page": 6,
+      "text": "Start at the project root. Use the installed local Wolfram kernel and the project Python environment. The generator emits integer instructions. The Wolfram program additionally derives the four-dimensional Ricci tensor and evaluates symbolic identities. No numerical time integration was used.",
+      "status": "cited",
+      "reference": "Toolchain",
+      "source_page": "Exact arithmetic and symbolic evaluation"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{source my-venv/bin/activate}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{make check}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{DIRECT\\_WOLFRAM\\_KERNEL=1 make verify}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{work=\\$(mktemp -d)}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{python checks/program.py \"\\$work/ops\"}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{cd checks/rust}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{/Users/nsh/.cargo/bin/cargo build --offline}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{/Users/nsh/.cargo/bin/cargo run --offline -- \"\\$work/ops\"}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{cd ../..}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{make check}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{make build}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{scripts/Publish-and-Verify.command --preflight}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "The finite integer tests include 31 sets of local metric derivatives and a projected two-mode space. The symbolic tests include Bessel coefficients through degree twenty, the derivative of each finite radial norm and the trace under an arbitrary invertible screen projection. Infinite-space isometries, functional calculus and the analytic identity principle enter the proofs separately.",
+      "status": "cited",
+      "reference": "Verification scope",
+      "source_page": "Program versus proof"
+    },
+    {
+      "page": 6,
+      "text": "The initial query for main failed to resolve github.com. On a networked Mac the standard \\texttt{scripts/Publish-and-Verify.command} stages registered paths, requests validation on the exact candidate and checks the remote files. Local success alone does not establish a remote update.",
+      "status": "cited",
+      "reference": "Git transport",
+      "source_page": "Remote verification"
+    }
+  ]
+}

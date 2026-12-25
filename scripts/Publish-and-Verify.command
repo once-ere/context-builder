@@ -39,39 +39,72 @@ if different:
 print(f'All {len(paths)} registered files match the Git tree.')
 PY
 }
+# A comparison never initiates a remote operation or records a receipt.
+if [ "$#" = 3 ] && [ "$1" = --compare-staged ]; then
+    compare_tree "$2" "$3"
+    exit 0
+fi
+if [ "$#" = 1 ] && [ "$1" = --preflight ]; then
+    for dependency in git gh make timeout; do
+        command -v "$dependency" >/dev/null || fail "Missing publication tool $dependency."
+    done
+    bash -n scripts/push_to_main.sh
+    bash -n scripts/validate-commit.sh
+    bash -n scripts/hooks/pre-push
+    bash scripts/push_to_main.sh --preflight
+    exit 0
+fi
 if [ "$#" = 1 ] && [ "$1" = --check-local ]; then
     compare_tree . HEAD
     echo 'Local comparison only. No GitHub request was made.'
     exit 0
 fi
-[ "$#" = 0 ] || fail 'Run without arguments to publish.'
-
-tmp=$(mktemp -d)
-trap 'rm -rf -- "$tmp"' EXIT
-remote_tip() {
-    timeout 25 git ls-remote --exit-code "$url" refs/heads/main | cut -f1
-}
-before=$(remote_tip) || fail 'Cannot read GitHub main. Check the connection and Git authentication.'
-gh auth status --hostname github.com >/dev/null || fail 'Check gh auth status on github.com.'
-if [ "$before" = "$(git rev-parse HEAD)" ]; then
-    PUBLISH_MESSAGE="Publish the gravity studies and full project snapshot" make publish | tee "$tmp/published"
-    candidate=$(tail -n 1 "$tmp/published")
-    if [ "$candidate" = 'No project changes' ]; then candidate=$before; fi
-else
-    # A repeat invocation may find the work already published. Check it without
-    # overwriting any intervening changes on GitHub.
-    echo 'GitHub main differs from local HEAD. Checking for an existing publication without writing.'
-    candidate=$before
+if [ "$#" = 0 ]; then
+    # The same publisher handles Finder, make publish and the watch loop.
+    export PUBLISH_MESSAGE="${PUBLISH_MESSAGE:-Publish verified gravity studies}"
+    exec make publish
 fi
-
+[ "$#" = 3 ] && [ "$1" = --verify-published ] || fail 'Run without arguments to publish.'
+candidate=$2
+original=$3
+[[ "$candidate" =~ ^[0-9a-f]{40}$ && "$original" =~ ^[0-9a-f]{40}$ ]] || fail 'Invalid commit ID.'
+remote_tip() {
+    local tip
+    tip=$(timeout 25 git ls-remote --exit-code "$url" refs/heads/main | cut -f1) || return 1
+    [[ "$tip" =~ ^[0-9a-f]{40}$ ]] || return 1
+    printf '%s\n' "$tip"
+}
 tip=$(remote_tip)
 [ "$candidate" = "$tip" ] || fail 'The reported commit and the current GitHub main tip differ.'
-git clone --quiet --bare --depth 1 --single-branch --branch main "$url" "$tmp/remote.git"
-[ "$(git -C "$tmp/remote.git" rev-parse refs/heads/main)" = "$tip" ] || fail 'GitHub main moved during verification.'
-compare_tree "$tmp/remote.git" "$tip"
+# Fetch the verified commit into this checkout, including in the case where
+# another publication already put every matching file on GitHub.
+git fetch --no-tags --no-recurse-submodules --no-write-fetch-head "$url" refs/heads/main:refs/remotes/origin/main
+[ "$(git rev-parse refs/remotes/origin/main)" = "$tip" ] || fail 'GitHub main moved during verification.'
+compare_tree . "$tip"
 check=$(gh api --hostname github.com "repos/once-ere/context-builder/commits/$tip/check-runs?check_name=HARD%20RULES&filter=latest" \
     --jq '[.check_runs[] | select(.app.id == 15368 and .name == "HARD RULES")] | sort_by(.id) | last | .conclusion')
 [ "$check" = success ] || fail "HARD RULES success could not be confirmed for $tip."
 [ "$(remote_tip)" = "$tip" ] || fail 'GitHub main moved before the final check.'
+# Only adopt a descendant after proving the complete working tree matches.
+# A mixed reset updates main and its index together without checking out,
+# removing, or replacing any working file. Never discard staged changes.
+[ "$(git branch --show-current)" = main ] && [ "$(git rev-parse HEAD)" = "$original" ] ||
+    fail 'Local main moved during publication. Local files and index preserved.'
+git merge-base --is-ancestor "$original" "$tip" || fail 'Refusing a non-fast-forward local update.'
+if [ "$original" != "$tip" ]; then
+    compare_tree . "$tip"
+    git diff --cached --quiet HEAD -- || fail 'The index changed during publication. Staged changes preserved.'
+    GIT_REFLOG_ACTION='Fast-forward main to verified identical publication' git reset --mixed --quiet "$tip"
+fi
+[ "$(git rev-parse HEAD)" = "$tip" ] || fail 'Local main did not advance to the verified commit.'
+git diff --cached --exit-code HEAD --
+git diff --exit-code HEAD --
+# Atomic local receipt after all remote checks. Never stage it.
+[ ! -L .local ] || fail 'Refusing to store a receipt through a symbolic link.'
+mkdir -p .local
+receipt=.local/verified-github-main
+last=$(mktemp .local/verified-github-main.XXXXXX)
+printf '%s\n' "$tip" > "$last"
+mv -f "$last" "$receipt"
 printf 'Verified GitHub main and HARD RULES for https://github.com/once-ere/context-builder/commit/%s\n' "$tip"
-printf 'https://github.com/once-ere/context-builder/tree/main/docs/locality-and-collapse\n'
+printf 'https://github.com/once-ere/context-builder/tree/main/docs/full-metric\n'

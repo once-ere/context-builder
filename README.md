@@ -4,6 +4,38 @@ A proposed research context on loops, spinors and gravitation for use with OpenA
 
 [Read the proposal](docs/context-proposed.md)  ·  [Open the PDF](docs/context-proposed.pdf)  ·  [LaTeX source](docs/context-proposed.tex)
 
+## A local quantum metric and its limits
+
+[Study](docs/full-metric/full-metric.md)  ·  [PDF](docs/full-metric/full-metric.pdf)  ·  [LaTeX](docs/full-metric/full-metric.tex)  ·  [Provenance](docs/full-metric/cell-provenance.md)  ·  [Record PDF](docs/full-metric/cell-provenance.pdf)  ·  [Record LaTeX](docs/full-metric/cell-provenance.tex)
+
+## Spacelike commutativity at fixed mass
+
+[Study](docs/wave-locality/wave-locality.md)  ·  [PDF](docs/wave-locality/wave-locality.pdf)  ·  [LaTeX](docs/wave-locality/wave-locality.tex)  ·  [Provenance](docs/wave-locality/wave-provenance.md)  ·  [Record PDF](docs/wave-locality/wave-provenance.pdf)  ·  [Record LaTeX](docs/wave-locality/wave-provenance.tex)
+
+## A quantum metric at fixed mass
+
+[Study](docs/quantum-metric/quantum-metric.md)  ·  [PDF](docs/quantum-metric/quantum-metric.pdf)  ·  [LaTeX](docs/quantum-metric/quantum-metric.tex)  ·  [Provenance](docs/quantum-metric/metric-provenance.md)  ·  [Record PDF](docs/quantum-metric/metric-provenance.pdf)  ·  [Record LaTeX](docs/quantum-metric/metric-provenance.tex)
+
+## Quantum correlations and nonlinear gravity
+
+[Study](docs/correlated-gravity/correlated-gravity.md)  ·  [PDF](docs/correlated-gravity/correlated-gravity.pdf)  ·  [LaTeX](docs/correlated-gravity/correlated-gravity.tex)  ·  [Provenance](docs/correlated-gravity/correlation-provenance.md)  ·  [Record PDF](docs/correlated-gravity/correlation-provenance.pdf)  ·  [Record LaTeX](docs/correlated-gravity/correlation-provenance.tex)
+
+## Nonspherical stability and modified creation operators
+
+[Study](docs/tensor-stability/tensor-stability.md)  ·  [PDF](docs/tensor-stability/tensor-stability.pdf)  ·  [LaTeX](docs/tensor-stability/tensor-stability.tex)  ·  [Provenance](docs/tensor-stability/tensor-provenance.md)  ·  [Record PDF](docs/tensor-stability/tensor-provenance.pdf)  ·  [Record LaTeX](docs/tensor-stability/tensor-provenance.tex)
+
+## Neutral collapse and nonlinear radial stability
+
+[Study](docs/neutral-collapse/neutral-collapse.md)  ·  [PDF](docs/neutral-collapse/neutral-collapse.pdf)  ·  [LaTeX](docs/neutral-collapse/neutral-collapse.tex)  ·  [Provenance](docs/neutral-collapse/neutral-provenance.md)  ·  [Record PDF](docs/neutral-collapse/neutral-provenance.pdf)  ·  [Record LaTeX](docs/neutral-collapse/neutral-provenance.tex)
+
+## Elastic matter and charged collapse
+
+[Study](docs/elastic-collapse/elastic-collapse.md)  ·  [PDF](docs/elastic-collapse/elastic-collapse.pdf)  ·  [LaTeX](docs/elastic-collapse/elastic-collapse.tex)  ·  [Provenance](docs/elastic-collapse/elastic-provenance.md)  ·  [Record PDF](docs/elastic-collapse/elastic-provenance.pdf)  ·  [Record LaTeX](docs/elastic-collapse/elastic-provenance.tex)
+
+## Schwarzschild and Oppenheimer–Snyder trapping
+
+[Study](docs/trapped-surfaces/trapped-surfaces.md)  ·  [PDF](docs/trapped-surfaces/trapped-surfaces.pdf)  ·  [LaTeX](docs/trapped-surfaces/trapped-surfaces.tex)  ·  [Provenance](docs/trapped-surfaces/trapping-provenance.md)  ·  [Record PDF](docs/trapped-surfaces/trapping-provenance.pdf)  ·  [Record LaTeX](docs/trapped-surfaces/trapping-provenance.tex)
+
 ## Locality and gravitational collapse
 
 [Study](docs/locality-and-collapse/locality-and-collapse.md)  ·  [PDF](docs/locality-and-collapse/locality-and-collapse.pdf)  ·  [LaTeX](docs/locality-and-collapse/locality-and-collapse.tex)
@@ -34,7 +66,7 @@ A proposed research context on loops, spinors and gravitation for use with OpenA
 
 ## Reproduce the work
 
-Run commands from the repository root on the configured Mac. The checks use a local Python environment. The document build uses TeX Live and Poppler. The calculation uses Rust with Cargo, C with CMake, C++, Python, Ruby and a local Wolfram kernel outside the sandbox.
+Test staging locally with `scripts/Publish-and-Verify.command --preflight`. On the networked Mac, run `scripts/Publish-and-Verify.command` to publish and check the remote commit, contents and GitHub result. Run commands from the project root. The checks use a local Python environment. The document build uses TeX Live and Poppler. The calculation uses Rust with Cargo, C with CMake, C++, Python, Ruby and a local Wolfram kernel outside the sandbox.
 
 | Command | Purpose |
 |---|---|

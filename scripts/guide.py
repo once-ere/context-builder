@@ -9,6 +9,30 @@ sections = [
         'A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. The definitions, assumptions and tested results are labeled separately.',
         '[Read the proposal](docs/context-proposed.md)  ·  [Open the PDF](docs/context-proposed.pdf)  ·  [LaTeX source](docs/context-proposed.tex)',
     ]),
+    ('A local quantum metric and its limits', 'All components and constraint tests', [
+        '[Study](docs/full-metric/full-metric.md)  ·  [PDF](docs/full-metric/full-metric.pdf)  ·  [LaTeX](docs/full-metric/full-metric.tex)  ·  [Provenance](docs/full-metric/cell-provenance.md)  ·  [Record PDF](docs/full-metric/cell-provenance.pdf)  ·  [Record LaTeX](docs/full-metric/cell-provenance.tex)',
+    ]),
+    ('Spacelike commutativity at fixed mass', 'Wave locality and calculation record', [
+        '[Study](docs/wave-locality/wave-locality.md)  ·  [PDF](docs/wave-locality/wave-locality.pdf)  ·  [LaTeX](docs/wave-locality/wave-locality.tex)  ·  [Provenance](docs/wave-locality/wave-provenance.md)  ·  [Record PDF](docs/wave-locality/wave-provenance.pdf)  ·  [Record LaTeX](docs/wave-locality/wave-provenance.tex)',
+    ]),
+    ('A quantum metric at fixed mass', 'Quantum metric and verification', [
+        '[Study](docs/quantum-metric/quantum-metric.md)  ·  [PDF](docs/quantum-metric/quantum-metric.pdf)  ·  [LaTeX](docs/quantum-metric/quantum-metric.tex)  ·  [Provenance](docs/quantum-metric/metric-provenance.md)  ·  [Record PDF](docs/quantum-metric/metric-provenance.pdf)  ·  [Record LaTeX](docs/quantum-metric/metric-provenance.tex)',
+    ]),
+    ('Quantum correlations and nonlinear gravity', 'Correlated evolution and evidence', [
+        '[Study](docs/correlated-gravity/correlated-gravity.md)  ·  [PDF](docs/correlated-gravity/correlated-gravity.pdf)  ·  [LaTeX](docs/correlated-gravity/correlated-gravity.tex)  ·  [Provenance](docs/correlated-gravity/correlation-provenance.md)  ·  [Record PDF](docs/correlated-gravity/correlation-provenance.pdf)  ·  [Record LaTeX](docs/correlated-gravity/correlation-provenance.tex)',
+    ]),
+    ('Nonspherical stability and modified creation operators', 'Tensor study and calculation record', [
+        '[Study](docs/tensor-stability/tensor-stability.md)  ·  [PDF](docs/tensor-stability/tensor-stability.pdf)  ·  [LaTeX](docs/tensor-stability/tensor-stability.tex)  ·  [Provenance](docs/tensor-stability/tensor-provenance.md)  ·  [Record PDF](docs/tensor-stability/tensor-provenance.pdf)  ·  [Record LaTeX](docs/tensor-stability/tensor-provenance.tex)',
+    ]),
+    ('Neutral collapse and nonlinear radial stability', 'Neutral study and verification record', [
+        '[Study](docs/neutral-collapse/neutral-collapse.md)  ·  [PDF](docs/neutral-collapse/neutral-collapse.pdf)  ·  [LaTeX](docs/neutral-collapse/neutral-collapse.tex)  ·  [Provenance](docs/neutral-collapse/neutral-provenance.md)  ·  [Record PDF](docs/neutral-collapse/neutral-provenance.pdf)  ·  [Record LaTeX](docs/neutral-collapse/neutral-provenance.tex)',
+    ]),
+    ('Elastic matter and charged collapse', 'Elastic study and reproduction record', [
+        '[Study](docs/elastic-collapse/elastic-collapse.md)  ·  [PDF](docs/elastic-collapse/elastic-collapse.pdf)  ·  [LaTeX](docs/elastic-collapse/elastic-collapse.tex)  ·  [Provenance](docs/elastic-collapse/elastic-provenance.md)  ·  [Record PDF](docs/elastic-collapse/elastic-provenance.pdf)  ·  [Record LaTeX](docs/elastic-collapse/elastic-provenance.tex)',
+    ]),
+    ('Schwarzschild and Oppenheimer–Snyder trapping', 'Spherical models and calculation record', [
+        '[Study](docs/trapped-surfaces/trapped-surfaces.md)  ·  [PDF](docs/trapped-surfaces/trapped-surfaces.pdf)  ·  [LaTeX](docs/trapped-surfaces/trapped-surfaces.tex)  ·  [Provenance](docs/trapped-surfaces/trapping-provenance.md)  ·  [Record PDF](docs/trapped-surfaces/trapping-provenance.pdf)  ·  [Record LaTeX](docs/trapped-surfaces/trapping-provenance.tex)',
+    ]),
     ('Locality and gravitational collapse', 'Local observables, evolution and the trapped surface test', [
         '[Study](docs/locality-and-collapse/locality-and-collapse.md)  ·  [PDF](docs/locality-and-collapse/locality-and-collapse.pdf)  ·  [LaTeX](docs/locality-and-collapse/locality-and-collapse.tex)',
     ]),
@@ -30,7 +54,7 @@ sections = [
         '[Master provenance](docs/MASTER-provenance.md)  ·  [PDF](docs/MASTER-provenance.pdf)  ·  [LaTeX source](docs/MASTER-provenance.tex)  ·  [Claims ledger](checks/evidence/claims.json)  ·  [Recorded results](checks/evidence/run.txt)',
     ]),
     ('Reproduce the work', 'Makefile, command targets and scripts/environment.sh', [
-        'Run commands from the repository root on the configured Mac. The checks use a local Python environment. The document build uses TeX Live and Poppler. The calculation uses Rust with Cargo, C with CMake, C++, Python, Ruby and a local Wolfram kernel outside the sandbox.',
+        'Test staging locally with `scripts/Publish-and-Verify.command --preflight`. On the networked Mac, run `scripts/Publish-and-Verify.command` to publish and check the remote commit, contents and GitHub result. Run commands from the project root. The checks use a local Python environment. The document build uses TeX Live and Poppler. The calculation uses Rust with Cargo, C with CMake, C++, Python, Ruby and a local Wolfram kernel outside the sandbox.',
         'make install-hooks|Enable the Git check before a push in this checkout.',
         'make check|Validate registered paths, links, text and evidence without rebuilding.',
         'make verify|Run all six implementations and compare their results.',
@@ -68,13 +92,17 @@ def render_guide(preamble):
     md, records = [], []
     tex = [preamble, r'\newcommand{\edition}{Repository guide}',
            r'\hypersetup{pdftitle={Context Builder},pdfauthor={Context Builder}}',
-           r'\begin{document}', r'\setlength{\parskip}{2pt}', r'\fontsize{10pt}{11.5pt}\selectfont']
+           r'\begin{document}', r'\setlength{\parskip}{3pt}', r'\fontsize{11pt}{13pt}\selectfont']
+    page=1
     for i, (heading, locator, rows) in enumerate(sections):
+        if heading=='Reproduce the work':
+            page=2
+            tex.append(r'\clearpage')
         md.append(('# ' if i == 0 else '## ')+heading+'\n')
         tex.append(r'{\sffamily\bfseries\color{ink}\LARGE '+heading+r'\par}' if i == 0 else r'\level{'+heading+'}')
         for line in rows:
             records.append(dict(status='cited', reference='Context Builder repository',
-                                source_page=locator, section=heading, page=1, text=line))
+                                source_page=locator, section=heading, page=page, text=line))
             if '|' in line:
                 cmd, description = line.split('|')
                 if cmd == 'make install-hooks':

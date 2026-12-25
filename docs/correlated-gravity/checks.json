@@ -1,0 +1,1384 @@
+{
+  "edition": "correlated-gravity",
+  "calculation_commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+  "reverified_in": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+  "checks": {
+    "220": 152,
+    "221": 176,
+    "222": 306,
+    "223": 160,
+    "224": 25,
+    "225": 340,
+    "226": 845,
+    "227": 1458,
+    "228": 96,
+    "229": 16,
+    "230": 243,
+    "231": 96,
+    "232": 363,
+    "233": 93,
+    "234": 806
+  },
+  "sha256": {
+    "checks/c/CMakeLists.txt": "ae78c9ac873314a2288f48f3a86158bbfe7deb97a7132b7191a48dcec77951b5",
+    "checks/c/main.c": "609a8b59a6c8132e07b7f6dc2e155f0692bccb1c0d37867f8d4c902ff8031253",
+    "checks/cpp/main.cpp": "12d1e312fecf1a197e70b86d3d94e5c2d251333b18e13d2517c5d33fc289f9f6",
+    "checks/evidence/run.txt": "b41482ae118ac787003f3c470a87d7ee4e2df0d9e868db5bf24a95493c056aa3",
+    "checks/mathematica/main.wls": "fd145e8e4ee7ebe631d7d24847ff4cc112ab6a3b6977704077cd6698fa4cc1c7",
+    "checks/program.py": "ec73aad2dd8fdccca78825143f524ed07f8cdf3c0e1f821d4e32b5d852094139",
+    "checks/python/main.py": "3f4211b130abaed42f353e9eb76ad977487c231d29fe44d8c2e47e11a140c028",
+    "checks/ruby/main.rb": "695c77d49a06080a7a6c6683841a0821095ecb9481810887577d0e9dca67db98",
+    "checks/rust/Cargo.lock": "da31357580b782f0a0ab790e5621ad5abcba26d63f27d953d4c1c928a1af728e",
+    "checks/rust/Cargo.toml": "8e5f9648ed13ad78367e4ba95ee10a848f870b220c10cca532ff65dcb0777a68",
+    "checks/rust/src/main.rs": "0fa4d3125b94a673dad9609699e97781037187e8e2de63e4492d60229108d2af",
+    "scripts/verify.sh": "3262707883fe0d22b2ce76626927ead977a0029d3bd6d7835069e57926f248cb"
+  },
+  "master_pages": [
+    246,
+    268
+  ],
+  "claims": [
+    {
+      "page": 1,
+      "text": "\\textbf{Keep the outcomes together.} At one point, space can stretch in two directions together, or stretch in one and contract in the other. Each direction separately can have identical statistics in both cases. Gravity distinguishes them. My rule keeps the entire joint outcome until after computing the gravitational field. It recovers the missing effect of opposite velocities, even when their average is zero.",
+      "status": "computed",
+      "checks": [
+        221,
+        222,
+        223,
+        233
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "I let waves travel anywhere in space. A specially chosen stress makes small disturbances die away. It keeps the total mass fixed and permits any direction or shape of disturbance within a stated size limit. For each mass I choose a corresponding size for the star.",
+      "status": "computed",
+      "checks": [
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "A second test sets a limit. Under a time-independent unitary evolution with a finite energy band, a fixed bounded observable in a fixed state cannot give a nonzero signal that decays exponentially forever.",
+      "status": "computed",
+      "checks": [
+        231,
+        232,
+        234
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "Use four spacetime dimensions, signature \\((-+++)\\), \\(c_{\\rm light}=\\hbar=1\\), Newton constant \\(G>0\\), \\(\\kappa=8\\pi G\\), zero cosmological constant and \\(G_{\\mu\\nu}=\\kappa T_{\\mu\\nu}\\). Keep physical mass \\(m>0\\) and length \\(M=Gm\\) constant. Put \\(L=8M\\). The source is neutral. Choose a preferred slicing and the spatial stress law below.",
+      "status": "assumed"
+    },
+    {
+      "page": 1,
+      "text": "The model has an exact joint readout of all nonlinear functions, global evolution for smooth finite weighted data and nonlinear asymptotic stability near a smooth star. All six spatial metric entries and their velocities can vary. The four constraints define density and flux separately for each outcome. No closed weakly future trapped surface occurs for sufficiently small data.",
+      "status": "computed",
+      "checks": [
+        220,
+        221,
+        222,
+        223,
+        224,
+        225,
+        226,
+        227,
+        228,
+        229,
+        230,
+        233
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "The quantum input feeds a classical history. Independent matter evolution, stability of general Einstein matter systems and quantum gravity at all energies are \\textbf{NOT COMPUTED}. The energy obstruction below applies to specified hypotheses.",
+      "status": "assumed"
+    },
+    {
+      "page": 2,
+      "text": "Imagine a string of letters. Adding a quantum puts a letter in front. There are two ways to examine the first letter. One distinguishes the letters. The other distinguishes the symmetric and antisymmetric superpositions of the letters. A single instrument reports two signs, each with reduced precision. Its four possible results have nonnegative probabilities that sum to one.",
+      "status": "computed",
+      "checks": [
+        220,
+        221
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "For each of finitely many input modes take a copy of unsymmetrized Fock space with orthonormal basis all finite words on \\(1,2\\), including the empty word. Use their tensor product. The bounded left creation operation \\(C_i|w\\rangle=|iw\\rangle\\) replaces the bosonic ladder. Its adjoint deletes a matching first letter and returns zero otherwise. There is no limit on word length.",
+      "status": "assumed"
+    },
+    {
+      "page": 2,
+      "text": "Put \\(Z=C_1C_1^*-C_2C_2^*\\) and \\(X=C_1C_2^*+C_2C_1^*\\). On a fixed suffix the two nonempty basis states are \\(|1w\\rangle,|2w\\rangle\\). Use \\(I\\) for the identity on the indicated space. For \\(u,v\\in\\{-1,1\\}\\), \\(\\lambda,\\mu\\ge0\\), \\(\\lambda^2+\\mu^2=1\\), set\n\\[\n E_{uv}=\\tfrac14(I+\\lambda uZ+\\mu vX).\n\\]",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 2,
+      "text": "On that pair \\(Z=\\mathrm{diag}(1,-1)\\) and \\(X\\) swaps the two vectors. They anticommute, with \\([Z,X]_{12}=2\\). The signed combination in \\(4E_{uv}-I\\) squares to \\(I\\). Hence the eigenvalues of the effect are \\(0,1/2\\). On the vacuum each effect is \\(1/4\\). Summing the four effects gives \\(I\\). Their moments with weights \\(u,v,uv\\) are \\(\\lambda Z,\\mu X,0\\), respectively.",
+      "status": "computed",
+      "checks": [
+        220,
+        221
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 2,
+      "text": "These positive operators define a joint measurement of two unsharp observables when both coefficients are positive. Their marginal operators need not commute. Distinct tensor factors commute. This algebra alone establishes no relativistic locality for the resulting gravitational histories.",
+      "status": "computed",
+      "checks": [
+        220,
+        221
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "Draw the signs once. Use the same draw for the initial shape, motion, density and later measurements. Averaging each ingredient separately would lose the connection between them. Drawing new signs at every time would also break this connection.",
+      "status": "computed",
+      "checks": [
+        220,
+        221,
+        225,
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "Write \\(\\omega\\) for the list of sign pairs and \\(E_\\omega\\) for the corresponding product effect over modes. Assign each \\(\\omega\\) a full smooth initial data pair for the wave equation below. Allow arbitrary assignments satisfying its bounds. The initial state is a positive trace-one operator \\(\\varrho\\), possibly entangled. The outcome weight is \\(p_\\omega=\\mathrm{Tr}(\\varrho E_\\omega)\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 3,
+      "text": "Evolve each data set deterministically. For a scalar function \\(F_\\omega\\) of the outcome label, including history components at several spacetime points, use\n\\[\n {\\cal J}(F)=\\sum_\\omega E_\\omega F_\\omega,\\qquad\n V\\psi=\\sum_\\omega|\\omega\\rangle\\otimes E_\\omega^{1/2}\\psi .\n\\]\nHere \\(|\\omega\\rangle\\) are orthonormal labels and \\(\\psi\\) is an input vector.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 3,
+      "text": "The sum of product effects is the identity, so \\(V\\) is an isometry. Compression of \\(\\mathrm{diag}(F_\\omega)\\otimes I\\) by \\(V\\) gives \\({\\cal J}(F)\\). This is a unital completely positive map because the same compression with an extra identity preserves positivity at every matrix size. Its expectation is the ordinary weighted sum, affine in \\(\\varrho\\).",
+      "status": "computed",
+      "checks": [
+        220,
+        221
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "On the nonempty block \\({\\cal J}(u^2)-{\\cal J}(u)^2=(1-\\lambda^2)I\\). The map is generally nonmultiplicative. Use \\({\\cal J}(F H)\\) to keep the joint outcome in a product, where \\(H\\) is any second history function.",
+      "status": "computed",
+      "checks": [
+        220,
+        221
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 3,
+      "text": "This prescription is a quantum measurement followed by classical evolution. Interference between different output histories and feedback into the input state are \\textbf{NOT COMPUTED}.",
+      "status": "assumed"
+    },
+    {
+      "page": 4,
+      "text": "Two equally likely opposite velocities average to zero. Their squares are both positive. The missing term is the average of a square in the isotropic example. For general distortions the correction can have either sign.",
+      "status": "computed",
+      "checks": [
+        221,
+        222
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "At one slice with common intrinsic spatial metric \\(h\\), lapse \\(N>0\\), zero shift and unit future normal \\(n=N^{-1}\\partial_t\\), use \\(K=\\partial_t h/(2N)\\). Put \\(A=h^{-1}K\\), \\(D(A)=[(\\mathrm{tr}\\,A)^2-\\mathrm{tr}(A^2)]/2\\). Write \\(\\mathbb E\\) for the joint expectation, \\(\\bar A=\\mathbb E A\\) and \\(B=A-\\bar A\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 4,
+      "text": "Use the Gauss relation in an orthonormal frame with time axis \\(n\\). For spatial indices the spacetime sections are \\(R^{(4)}_{ijij}=R^{(3)}_{ijij}+K_{ii}K_{jj}-K_{ij}^2\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 4,
+      "text": "In \\(2G(n,n)=2\\mathrm{Ric}(n,n)+R^{(4)}\\) the time sections cancel by the timelike sign. Summing the spatial sections gives the Hamiltonian constraint \\(\\kappa T(n,n)=G(n,n)=R^{(3)}(h)/2+D(A)\\), with spatial scalar curvature \\(R^{(3)}\\).",
+      "status": "computed",
+      "checks": [
+        222
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 4,
+      "text": "Expanding the quadratic polynomial cancels both cross terms since \\(\\mathbb E B=0\\). Thus\n\\[\n \\boxed{\\ \\mathbb E G(n,n)=R^{(3)}(h)/2+D(\\bar A)+\\mathbb E D(B).\\ }\n\\]\nFor two values \\(A_1,A_2\\) with probabilities \\(p,1-p\\), the correction is \\(p(1-p)D(A_1-A_2)\\). This calculation retains all covariance terms that enter \\(D\\).",
+      "status": "computed",
+      "checks": [
+        221,
+        222
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 4,
+      "text": "For equal probabilities, take \\(A_\\pm=\\pm aI/(2NL)\\) with dimensionless \\(a>0\\). Both endpoints and the correlated mixture have the same kinetic term\n\\[\n \\mathbb E D(A)=\\mathbb E D(B)=\\frac{3a^2}{4N^2L^2},\\qquad D(\\bar A)=0 .\n\\]\nThe right side of the constraint uses the same outcome weights. This recovers the entire term lost by averaging velocities first.",
+      "status": "computed",
+      "checks": [
+        222
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 4,
+      "text": "The identity is for the expectation of the constraint evaluated in each history. It does not identify this result with the classical constraint of a single mean spacetime.",
+      "status": "computed",
+      "checks": [
+        221,
+        222,
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 5,
+      "text": "Consider two switches, one for each direction at a point, with positive sensitivity \\(\\lambda\\). Each is equally likely to point up or down. Switches that usually agree give a positive contribution to the density. Switches that usually disagree give a negative contribution. Testing just one switch cannot reveal the sign.",
+      "status": "computed",
+      "checks": [
+        222,
+        223
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 5,
+      "text": "Choose two active first letters with fixed suffixes suppressed. Here \\(|ij\\rangle=|i\\rangle\\otimes|j\\rangle\\) labels distinct modes. Use Bell vectors \\(\\Phi=(|11\\rangle+|22\\rangle)/\\sqrt2\\) and \\(\\Psi=(|12\\rangle+|21\\rangle)/\\sqrt2\\). Denote the two signs from each mode by \\(u_i,v_i\\), \\(i=1,2\\). Let \\(\\eta=1\\) for \\(\\Phi\\) and \\(-1\\) for \\(\\Psi\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 5,
+      "text": "Both Bell vectors have one-mode reduced states equal to \\(I/2\\). The \\(Z\\otimes Z\\) correlation is \\(\\eta\\), and the \\(X\\otimes X\\) correlation is one. Direct multiplication gives\n\\[\n p_\\omega=\\frac{1+\\eta\\lambda^2u_1u_2+\\mu^2v_1v_2}{16}.\n\\]\nFor \\(A=a\\,\\mathrm{diag}(u_1,u_2,0)/(2NL)\\) at the same initial metric, \\(\\mathbb E A=0\\) and \\(4N^2L^2\\mathbb E D(A)/a^2=\\eta\\lambda^2\\). The signs differ for \\(\\lambda>0\\). Smooth initial velocities can realize these values on a plateau in an orthonormal frame.",
+      "status": "computed",
+      "checks": [
+        220,
+        223
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "\\textbf{Opposite signs.} The vertical coordinate is the kinetic term in units of \\(a^2/(4N^2L^2)\\). The horizontal coordinate is the sensitivity to the first letter. The difference detects a correlation. Checks 220, 222 and 223.",
+      "figure": "correlation-bell",
+      "tikz": "\\begin{tikzpicture}[x=10cm,y=1.95cm,font=\\sffamily\\small]\n\\foreach \\y in {-1,-.5,0,.5,1}{\\draw[slate!20](0,\\y)--(1,\\y);\\node[left] at (0,\\y){\\y};}\n\\draw[ink](0,-1)--(0,1);\\draw[slate](0,0)--(1,0);\n\\foreach \\x in {0,.25,.5,.75,1}{\\node[below] at(\\x,-1){\\x};}\n\\draw[sea,very thick,domain=0:1,samples=90]plot(\\x,{\\x*\\x});\n\\draw[rust,very thick,domain=0:1,samples=90]plot(\\x,{-\\x*\\x});\n\\node[sea] at (.27,.74){Equal letters \\(\\Phi\\)};\n\\node[rust] at (.27,-.74){Opposite letters \\(\\Psi\\)};\n\\node at (.5,-1.42){Sensitivity \\(\\lambda\\)};\n\\end{tikzpicture}",
+      "status": "computed",
+      "checks": [
+        220,
+        222,
+        223
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 6,
+      "text": "Two dice can have the same average and spread for a fluctuation \\(\\chi\\). One can give a value of \\(1+\\chi\\) much closer to zero. Dividing by the square of \\(1+\\chi\\) magnifies that difference. A fluctuating geometry introduces precisely such divisions.",
+      "status": "computed",
+      "checks": [
+        222,
+        233
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 6,
+      "text": "Use a scalar fluctuation at a point. Let \\(h=(1+\\chi)h_*\\) and \\(\\partial_t h=a h_*/L\\) with fixed positive definite \\(h_*\\) and common lapse \\(N\\). Compare two laws for \\(\\chi\\), with \\(0<d<1/2\\). Law A gives \\(\\pm d\\) equally. Law B gives \\(0,2d,-2d\\) with weights \\(6/8,1/8,1/8\\). Compare only the kinetic part of the constraint.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 6,
+      "text": "Group three independent vacuum signs into sets of six, one and one outcomes to realize law B. Both laws have the same first three moments \\(0,d^2,0\\). Divide the kinetic term by \\(3a^2/(4N^2L^2)\\), with \\(a>0\\). The result is \\(f(\\chi)=(1+\\chi)^{-2}\\). Direct subtraction gives\n\\[\n \\mathbb E_{\\rm B} f-\\mathbb E_{\\rm A} f\n =\\frac{3d^4(5-15d^2+4d^4)}{(1-d^2)^2(1-4d^2)^2}>0 .\n\\]\nThe numerator factor in parentheses exceeds \\(5-15/4>0\\). A rule given just these metric moments and the common velocity cannot reproduce both results.",
+      "status": "computed",
+      "checks": [
+        220,
+        221,
+        222,
+        233
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 6,
+      "text": "\\textbf{Mean normalized kinetic term.} Both laws start at one in the zero-spread limit. Law B assigns weight closer to the singular factor at \\(\\chi=-1\\). Checks 222 and 233.",
+      "figure": "correlation-moments",
+      "tikz": "\\begin{tikzpicture}[x=24cm,y=1.03cm,font=\\sffamily\\small]\n\\foreach \\y in {1,2,3,4}{\\draw[slate!25](0,\\y)--(.4,\\y);\\node[left] at (0,\\y){\\y};}\n\\draw[ink](0,4.3)--(0,.7)--(.4,.7);\n\\foreach \\x in {0,.1,.2,.3,.4}{\\node[below] at(\\x,.7){\\x};}\n\\draw[sea,very thick,domain=0:.4,samples=100]plot(\\x,{(1+\\x*\\x)/(1-\\x*\\x)^2});\n\\draw[rust,very thick,domain=0:.4,samples=100]plot(\\x,{.75+.25*(1+4*\\x*\\x)/(1-4*\\x*\\x)^2});\n\\node[sea] at (.315,1.05){A};\n\\node[rust] at (.31,2.55){B};\n\\node at (.2,-.11){Spread \\(d\\)};\n\\end{tikzpicture}",
+      "status": "computed",
+      "checks": [
+        222,
+        233
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 7,
+      "text": "The density is highest in the center and falls toward zero in a diffuse atmosphere. There is no sharp edge. The star has a single gravitational mass measured from far away. The atmosphere supplies a small positive density even where a traveling disturbance reaches large distances.",
+      "status": "computed",
+      "checks": [
+        224
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 7,
+      "text": "Let \\(x\\in\\mathbb R^3\\) be Cartesian spatial coordinates, \\(y=x/L\\), \\(s=t/L\\), \\(r=|y|\\), \\(w=\\sqrt{1+r^2}\\), \\(u_0=1/(16w)\\), \\(b=1+u_0\\), \\(N=(1-u_0)/b\\). Write \\(I\\) for the Euclidean spatial metric and take \\(g_0=-N^2dt^2+b^4 dx\\cdot dx\\). Here \\(r\\) is dimensionless and isotropic. It is not an areal radius.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 7,
+      "text": "The static orthonormal density and three equal pressures are\n\\[\n \\kappa L^2\\rho_0=\\frac{12}{16 w^5 b^5},\\qquad\n \\frac{p_0}{\\rho_0}=\\frac{u_0}{3(1-u_0)}\\le\\frac1{45}.\n\\]\nTo derive them let \\(h_0=b^4 I\\). The density is \\(-4b^{-5}\\Delta_y b/(\\kappa L^2)\\). For the spatial stress insert \\(h_0\\) into\n\\[\n G_{ij}=\\mathrm{Ric}_{ij}(h_0)-\\tfrac12(h_0)_{ij}R^{(3)}\n +N^{-1}[(h_0)_{ij}\\Delta_{h_0}N-(\\nabla^2_{h_0}N)_{ij}].\n\\]\nFor any radial function its Euclidean Hessian entries along radial and transverse axes are \\(f''\\) and \\(f'/r\\) in the \\(y\\) variables. Substitution gives the same pressure in all three directions and \\(p_0'=-(\\rho_0+p_0)N'/N\\). The functions extend smoothly through zero.",
+      "status": "computed",
+      "checks": [
+        224,
+        228
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 7,
+      "text": "The mass length at spatial infinity is the Arnowitt--Deser--Misner surface integral. For this conformal metric its integrand \\(\\partial_j h_{ij}-\\partial_i h_{jj}\\) is \\(-2\\partial_i b^4\\). Integrating against the outward unit normal with factor \\(1/(16\\pi)\\) gives \\(-L\\lim_{r\\to\\infty} r^2(b^4)'/2=L/8=M\\). A metric correction whose first spatial derivatives are \\(O(w^{-5})\\) contributes zero. Thus \\(m\\) stays constant.",
+      "status": "computed",
+      "checks": [
+        224,
+        226,
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 8,
+      "text": "Lengths must stay positive, although a wave can swing through any real value. For one length factor \\(z>0\\), use the wave coordinate \\(z-1/z\\). This increases from minus infinity to plus infinity. The matrix version also handles distortions that change direction as they move.",
+      "status": "computed",
+      "checks": [
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 8,
+      "text": "Keep \\(N\\) fixed and shift zero. For a positive spatial metric \\(h\\), set \\(H=b^{-4}h\\), \\(S=\\sqrt H\\), \\(R=S^{-1}\\), \\(Q=S-R\\), \\(P=\\partial_s Q\\). Matrix entries use the fixed Cartesian frame. Derivatives with subscript \\(s\\) hold \\(y\\) fixed. The square roots are positive matrix roots.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 8,
+      "text": "For any real symmetric \\(Q\\) the inverse is\n\\[\n S=(Q+\\sqrt{Q^2+4I})/2,\\qquad H=S^2 .\n\\]\nOn each eigenvalue this is the positive root of \\(z^2-qz-1=0\\). Conversely \\(S\\) commutes with \\(Q=S-S^{-1}\\). The formulas therefore work also for repeated eigenvalues. Smoothness of the square root at positive matrices follows by inverting \\(B\\mapsto SB+BS\\), whose factors in an eigenbasis are \\(z_i+z_j>0\\).",
+      "status": "computed",
+      "checks": [
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 8,
+      "text": "Write \\(B=S_s\\), \\(C=S_{ss}\\) and \\({\\cal D}(V)=V+RVR\\). Differentiating \\(RS=I\\) gives \\(R_s=-RBR\\), hence\n\\[\n H_s=SB+BS,\\qquad P={\\cal D}(B),\\qquad\n P_s={\\cal D}(C)-2RBRBR,\\qquad H_{ss}=SC+CS+2B^2 .\n\\]\nThe factors of \\({\\cal D}\\) are \\(1+1/(z_i z_j)>0\\). No interchange of \\(B\\) and \\(S\\) was used.",
+      "status": "computed",
+      "checks": [
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 8,
+      "text": "Both the metric and its first derivative can be specified freely within positivity and the stated regularity. The inverse transformation is unique at every finite amplitude. At \\(Q=0\\), \\(S=I\\) and \\(H_s=P\\).",
+      "status": "computed",
+      "checks": [
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 9,
+      "text": "A ripple now travels between neighboring points. I design the six stresses to make that wave equation hold. The four remaining equations then determine how much energy and momentum the material must have. This construction leaves no independent choice of material density.",
+      "status": "computed",
+      "checks": [
+        225,
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 9,
+      "text": "Use wave speed \\(c=1/4\\) in the chosen coordinates. Define \\(F=c^2\\Delta_y Q-2P-Q\\). Compute \\(B={\\cal D}^{-1}P\\), \\(C_*={\\cal D}^{-1}(F+2RBRBR)\\), and the desired acceleration\n\\[\n {\\cal A}=\\frac{b^4}{L^2}(SC_*+C_*S+2B^2).\n\\]\nDefine \\(T_{ij}\\) by evaluating \\(G_{ij}/\\kappa\\) with just \\(\\partial_t^2h\\) replaced by \\({\\cal A}\\). Keep spatial and mixed derivatives unchanged. This is a prescribed derivative-dependent stress, with no unknown second time derivative.",
+      "status": "assumed"
+    },
+    {
+      "page": 9,
+      "text": "Change the acceleration by a tensor \\(Y\\) while fixing all other derivatives. The second-derivative terms in Ricci change by \\(-\\mathrm{tr}_hY/2,0,Y_{ij}/(2N^2)\\) in the \\(00,0i,ij\\) slots. Thus\n\\[\n \\delta G_{0\\mu}=0,\\qquad\n 2N^2\\delta G_{ij}=Y_{ij}-h_{ij}\\mathrm{tr}_hY .\n\\]\nHere \\(\\mathrm{tr}_hY=h^{ij}Y_{ij}\\). The spatial map has inverse \\(W\\mapsto W-h\\,\\mathrm{tr}_h W/2\\).",
+      "status": "computed",
+      "checks": [
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 9,
+      "text": "Subtracting the prescribed spatial stresses forces \\(\\partial_t^2 h={\\cal A}\\), equivalently \\(Q_s=P,\\ P_s=F\\). On every slice impose \\(\\kappa T_{0\\mu}=G_{0\\mu}\\). These four constraints use no second time derivatives. All ten field equations hold and the contracted Bianchi identity gives covariant conservation in each history.",
+      "status": "computed",
+      "checks": [
+        225,
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 9,
+      "text": "In particular \\({\\cal J}(G_{\\mu\\nu}-\\kappa T_{\\mu\\nu})=0\\). When the normal, inverse metric or connection enters a calculation, evaluate that entire expression in one history before applying \\({\\cal J}\\). The constraints are identities for a reconstructed source.",
+      "status": "computed",
+      "checks": [
+        221,
+        222,
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 10,
+      "text": "After removing a common decay factor, each wave behaves like a vibrating string in three dimensions. One formula transports every initial pattern. To find a correlation at two later events, apply the formula to each event using the very same initial pattern.",
+      "status": "computed",
+      "checks": [
+        221,
+        225,
+        226
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 10,
+      "text": "Set \\(U=e^s Q\\). Then \\(U_{ss}=c^2\\Delta_y U\\), \\(U(0)=Q(0)\\), \\(U_s(0)=P(0)+Q(0)\\). At Fourier vector \\(\\xi\\) the column \\((\\widehat U,\\widehat U_s)\\) advances by\n\\[\n {\\cal U}(s,k)=\n \\begin{pmatrix}\\cos ks&\\sin(ks)/k\\\\-k\\sin ks&\\cos ks\\end{pmatrix},\n \\qquad k=c|\\xi| .\n\\]\nThe upper right entry at zero frequency is \\(s\\). These matrices compose by adding times and preserve the oscillator energy \\(k^2|\\widehat U|^2+|\\widehat U_s|^2\\).",
+      "status": "computed",
+      "checks": [
+        225
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 10,
+      "text": "For initial fields \\(f=U(0)\\), \\(g=U_s(0)\\) the solution is also \\(\\partial_s[s\\,{\\cal M}_{cs} f]+s\\,{\\cal M}_{cs} g\\), where \\({\\cal M}_a\\) averages on a sphere of radius \\(a\\) about \\(y\\). Angular integration of a plane wave gives \\(\\sin(a|\\xi|)/(a|\\xi|)\\), reproducing both Fourier entries. This proves finite propagation and existence. The oscillator solution gives uniqueness in the stated energy space.",
+      "status": "computed",
+      "checks": [
+        225,
+        226
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 10,
+      "text": "Let \\(D_s\\) denote the resulting linear evolution of \\(Y=(Q,P)\\), including the exponential factor. With \\(\\widetilde Y=Y-\\mathbb E Y\\), the joint centered moments obey\n\\[\n \\mathbb E\\bigotimes_{j=1}^q\\widetilde Y(s_j)\n =\\left(\\bigotimes_{j=1}^q D_{s_j}\\right)\\mathbb E[\\widetilde Y(0)^{\\otimes q}] .\n\\]\nFor two real components this reads \\(D_s\\,\\mathrm{Cov}(Y(0))D_v^{\\mathsf T}\\) at times \\(s,v\\). It follows by multilinearity of the finite sum. For nonlinear geometry use the exact outcome formula, with no moment expansion or convergence assumption.",
+      "status": "computed",
+      "checks": [
+        221,
+        225
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 11,
+      "text": "Disturbances must fade in the distant atmosphere. The weight gives more importance to errors farther away. Outward travel can increase the weighted wave energy, but damping wins at the chosen speed. No assumption about the angular pattern enters the estimate.",
+      "status": "computed",
+      "checks": [
+        225,
+        226
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 11,
+      "text": "Write \\(W=w^5\\), \\(\\|f\\|_{j,W}^2=\\sum_{|\\alpha|\\le j}\\int_{\\mathbb R^3} W^2|\\partial_y^\\alpha f|^2\\,d^3y\\), using Euclidean component norms and spatial multi-indices \\(\\alpha\\). Take smooth initial data with \\(\\delta_0=\\|Q(0)\\|_{4,W}+\\|P(0)\\|_{3,W}<\\infty\\). For \\(U=e^sQ\\) put\n\\[\n E=\\tfrac12(\\|U_s\\|_{3,W}^2+c^2\\|\\nabla U\\|_{3,W}^2).\n\\]",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 11,
+      "text": "For \\(V=\\partial^\\alpha U\\) differentiate its energy and integrate by parts. The interior wave terms cancel. Its derivative is\n\\[\n -2c^2\\int W^2 V_s\\,\\nabla\\log W\\cdot\\nabla V\\,d^3y\n\\]\nwith component contractions understood. Since \\(|\\nabla\\log W|=5r/(1+r^2)\\le5/2\\), the inequality \\(2|ab|\\le a^2+b^2\\) gives \\(E'\\le5cE\\). First use compactly supported smooth data. Smooth radial cutoffs tending to one approximate finite data in both weighted norms, and the estimate on differences passes to the limit.",
+      "status": "computed",
+      "checks": [
+        225,
+        226
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 11,
+      "text": "Thus \\(\\sqrt{E(s)}\\le e^{5s/8}\\sqrt{E(0)}\\). The missing zero-order term obeys \\(\\|U(s)\\|_{0,W}\\le\\|U(0)\\|_{0,W}+\\int_0^s\\sqrt{2E(v)}\\,dv\\). Integrating this exponential and returning to \\(Q,P\\) gives a universal constant \\(C_0\\) with\n\\[\n \\boxed{\\ \\|Q(s)\\|_{4,W}+\\|P(s)\\|_{3,W}\\le C_0 e^{-3s/8}\\delta_0 .\\ }\n\\]\nThe powers are independent of mass in scaled coordinates. This is a bound on all future times, with no frequency cutoff.",
+      "status": "computed",
+      "checks": [
+        225,
+        226
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 12,
+      "text": "A bound on the wave must control the actual lengths, velocities and curvatures. The conversion is smooth even when two principal lengths coincide. Small data stay small, and arbitrarily large finite data eventually enter the small neighborhood. A large initial wave need not be physically acceptable along the way.",
+      "status": "computed",
+      "checks": [
+        224,
+        225,
+        226,
+        227,
+        228
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 12,
+      "text": "For any component \\(f\\), the supremum of \\(W f\\) is bounded by a constant times \\(\\|f\\|_{2,W}\\). Indeed derivatives of \\(W\\) through order two are bounded by constants times \\(W\\). Apply Fourier inversion to \\(W f\\) and Cauchy--Schwarz with \\((1+|\\xi|^2)^{-1}\\), square integrable in three dimensions. Apply the bound to two spatial derivatives of \\(Q\\), one of \\(P\\), and use \\(P_s=c^2\\Delta Q-2P-Q\\). All spacetime derivatives of \\(Q\\) through order two obey the same weighted decay.",
+      "status": "computed",
+      "checks": [
+        225,
+        226,
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 12,
+      "text": "The inverse metric map is smooth on each bounded set of \\(Q\\) with eigenvalues of \\(H\\) uniformly separated from zero. The chain rule bounds first derivatives by a constant times first derivatives of \\(Q\\), and second derivatives by a constant times \\(|\\partial^2Q|+|\\partial Q|^2\\). Consequently\n\\[\n \\max_{j\\le2}\\sup_y W\\,|\\partial_{s,y}^{\\,j}(h-h_0)|\n \\le C(\\delta_0)e^{-3s/8}\\delta_0 .\n\\]\nThe constant is bounded on bounded intervals of \\(\\delta_0\\). For \\(j=0\\) use the mean value theorem. Products involving derivatives of \\(b\\) have bounded coefficients.",
+      "status": "computed",
+      "checks": [
+        226,
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 12,
+      "text": "Near \\(H=I\\) the initial norm is equivalent to \\(\\|h-h_0\\|_{4,W}+\\|h_s\\|_{3,W}\\). Differentiate the smooth maps in both directions. In each product put a highest derivative in weighted \\(L^2\\) and the others in supremum norms. Through order four the latter use at most two derivatives of the metric, and through order three at most one of its velocity. This gives Lyapunov stability and convergence for the nonlinear metric equations in a fixed slicing.",
+      "status": "computed",
+      "checks": [
+        225,
+        226,
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 12,
+      "text": "Independent changes of the lapse, dynamics of material fields and radiative vacuum Einstein evolution are \\textbf{NOT COMPUTED}.",
+      "status": "assumed"
+    },
+    {
+      "page": 13,
+      "text": "The background density gets small far from the center. An error bound that is uniform in space would eventually be too large. The weight in the wave estimate makes the error decrease at least as fast as the density itself.",
+      "status": "computed",
+      "checks": [
+        224,
+        226,
+        228
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 13,
+      "text": "Choose \\(\\delta_0\\) sufficiently small that \\(I/2\\le h\\le2I\\) everywhere, possible since \\(1\\le b^4\\le(17/16)^4<2\\). In the Euclidean norm on scaled spacetime components, the smooth dependence of \\(L^2 G_{\\mu\\nu}\\) on the metric and its scaled derivatives through order two gives\n\\[\n \\kappa L^2\\|T-T_0\\|\\le C_1 e^{-3s/8} \\delta_0/W,\\qquad\n \\kappa L^2\\rho_0=3/(4b^5 W).\n\\]\nHere \\(T_0\\) is the static stress. Use the background spacetime orthonormal frame with the Euclidean norm on four vector components and its induced bilinear operator norm on stresses. The change of frame and its inverse are uniformly bounded. Reduce \\(\\delta_0\\) to ensure \\(\\|T-T_0\\|\\le\\rho_0/10\\).",
+      "status": "computed",
+      "checks": [
+        224,
+        226,
+        227,
+        228
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 13,
+      "text": "For nonzero future causal vectors \\(v_1,v_2\\) normalize the background orthonormal time components to one. The spatial components in that frame have norm at most \\(\\sqrt{2b^4}<2\\). Hence\n\\[\n T(v_1,v_2)\\ge\\rho_0(1-4/45-5/10)=37\\rho_0/90 .\n\\]\nThis is the dominant energy condition. A coordinate ray with speed \\(1/4\\) has squared interval per unit \\(dt^2\\) at most \\(-(15/17)^2+2/16<0\\). The wave domain is inside the metric light cone for these small data.",
+      "status": "computed",
+      "checks": [
+        224,
+        228
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 13,
+      "text": "\\textbf{Competing rates.} The curves give dimensionless decay factors, each starting at one. The weighted estimate allows for outward propagation. It gives a bound with a separate constant, not a measured waveform. Checks 225, 226 and 228.",
+      "figure": "correlation-wave",
+      "tikz": "\\begin{tikzpicture}[x=1.25cm,y=3cm,font=\\sffamily\\small]\n\\foreach \\y in {0,.25,.5,.75,1}{\\draw[slate!20](0,\\y)--(9,\\y);\\node[left] at(0,\\y){\\y};}\n\\draw[ink](0,1)--(0,0)--(9,0);\n\\foreach \\x in {0,2,4,6,8}{\\node[below] at(\\x,0){\\x};}\n\\draw[sea,very thick,domain=0:9,samples=100]plot(\\x,{exp(-.375*\\x)});\n\\draw[rust,very thick,domain=0:9,samples=100]plot(\\x,{exp(-\\x)});\n\\node[sea] at (5.8,.84){Weighted bound \\(e^{-3s/8}\\)};\n\\node[rust] at (5.8,.62){Damping factor \\(e^{-s}\\)};\n\\node at (4.5,-.26){Scaled time \\(s=t/L\\)};\n\\end{tikzpicture}",
+      "status": "computed",
+      "checks": [
+        225,
+        226,
+        228
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 14,
+      "text": "A smooth clock runs forward in time and reads earlier farther from the center. Every closed surface has a point with the earliest clock reading. At this point one tangent direction must run across a sphere around the center. Its curvature supplies a strict sign even if the other direction points outward.",
+      "status": "computed",
+      "checks": [
+        229,
+        230
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 14,
+      "text": "Set \\(\\tau=t-Lw/2\\). Its level planes in the tangent space are graphs of \\(a=y\\cdot v/(2w)\\), where the spacetime tangent is \\((a,v)\\) in \\((t,x)\\) coordinates. They are spacelike in \\(g_0\\) since their induced form is \\(b^4|v|^2-N^2a^2\\). Thus \\(\\nabla\\tau\\) is past timelike. Write \\({\\cal B}_0=\\nabla^2_{g_0}\\tau\\).",
+      "status": "computed",
+      "checks": [
+        224,
+        229,
+        230
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 14,
+      "text": "For \\(|v|=1\\) the ordinary second derivative times \\(Lw\\) is \\(-[1-(y\\cdot v/w)^2]/2\\). Also\n\\[\n Lw|\\nabla_x\\log b|\\le1/16,\\qquad Lw|\\nabla_x\\log N|\\le32/255.\n\\]\nWith Euclidean gradients \\(l=\\nabla_x\\log N\\), \\(d_b=\\nabla_x\\log b\\), the time and spatial connection terms \\(\\Gamma((a,v),(a,v))\\) are\n\\[\n 2a\\,l\\cdot v,\\qquad a^2N^2 b^{-4}l+2(2v(d_b\\cdot v)-d_b).\n\\]\nThe reflected vector in parentheses has length \\(|d_b|\\). Contracting with \\(d\\tau\\) gives absolute scaled error at most \\((9/8)(32/255)+1/16<5/24\\).",
+      "status": "computed",
+      "checks": [
+        224,
+        229
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 14,
+      "text": "In any two-plane on the graph take Euclidean orthonormal spatial projections, one perpendicular to \\(y\\). Their lifts are orthogonal for \\(g_0\\). For the first \\(a=0\\), so the scaled Hessian is at most \\(-7/16\\). For the other it is at most \\(5/24\\), with squared length at least \\(3b^4/4\\). The induced trace obeys\n\\[\n Lw\\,\\mathrm{tr}_{\\rm plane} {\\cal B}_0\\le\n b^{-4}[-7/16+(4/3)(5/24)]=-23/(144b^4)\\le-23/288 .\n\\]\nAt \\(y=0\\) either direction can be first.",
+      "status": "computed",
+      "checks": [
+        224,
+        229,
+        230
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 15,
+      "text": "The clock test has a margin of safety. The waves change the metric and its first derivatives by a sufficiently small amount everywhere, even at great distance. At the earliest point on a trapped surface the clock would have to bend downward. At a minimum it cannot.",
+      "status": "computed",
+      "checks": [
+        226,
+        229,
+        230
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 15,
+      "text": "The projected unit vectors on the clock graph have bounded spacetime components. Their induced Gram matrix at equilibrium has eigenvalues at least \\(3/4\\). The metric perturbation is \\(O(\\delta_0 w^{-5})\\), so this matrix stays positive with uniformly bounded inverse. The same holds on the full graph and \\(\\nabla_g\\tau\\) stays past timelike. The connection difference is bounded by \\(C \\delta_0 w^{-5}/L\\) by the inverse metric identity and the first derivative bound. The scaled background Hessian is uniformly bounded on the graph by the preceding estimates and polarization.",
+      "status": "computed",
+      "checks": [
+        226,
+        227,
+        229,
+        230
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 15,
+      "text": "The change of the scaled trace is thus at most \\(C' \\delta_0 w^{-4}\\), including the change of the inverse Gram matrix. Reduce \\(\\delta_0\\) so this is at most \\(1/24\\). Every induced two-plane trace then satisfies\n\\[\n Lw\\,\\mathrm{tr}_{\\rm plane}\\nabla_g^2\\tau\\le-11/288<0 .\n\\]",
+      "status": "computed",
+      "checks": [
+        226,
+        229,
+        230
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 15,
+      "text": "Let \\(\\Sigma\\) be a smooth compact spacelike two-surface without boundary. Its mean curvature vector \\({\\cal H}\\) is the trace of the normal component of \\(\\nabla_XY\\) for tangent vectors. The expansion for future null normal \\(k\\) is \\(\\theta_k=-g(k,{\\cal H})\\). A weakly future trapped surface has both expansions nonpositive.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 15,
+      "text": "For future null normals \\(k_\\pm\\) normalized by \\(g(k_+,k_-)=-1\\), \\({\\cal H}=\\theta_- k_++\\theta_+ k_-\\) is then past causal or zero. At a minimum of \\(\\tau|_\\Sigma\\), the tangent plane lies on the graph. Taking the intrinsic Laplacian gives\n\\[\n 0\\le\\Delta_\\Sigma\\tau=\\mathrm{tr}_{T\\Sigma}\\nabla_g^2\\tau+\n g(\\nabla_g\\tau,{\\cal H})<0 .\n\\]\nThis contradiction excludes all such surfaces in every sufficiently small history.",
+      "status": "computed",
+      "checks": [
+        229,
+        230
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 16,
+      "text": "Adding letters, making ripples finer and increasing physical energy are different operations. A page can carry arbitrarily many letters in this model. If each letter has the same positive cost and the remaining energy has a lower bound, the number that can be paid for is finite.",
+      "status": "computed",
+      "checks": [
+        220,
+        225,
+        231,
+        232,
+        234
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 16,
+      "text": "The propagator exists for every finite frequency. For spatial wavenumber \\(\\ell\\), \\(\\partial_{y_1}^4\\sin(\\ell y_1)=\\ell^4\\sin(\\ell y_1)\\). Multiplying by a fixed smooth cutoff equal to one on a cube gives a fourth derivative with local \\(L^2\\) norm growing as \\(\\ell^4\\) at fixed amplitude. The smallness assumption is not uniform in that amplitude at high frequency.",
+      "status": "computed",
+      "checks": [
+        225,
+        226,
+        231
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 16,
+      "text": "For the energy budget suppose each letter adds \\(\\nu>0\\) to the energy, and the remaining contribution is bounded below by \\(E_{\\min}\\). Then \\(m=E_{\\rm rest}+\\nu j\\) forces the length \\(j\\le(m-E_{\\min})/\\nu\\). A fixed mass and unlimited occupation can coexist kinematically because the readout is insensitive to the suffix. This does not furnish an energy law for that suffix.",
+      "status": "computed",
+      "checks": [
+        220,
+        232
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 16,
+      "text": "Unitary conjugation preserves operator norm. The finite-outcome map for any fixed family of profiles sends each decaying bounded wave component to an operator tending to zero in norm. Pick a nonzero initial velocity readout on one diagonal entry. Thus that entire operator trajectory cannot be a unitary conjugation on that input space. In a sector where the Hamiltonian itself is \\(mI\\), ordinary external time evolution contributes only a common phase.",
+      "status": "computed",
+      "checks": [
+        221,
+        226,
+        231,
+        234
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 16,
+      "text": "For a different test let a system and clock have additive nonnegative energies totaling \\(m\\), with no interaction contribution. For a finite sum of paired eigenstates use a clock bra whose amplitude at clock energy \\(m-E\\) is proportional to \\(e^{i(m-E)t}\\) with constant modulus.",
+      "status": "assumed"
+    },
+    {
+      "page": 16,
+      "text": "Removing the common phase gives \\(e^{-iEt}\\) at system energy \\(E\\). This allows relative motion while \\(0\\le E\\le m\\). The next test treats any unitary subsystem evolution with that spectral bound.",
+      "status": "computed",
+      "checks": [
+        232,
+        234
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 17,
+      "text": "Suppose a measuring device responds at first and its signal then falls at least exponentially forever. For a fixed bounded observable and time-independent unitary evolution with energies in a finite band, this cannot be exact. The argument still applies when we demand agreement for just one prepared state.",
+      "status": "computed",
+      "checks": [
+        231,
+        234
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 17,
+      "text": "Let the self-adjoint generator \\(H_c\\) have spectrum in \\([0,m]\\). For a fixed bounded observable \\(A_c\\) and normalized state vector \\(\\psi\\) define \\(F(z)=\\langle\\psi,e^{iH_c z} A_c e^{-iH_c z}\\psi\\rangle\\) using an inner product linear in its second argument. A fixed offset can be absorbed into \\(A_c\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 17,
+      "text": "The bounded spectrum of the generator makes \\(F\\) entire by the exponential series. In the upper half-plane \\(f(z)=e^{imz}F(z)\\) is bounded by \\(\\|A_c\\|\\), since \\(e^{iH_c z}\\) and \\(e^{i(mI-H_c)z}\\) are contractions. For a nonzero signal choose \\(\\eta>0\\) with \\(f(i\\eta)\\ne0\\), and \\(C>\\|A_c\\|\\). Set\n\\[\n h_c(\\zeta)= f\\big(i\\eta(1+\\zeta)/(1-\\zeta)\\big)/C .\n\\]\nOn the disk \\(|h_c|\\le1\\). For radii \\(r_c<1\\) avoiding zeros on the circle, the angular mean of \\(\\log |h_c|\\) is at least \\(\\log |h_c(0)|\\). Indeed remove the finitely many interior zeros by factors \\(r_c(\\zeta-a)/(r_c^2-\\bar a\\zeta)\\) of boundary modulus one and center modulus \\(|a|/r_c\\). The remaining log modulus is harmonic and has its center value as its average.",
+      "status": "computed",
+      "checks": [
+        231,
+        234
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 17,
+      "text": "Apply Fatou's inequality to the nonnegative negative logarithm along such radii tending to one. The boundary substitution \\(t=-\\eta\\cot(\\theta/2)\\) gives\n\\[\n \\int_{\\mathbb R}\\log\\frac C{|F(t)|}\\frac{\\eta\\,dt}{\\pi(t^2+\\eta^2)}\n \\le-\\log |h_c(0)|<\\infty .\n\\]\nIf \\(|F(t)|\\le C'e^{-\\alpha t}\\) at all sufficiently late positive times with \\(\\alpha>0\\), the integrand dominates a positive multiple of \\(1/t\\). Contradiction.",
+      "status": "computed",
+      "checks": [
+        234
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 17,
+      "text": "\\textbf{Verdict.} The wave bound has \\(\\alpha=3/(8L)\\). Exact nonzero damping contradicts this closed finite-band realization. Neither the energy split nor the bounded generator follows from fixed gravitational mass alone. Other quantum dynamics remain possible.",
+      "status": "computed",
+      "checks": [
+        226,
+        231,
+        232,
+        234
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 17,
+      "text": "General nonlinear stability and all-energy quantum gravity are \\textbf{NOT COMPUTED}.",
+      "status": "assumed"
+    }
+  ],
+  "provenance": [
+    {
+      "page": 1,
+      "text": "I tested whether joint quantum probabilities can repair missing terms in Einstein's constraints and support a stability theorem. I chose a joint measurement of two signs per mode. No web or literature search was used. No historical priority is claimed.",
+      "status": "cited",
+      "reference": "Research objective",
+      "source_page": "Constant total mass and correlations"
+    },
+    {
+      "page": 1,
+      "text": "Two directions of stretching at one point can have identical individual statistics yet different joint signs. Use their full joint probabilities when multiplying quantities. This restores the square of a motion whose average is zero.",
+      "status": "computed",
+      "checks": [
+        220,
+        221,
+        222,
+        223,
+        233
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "Use signature \\((-+++)\\), four dimensions, light speed and reduced Planck constant one, \\(G>0\\), \\(\\kappa=8\\pi G\\), \\(G_{\\mu\\nu}=\\kappa T_{\\mu\\nu}\\) and zero cosmological constant. The neutral mass \\(m>0\\) is constant, \\(M=Gm\\) and \\(L=8M\\). Evolve gravity classically for each outcome. Use a finite tensor product of word spaces, each with orthonormal basis all finite words on two letters. Creation \\(C_i\\) prepends letter \\(i\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 1,
+      "text": "On each fixed suffix let \\(Z=\\mathrm{diag}(1,-1)\\) distinguish first letters and \\(X\\) swap them. Both annihilate the empty word. For two signs \\(u,v\\), the effects \\(E_{uv}=(I+\\lambda u Z+\\mu v X)/4\\) with real \\(\\lambda,\\mu\\ge0\\), \\(\\lambda^2+\\mu^2=1\\) sum to identity and are positive by anticommutation. For the list \\(\\omega\\) of signs use the product effect \\(E_\\omega\\). For scalar outcome values \\(F_\\omega\\), set \\({\\cal J}(F)=\\sum E_\\omega F_\\omega\\). This is diagonal compression by the isometry \\(\\psi\\mapsto\\sum|\\omega\\rangle\\otimes E_\\omega^{1/2}\\psi\\) with orthonormal labels.",
+      "status": "computed",
+      "checks": [
+        220,
+        221
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 1,
+      "text": "For lapse \\(N\\), zero shift, spatial metric \\(h\\), set \\(A=h^{-1}\\partial_t h/(2N)\\). The kinetic term \\(D(A)=[(\\mathrm{tr}\\,A)^2-\\mathrm{tr}(A^2)]/2\\) in the normal Einstein tensor gains \\(\\mathbb E D(A-\\mathbb E A)\\) over the value at the mean. Expectations use the state probabilities of \\(E_\\omega\\). For equal opposite \\(A=\\pm aI/(2NL)\\) the gain is \\(3a^2/(4N^2L^2)\\). For \\(A=a\\,\\mathrm{diag}(u_1,u_2,0)/(2NL)\\), using \\(|ij\\rangle=|i\\rangle\\otimes|j\\rangle\\) across modes, the Bell states \\((|11\\rangle+|22\\rangle)/\\sqrt2\\) and \\((|12\\rangle+|21\\rangle)/\\sqrt2\\) give opposite means of \\(D\\), respectively \\(\\pm\\lambda^2a^2/(4N^2L^2)\\).",
+      "status": "computed",
+      "checks": [
+        222,
+        223
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 1,
+      "text": "If \\(h=(1+\\chi)h_*\\), \\(\\partial_t h=a h_*/L\\), the kinetic factor includes \\((1+\\chi)^{-2}\\). Compare equal \\(\\pm d\\) with \\(0,\\pm2d\\) weighted \\(6,1,1\\) in eighths. Both have moments \\(0,d^2,0\\). For \\(0<d<1/2\\) the second average of the factor exceeds the first by \\(3d^4(5-15d^2+4d^4)/[(1-d^2)^2(1-4d^2)^2]\\).",
+      "status": "computed",
+      "checks": [
+        233
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 2,
+      "text": "For every possible result I set a shape and velocity everywhere in space. Waves transport them, and the same measurement outcomes appear at all times. The matter response was designed to produce these waves. The total mass stays fixed by the distant field.",
+      "status": "computed",
+      "checks": [
+        224,
+        225,
+        226,
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "Set \\(y=x/L,\\ s=t/L,\\ w=\\sqrt{1+|y|^2},\\ u_0=1/(16w),\\ b=1+u_0,\\ N=(1-u_0)/b\\). Here \\(x\\) is Cartesian position. Take \\(g=-N^2dt^2+h_{ij}dx^idx^j\\), \\(H=b^{-4}h=S^2\\), with \\(S\\) positive, \\(Q=S-S^{-1}\\), \\(P=Q_s\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 2,
+      "text": "The equilibrium \\(Q=P=0\\) gives density \\(\\kappa L^2\\rho_0=3/(4 b^5 w^5)\\) and pressure \\(p_0=\\rho_0 u_0/[3(1-u_0)]\\). Its mass length at infinity is \\(-L\\lim_{r\\to\\infty}r^2\\partial_r b^4/2=L/8\\) for \\(r=|y|\\). The inverse is \\(S=(Q+\\sqrt{Q^2+4I})/2\\). For \\(R=S^{-1}\\), \\(B=S_s\\), \\(C=S_{ss}\\), one has \\(P=B+RBR\\), \\(P_s=C+RCR-2RBRBR\\), \\(H_{ss}=SC+CS+2B^2\\).",
+      "status": "computed",
+      "checks": [
+        224,
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 2,
+      "text": "Evaluate \\(\\kappa T_{ij}\\) as \\(G_{ij}\\) with \\(\\partial_t^2h\\) replaced by \\(b^4H_{ss}/L^2\\) computed with \\(P_s=\\Delta_y Q/16-2P-Q\\). Take \\(\\kappa T_{0\\mu}=G_{0\\mu}\\) on each slice.",
+      "status": "assumed"
+    },
+    {
+      "page": 2,
+      "text": "An acceleration change \\(Y\\) leaves \\(G_{0\\mu}\\) unchanged and changes \\(2N^2G_{ij}\\) by \\(Y-h\\,\\mathrm{tr}_h Y\\), invertible in three dimensions. The maps \\(C\\mapsto SC+CS\\) and \\(C\\mapsto C+RCR\\) have strictly positive factors in an eigenbasis of \\(S\\). Invertibility forces the prescribed wave law. Thus all ten field equations hold in each history. Applying \\({\\cal J}\\) to each residual gives zero. Density and flux are reconstructed.",
+      "status": "computed",
+      "checks": [
+        221,
+        225,
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "The field \\(U=e^sQ\\) solves \\(U_{ss}=\\Delta_y U/16\\). Fourier modes oscillate at \\(|\\xi|/4\\) for spatial frequency \\(\\xi\\). The zero frequency evolves linearly in \\(s\\). The linear map on \\((Q,P)\\) acts on every argument of a joint moment by multilinearity.",
+      "status": "computed",
+      "checks": [
+        225,
+        226
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "The wave estimate includes extra weight far away. This keeps weak disturbances smaller than the increasingly thin atmosphere. A smooth clock then excludes any closed surface on which both future light fronts have nonpositive expansion.",
+      "status": "computed",
+      "checks": [
+        226,
+        227,
+        228,
+        229,
+        230
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "For \\(s\\ge0\\) and smooth initial \\(Q,P\\) on \\(\\mathbb R^3\\) use the finite norm \\(\\delta_0\\) given by the sum of spatial \\(L^2\\) norms with weight \\(W=w^5\\) multiplying the fields and their derivatives through orders four and three respectively. Take \\(E\\) to be half the sum of squares of these weighted norms for \\(U_s,\\nabla_y U/4\\) through order three. Integration by parts produces only the weight flux, with \\(|\\nabla\\log W|\\le5/2\\). Hence \\(E'\\le5E/4\\). Integrate \\(U_s\\) to control \\(U\\). Restoring \\(e^{-s}\\) bounds the evolved data norm by \\(C_0 e^{-3s/8}\\delta_0\\), for a constant \\(C_0\\). Weighted derivatives of \\(Q\\) through spacetime order two are bounded pointwise by the same rate up to a constant, by spatial Sobolev embedding and the wave equation. Smooth matrix inversion transfers the estimate to \\(h-b^4I\\) with a constant depending on \\(\\delta_0\\). The mass integral is unchanged.",
+      "status": "computed",
+      "checks": [
+        225,
+        226,
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "For small \\(\\delta_0\\), \\(I/2\\le h\\le2I\\). Stress errors are bounded by \\(\\rho_0/10\\) in bilinear operator norm in a static orthonormal frame by smoothness and the same weight. Future causal vectors normalized to time component one have spatial norm below two. The paired stress is at least \\((1-4/45-5/10)\\rho_0>0\\). Coordinate speed \\(1/4\\) lies within the metric light cone.",
+      "status": "computed",
+      "checks": [
+        224,
+        226,
+        227,
+        228
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "For the clock \\(\\tau=t-Lw/2\\) the tangent graph has time component \\(y\\cdot v/(2w)\\) for spatial vector \\(v\\). In each tangent two-plane choose orthonormal spatial projections with one perpendicular to \\(y\\). The Hessian of the clock scaled by \\(Lw\\) has background upper bounds \\(-7/16,5/24\\) on their lifts. Their squared lengths are \\(b^4\\) and at least \\(3b^4/4\\). Thus the induced scaled trace is at most \\(-23/288\\). The metric and connection estimates limit its change to \\(1/24\\) for sufficiently small data. At the minimum on a smooth compact spacelike two-surface without boundary, the intrinsic Laplacian is this unscaled trace plus the inner product of the past timelike gradient with the traced normal curvature vector. Nonpositive future expansions make that vector past causal or zero. The Laplacian would be negative, a contradiction.",
+      "status": "computed",
+      "checks": [
+        226,
+        229,
+        230
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "We do not assume that word length measures energy. If a clock and the measured system share a fixed total and each has nonnegative energy, the system has a limited energy range. Exact exponential fading of a nonzero bounded signal conflicts with this closed-system interpretation.",
+      "status": "computed",
+      "checks": [
+        231,
+        232,
+        234
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "At fixed amplitude the peak magnitude of the fourth spatial derivative of a localized sine grows as the fourth power of frequency on its plateau. The wave result has no frequency cutoff but restricts initial derivatives for the geometric guarantees. If \\(m=\\nu j+E_{\\rm rest}\\), \\(\\nu>0\\), \\(E_{\\rm rest}\\ge E_{\\min}\\), then \\(j\\le(m-E_{\\min})/\\nu\\) for word length \\(j\\). The suffix can be arbitrarily long only if this energy accounting is relaxed. Unitary conjugation preserves operator norm, so a nonzero operator tending to zero in norm cannot be such a conjugation.",
+      "status": "computed",
+      "checks": [
+        220,
+        225,
+        226,
+        231,
+        232
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "As a separate hypothesis use a clock and system with additive nonnegative energies totaling \\(m\\). At system energy \\(E\\) the clock bra supplies a phase \\(e^{i(m-E)t}\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 4,
+      "text": "Remove the common phase. Use an inner product linear in the second argument. Let the resulting time-independent self-adjoint generator \\(H_c\\) have spectrum in \\([0,m]\\). For a normalized state \\(\\psi\\) and bounded observable \\(A_c\\), the signal \\(F(z)=\\langle\\psi,e^{iH_c z} A_c e^{-iH_c z}\\psi\\rangle\\) is entire. In the upper half-plane \\(e^{imz}F(z)\\) is bounded by \\(\\|A_c\\|\\) because both exponentials after distributing the phase are contractions.",
+      "status": "computed",
+      "checks": [
+        231,
+        232,
+        234
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "If \\(F\\) is nonzero, take \\(\\eta>0\\) with \\(F(i\\eta)\\ne0\\) and \\(C>\\|A_c\\|\\). Map the disk to the upper half-plane by \\(z=i\\eta(1+\\zeta)/(1-\\zeta)\\) and set \\(f=e^{imz}F(z)/C\\). The circular mean of \\(\\log|f|\\) is at least \\(\\log|f(0)|\\) by removing interior zeros with factors of unit modulus on the circle and using harmonic averaging. Fatou's inequality for \\(-\\log|f|\\) gives a finite integral of \\(\\log(C/|F(t)|)\\) against \\(\\eta\\,dt/[\\pi(t^2+\\eta^2)]\\). A positive-time exponential bound on the signal forces a divergent logarithmic tail. The wave rate \\(3/(8L)\\) is therefore impossible for a nonzero signal of a fixed bounded observable under this clock hypothesis.",
+      "status": "computed",
+      "checks": [
+        226,
+        231,
+        234
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "Fixed gravitational mass alone does not impose the clock hypothesis. A dynamical quantum metric, a universal energy law and general nonlinear stability with independent matter are \\textbf{NOT COMPUTED}.",
+      "status": "assumed"
+    },
+    {
+      "page": 5,
+      "text": "Each program evaluated the same sequence of exact arithmetic instructions. Separate symbolic calculations checked key identities. Finite examples can expose mistakes in formulas. The global conclusions also require the mathematical arguments.",
+      "status": "cited",
+      "reference": "Verification procedure",
+      "source_page": "Local six-language run"
+    },
+    {
+      "page": 5,
+      "text": "220 / First-letter effects / 152",
+      "status": "computed",
+      "checks": [
+        220
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "221 / Joint compression and vacuum / 176",
+      "status": "computed",
+      "checks": [
+        221
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "222 / Constraint covariance / 306",
+      "status": "computed",
+      "checks": [
+        222
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "223 / Bell distributions / 160",
+      "status": "computed",
+      "checks": [
+        223
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "224 / Static geometry and mass / 25",
+      "status": "computed",
+      "checks": [
+        224
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "225 / Wave and moment transport / 340",
+      "status": "computed",
+      "checks": [
+        225
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "226 / Weighted flux estimate / 845",
+      "status": "computed",
+      "checks": [
+        226
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "227 / Matrix jets and Einstein tensor / 1,458",
+      "status": "computed",
+      "checks": [
+        227
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "228 / Density and signal margins / 96",
+      "status": "computed",
+      "checks": [
+        228
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "229 / Clock Hessian / 16",
+      "status": "computed",
+      "checks": [
+        229
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "230 / Minimum and trace margin / 243",
+      "status": "computed",
+      "checks": [
+        230
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "231 / Frequency and operator norm / 96",
+      "status": "computed",
+      "checks": [
+        231
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "232 / Fixed energy bound / 363",
+      "status": "computed",
+      "checks": [
+        232
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "233 / Higher metric moments / 93",
+      "status": "computed",
+      "checks": [
+        233
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "234 / Clock phases and logarithm / 806",
+      "status": "computed",
+      "checks": [
+        234
+      ],
+      "commit": "c899bee0f4b79ee64076c0db518f4649b4542811"
+    },
+    {
+      "page": 5,
+      "text": "Each of Rust, C, C++, Python, Ruby and Wolfram Language recorded \\textbf{5,175} new comparisons and \\textbf{398,999} in total. The deterministic calculation commit for twelve paths is\\par \\texttt{c899bee0f4b79ee64076c0db518f4649b4542811}",
+      "status": "cited",
+      "reference": "Local calculation c899bee0f4b79ee64076c0db518f4649b4542811",
+      "source_page": "Inputs and results"
+    },
+    {
+      "page": 5,
+      "text": "I replaced an oversized instruction literal by checked multiplication and split a symbolic contraction test into the modulus identity and the sign of the exponent. Review clarified the Bell normalization and speed assumption. The code now checks the vacuum separately and derives the energy bound from the remainder floor. Review also clarified the limits of the plotted statistic and the fixed observable hypothesis. A separate curvature contraction was added. Review clarified the relevant covariances and the nine arithmetic samples. All six programs ran again.",
+      "status": "cited",
+      "reference": "Correction record",
+      "source_page": "Local development and independent review"
+    },
+    {
+      "page": 5,
+      "text": "Match /root/correlation\\_terms for terminology and /root/correlation\\_paper, /root/correlation\\_record and /root/correlation\\_master for independent text and ledger review. This is internal review.",
+      "status": "cited",
+      "reference": "Activity record",
+      "source_page": "Reviewer assignments and replies"
+    },
+    {
+      "page": 6,
+      "text": "The first calculation runs all six implementations. The short Rust sequence shows how to run that implementation by itself. A local comparison of files cannot confirm publication to a remote server.",
+      "status": "cited",
+      "reference": "Local verification",
+      "source_page": "Purpose of the commands"
+    },
+    {
+      "page": 6,
+      "text": "Start in the configured project root. The stream generator emits integer operations and comparisons. Each language implements the same verifier. The installed Wolfram kernel also checks the analytic expressions independently. No numerical time integrator was used.",
+      "status": "cited",
+      "reference": "Local toolchain",
+      "source_page": "Project environment and exact arithmetic"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{source my-venv/bin/activate}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{make check}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{DIRECT\\_WOLFRAM\\_KERNEL=1 make verify}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{work=\\$(mktemp -d)}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{python checks/program.py \"\\$work/ops\"}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{cd checks/rust}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{/Users/nsh/.cargo/bin/cargo build --offline}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{/Users/nsh/.cargo/bin/cargo run --offline -- \"\\$work/ops\"}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{cd ../..}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{make check}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{make build}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{scripts/Publish-and-Verify.command --preflight}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "The initial attempt to read GitHub main failed during name resolution for github.com. The normal \\texttt{scripts/Publish-and-Verify.command} invocation stages only the registered paths, requests validation of the exact candidate and checks the remote commit and files. A local preflight or calculation identifier is insufficient evidence of a push.",
+      "status": "cited",
+      "reference": "Git transport",
+      "source_page": "Remote branch and comparison"
+    },
+    {
+      "page": 6,
+      "text": "The measurement, initial profile assignments, background, slicing and stress response are postulates. The proofs use an explicit solution and inequalities for continuous variables. Comparison counts refer to individual arithmetic components. They cannot validate the postulates as physical laws.",
+      "status": "cited",
+      "reference": "Model choices",
+      "source_page": "Limits of the evidence"
+    }
+  ]
+}

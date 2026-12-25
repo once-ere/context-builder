@@ -1,6 +1,7 @@
 {
   "edition": "locality-and-collapse",
   "calculation_commit": "befed231ed438c2431bc1499866d33d3e55d126f",
+  "reverified_in": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
   "programs": [
     "checks/c/CMakeLists.txt",
     "checks/c/main.c",
@@ -33,11 +34,11 @@
   },
   "sha256": {
     "checks/c/CMakeLists.txt": "ae78c9ac873314a2288f48f3a86158bbfe7deb97a7132b7191a48dcec77951b5",
-    "checks/c/main.c": "9c09d312d4fab20288ebdcb98f2569dc4be8b73d7afff2de62c1cf8297c8bdbe",
+    "checks/c/main.c": "609a8b59a6c8132e07b7f6dc2e155f0692bccb1c0d37867f8d4c902ff8031253",
     "checks/cpp/main.cpp": "12d1e312fecf1a197e70b86d3d94e5c2d251333b18e13d2517c5d33fc289f9f6",
-    "checks/evidence/run.txt": "8856929f52216e1065532d15327381fac304d4ec07d2f21fd9ba73e8e187a179",
-    "checks/mathematica/main.wls": "3598f3b7ae17afd82dacc6438557c29fc43523001cdd8d7470c3befab8e51ed1",
-    "checks/program.py": "9e35996d46ed4b79df8a013701c5b5472bb8f0a0b5195b5dd6222411a3d286ee",
+    "checks/evidence/run.txt": "b41482ae118ac787003f3c470a87d7ee4e2df0d9e868db5bf24a95493c056aa3",
+    "checks/mathematica/main.wls": "fd145e8e4ee7ebe631d7d24847ff4cc112ab6a3b6977704077cd6698fa4cc1c7",
+    "checks/program.py": "ec73aad2dd8fdccca78825143f524ed07f8cdf3c0e1f821d4e32b5d852094139",
     "checks/python/main.py": "3f4211b130abaed42f353e9eb76ad977487c231d29fe44d8c2e47e11a140c028",
     "checks/ruby/main.rb": "695c77d49a06080a7a6c6683841a0821095ecb9481810887577d0e9dca67db98",
     "checks/rust/Cargo.lock": "da31357580b782f0a0ab790e5621ad5abcba26d63f27d953d4c1c928a1af728e",
@@ -200,7 +201,7 @@
     },
     {
       "page": 4,
-      "text": "Use identical free massless, minimally coupled fields. In each sector let \\(W_\\pm(x,y)\\) now denote the two-point function of a state, distinguished by its two point arguments from a Weyl operator. Choose states with the same short-distance singularity and the same local stress subtraction. Postulate\n\\[\n \\mathcal G_{\\mu\\nu}=8\\pi G(T^{\\rm other}_{\\mu\\nu}+\\mathcal S_{\\mu\\nu}),\\qquad\n \\mathcal S_{\\mu\\nu}=\\langle T_{\\mu\\nu}\\rangle_+-\\langle T_{\\mu\\nu}\\rangle_- .\n\\]\nHere \\(\\mathcal G_{\\mu\\nu}={}^{4}R_{\\mu\\nu}-g_{\\mu\\nu}{}^{4}R/2\\) is the Einstein tensor. Other matter is conserved within each smooth region. At an interface require continuity of the total normal stress-energy flux. Restrict the difference to a finite sum\n\\[\n D(x,y)=W_+(x,y)-W_-(x,y)\n       =\\sum_{\\alpha=1}^m\\epsilon_\\alpha u_\\alpha(x)u_\\alpha(y),\\quad\n \\epsilon_\\alpha=\\pm1,\\qquad \\Box_g u_\\alpha=0\n\\]\nfor smooth real solutions \\(u_\\alpha\\).",
+      "text": "Use identical free massless, minimally coupled fields. In each sector let \\(W_\\pm(x,y)\\) now denote the two-point function of a state, distinguished by its two point arguments from a Weyl operator. Choose states with the same short-distance singularity and the same local stress subtraction. Postulate\n\\[\n \\mathcal G_{\\mu\\nu}=8\\pi G(T^{\\rm other}_{\\mu\\nu}+\\mathcal S_{\\mu\\nu}),\\qquad\n \\mathcal S_{\\mu\\nu}=\\langle T_{\\mu\\nu}\\rangle_+-\\langle T_{\\mu\\nu}\\rangle_- .\n\\]\nHere \\(\\mathcal G_{\\mu\\nu}={}^{4}R_{\\mu\\nu}-g_{\\mu\\nu}{}^{4}R/2\\) is the Einstein tensor. Other matter is conserved within each smooth region. At an interface require continuity of the total normal stress-energy flux. Restrict the difference to a finite sum of \\(n_{\\rm s}\\) terms\n\\[\n D(x,y)=W_+(x,y)-W_-(x,y)\n       =\\sum_{\\alpha=1}^{n_{\\rm s}}\\epsilon_\\alpha u_\\alpha(x)u_\\alpha(y),\\quad\n \\epsilon_\\alpha=\\pm1,\\qquad \\Box_g u_\\alpha=0\n\\]\nfor smooth real solutions \\(u_\\alpha\\).",
       "status": "assumed"
     },
     {
@@ -339,7 +340,7 @@
     },
     {
       "page": 7,
-      "text": "Define the spherical mass \\(m\\) by \\(1-2Gm/R=\\nabla R\\cdot\\nabla R\\). Thus \\(2Gm=A\\sin^3\\chi\\). For \\(0<\\chi\\le\\chi_b\\) and \\(\\dot a<0\\) the ingoing expansion is negative. Both are strictly negative, making a future trapped sphere, exactly when \\(R<2Gm\\). Any positive rescaling of a null normal preserves this sign.",
+      "text": "Define the enclosed mass \\(m_{\\rm enc}\\) by \\(1-2Gm_{\\rm enc}/R=\\nabla R\\cdot\\nabla R\\). Thus \\(2Gm_{\\rm enc}=A\\sin^3\\chi\\). For \\(0<\\chi\\le\\chi_b\\) and \\(\\dot a<0\\) the ingoing expansion is negative. Both are strictly negative, making a future trapped sphere, exactly when \\(R<2Gm_{\\rm enc}\\). Any positive rescaling of a null normal preserves this sign.",
       "status": "computed",
       "checks": [
         159,
@@ -409,7 +410,7 @@
     },
     {
       "page": 9,
-      "text": "Set \\(s=\\sin\\chi_b\\), \\(y=a/A\\), \\(\\lambda=B/A^4\\) and \\(h_*(y)=1/y-\\lambda/y^4\\). The symbol \\(h_*\\) denotes a dimensionless function, distinct from the wave \\(h\\). Write \\(\\mathcal C=2Gm/R\\) for compactness.",
+      "text": "Set \\(s=\\sin\\chi_b\\), \\(y=a/A\\), \\(\\lambda=B/A^4\\) and \\(h_*(y)=1/y-\\lambda/y^4\\). The symbol \\(h_*\\) denotes a dimensionless function, distinct from the wave \\(h\\). Write \\(\\mathcal C=2Gm_{\\rm enc}/R\\) for compactness.",
       "status": "assumed",
       "kind": "definition"
     },
@@ -478,7 +479,7 @@
     },
     {
       "page": 10,
-      "text": "The peak is at \\(x_*=(256/85)^{1/3}>1\\), with \\(\\mathcal C_{\\rm max}=255/(336x_*)<1\\). The minimum radius \\(L/2\\) is below \\(2M=85L/168\\). The relevant mass at a sphere is the enclosed mass \\(m\\), which changes when pressure does work.",
+      "text": "The peak is at \\(x_*=(256/85)^{1/3}>1\\), with \\(\\mathcal C_{\\rm max}=255/(336x_*)<1\\). The minimum radius \\(L/2\\) is below \\(2M=85L/168\\). The relevant mass at a sphere is the enclosed mass \\(m_{\\rm enc}\\), which changes when pressure does work.",
       "status": "computed",
       "checks": [
         160,
@@ -572,7 +573,7 @@
     },
     {
       "page": 12,
-      "text": "The time-radial block is proportional to the metric, so its flux \\(T(V,n_b)\\) vanishes. Its normal stress is \\(-3Q/(\\kappa R_b^6)=-3B/(\\kappa a^6)=p\\), exactly the interior pressure. The mass and work relations are\n\\[\n Gm_b=M-\\frac{Q}{2R_b^3},\\qquad\n \\frac{d m_b}{d\\tau}=-4\\pi R_b^2p\\,\\dot R_b .\n\\]\nThe normal stress mismatch with vacuum would be nonzero for \\(B>0\\). The boundary match is part of the solution.",
+      "text": "The time-radial block is proportional to the metric, so its flux \\(T(V,n_b)\\) vanishes. Its normal stress is \\(-3Q/(\\kappa R_b^6)=-3B/(\\kappa a^6)=p\\), exactly the interior pressure. For the enclosed mass \\(m_{{\\rm enc},b}\\) at the moving edge and fixed total mass length \\(M\\),\n\\[\n Gm_{{\\rm enc},b}=M-\\frac{Q}{2R_b^3},\\qquad\n \\frac{d m_{{\\rm enc},b}}{d\\tau}=-4\\pi R_b^2p\\,\\dot R_b .\n\\]\nThe normal stress mismatch with vacuum would be nonzero for \\(B>0\\). The boundary match is part of the solution.",
       "status": "computed",
       "checks": [
         158,
@@ -890,7 +891,7 @@
     },
     {
       "page": 17,
-      "text": "The two signs on a quantum state label independent fields. The signs on \\(\\theta_\\pm\\) label outward and inward light. \\(T_{\\mu\\nu}\\) denotes stress and \\(T\\) the exterior time coordinate. \\(R\\) in the Cauchy equations is the spatial curvature scalar. From section 7 it is areal radius. \\(M\\) is a length, \\(m\\) a physical enclosed mass, and \\(Q\\) an exterior metric coefficient. The dust parameter \\(\\eta\\) is fixed by the cycloid. In the new interior its counterpart is defined by integrating \\(d\\tau/a\\). \\(v\\) denotes the normal derivative of the scalar in sections 5--6, a tangent component in section 14 and the plotted contraction speed only in section 15.",
+      "text": "The two signs on a quantum state label independent fields. The signs on \\(\\theta_\\pm\\) label outward and inward light. \\(T_{\\mu\\nu}\\) denotes stress and \\(T\\) the exterior time coordinate. \\(R\\) in the Cauchy equations is the spatial curvature scalar. From section 7 it is areal radius. \\(M\\) is a length, \\(m_{\\rm enc}\\) a physical enclosed mass, and \\(Q\\) an exterior metric coefficient. The dust parameter \\(\\eta\\) is fixed by the cycloid. In the new interior its counterpart is defined by integrating \\(d\\tau/a\\). \\(v\\) denotes the normal derivative of the scalar in sections 5--6, a tangent component in section 14 and the plotted contraction speed only in section 15.",
       "status": "assumed",
       "kind": "definition"
     },

@@ -10,9 +10,23 @@ while read -r local_ref local_id remote_ref remote_id; do
         echo 'Rules J1 and J3 require publication to main without deletion.' >&2
         exit 1
     fi
-    if ! [[ "$remote_id" =~ ^0+$ ]] && ! git merge-base --is-ancestor "$remote_id" "$local_id"; then
-        echo 'Rule J2 requires a fast-forward push. Fetch and inspect main.' >&2
-        exit 1
+    if ! [[ "$remote_id" =~ ^0+$ ]]; then
+        # The server advertises an object ID without sending its history.
+        # An absent object is not evidence that the histories diverged.
+        if ! git cat-file -e "$remote_id^{commit}" 2>/dev/null; then
+            echo "Git cannot find remote main commit $remote_id locally." >&2
+            echo 'From the project root run ./scripts/Publish-and-Verify.command to fetch and compare main.' >&2
+            exit 1
+        fi
+        if ! git merge-base --is-ancestor "$remote_id" "$local_id"; then
+            if git merge-base --is-ancestor "$local_id" "$remote_id"; then
+                echo 'The proposed commit is behind remote main. Git push excludes uncommitted changes.' >&2
+                echo 'From the project root run ./scripts/Publish-and-Verify.command.' >&2
+            else
+                echo 'Cannot verify a fast-forward. Inspect local and remote main before publishing.' >&2
+            fi
+            exit 1
+        fi
     fi
     # Reuse only the validated registered paths, including files removed from the index.
     python scripts/layout.py --tree "$local_id"

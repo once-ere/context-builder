@@ -102,10 +102,10 @@ The upward squared norm exceeds that for an elementary creator on \(|j\rangle\) 
  \mathcal G_{\mu\nu}=8\pi G(T^{\rm other}_{\mu\nu}+\mathcal S_{\mu\nu}),\qquad
  \mathcal S_{\mu\nu}=\langle T_{\mu\nu}\rangle_+-\langle T_{\mu\nu}\rangle_- .
 \]
-Here \(\mathcal G_{\mu\nu}={}^{4}R_{\mu\nu}-g_{\mu\nu}{}^{4}R/2\) is the Einstein tensor. Other matter is conserved within each smooth region. At an interface require continuity of the total normal stress-energy flux. Restrict the difference to a finite sum
+Here \(\mathcal G_{\mu\nu}={}^{4}R_{\mu\nu}-g_{\mu\nu}{}^{4}R/2\) is the Einstein tensor. Other matter is conserved within each smooth region. At an interface require continuity of the total normal stress-energy flux. Restrict the difference to a finite sum of \(n_{\rm s}\) terms
 \[
  D(x,y)=W_+(x,y)-W_-(x,y)
-       =\sum_{\alpha=1}^m\epsilon_\alpha u_\alpha(x)u_\alpha(y),\quad
+       =\sum_{\alpha=1}^{n_{\rm s}}\epsilon_\alpha u_\alpha(x)u_\alpha(y),\quad
  \epsilon_\alpha=\pm1,\qquad \Box_g u_\alpha=0
 \]
 for smooth real solutions \(u_\alpha\).}
@@ -184,7 +184,7 @@ Indeed \(d\tau/d\eta=a\) and \(\dot a=-\tan(\eta/2)\). The future radial null ve
    =\frac2R(\dot a\sin\chi\pm\cos\chi),\qquad
  \frac{R^2}{4}\theta_+\theta_-=\frac{A\sin^2\chi}{a}-1 .
 \]}
-\entry{Deduction / Checks 159, 161}{Define the spherical mass \(m\) by \(1-2Gm/R=\nabla R\cdot\nabla R\). Thus \(2Gm=A\sin^3\chi\). For \(0<\chi\le\chi_b\) and \(\dot a<0\) the ingoing expansion is negative. Both are strictly negative, making a future trapped sphere, exactly when \(R<2Gm\). Any positive rescaling of a null normal preserves this sign.}
+\entry{Deduction / Checks 159, 161}{Define the enclosed mass \(m_{\rm enc}\) by \(1-2Gm_{\rm enc}/R=\nabla R\cdot\nabla R\). Thus \(2Gm_{\rm enc}=A\sin^3\chi\). For \(0<\chi\le\chi_b\) and \(\dot a<0\) the ingoing expansion is negative. Both are strictly negative, making a future trapped sphere, exactly when \(R<2Gm_{\rm enc}\). Any positive rescaling of a null normal preserves this sign.}
 \entry{Check 159}{For \(\chi_b=\pi/6\) the outgoing expansion reaches zero at \(a=A/4\), \(\eta=2\pi/3\), \(\tau=A(\pi/3+\sqrt3/4)<\pi A/2\). At \(a=A/8\) the two values \(R\theta_\pm=-\sqrt7\pm\sqrt3\) are negative. Nearby interior spheres also pass this strict test. Exact reproduction of this dust spacetime and removal of its trapped surfaces are incompatible.}
 \clearpage
 \topic{08}{Changing the source before the crossing}
@@ -213,7 +213,7 @@ This checks the motion as well as the energy balance.}
 \level{For Advanced Placement students}
 \entry{Deduction / Checks 159, 160, 164}{Stopping the star at a nonzero radius prevents a zero-radius endpoint in this model. The outgoing light could still start shrinking earlier. To keep the outgoing light strictly expanding, the largest compactness reached anywhere along the way must remain below one.}
 \level{For first-year graduate students}
-\entry{Definition}{Set \(s=\sin\chi_b\), \(y=a/A\), \(\lambda=B/A^4\) and \(h_*(y)=1/y-\lambda/y^4\). The symbol \(h_*\) denotes a dimensionless function, distinct from the wave \(h\). Write \(\mathcal C=2Gm/R\) for compactness.}
+\entry{Definition}{Set \(s=\sin\chi_b\), \(y=a/A\), \(\lambda=B/A^4\) and \(h_*(y)=1/y-\lambda/y^4\). The symbol \(h_*\) denotes a dimensionless function, distinct from the wave \(h\). Write \(\mathcal C=2Gm_{\rm enc}/R\) for compactness.}
 \entry{Deduction / Checks 158, 159, 164}{For \(\lambda>0\), \(\dot a^2=h_*-1\) and
 \[
  \mathcal C(\chi)=\sin^2\chi\,h_*(y),\qquad
@@ -243,7 +243,7 @@ At the lower equality there is a marginal sphere. Below it, with \(0<\lambda<27s
     =\frac{(x-1)(4-x)(21x^2+20x+16)}{21x^4}.
 \]
 The acceleration \(L\ddot a\) at \(x=1,4\) is \(57/14,-27/224\), respectively. The travel time \(L\int_1^4 dx/\sqrt{\dot a^2(x)}\) is finite because each endpoint is a simple root of the squared speed. The smooth acceleration equation continues the motion through each turn. Time reversal and uniqueness yield repeated cycles.}
-\entry{Deduction / Checks 160, 161, 164}{The peak is at \(x_*=(256/85)^{1/3}>1\), with \(\mathcal C_{\rm max}=255/(336x_*)<1\). The minimum radius \(L/2\) is below \(2M=85L/168\). The relevant mass at a sphere is the enclosed mass \(m\), which changes when pressure does work.}
+\entry{Deduction / Checks 160, 161, 164}{The peak is at \(x_*=(256/85)^{1/3}>1\), with \(\mathcal C_{\rm max}=255/(336x_*)<1\). The minimum radius \(L/2\) is below \(2M=85L/168\). The relevant mass at a sphere is the enclosed mass \(m_{\rm enc}\), which changes when pressure does work.}
 \begin{center}
 \begin{tikzpicture}[x=3.5cm,y=2.0cm,font=\sffamily\small]
 \foreach \y in {0,.5,1,1.5}{\draw[slate!22](.6,\y)--(4.1,\y);\node[left]at(.6,\y){\y};}
@@ -295,10 +295,10 @@ All off-diagonal entries vanish. Substitution of the exterior metric yields
  \kappa T^\mu{}_\nu=\frac{3Q}{r^6}\operatorname{diag}(-1,-1,2,2).
 \]
 The density \(\rho_e=3Q/(\kappa r^6)\) gives radial pressure \(p_r=-\rho_e\) and angular pressure \(p_t=2\rho_e\). Radial conservation reduces to \(p_r'+2(p_r-p_t)/r=0\), since \(\rho_e+p_r=0\).}
-\entry{Deduction / Checks 158, 161, 162}{The time-radial block is proportional to the metric, so its flux \(T(V,n_b)\) vanishes. Its normal stress is \(-3Q/(\kappa R_b^6)=-3B/(\kappa a^6)=p\), exactly the interior pressure. The mass and work relations are
+\entry{Deduction / Checks 158, 161, 162}{The time-radial block is proportional to the metric, so its flux \(T(V,n_b)\) vanishes. Its normal stress is \(-3Q/(\kappa R_b^6)=-3B/(\kappa a^6)=p\), exactly the interior pressure. For the enclosed mass \(m_{{\rm enc},b}\) at the moving edge and fixed total mass length \(M\),
 \[
- Gm_b=M-\frac{Q}{2R_b^3},\qquad
- \frac{d m_b}{d\tau}=-4\pi R_b^2p\,\dot R_b .
+ Gm_{{\rm enc},b}=M-\frac{Q}{2R_b^3},\qquad
+ \frac{d m_{{\rm enc},b}}{d\tau}=-4\pi R_b^2p\,\dot R_b .
 \]
 The normal stress mismatch with vacuum would be nonzero for \(B>0\). The boundary match is part of the solution.}
 \level{A local interpretation and its limit}
@@ -392,7 +392,7 @@ Check & Subject & Comparisons per run\\\midrule
 \entry{Source}{The question supplied J. Robert Oppenheimer and Hartland Snyder, \emph{On Continued Gravitational Contraction}, \href{https://link.aps.org/doi/10.1103/PhysRev.56.455}{DOI 10.1103/PhysRev.56.455}, and a \href{https://en.wikipedia.org/wiki/Oppenheimer\%E2\%80\%93Snyder_model}{model overview}. I did not open either link or search for sources. I used the closed homogeneous dust model as the starting assumption and derived the signs and matching conditions directly. The alternative source and exterior are proposals. Historical originality is unverified.}
 \level{For first-year graduate students}
 \level{Conventions}
-\entry{Definition}{The two signs on a quantum state label independent fields. The signs on \(\theta_\pm\) label outward and inward light. \(T_{\mu\nu}\) denotes stress and \(T\) the exterior time coordinate. \(R\) in the Cauchy equations is the spatial curvature scalar. From section 7 it is areal radius. \(M\) is a length, \(m\) a physical enclosed mass, and \(Q\) an exterior metric coefficient. The dust parameter \(\eta\) is fixed by the cycloid. In the new interior its counterpart is defined by integrating \(d\tau/a\). \(v\) denotes the normal derivative of the scalar in sections 5--6, a tangent component in section 14 and the plotted contraction speed only in section 15.}
+\entry{Definition}{The two signs on a quantum state label independent fields. The signs on \(\theta_\pm\) label outward and inward light. \(T_{\mu\nu}\) denotes stress and \(T\) the exterior time coordinate. \(R\) in the Cauchy equations is the spatial curvature scalar. From section 7 it is areal radius. \(M\) is a length, \(m_{\rm enc}\) a physical enclosed mass, and \(Q\) an exterior metric coefficient. The dust parameter \(\eta\) is fixed by the cycloid. In the new interior its counterpart is defined by integrating \(d\tau/a\). \(v\) denotes the normal derivative of the scalar in sections 5--6, a tangent component in section 14 and the plotted contraction speed only in section 15.}
 \level{Commands on the configured Mac}
 \entry{Source}{Run the first two commands from the project root for the full calculation. Each implementation has a verification function taking a path to the arithmetic stream. The remaining commands reproduce the Rust run separately.}
 \entry{Run}{\texttt{source my-venv/bin/activate}}

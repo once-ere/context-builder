@@ -1,0 +1,1203 @@
+{
+  "edition": "full-metric",
+  "calculation_commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+  "checks": {
+    "263": 114,
+    "264": 930,
+    "265": 113,
+    "266": 2049,
+    "267": 63,
+    "268": 922,
+    "269": 19,
+    "270": 51,
+    "271": 240,
+    "272": 160,
+    "273": 7,
+    "274": 17,
+    "275": 114,
+    "276": 90
+  },
+  "sha256": {
+    "checks/c/CMakeLists.txt": "ae78c9ac873314a2288f48f3a86158bbfe7deb97a7132b7191a48dcec77951b5",
+    "checks/c/main.c": "609a8b59a6c8132e07b7f6dc2e155f0692bccb1c0d37867f8d4c902ff8031253",
+    "checks/cpp/main.cpp": "12d1e312fecf1a197e70b86d3d94e5c2d251333b18e13d2517c5d33fc289f9f6",
+    "checks/evidence/run.txt": "b41482ae118ac787003f3c470a87d7ee4e2df0d9e868db5bf24a95493c056aa3",
+    "checks/mathematica/main.wls": "fd145e8e4ee7ebe631d7d24847ff4cc112ab6a3b6977704077cd6698fa4cc1c7",
+    "checks/program.py": "ec73aad2dd8fdccca78825143f524ed07f8cdf3c0e1f821d4e32b5d852094139",
+    "checks/python/main.py": "3f4211b130abaed42f353e9eb76ad977487c231d29fe44d8c2e47e11a140c028",
+    "checks/ruby/main.rb": "695c77d49a06080a7a6c6683841a0821095ecb9481810887577d0e9dca67db98",
+    "checks/rust/Cargo.lock": "da31357580b782f0a0ab790e5621ad5abcba26d63f27d953d4c1c928a1af728e",
+    "checks/rust/Cargo.toml": "8e5f9648ed13ad78367e4ba95ee10a848f870b220c10cca532ff65dcb0777a68",
+    "checks/rust/src/main.rs": "0fa4d3125b94a673dad9609699e97781037187e8e2de63e4492d60229108d2af",
+    "scripts/verify.sh": "3262707883fe0d22b2ce76626927ead977a0029d3bd6d7835069e57926f248cb"
+  },
+  "master_pages": [
+    309,
+    328
+  ],
+  "claims": [
+    {
+      "page": 1,
+      "text": "\\textbf{Yes, as a model of quantum measurements.} I construct a four-dimensional metric that fluctuates in a ball outside a neutral mass. Inside the ball all ten independent entries can change. Outside it the metric has its usual Schwarzschild values. The mass measured at infinity stays exactly \\(m\\).",
+      "status": "computed",
+      "checks": [
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "A shared quantum oscillator is used twice, with a time delay. The delay is long enough for light to cross the ball. All metric entries and all inverse entries commute at spacelike separation. A later reading at the same place can fail to commute with an earlier one.",
+      "status": "computed",
+      "checks": [
+        264,
+        267,
+        268,
+        269
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "The model supplies a nonlinear operator metric with a uniform inverse bound and quantitative stability of its readings. It fails two physical tests. The time generator has no lower bound. A configuration in the support of its local field distribution violates the vacuum Hamiltonian constraint, with negative required energy density. Thus this construction fails as a quantization of Einstein gravity.",
+      "status": "computed",
+      "checks": [
+        265,
+        266,
+        268,
+        269,
+        270,
+        273,
+        275,
+        276
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "I give two conditional obstructions. The first concerns a local observable evolved by a Hamiltonian obtained entirely from the metric at spatial infinity. The second concerns continuous point observables with finite vacuum excitation energy and a positive generator. They require different hypotheses.",
+      "status": "computed",
+      "checks": [
+        263,
+        268,
+        270,
+        271,
+        272
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "General nonlinear stability of the Einstein initial value problem, a quantum algebra implementing all four constraints, and complete unification at all energies are \\textbf{NOT COMPUTED}. The construction uses a preferred time and a prescribed spatial region. No claim of historical priority is made.",
+      "status": "assumed"
+    },
+    {
+      "page": 2,
+      "text": "Use a distant observer's clock and a spherical radius determined by area in the reference geometry. The quantum changes will be confined to a ball well outside the Schwarzschild radius. At very large distances the geometry is unchanged.",
+      "status": "computed",
+      "checks": [
+        263,
+        267
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "Set the speed of light and reduced Planck constant to one. Use Newton constant \\(G>0\\), constant mass \\(m>0\\), mass length \\(M=Gm\\), zero electric charge and zero cosmological constant. Work on the open exterior \\(r>2M\\) with static time \\(t\\), spatial coordinates \\(x=(x^1,x^2,x^3)\\), radius \\(r=|x|\\), and \\(n=x/r\\). Set \\(F=1-2M/r\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 2,
+      "text": "Use the coframe, a basis of one-forms,\n\\[\n e^0=\\sqrt F\\,dt,\\qquad e^i=dx^i+(F^{-1/2}-1)n^i\\,dr,\\quad\n \\eta={\\rm diag}(-1,1,1,1).\n\\]\nThe reference metric is \\(\\bar g=\\eta_{ab}e^a\\otimes e^b\\), summed over frame labels \\(0,\\ldots,3\\). Spatial labels run from one to three.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 2,
+      "text": "Since \\(nn^{\\mathsf T}\\) is a projection, the spatial metric is \\(\\bar h_{ij}=\\delta_{ij}+A n_i n_j\\), with \\(A=2M/(r-2M)\\). This gives the vacuum Schwarzschild metric with radial coefficient \\(F^{-1}\\). Its Ricci tensor is zero. Using \\(\\partial_j n_i=(\\delta_{ij}-n_i n_j)/r\\) gives\n\\[\n n^i(\\partial_j\\bar h_{ij}-\\partial_i\\bar h_{jj})=2A/r .\n\\]",
+      "status": "computed",
+      "checks": [
+        263
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 2,
+      "text": "The Arnowitt--Deser--Misner (ADM) mass is the limit of the integral of this expression over a coordinate sphere divided by \\(16\\pi G\\). It is \\(\\lim_{r\\to\\infty}r A/(2G)=m\\). Every metric below agrees identically on all sufficiently distant spheres, including spatial derivatives. Its asymptotic mass is \\(mI\\), with \\(I\\) the identity. No radial mass function or clock energy subtraction is used.",
+      "status": "computed",
+      "checks": [
+        263,
+        265
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "The ball has radius \\(M\\) and its center is \\(10M\\) from the origin. To control signals I need an upper bound on how long it takes to connect any two points in the ball. One explicit route is enough.",
+      "status": "computed",
+      "checks": [
+        263,
+        267,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "Let \\(x_0=(10M,0,0)\\), \\(B=\\{x:|x-x_0|<M\\}\\), and\n\\[\n w(x)=(1-|x-x_0|^2/M^2)_+^6,\\qquad v_+=\\max(v,0).\n\\]\nUse a dimensionless amplitude \\(0<\\epsilon\\le1/4\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 3,
+      "text": "The cutoff \\(w\\) is \\(C^5\\) across the edge. Along the straight spatial segment between two points of the ball, \\(r\\ge9M\\) by convexity, so \\(F\\ge7/9\\). The reference optical length, the travel time of a null path following this segment, satisfies\n\\[\n dt_{\\rm null}^2=F^{-2}dr^2+F^{-1}(|dx|^2-dr^2)\n \\le F^{-2}|dx|^2 .\n\\]\nThe segment has length at most \\(2M\\). Its optical length is at most \\(18M/7\\). Any longer time permits a timelike connection. No assertion about a shortest geodesic is needed.",
+      "status": "computed",
+      "checks": [
+        263,
+        267,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "\\textbf{Location in a spatial slice.} Coordinates are in units of \\(M\\). The ball lies between radii \\(9M\\) and \\(11M\\). The shaded disk of radius \\(2M\\) is excluded. Checks 263 and 267.",
+      "figure": "cell-domain",
+      "tikz": "\\begin{tikzpicture}[x=.8cm,y=.8cm,font=\\sffamily\\small]\n\\fill[sand](0,0)circle[radius=1.6cm];\\draw[rust](0,0)circle[radius=1.6cm];\n\\draw[slate!55](0,0)--(11.5,0);\n\\fill[mist](10,0)circle[radius=.8cm];\\draw[sea,thick](10,0)circle[radius=.8cm];\n\\fill[ink](10,0)circle(1.5pt);\n\\draw[ink,{Stealth}-{Stealth}](0,-2.34)--(10,-2.34);\n\\draw[slate!55](0,-2.1)--(0,-2.55)(10,-1.2)--(10,-2.55);\n\\node[fill=white]at(5,-2.34){\\(10\\)};\n\\node[rust]at(0,.58){\\(r\\le2M\\)};\n\\node[sea]at(10,1.5){active ball};\n\\node[below]at(9,0){\\(9\\)};\\node[below]at(11,0){\\(11\\)};\n\\end{tikzpicture}",
+      "status": "computed",
+      "checks": [
+        263,
+        267
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 4,
+      "text": "An oscillator has two quantities that need not commute, like position and momentum. The rule uses one in a short time window and the other five time units later. Here one time unit is \\(M\\). A window has width \\(M\\).",
+      "status": "computed",
+      "checks": [
+        264,
+        268,
+        269
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "Use bosonic Fock space over \\({\\cal L}=L^2(\\mathbb R,du;\\mathbb C^{10})\\) with inner product linear in the second slot. The coordinate \\(u\\) labels oscillators. Let \\(a^\\dagger(v),a(v)\\) be standard creation and annihilation, with \\([a(v),a^\\dagger(z)]=\\langle v,z\\rangle I\\). Use the self-adjoint fields \\(Q(v)=a^\\dagger(v)+a(v)\\) and their Weyl unitaries \\(e^{iQ(v)}\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 4,
+      "text": "For a real profile \\(f\\) supported in \\([-M/2,M/2]\\), let \\(f_t(u)=f(u-t)\\). Put \\(D=5M\\). Associate the following creation and field operators to the profile,\n\\[\n b_t^\\dagger(f)=a^\\dagger(f_t+i f_{t-D}),\\qquad\n X_f(t)=b_t^\\dagger(f)+b_t(f)=Q(f_t+i f_{t-D}),\n\\]\nwhere \\(b_t\\) is the adjoint. The physical fields use ten profiles \\(f_A\\), one for each unordered frame pair \\(A=(a,b)\\), \\(a\\le b\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 4,
+      "text": "This changes the assignment of profiles to creation operators. The underlying Fock representation is standard. In particular \\([b_t(f),b_s^\\dagger(h)]=\\langle f_t+i f_{t-D},h_s+i h_{s-D}\\rangle I\\). The two imaginary cross terms have opposite signs. Thus\n\\[\n [X_f(t),X_h(s)]=2i\\big(\\langle f_t,h_{s-D}\\rangle-\n                       \\langle f_{t-D},h_s\\rangle\\big)I .\n\\]\nUse finite particle vectors for the ladder identities and the Weyl relations for bounded functions. The choice of delay is a postulate, without an Einstein derivation.",
+      "status": "computed",
+      "checks": [
+        264,
+        268,
+        270
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 5,
+      "text": "A symmetric four-by-four array has four diagonal and six other independent entries. I let each fluctuate, including the time and space cross terms. The sine keeps every change within a known range. The inverse is formed from the entire matrix.",
+      "status": "computed",
+      "checks": [
+        265,
+        266,
+        268
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 5,
+      "text": "Let \\(S_{ab}(t)=\\sin X_{f_{(a,b)}}(t)\\) for \\(a\\le b\\) and set \\(S_{ba}=S_{ab}\\). Write \\(I_4\\) for the four-dimensional Euclidean identity, and suppress tensoring numerical coefficients with \\(I\\). Set\n\\[\n B_t=I_4+S(t)/8,\\qquad L(t,x)=\\eta-\\epsilon w(x)B_t,\\qquad\n \\widehat g_{\\mu\\nu}=e^a{}_\\mu e^b{}_\\nu L_{ab}.\n\\]\nHere \\(\\mu,\\nu\\) name coordinate components. The inverse uses the dual frame and the ordinary matrix inverse of \\(L\\) in the joint spectral representation at one event.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 5,
+      "text": "At equal time the real and imaginary windows are disjoint. All fields at that time have commuting spectral measures, so the following estimates apply to each real symmetric matrix in the joint representation. Since every entry has modulus at most one, \\(\\|S\\|\\le\\|S\\|_{\\rm F}\\le4\\), where the Frobenius norm is the square root of the summed squares of entries. Therefore\n\\[\n \\tfrac12 I_4\\le B_t\\le\\tfrac32 I_4,\\qquad\n \\|L-\\eta\\|\\le3/8,\\quad \\|L\\|\\le11/8,\\quad \\|L^{-1}\\|\\le8/5 .\n\\]\nIndeed \\(\\|Lv\\|\\ge(1-3/8)\\|v\\|\\). The straight deformation from \\(\\eta\\) never becomes singular, so exactly one eigenvalue stays negative.",
+      "status": "computed",
+      "checks": [
+        264,
+        265,
+        266,
+        268
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 5,
+      "text": "For every frame vector \\(v\\), \\(v^{\\mathsf T}L v\\le v^{\\mathsf T}\\eta v\\). The perturbation can only widen the reference cones. Spatial slices stay spacelike because the spatial block is at least \\(5I_3/8\\). The norm bounds are frame bounds. The static coordinate basis becomes singular at the horizon.",
+      "status": "computed",
+      "checks": [
+        265,
+        266,
+        267
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 6,
+      "text": "A light signal can cross the active ball in less than three time units. The earliest possible failure of commutation needs more than four. Elsewhere the metric is fixed. This comparison applies to every component of the metric and its inverse.",
+      "status": "computed",
+      "checks": [
+        264,
+        266,
+        267,
+        268
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 6,
+      "text": "Use spacelike separation in the reference exterior. Also consider any continuous classical metric obtained by selecting an allowed matrix at each event, with future direction given by increasing \\(t\\). This is a comparison of cones. It assumes no joint probability measure for the entire quantum history.",
+      "status": "assumed"
+    },
+    {
+      "page": 6,
+      "text": "Two profiles can have a nonzero inner product only if the centers of their windows differ by less than \\(M\\). Consequently a nonzero field commutator requires\n\\[\n \\big|\\,|s-t|-5M\\,\\big|<M .\n\\]\nIf both events lie in the ball and are spacelike in the reference exterior then \\(|s-t|\\le18M/7<4M\\). The commutator vanishes for every pair of profiles. The same separation bound is necessary for spacelike separation under any of the allowed classical cone choices since a reference timelike curve stays timelike.",
+      "status": "computed",
+      "checks": [
+        264,
+        267,
+        268
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 6,
+      "text": "For every pair of events \\(P,P'\\) so separated inside the ball, the Weyl unitaries of all ten fields at \\(P\\) commute with all those at \\(P'\\) at every real scaling. Hence their bounded spectral functions commute across the two events. Each entry of \\(L^{-1}\\) is a bounded function of the ten readings at its own event. The coframe is numerical. If either event lies outside the ball, one matrix is numerical from the outset. Thus\n\\[\n \\boxed{[\\,U(P),V(P')\\,]=0,\\qquad\n  U,V\\ \\text{any entries of }\\widehat g\\ \\text{or }\\widehat g^{-1}.}\n\\]\nThis is a pointwise operator statement in the exterior. It covers the absolute radial entry, lapse and shift as functions of the local matrix. No subtraction between two radii is needed.",
+      "status": "computed",
+      "checks": [
+        265,
+        266,
+        268
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 6,
+      "text": "A definition of spacelike separation intrinsic to an arbitrary quantum geometry with no reference causal structure is \\textbf{NOT COMPUTED}.",
+      "status": "assumed"
+    },
+    {
+      "page": 7,
+      "text": "To check that the whole construction has not become a set of classical random numbers, take two readings at the center five time units apart. Their order changes a vacuum expectation.",
+      "status": "computed",
+      "checks": [
+        264,
+        268,
+        269
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 7,
+      "text": "Take independent channel vectors \\(v_A\\), the ten real coordinate unit vectors, and \\(f_A(u)=c(1-4u^2/M^2)_+^6 v_A\\), where \\(c>0\\) gives unit norm. The wave vacuum is \\(\\Omega\\).",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 7,
+      "text": "For any channel let \\(X=X_{f_A}(0), Y=X_{f_A}(D)\\). Their field vectors have squared norm two and inner product \\(i\\). Hence \\([X,Y]=2iI\\). At one time all ten fields \\(X_{f_A}\\) have independent centered Gaussian vacuum distributions of variance two, by the characteristic function \\(\\langle e^{iQ(z)}\\rangle_\\Omega=e^{-\\|z\\|^2/2}\\). This gives all ten matrix directions wherever \\(w>0\\).",
+      "status": "computed",
+      "checks": [
+        264,
+        265,
+        269,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 7,
+      "text": "For \\(\\sigma,\\tau=\\pm1\\) the Weyl product yields \\(\\langle e^{i\\sigma X}e^{i\\tau Y}\\rangle_\\Omega=e^{-2-i\\sigma\\tau}\\). Reversing order reverses the phase. Expanding both sines gives\n\\[\n \\langle[\\sin X,\\sin Y]\\rangle_\\Omega=2i e^{-2}\\sin(1),\\quad\n \\langle[L_{ab}(0,x_0),L_{ab}(D,x_0)]\\rangle_\\Omega\n     =\\frac{i\\epsilon^2}{32}e^{-2}\\sin(1)\\ne0 ,\n\\]\nwhere the last formula uses any fixed frame pair without summation.",
+      "status": "computed",
+      "checks": [
+        264,
+        265,
+        269
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 7,
+      "text": "\\textbf{Positive delays in units of \\(M\\).} The green segment contains every possible spacelike delay inside the ball. The orange interval indicates where a commutator can be nonzero. The dot is the vacuum test. Checks 264, 267--269.",
+      "figure": "cell-delay",
+      "tikz": "\\begin{tikzpicture}[font=\\sffamily\\small,x=1.64cm,y=1cm]\n\\draw[ink](0,0)--(6.4,0);\n\\foreach \\x in {0,1,2,3,4,5,6}{\\draw[ink](\\x,.06)--(\\x,-.06);\\node[below]at(\\x,-.05){\\x};}\n\\draw[sea,line width=4pt](0,.4)--(2.57143,.4);\n\\draw[rust,line width=4pt](4,.4)--(6,.4);\n\\foreach \\x in {4,6}{\\filldraw[draw=rust,fill=white](\\x,.4)circle(2pt);}\n\\fill[ink](5,.4)circle(2.5pt);\n\\node[sea]at(1.28,.94){\\(0\\le |s-t|/M\\le18/7\\)};\n\\node[rust]at(5,.94){overlap};\n\\end{tikzpicture}",
+      "status": "computed",
+      "checks": [
+        264,
+        267,
+        268,
+        269
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 8,
+      "text": "The distant mass stays fixed while the inner metric changes. The model uses a separate operator to move the clock windows. This operator admits arbitrarily large negative energies, so it has no state of lowest energy.",
+      "status": "computed",
+      "checks": [
+        263,
+        264,
+        270,
+        271
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 8,
+      "text": "Define \\(U_t f(u)=f(u-t)\\) on the one-particle space. It is unitary with \\(U_t=e^{itK}\\), \\(K=i\\,d/du\\) on the Sobolev domain of square integrable functions with square integrable weak derivative. On each particle sector let \\(H\\) be the sum of the copies of \\(K\\), zero on the vacuum. Then \\(e^{itH}Q(z)e^{-itH}=Q(U_tz)\\) since creation inserts the translated vector. This produces the metric time law.",
+      "status": "computed",
+      "checks": [
+        264,
+        270
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 8,
+      "text": "On generalized plane waves \\(e^{-iku}\\) the operator \\(K\\) acts by \\(k\\) over the entire real line. Normalized packets supported in arbitrarily far positive or negative frequency intervals prove both unboundedness statements. The vacuum is invariant but is not a ground state. The generator differs from the fixed ADM operator \\(mI\\). The model has no upper frequency cutoff, but its evolution lacks a positive energy condition.",
+      "status": "computed",
+      "checks": [
+        263,
+        270,
+        271
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 8,
+      "text": "\\textbf{Three distinct quantities.} Horizontal position is the dimensionless spectral value. The clock generator \\(MK\\) runs over the real line. A positive time generator would require a lower bound. The normalized ADM mass has one value. Checks 263, 270 and 271.",
+      "figure": "cell-energy",
+      "tikz": "\\begin{tikzpicture}[font=\\sffamily\\small,x=1.35cm,y=.87cm]\n\\foreach \\x in {-3,-2,-1,0,1,2,3}{\\draw[slate!20](\\x,0)--(\\x,2.7);\\node[below]at(\\x,0){\\x};}\n\\node[left]at(-3.32,2.35){\\(MK\\)};\n\\node[left]at(-3.32,1.35){positive example};\n\\node[left]at(-3.32,.35){ADM mass / \\(m\\)};\n\\draw[rust,very thick,{Stealth}-{Stealth}](-3.2,2.35)--(3.2,2.35);\n\\draw[sea,very thick,-{Stealth}](0,1.35)--(3.2,1.35);\n\\fill[sea](0,1.35)circle(2pt);\\fill[ink](1,.35)circle(2.7pt);\n\\end{tikzpicture}",
+      "status": "computed",
+      "checks": [
+        263,
+        270,
+        271
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 9,
+      "text": "Suppose the energy that advances time could be measured entirely by the metric on a very distant sphere. Locality would make that measurement commute with a simultaneous measurement deep inside. If energy generates the motion, the inner measurement would then stop changing.",
+      "status": "computed",
+      "checks": [
+        263,
+        268,
+        270,
+        271
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 9,
+      "text": "Consider a possibly different asymptotically flat theory. Assume a physical time automorphism \\(A(t)=e^{itH}A e^{-itH}\\) on bounded physical metric observables with fixed compact spatial support at the time of measurement. Assume the Hamiltonian is a limit of boundary operators \\(B_R(t)\\) built from local metric data on distant shells. Require that for vectors in a common dense test space,\n\\[\n \\frac{d}{dt}\\langle\\xi,A(t)\\zeta\\rangle\n   =i\\lim_{R\\to\\infty}\\langle\\xi,[B_R(t),A(t)]\\zeta\\rangle .\n\\]\nA sufficient hypothesis is convergence of the two boundary forms with \\(A(t)\\zeta\\) and \\(A(t)^*\\xi\\) as test vectors, together with the ordinary Heisenberg form identity. Assume distant shells are spacelike to the compact support and the local algebras commute.",
+      "status": "assumed"
+    },
+    {
+      "page": 9,
+      "text": "At each time the commutator vanishes for all sufficiently large \\(R\\). Hence the derivative is zero. Every test matrix element is constant by the mean value theorem applied to its real and imaginary parts. Density and boundedness give \\(A(t)=A(0)\\). The argument uses no bound on the spectrum. Moreover, in an exact mass sector preserved by \\(A\\), if \\(H=mI\\) then the two phases in the time law cancel directly.",
+      "status": "computed",
+      "checks": [
+        263,
+        268,
+        271
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 9,
+      "text": "The explicit model avoids this conclusion because its clock generator is independent of the asymptotic metric. Keeping its timelike commutator while replacing its generator by the ADM mass is impossible. An observable that changes the mass sector, an operator tied to infinity by a nonlocal coordinate prescription, or an independent clock requires a fresh analysis. Fixing a classical mass parameter alone does not imply \\(H=mI\\).",
+      "status": "computed",
+      "checks": [
+        263,
+        269,
+        270,
+        271
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 10,
+      "text": "There is a second difficulty even without a distant boundary. For two nearby points, locality forces the commutator to be zero for a short time. If the time derivative varies continuously as the points approach each other, positivity of energy severely restricts the possible quantum fluctuations.",
+      "status": "computed",
+      "checks": [
+        268,
+        269,
+        270,
+        272
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 10,
+      "text": "Take \\(H\\ge0\\) with \\(H\\Omega=0\\) and bounded self-adjoint observables \\(A_x\\) at spatial points in an open set. For each \\(x\\ne y\\) require \\([A_x,A_y(t)]=0\\) on an open time interval containing zero. Suppose \\(A_x\\Omega\\) belongs to the form domain of \\(H\\) and \\(x\\mapsto H^{1/2}A_x\\Omega\\) is norm continuous. Here \\(A_y(t)=e^{itH}A_y e^{-itH}\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 10,
+      "text": "Put \\(v_x=A_x\\Omega\\). The two expectations in the commutator are \\(\\langle v_x,e^{itH}v_y\\rangle\\) and \\(\\langle v_y,e^{-itH}v_x\\rangle\\). The spectral theorem permits differentiation at zero in these pairings. Indeed \\(|(e^{it\\lambda}-1)/t|\\le\\lambda\\) for \\(\\lambda\\ge0\\), and the first absolute cross moment is bounded by the product of the two form norms by Cauchy--Schwarz. Thus at distinct points\n\\[\n 0=\\left.\\partial_t\\langle[A_x,A_y(t)]\\rangle_\\Omega\\right|_{t=0}\n =2i\\,{\\rm Re}\\langle H^{1/2}v_x,H^{1/2}v_y\\rangle .\n\\]\nSend \\(y\\to x\\). Then \\(\\|H^{1/2}v_x\\|^2=0\\), so \\(A_x\\Omega\\in\\ker H\\). In particular its same-point vacuum commutator vanishes at every time, even for a degenerate ground space.",
+      "status": "computed",
+      "checks": [
+        268,
+        272
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 10,
+      "text": "The delayed vacuum test is incompatible with these hypotheses. This argument does not show that all observables are scalar. Distributional fields without point values and extended measurements with overlapping supports need not satisfy these assumptions.",
+      "status": "computed",
+      "checks": [
+        269,
+        270,
+        272
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 11,
+      "text": "The metric can be measured jointly over a short time interval because all its entries there commute. This lets us test the geometry of a spatial slice using ordinary real numbers. We must test more than its shape. Its time derivative also enters Einstein's constraints.",
+      "status": "computed",
+      "checks": [
+        264,
+        265,
+        268,
+        269,
+        273,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 11,
+      "text": "Use the unit future normal \\(n^\\mu_{\\perp}\\), induced spatial metric \\(h\\), extrinsic curvature \\(K_{ij}\\), trace \\(K_{\\rm tr}\\) and scalar curvature \\({}^{(3)}R\\). For zero cosmological constant the Hamiltonian constraint reads\n\\[\n {\\cal C}={}^{(3)}R+K_{\\rm tr}^2-K_{ij}K^{ij}\n   =16\\pi G\\,T_{\\mu\\nu}n^\\mu_{\\perp} n^\\nu_{\\perp} .\n\\]\nHere \\(T\\) is the stress tensor. Use this classical expression in the commuting short-time data. No stress tensor is chosen to enforce the answer.",
+      "status": "assumed"
+    },
+    {
+      "page": 11,
+      "text": "Use the ten unit profiles. All fields in a time interval of length less than \\(4M\\) commute spectrally. The derivative \\(\\dot X\\) is obtained by differentiating both translated profiles in \\(L^2\\). In the joint vacuum distribution the derivative exists in mean square by the field covariance. The same derivative rule for \\(S=\\sin X\\) follows by the bounded second derivative of sine and Gaussian fourth moments of increments.",
+      "status": "computed",
+      "checks": [
+        264,
+        268,
+        269,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 11,
+      "text": "For each channel the two real Gaussian variables \\(X,\\dot X\\) have variances \\(2,2\\|f_A'\\|^2>0\\) and covariance zero, because \\(\\int f_A\\cdot f_A'\\,du=0\\). Different channels are orthogonal. The twenty numbers have full joint support. In particular the point \\(X=\\dot X=0\\) in all channels lies in the support, with every neighborhood of positive probability. At this point \\(S=\\dot S=0\\).",
+      "status": "computed",
+      "checks": [
+        264,
+        269,
+        273,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 11,
+      "text": "On this slice the shift and its spatial derivatives vanish, \\(\\partial_t h=0\\), and the extrinsic curvature is zero. All three vacuum momentum expressions, spatial divergences of \\(K^j{}_i-\\delta^j_i K_{\\rm tr}\\), are then zero. The spatial metric is \\(h=(1-\\epsilon w)\\bar h\\). The remaining equation demands zero scalar curvature in vacuum.",
+      "status": "computed",
+      "checks": [
+        265,
+        266,
+        273,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 12,
+      "text": "At the center the quantum deformation changes the curvature even when the instantaneous motion is zero. The change has the wrong sign for vacuum or for matter with nonnegative energy density measured by the normal observer.",
+      "status": "computed",
+      "checks": [
+        263,
+        273,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 12,
+      "text": "Write \\(\\lambda=1-\\epsilon w\\). For \\(h=\\lambda\\bar h\\) in three spatial dimensions, the conformal scalar curvature formula at a stationary point of \\(\\lambda\\) is\n\\[\n {}^{(3)}R(h)=\\lambda^{-1}{}^{(3)}R(\\bar h)-2\\lambda^{-2}\\bar\\Delta\\lambda .\n\\]\nIndeed the connection difference is \\((\\delta^k_i\\partial_j\\lambda+\\delta^k_j\\partial_i\\lambda-\\bar h_{ij}\\bar h^{kl}\\partial_l\\lambda)/(2\\lambda)\\). At the center only its differentiated terms survive. The reference slice is time symmetric and vacuum, so its scalar curvature is zero.",
+      "status": "computed",
+      "checks": [
+        263,
+        273,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 12,
+      "text": "There \\(\\partial_i\\partial_j w=-12\\delta_{ij}/M^2\\), \\(\\bar h^{ij}\\delta_{ij}=2+F=14/5\\), and the first derivatives of \\(w\\) vanish. Consequently\n\\[\n \\boxed{M^2{\\cal C}=-\\frac{336\\epsilon}{5(1-\\epsilon)^2},\\qquad\n  M^2{\\cal C}\\big|_{\\epsilon=1/8}=-\\frac{384}{35}.}\n\\]\nA direct three-dimensional curvature calculation and the independently evaluated four-dimensional contraction \\(2G_{\\mu\\nu}n^\\mu_{\\perp}n^\\nu_{\\perp}\\) give the same result. Here \\(G_{\\mu\\nu}\\) is the Einstein tensor.",
+      "status": "computed",
+      "checks": [
+        263,
+        273,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 12,
+      "text": "The constraint depends continuously on the twenty numbers since all spatial coefficients are fixed functions and the lapse and spatial metric are nonsingular. Hence a neighborhood of positive vacuum probability has negative residual. A single failed constraint rules out the proposed vacuum dynamics.",
+      "status": "computed",
+      "checks": [
+        266,
+        273,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 12,
+      "text": "\\textbf{Failure at the center.} The ordinate is \\(M^2{\\cal C}\\) on the zero field and zero velocity data. The dot marks \\(\\epsilon=1/8\\). Checks 273 and 274.",
+      "figure": "cell-residual",
+      "tikz": "\\begin{tikzpicture}[font=\\sffamily\\small,x=35cm,y=.085cm]\n\\foreach \\y in {0,-10,-20,-30}{\\draw[slate!24](0,\\y)--(.25,\\y);\\node[left]at(0,\\y){\\y};}\n\\draw[ink](0,-30)--(0,0)--(.25,0);\n\\foreach \\x in {0,.125,.25}{\\node[above]at(\\x,0){\\x};}\n\\draw[rust,very thick,domain=0:.25,samples=65]plot(\\x,{-67.2*\\x/(1-\\x)^2});\n\\fill[ink](.125,-10.97143)circle(2.3pt);\\node[below left]at(.125,-11){\\(-384/35\\)};\n\\node at(.125,-35){Amplitude \\(\\epsilon\\)};\n\\end{tikzpicture}",
+      "status": "computed",
+      "checks": [
+        273,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 13,
+      "text": "Change the quantum preparation, the shapes of the clock windows or the spatial weights. The differences in the expected metric and inverse entries stay bounded at every time. This tests the model's nonlinear formulas. It does not evolve freely perturbed Einstein data.",
+      "status": "computed",
+      "checks": [
+        265,
+        266,
+        275,
+        276
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 13,
+      "text": "Compare two models with the same \\(m\\), ball and delay, using real profiles \\(f_A,\\tilde f_A\\) in the same windows. Allow different scalar spatial amplitudes \\(p=\\epsilon w,\\tilde p=\\tilde\\epsilon\\tilde w\\) in \\([0,1/4]\\) vanishing outside \\(B\\). Use the uniform profile distance \\(d=\\max_A\\|f_A-\\tilde f_A\\|_2\\). Let \\(\\varrho,\\tilde\\varrho\\) be density matrices and assume \\(n_*={\\rm Tr}(\\varrho(N+I))<\\infty\\) for particle number \\(N\\) when varying profiles. Put \\(\\delta=\\|\\varrho-\\tilde\\varrho\\|_1\\), the trace norm difference.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 13,
+      "text": "At a common time all fields in both models commute spectrally. For the change of a single sine the absolute difference is at most \\(|Q(z)|\\), with \\(\\|z\\|\\le\\sqrt2 d\\) by disjoint windows. The ladder estimates on each particle sector give \\(\\|Q(z)\\xi\\|\\le2\\|z\\|\\|(N+I)^{1/2}\\xi\\|\\). Therefore the expected absolute difference is at most \\(2\\sqrt{2n_*}d\\), by Cauchy--Schwarz and decomposition of the state. Bound the matrix norm by the sum over sixteen entries. With \\(\\alpha=\\sup_x\\max(p,\\tilde p)\\), the expected norm of the change of \\(L\\) is bounded by\n\\[\n B_*=\\tfrac32\\|p-\\tilde p\\|_\\infty+4\\alpha\\sqrt{2n_*}\\,d .\n\\]",
+      "status": "computed",
+      "checks": [
+        264,
+        265,
+        275,
+        276
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 13,
+      "text": "Use \\(L^{-1}-\\tilde L^{-1}=L^{-1}(\\tilde L-L)\\tilde L^{-1}\\), then trace duality for the change of state. Writing \\(\\Delta\\langle\\cdot\\rangle\\) for the two-model expectation difference, each frame entry obeys\n\\[\n \\sup_{t,x}|\\Delta\\langle L_{ab}\\rangle|\\le B_*+11\\delta/8,\\qquad\n \\sup_{t,x}|\\Delta\\langle (L^{-1})_{ab}\\rangle|\n \\le64B_*/25+8\\delta/5 .\n\\]\nFor unchanged profiles the term containing \\(d\\) is omitted and no number moment is needed. The constants are independent of the elapsed time.",
+      "status": "computed",
+      "checks": [
+        265,
+        266,
+        275,
+        276
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 14,
+      "text": "Every entry of a quantum metric can obey the light travel test even when measurements at different times depend on their order. That is only one requirement on gravity. In this example Einstein's equation for the curvature of a spatial slice gives a definite failure.",
+      "status": "computed",
+      "checks": [
+        263,
+        265,
+        266,
+        268,
+        269,
+        273,
+        275
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 14,
+      "text": "The prescribed map from clock profiles to a metric is local in the commutator sense. It acts on a four-dimensional exterior with the same ADM mass for all states. The uniform estimates concern expected entries and inverse entries in a fixed frame. They allow perturbations of the ten profiles, states and spatial weight within the stated class.",
+      "status": "computed",
+      "checks": [
+        263,
+        264,
+        265,
+        266,
+        267,
+        268,
+        269,
+        275,
+        276
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 14,
+      "text": "The time translation generator is independent of the boundary mass and unbounded below. With distinct-point spacelike commutativity and energy form continuity, a nonnegative generator with a vacuum ground state excludes the same nonzero vacuum test. Independently, exact local commutativity with the entire boundary generator would freeze the local observables under the stated limit hypothesis. The nonzero Hamiltonian residual supplies a direct check within the model.",
+      "status": "computed",
+      "checks": [
+        263,
+        268,
+        269,
+        270,
+        271,
+        272,
+        273,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 14,
+      "text": "The construction gives a proposed operator assignment. There is no demonstrated equivalence between these ten fluctuating entries and the physical graviton degrees of freedom. General nonlinear stability, evolution through the horizon, exclusion of trapped surfaces and unification at all energies are \\textbf{NOT COMPUTED}. The obstructions do not exclude every possible quantization.",
+      "status": "assumed"
+    }
+  ],
+  "provenance": [
+    {
+      "page": 1,
+      "text": "The question concerns spacelike commutativity of the whole metric at fixed mass. I chose a four-dimensional Schwarzschild exterior with ten operator perturbations supported in a ball. The construction and tests were developed without web or literature search. No claim of historical priority is made.",
+      "status": "cited",
+      "reference": "Owner request",
+      "source_page": "Research question"
+    },
+    {
+      "page": 1,
+      "text": "The distant mass stays fixed because every change is confined to a bounded region. Signals can cross that region before two clock windows that share complementary quantum quantities can overlap.",
+      "status": "computed",
+      "checks": [
+        263,
+        264,
+        265,
+        267,
+        268
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 1,
+      "text": "Use light speed and reduced Planck constant one, Newton constant \\(G>0\\), zero electric charge and cosmological constant, \\(m>0\\) constant and \\(M=Gm\\). Use static time \\(t\\), Cartesian spatial coordinates \\(x\\), \\(r=|x|>2M,\\ n=x/r,\\ F=1-2M/r\\). Take\n\\[\n e^0=\\sqrt F\\,dt,\\quad e^i=dx^i+(F^{-1/2}-1)n^i\\,dr,\\quad\n \\bar g=\\eta_{ab}e^a\\otimes e^b,\\quad\\eta={\\rm diag}(-1,1,1,1).\n\\]\nFrame indices run from zero to three, spatial indices from one to three.",
+      "status": "assumed"
+    },
+    {
+      "page": 1,
+      "text": "The spatial metric is \\(\\bar h_{ij}=\\delta_{ij}+2M n_i n_j/(r-2M)\\). The reference Ricci tensor is zero. The ADM surface mass, meaning the limit of the integral of \\(n^i(\\partial_j\\bar h_{ij}-\\partial_i\\bar h_{jj})\\) divided by \\(16\\pi G\\), is \\(\\lim_{r\\to\\infty}r M/(G(r-2M))=m\\).",
+      "status": "computed",
+      "checks": [
+        263
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 1,
+      "text": "Use \\(x_0=(10M,0,0)\\), the ball of radius \\(M\\) about \\(x_0\\), and \\(w=(1-|x-x_0|^2/M^2)_+^6\\), with positive part denoted by a subscript plus. This cutoff is \\(C^5\\). A straight path within the ball has optical length at most \\(\\int |dx|/F\\le18M/7\\), since \\(r\\ge9M\\) there. The optical length is the travel time of a null path along the specified segment.",
+      "status": "computed",
+      "checks": [
+        263,
+        267,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "Each oscillator appears in two windows. Different quantities of that oscillator can disagree about their order. The window centers are five units apart and the widths are one, using \\(M\\) as the time unit.",
+      "status": "computed",
+      "checks": [
+        264,
+        268,
+        269
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "Use symmetric Fock space over \\(L^2(\\mathbb R,du;\\mathbb C^{10})\\), inner product linear in the second slot, creation \\(a^\\dagger(v)\\), adjoint \\(a(v)\\), and \\([a(v),a^\\dagger(z)]=\\langle v,z\\rangle I\\) with identity \\(I\\). Use the Weyl relations for the exponentials of \\(Q(v)=a^\\dagger(v)+a(v)\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 2,
+      "text": "For real profiles \\(f\\) supported in \\([-M/2,M/2]\\) write \\(f_t(u)=f(u-t)\\), \\(D=5M\\). Assign creation \\(a^\\dagger(f_t+i f_{t-D})\\) and field \\(X_f(t)=Q(f_t+i f_{t-D})\\). Use one profile \\(f_A\\) per unordered pair \\(A=(a,b)\\). Put\n\\[\n S_{ab}=\\sin X_{f_A},\\quad\n L=\\eta-\\epsilon w(I_4+S/8),\\quad\n \\widehat g=L_{ab}e^a\\otimes e^b,\\qquad0<\\epsilon\\le1/4 .\n\\]\nHere \\(I_4\\) is the numerical identity and \\(S\\) is symmetric.",
+      "status": "assumed",
+      "kind": "definition"
+    },
+    {
+      "page": 2,
+      "text": "The commutator of \\(X_f(t),X_h(s)\\) is \\(2iI\\) times \\(\\langle f_t,h_{s-D}\\rangle-\\langle f_{t-D},h_s\\rangle\\). Both terms vanish for \\(|s-t|\\le4M\\), which covers every reference-spacelike pair in the ball. At equal time the joint spectra give \\(\\|S\\|\\le4\\), so \\(I_4+S/8\\) lies between \\(I_4/2\\) and \\(3I_4/2\\). Thus \\(L\\) has Lorentz signature, \\(\\|L\\|\\le11/8\\), \\(\\|L^{-1}\\|\\le8/5\\) and the reference cones can only widen. Weyl commutativity gives commuting spectral functions for every metric and inverse entry at spacelike separation. Outside the ball the metric is numerical.",
+      "status": "computed",
+      "checks": [
+        264,
+        265,
+        266,
+        267,
+        268
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 2,
+      "text": "For the same real unit profile \\(f\\) in one channel at both times, \\(X=X_f(0),Y=X_f(D)\\) satisfy \\([X,Y]=2iI\\). Their vacuum Weyl product for signs \\(\\sigma,\\tau=\\pm1\\) has expectation \\(e^{-2-i\\sigma\\tau}\\) in the order \\(e^{i\\sigma X}e^{i\\tau Y}\\). The sine commutator has expectation \\(2ie^{-2}\\sin(1)\\), nonzero.",
+      "status": "computed",
+      "checks": [
+        264,
+        269
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 3,
+      "text": "The model has an independent way to advance the clock. Replacing it by one fixed mass would stop the motion. A different test checks what a lowest-energy state would allow.",
+      "status": "computed",
+      "checks": [
+        263,
+        269,
+        270,
+        271,
+        272
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "Translation on the oscillator labels is \\(U_t f(u)=f(u-t)\\) with generator \\(i\\,d/du\\) in the convention \\(e^{itK}\\). The Fourier variable on \\(e^{-iku}\\) runs over all real \\(k\\). The generator on Fock space adds these frequencies. Its vacuum is invariant and its spectrum is unbounded below.",
+      "status": "computed",
+      "checks": [
+        264,
+        269,
+        270
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "For the first test assume a physical observable \\(A(t)\\) with fixed compact spatial support and a Hamiltonian \\(H\\) whose commutator is a boundary limit. Specifically assume on a dense test space\n\\[\n \\partial_t\\langle\\xi,A(t)\\zeta\\rangle\n =i\\lim_{R\\to\\infty}\\langle\\xi,[B_R(t),A(t)]\\zeta\\rangle\n\\]\nfor boundary observables \\(B_R\\) localized on shells spacelike to the support at sufficiently large radius \\(R\\). Assume spacelike commutativity.",
+      "status": "assumed"
+    },
+    {
+      "page": 3,
+      "text": "Every sufficiently distant commutator vanishes. Hence \\(A(t)\\) is constant for bounded observables, by the mean value theorem and density. When \\(H=mI\\) on a sector preserved by \\(A\\), the two phases in \\(e^{itH}Ae^{-itH}\\) cancel directly.",
+      "status": "computed",
+      "checks": [
+        263,
+        268,
+        271
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 3,
+      "text": "For the second test assume \\(H\\ge0,\\ H\\Omega=0\\), bounded self-adjoint point observables \\(A_x\\) for \\(x\\) in an open spatial set with \\(H^{1/2}A_x\\Omega\\) continuous in position, and commutativity of \\(A_x\\) with \\(A_y(t)=e^{itH}A_y e^{-itH}\\) on an open time interval about zero for each \\(x\\ne y\\).",
+      "status": "assumed"
+    },
+    {
+      "page": 3,
+      "text": "The derivative at zero of \\(\\langle\\Omega,[A_x,A_y(t)]\\Omega\\rangle\\) is \\(2i\\,{\\rm Re}\\langle H^{1/2}A_x\\Omega,H^{1/2}A_y\\Omega\\rangle\\). The spectral theorem gives this by bounding the difference quotient by energy and applying Cauchy--Schwarz. The derivative vanishes at distinct points. Continuity then gives \\(A_x\\Omega\\in\\ker H\\), excluding the nonzero same-point vacuum commutator under these assumptions. Singular fields need not meet the continuity condition.",
+      "status": "computed",
+      "checks": [
+        268,
+        269,
+        272
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "The metric readings stay bounded as time passes. Yet some of the allowed readings require negative energy density in Einstein's equation. The two tests address different questions.",
+      "status": "computed",
+      "checks": [
+        266,
+        273,
+        274,
+        275
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "Take \\(f_A=c(1-4u^2/M^2)_+^6v_A\\), with real orthonormal channel vectors \\(v_A\\) and normalization \\(c>0\\) giving unit norm. On a time interval shorter than \\(4M\\) all the fields commute. The translated profiles have square integrable derivatives. At one time the vacuum fields and their derivatives have a joint Gaussian law with independent channels and diagonal covariance \\(2,2\\|f_A'\\|^2>0\\) per channel by integration by parts. The zero data lie in its support.",
+      "status": "computed",
+      "checks": [
+        264,
+        268,
+        269,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 4,
+      "text": "There \\(S=\\partial_t S=0\\). Spatial metric \\(h=(1-\\epsilon w)\\bar h\\) has zero extrinsic curvature since the shift and spatial metric velocity vanish. The vacuum Hamiltonian constraint reduces to zero spatial scalar curvature \\({}^{(3)}R\\). At the center, \\(\\partial_i\\partial_jw=-12\\delta_{ij}/M^2\\), \\(\\partial_iw=0\\), and \\({\\rm tr}(\\bar h^{-1})=14/5\\) in Cartesian coordinates. The conformal change gives\n\\[\n M^2{}^{(3)}R=\\frac{2\\epsilon M^2\\bar\\Delta w}{(1-\\epsilon)^2}\n =-\\frac{336\\epsilon}{5(1-\\epsilon)^2} .\n\\]\nHere \\(\\bar\\Delta\\) uses \\(\\bar h\\). The value is \\(-384/35\\) at \\(\\epsilon=1/8\\), requiring negative normal energy density by division of the curvature by \\(16\\pi G\\). The violation persists on an open set by continuity.",
+      "status": "computed",
+      "checks": [
+        263,
+        265,
+        273,
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 4,
+      "text": "Compare two models at fixed mass and delay, replacing \\(\\epsilon w\\) by spatial amplitudes \\(p,\\tilde p\\) in \\([0,\\alpha]\\), \\(\\alpha\\le1/4\\), and profile distance \\(d=\\max_A\\|f_A-\\tilde f_A\\|_2\\). For density matrices \\(\\varrho,\\tilde\\varrho\\) write \\(n_*={\\rm Tr}(\\varrho(N+I))<\\infty\\) with particle count \\(N\\), and \\(\\delta=\\|\\varrho-\\tilde\\varrho\\|_1\\) in trace norm. The common equal-time spectral calculus, sine slope and ladder bounds give mean absolute change at most \\(2\\sqrt{2n_*}d\\) per sine at equal time. Sum over the sixteen entries to obtain \\(B_*=\\tfrac32\\|p-\\tilde p\\|_\\infty+4\\alpha\\sqrt{2n_*}d\\). The inverse identity and trace duality bound changes of expected frame entries by \\(B_*+11\\delta/8\\) and inverse entries by \\(64B_*/25+8\\delta/5\\) for all times.",
+      "status": "computed",
+      "checks": [
+        265,
+        266,
+        275,
+        276
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 5,
+      "text": "Six programs evaluate the same integer instructions. The symbolic calculation uses a different route to the curvature. Finite examples can expose mistakes. The claims about all points and times depend on the proofs.",
+      "status": "cited",
+      "reference": "Local execution",
+      "source_page": "Method"
+    },
+    {
+      "page": 5,
+      "text": "263 / Exterior mass and coframe / 114",
+      "status": "computed",
+      "checks": [
+        263
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 5,
+      "text": "264 / Translated oscillator profiles / 930",
+      "status": "computed",
+      "checks": [
+        264
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 5,
+      "text": "265 / Ten symmetric directions / 113",
+      "status": "computed",
+      "checks": [
+        265
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 5,
+      "text": "266 / Signature and inverse bounds / 2,049",
+      "status": "computed",
+      "checks": [
+        266
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 5,
+      "text": "267 / Optical crossing time / 63",
+      "status": "computed",
+      "checks": [
+        267
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 5,
+      "text": "268 / Spacelike commutators / 922",
+      "status": "computed",
+      "checks": [
+        268
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 5,
+      "text": "269 / Timelike vacuum phase / 19",
+      "status": "computed",
+      "checks": [
+        269
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 5,
+      "text": "270 / Translation generator / 51",
+      "status": "computed",
+      "checks": [
+        270
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 5,
+      "text": "271 / Boundary time evolution / 240",
+      "status": "computed",
+      "checks": [
+        271
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 5,
+      "text": "272 / Ground state derivative / 160",
+      "status": "computed",
+      "checks": [
+        272
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 5,
+      "text": "273 / Hamiltonian residual / 7",
+      "status": "computed",
+      "checks": [
+        273
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 5,
+      "text": "274 / Cutoff and field derivatives / 17",
+      "status": "computed",
+      "checks": [
+        274
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 5,
+      "text": "275 / Profile and inverse changes / 114",
+      "status": "computed",
+      "checks": [
+        275
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 5,
+      "text": "276 / Trace estimates / 90",
+      "status": "computed",
+      "checks": [
+        276
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05"
+    },
+    {
+      "page": 5,
+      "text": "Each of Rust, C, C++, Python, Ruby and Wolfram Language recorded \\textbf{4,889} new comparisons and \\textbf{414,164} overall. The deterministic calculation commit covering twelve registered paths is\\par \\texttt{247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05}",
+      "status": "cited",
+      "reference": "Evidence 247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "source_page": "Local calculation paths"
+    },
+    {
+      "page": 5,
+      "text": "A large integer literal exceeded the C++ reader's input range. I factored the integer into smaller operands before evaluation. I clarified the cutoff regularity, the interval of possible overlap, the squared norm, the commutator order and the curvature contraction. All six ran again. Document review clarified the spacelike region, channel labels, Gaussian variables and hypotheses of the ground state test.",
+      "status": "cited",
+      "reference": "Calculation corrections",
+      "source_page": "Local reruns"
+    },
+    {
+      "page": 5,
+      "text": "Match /root/cell\\_terms for terminology and /root/cell\\_paper, /root/cell\\_record and /root/cell\\_master for text and ledger checks. These are internal reviews.",
+      "status": "cited",
+      "reference": "Review assignments",
+      "source_page": "Conversation activity"
+    },
+    {
+      "page": 6,
+      "text": "At the zero data the slice scalar curvature equals twice the normal component of the spacetime Einstein tensor. Their common negative value violates the vacuum constraint.",
+      "status": "computed",
+      "checks": [
+        273
+      ],
+      "commit": "247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05",
+      "kind": "deduction from checked identities"
+    },
+    {
+      "page": 6,
+      "text": "Start at the project root. Full verification runs all six languages, including the installed Wolfram kernel. The additional Cargo sequence repeats the Rust run. No time integration is used.",
+      "status": "cited",
+      "reference": "Local verification commands",
+      "source_page": "Configured Mac"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{source my-venv/bin/activate}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{make check}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{DIRECT\\_WOLFRAM\\_KERNEL=1 make verify}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{work=\\$(mktemp -d)}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{python checks/program.py \"\\$work/ops\"}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{cd checks/rust}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{/Users/nsh/.cargo/bin/cargo build --offline}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{/Users/nsh/.cargo/bin/cargo run --offline -- \"\\$work/ops\"}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{cd ../..}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{make check}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{make build}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "\\texttt{scripts/Publish-and-Verify.command --preflight}",
+      "status": "cited",
+      "reference": "Configured Mac",
+      "source_page": "Local verification commands"
+    },
+    {
+      "page": 6,
+      "text": "The integer program checks translated support, matrix bounds, the slice curvature and finite trace examples. Wolfram also tests the restricted window overlap condition, the ADM integrand and twice the normal component of the four-dimensional Einstein tensor. The continuum spectral and stability arguments use the stated hypotheses.",
+      "status": "cited",
+      "reference": "Verification scope",
+      "source_page": "Proof and program"
+    },
+    {
+      "page": 6,
+      "text": "General nonlinear Einstein stability, a positive-energy realization of the delayed model, and unification at all energies are \\textbf{NOT COMPUTED}.",
+      "status": "assumed"
+    },
+    {
+      "page": 6,
+      "text": "The initial Git request failed to resolve github.com. From the project root on a networked Mac run \\texttt{scripts/Publish-and-Verify.command} to publish and verify main. Local validation cannot certify the remote commit.",
+      "status": "cited",
+      "reference": "Transport",
+      "source_page": "Publication procedure"
+    }
+  ]
+}
