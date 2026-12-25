@@ -26,7 +26,7 @@
 
 **Deduction / Checks 63, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105**  For cases 1–10 and 12, the Loom grating model supplies eleven outcomes in one nonlocal, driven probe theory, using invariant sectors and controlled limits. Compactification occurs on a defect. No local relativistic completion is asserted.
 
-**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Nonlinear cylinder” for the quantum model. “Zero Lambda” marks controls.
+**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Sharp limit” for the new quantum rule. “Zero Lambda” marks controls.
 
 ### How to use the evidence
 
@@ -8576,7 +8576,7 @@ Indeed $r\,dr=d(r^2)/2$, giving the cross integral including its factor 9 at zer
 
 **Source**  The six implementations each recorded 7,137 new comparisons and 423,767 in total. Counts refer to the common integer program. Independent symbolic checks include the spatial Ricci contraction, the integrated profile derivative and canonical signs. The proofs above establish the infinite-dimensional statements. The finite matrix tests alone cannot establish them.
 
-**Assumption**  Equivalence under physical wall removal, sharp local causality of reconstructed quantum distances, continuation through failed gauge charts, and a nontrivial regulator-independent quantum limit are **NOT COMPUTED**.
+**Assumption**  Equivalence under physical wall removal, sharp local causality of reconstructed quantum distances and continuation through failed gauge charts are **NOT COMPUTED**.
 
 ## 287  Provenance of the nonlinear construction
 
@@ -8599,3 +8599,438 @@ Indeed $r\,dr=d(r^2)/2$, giving the cross integral including its factor 9 at zer
 **Source**  From the repository root activate `source my-venv/bin/activate`. Run `make verify`. The emitter `checks/program.py` and `scripts/verify.sh` drive Rust through Cargo, C through CMake, C++, Python, Ruby and the installed Wolfram kernel. The kernel also derives identities separately. No evolution solver is used. After reviewed changes regenerate via `python scripts/documents.py --write`. Run `make check` and `make build`.
 
 **Source**  The symbolic maximization initially had its constraint in the variable slot. I corrected the call. Review distinguished the radial curvature normalization, two time coordinates and the unweighted upper bound. I enlarged the ladder buffer, separated variance and ordered product tests and corrected a polynomial test from $r^3$ to $r^5$ in the mixed derivative. The open calculation restored the $1/2$ Jacobian in the polynomial check. Text review clarified the expanding sign, regularity, moment domains, scale factors, graph and tail citations, the sign of the open example and the initial-rate limit. The six-language rerun followed. Match the assignments and replies of /root/terminology for terminology and /root/record_audit and /root/master_audit for independent text and ledger review in the activity record.
+
+<a id="gravity-288"></a>
+
+**Sharp limit / Positive Lambda**
+
+## 288  Can the interaction survive a sharp limit?
+
+### For Advanced Placement students
+
+**Deduction / Checks 308, 317, 318, 325, 326, 327, 328, 334**  Yes, for a different rule for measuring the waves. In the first model an empty oscillator still contributes random noise. Adding that noise at every scale spoils the sharp limit. Here an observation uses a finite list whose length is itself a quantum outcome. Two neighboring lists overlap, so a wave can change which list is needed. No last list is imposed on the theory.
+
+### For first-year graduate students
+
+**Deduction / Checks 293, 296, 297, 299, 306, 313, 314, 317, 318, 324, 325, 326, 327, 328, 333, 334**  **Result at fixed $h>0$.** Keep the two Killing symmetries, the open end, $H=L_*\sqrt{\Lambda/3}>0$ and $a=e^{Ht}$. The construction below gives a compact self-adjoint generator on the full two-channel Fock space. The unitary propagators converge strongly on compact time intervals as the list cutoff, spatial filters and outer taper are removed together. The late vacuum expectation of the generator divided by $a$ has a positive limit. At sufficiently late finite times the dynamics can entangle the two polarizations. For each radial order a transition to the next order is possible at late times.
+
+![sharp overlap](figures/sharp-overlap.png)
+
+**The overlap rule.** A dot means the column can be read in that row. Two consecutive columns have one common row. The dots continue indefinitely. Checks 317, 325 and 327.
+
+**Assumption**  Regulator independence here means a common limit for the auxiliary approximations specified below. The radial basis, overlap law and response to poorly conditioned geometries are physical quantization choices. The construction supplies a candidate in a fixed gauge. Uniqueness, gauge independence and quantization of arbitrary four-dimensional metrics are **NOT COMPUTED**.
+
+## 289  Which geometry is being quantized?
+
+### For Advanced Placement students
+
+**Deduction / Checks 293, 296, 297, 298, 314, 315, 318**  A stretch changes lengths around a ring. Shear couples travel around it to travel along the cylinder. Both affect the distance between rings. First solve for that distance using one entire reading of the waves. The energy includes what happens far out and a contribution from the moving radial coordinates.
+
+### For first-year graduate students
+
+**Definition**  Use the normalized open-cylinder variables. The spatial slice is $\mathbb R^2\times S^1$, with regular axis $r=0$. The area density of the two-dimensional symmetry orbits is $W=a^2r$. Write $P=\log r+\phi$, let $Q$ be shear, let $\pi_\phi,\pi_Q$ be their canonical momentum densities and use prime for $\partial_r$. Use the half-line falloff and the clock with unit lapse at infinity.
+
+**Deduction / Checks 293, 296, 297, 298, 299, 313, 314**  In the dimensionless metric the orbit block has entries $W e^P,W e^P Q,W(e^{-P}+e^P Q^2)$ in upper triangular order. The constraint solution derived above reads
+
+$$
+\begin{aligned}
+ j&=\pi_\phi P'+\pi_Q Q',\\
+ I(r)&=\tfrac14\int_0^r\left[
+ \frac{\pi_\phi^2+e^{-2P}\pi_Q^2}{a^4 s}
+ +s(\phi'^2+e^{2P} Q'^2)\right]ds,\\
+ y(r)&=e^{-I(r)}\left(1+\frac H a\int_0^r s\, e^{I(s)+\phi(s)/2}j(s)\,ds\right).
+\end{aligned}
+$$
+
+All integrands use radius $s$. Write $I_\infty=I(\infty)$, $m=\min_{[0,\infty]}y$. For $m>0$, the radial scale, lapse and shift are
+
+$$
+B=ae^{\phi/2}/y,\qquad N=e^{\phi/2+I-I_\infty},\qquad S=2Hr(1-N).
+$$
+
+The generator includes the surface and drift terms
+
+$$
+K_t^\infty=2a(1-y_\infty)+2H\int_0^\infty rj\,dr .
+$$
+
+In particular $K_t^\infty(o)=0$ for the zero regular data $o$.
+
+**Deduction / Checks 296, 297, 305, 314, 318**  The reduction precedes measurement. Each accepted geometry and $o$ satisfy both radial constraints. Applying the measurement to each residual or its squared modulus therefore gives the zero operator. This is a statement about joint readings. Closure of unreduced quantum constraints is **NOT COMPUTED**.
+
+## 290  One measurement on the entire Fock space
+
+### For Advanced Placement students
+
+**Deduction / Checks 304, 317, 318, 329**  Group the basis shapes into pairs, one per polarization. A state with highest occupied pair four gives equal chances to lists four and five. It can interfere with a state whose highest pair is five through their common list. Measuring the highest pair exactly first would destroy that interference.
+
+### For first-year graduate students
+
+**Definition**  Use $h=\hbar/C_*>0$ and the open basis. For $u=r^2/(1+r^2)$, orthonormalize $(1-u)^3u^j,\ j\ge0$, in each measure $\rho_i dr=r^{2i-1}dr,\ i=1,2$. Pair equal degrees. In the occupation basis of the bosonic space $\mathcal F$, let $E_k$ project onto highest occupied pair $k\ge1$, including the vacuum in $E_1$. Set $E_0=0$. Identify the first $n$ pairs with their Fock space $\mathcal F_n$ by omitting the empty tail.
+
+**Assumption**  Use the overlapping maps $R_n=(E_{n-1}+E_n)/\sqrt2:\mathcal F\to\mathcal F_n$. On list $n$, measure all $2n$ modes by $T_n=V_n^* M_{(\cdot)}V_n$ with the finite Gaussian embedding above. Thus each occupation factor maps to $\bar\alpha^l/\sqrt{l!}$ in $e^{-|\alpha|^2}d^2\alpha/\pi$. Use $x+i p=\sqrt{2h}\,\alpha$ directly as coefficients of $(\phi,Q)$ and $(\pi_\phi/r,\pi_Q/r^3)$ in their respective bases. Omitted coefficients are zero.
+
+**Assumption**  For $m>0$ keep the reading with probability
+
+$$
+b_h=\exp[-h(I_\infty^2+m^{-2}-1)] .
+$$
+
+Otherwise put $b_h=0$. On rejection return $o$. The old weighted noise cost $L_0^2$ and the spatial filter are absent. This response still suppresses large integrated energy and proximity to gauge failure.
+
+**Deduction / Checks 297, 304, 305, 317, 318**  For a bounded observable $F$ of solved data $d$ use
+
+$$
+\mathcal Q_t(F)=\sum_{n\ge1}R_n^*T_n(b_h F(d)+(1-b_h)F(o))R_n .
+$$
+
+Only evaluate the first term on valid data. Each column occurs twice, so $\sum R_n^*R_n=1$ strongly. The direct sum of $V_nR_n$ is isometric. Since $m\le1$, compression gives a normalized positive operator-valued measure, countably additive in matrix elements by dominated convergence.
+
+## 291  How large can one reading be?
+
+### For Advanced Placement students
+
+**Deduction / Checks 319, 322, 323**  A high-degree polynomial can have a tall, thin peak. Bounding its average alone misses that danger. We first control it inside a middle interval, then estimate how far it can rise at the ends. This gives an exponential cost per list. A factorial gain will outweigh it.
+
+### For first-year graduate students
+
+**Definition**  In the estimates $C$ may increase between lines, independently of list length $n$. Take time in a fixed compact interval, or $a\ge1$ for the normalized future estimates. Write $J=I_\infty$.
+
+**Deduction / Checks 319, 322**  A degree $d$ polynomial on $[0,1]$ has supremum bounded by $e^{C(d+1)}$ times its $L^2$ norm on $[1/4,1/2]$. Divide this middle interval into $d+1$ equal pieces. In the middle half of each choose a point where the absolute value is at most $\sqrt{8(d+1)}$ times that norm. Two nodes $l$ steps apart have separation at least $l/[8(d+1)]$. Lagrange interpolation costs at most $[16(d+1)]^d/d!$ in the sum of absolute weights. The exponential bound follows from the series for the exponential.
+
+**Deduction / Checks 313, 319, 322**  In particular $J\ge J_\phi=\tfrac12\int_0^1 u(1-u)\phi_u^2\,du$, with $\phi_u=d\phi/du$ of degree at most $n+1$. Thus $\|\phi_u\|_\infty\le e^{Cn}\sqrt J$. Improve the estimate on $\phi$ using $\phi(1)=0$ in the $u$ variable. The two end intervals of width $\delta=e^{-C' n}$ cost at most $2\delta e^{Cn}\sqrt J$ in total variation. In between, Cauchy–Schwarz gives
+
+$$
+\int_\delta^{1-\delta}|\phi_u|\,du\le
+ \sqrt{4J\log((1-\delta)/\delta)} .
+$$
+
+Choose $C'$ large. Hence $\|\phi\|_\infty\le C\sqrt{nJ}$.
+
+**Deduction / Checks 313, 319, 322, 323**  Put $A=\exp[C(n+\sqrt{nJ})]\sqrt J$. On the middle interval all powers of $r$ and the Jacobian are bounded above and below by positive constants. The other three squares in $J$ control there the $L^2$ norms of $Q_u/(1-u)^2$ and $\pi_i/[a^2\rho_i(1-u)^3]$ by $C e^{\|\phi\|_\infty}\sqrt J$. These are polynomials of degree at most $n-1$. Interpolation bounds their suprema by $A$, as well as that of $\phi_u/(1-u)^2$.
+
+## 292  A factorial gain from radial energy
+
+### For Advanced Placement students
+
+**Deduction / Checks 319, 320, 321**  For a single real number, a larger coefficient in front of its square makes a bell curve narrower. With many numbers the product of those widths controls the total volume. Here the product shrinks at least as fast as a constant to the power $n$ divided by $n!$.
+
+### For first-year graduate students
+
+**Deduction / Checks 313, 319, 320**  Write $\phi=(1-u)^3p(u)$ and let $x$ be the $n$ orthonormal stretch coordinates. Define $G_n$ by $J_\phi=x^{\mathsf T}G_n x$. The radial norm and derivative energy are respectively
+
+$$
+\tfrac12\int_0^1(1-u)^4 p^2du,\qquad
+ \tfrac12\int_0^1 u(1-u)^5[(1-u)p'-3p]^2du ,
+$$
+
+where here prime means $d/du$. In monomials through degree $n-1$, the derivative map inside the square is triangular with diagonal $-(j+3)$. If $D_n(w)$ is the determinant of the monomial Gram matrix with weight $w$, change of basis cancels to give
+
+$$
+\det G_n=\left(\frac{(n+2)!}{2}\right)^2
+ \frac{D_n(u(1-u)^5)}{D_n((1-u)^4)} .
+$$
+
+**Deduction / Checks 319, 320**  Orthogonalization expresses each Gram determinant as the product of the least squared norms of monic polynomials of degrees $j=0,\ldots,n-1$. For unit weight that least norm squared is
+
+$$
+L_j=\frac{1}{(2j+1){2j\choose j}^2}.
+$$
+
+Indeed $d^j[u^j(u-1)^j]/du^j$ has leading coefficient $(2j)!/j!$. Integration by parts $j$ times proves orthogonality to lower degrees. After making it monic, integrate against $u^j$ and use $\int_0^1 u^j(1-u)^jdu=(j!)^2/(2j+1)!$.
+
+**Deduction / Checks 319, 320, 321**  The denominator factors are at most $L_j$. Since $u(1-u)^5\ge u^2(1-u)^6$, multiplying any monic polynomial by $u(1-u)^3$ gives the numerator bound $L_{j+4}$ from below, up to an irrelevant leading sign. Now $L_{j+1}/L_j=(j+1)^2/[4(2j+1)(2j+3)]>1/16$. Therefore
+
+$$
+\boxed{\sqrt{\det G_n}\ \ge\ n!/256^n .}
+$$
+
+## 293  Why large lists cannot dominate
+
+### For Advanced Placement students
+
+**Deduction / Checks 304, 321, 323, 324**  A state can be prepared to favor a narrow range of stretches. The joint measurement still adds noise. That puts a ceiling on the probability density, even when a state has many quanta or the two waves are entangled. The ceiling and the shrinking volume work together.
+
+### For first-year graduate students
+
+**Deduction / Checks 296, 297, 314, 322, 323**  At bounded times the previous estimates give $|\phi'|+|Q'|\le C A r/(1+r^2)^4$, $|\pi_i|\le Ca^2 A\rho_i/(1+r^2)^3$. Thus $\int r|j|\,dr\le Ca^2(A+A^2)$ by integrating the weights $r/(1+r^2)^3$ and $(r^3+r^5)/(1+r^2)^7$. In $y_\infty$, $e^{I(r)-J}\le1$. Absorbing $C\sqrt{nJ}\le C' n+C' J$ and the polynomial in $J$ into the exponential gives, for fixed $h>0$,
+
+$$
+|g_{t,n}|:=|b_h K_t^\infty|\le C_h e^{C_h n}e^{-J_\phi}.
+$$
+
+Here $hJ^2$ dominates every linear term in $J$. Set $g_{t,n}=0$ at rejection for invalid data. This bound is uniform on compact time intervals.
+
+**Deduction / Checks 304, 307, 321**  For any unit vector the marginal probability density in the $n$ real stretch coordinates $x$ is at most $(\pi h)^{-n/2}$. To see this, use the position representation of one oscillator, with vacuum wavefunction $(\pi h)^{-1/4}e^{-q^2/(2h)}$. A normalized coherent vector at $(x,p)$ has this Gaussian shifted by $x$ and multiplied by $e^{ipq/h}$ up to phase. This follows by solving $(q+h\partial_q)\psi=(x+ip)\psi$, the lowering equation. Its overlap squared times $dx\,dp/(2\pi h)$ is the Gaussian occupation rule by expanding the eigenvector. Integrating $p$ by Fourier isometry gives convolution of the position probability with the squared vacuum Gaussian. Take products and trace over shear. The same bound holds for any reduced state.
+
+**Deduction / Checks 319, 320, 321, 323, 324**  Let $A_{t,n}=T_n(g_{t,n})$. Bound its absolute quadratic form using the marginal and integrate $e^{-x^{\mathsf T}G_nx}$. The Gaussian integral is $\pi^{n/2}/\sqrt{\det G_n}$. For some finite $B_h$ on the chosen time interval,
+
+$$
+\boxed{\|A_{t,n}\|\le C_h B_h^n/n! .}
+$$
+
+No uniformity as $h$ tends to zero is assumed.
+
+## 294  The continuum Hamiltonian
+
+### For Advanced Placement students
+
+**Deduction / Checks 306, 317, 321, 324, 325**  A single list has a finite number of oscillators. Each oscillator can carry any number of quanta. We must control both ways of getting a large system. The first estimate controls longer lists. The next one controls large readings within a list.
+
+### For first-year graduate students
+
+**Deduction / Checks 297, 304, 318, 322, 323, 324**  For fixed $n$, bounded $J$ bounds all coefficients, uniformly on compact times. Indeed the polynomial estimates bound the momenta and derivatives, and both shapes vanish at $u=1$. The coefficient maps are continuous in this finite-dimensional space. Hence $J\to\infty$ as the list vector escapes to infinity. Before replacing $J$ by $J_\phi$ in the last estimate one has $|g_{t,n}|\le C_{h,n}e^{-J}$. The symbol vanishes at infinity. It is continuous, including at $m=0$ by the factor $e^{-h/m^2}$. The integrable radial bounds ensure continuity of $m$ through uniform convergence of $y$.
+
+**Deduction / Checks 304, 317, 321, 324**  A compactly supported bounded symbol yields a compact compression. In the occupation basis, the sum of the squared embedded basis functions is $e^{\sum|\alpha_j|^2}$ by the exponential series. Its Gaussian integral over a bounded set is finite. The embedding restricted to that set therefore has summable squared column norms and is a norm limit of finite-rank maps. Cut off the vanishing symbol at increasing radii to obtain compact $A_{t,n}$. Uniform tail decay and continuity on bounded sets give norm continuity in $t$.
+
+**Deduction / Checks 304, 306, 317, 321, 324, 325**  Define
+
+$$
+\boxed{\mathcal H_t=\sum_{n=1}^\infty R_n^* A_{t,n} R_n,\qquad
+ ih\,\partial_t U(t,s)=\mathcal H_t U(t,s),\quad U(s,s)=1.}
+$$
+
+The omitted operator norm beyond list $L$ is at most $\sup_{n>L} C_h B_h^n/n!$ by the isometry. This is a compact, norm-continuous, self-adjoint Hamiltonian. The time-ordered series converges since its order $l$ term has norm at most $(|t-s|\sup\|\mathcal H\|/h)^l/l!$. Differentiation preserves inner products and backward evolution gives the inverse. The same series bound on differences gives uniqueness and composition.
+
+**Deduction / Checks 317, 324, 325**  Each application of the Hamiltonian connects only equal or neighboring highest pairs. A product of $l$ factors moves at most $l$ pairs. The propagator sums all orders.
+
+## 295  Remove the regulators together
+
+### For Advanced Placement students
+
+**Deduction / Checks 303, 308, 316, 317, 324, 325, 334**  Make the numerical list longer, restore the fine shapes, and move the artificial outer edge farther away. These changes can proceed at different speeds. We compare states at the same time and the same positive quantum scale. This is the test the old model failed.
+
+### For first-year graduate students
+
+**Assumption**  Use the same $\mathcal F$. Retain finitely many lists exhausting every fixed list. Within them allow diagonal multipliers in $[0,1]$ approaching one on each fixed mode, including hard cutoffs and $\exp(-\sigma 2^jD_j)$ as $\sigma\downarrow0$. Here $D_j$ is one plus the sum of the weighted derivative suprema through order three of basis shape $j$. Allow the earlier $C^3$ radial taper at $R\to\infty$, and an optional factor $e^{-\epsilon L_0^2}$, $\epsilon\downarrow0$, in acceptance. Use the finite filtered list for $L_0^2=\sum 2^jD_j^2(x_j^2+p_j^2)$. Recompute all geometry. Missing lists report $o$.
+
+**Deduction / Checks 304, 316, 318, 322, 323, 324, 334**  For fixed $n$, the regulated symbols converge pointwise. Radial tails converge by the decay estimates and the zero extension at gauge failure is continuous. They are uniformly bounded for this $n$ on compact times once $R\ge2$. Indeed the middle interval for interpolation is unchanged. Differentiating the taper adds at most $C/R$ times the shapes on its annulus. Integrating the derivative bounds from infinity bounds the shapes by $CA/(1+r^2)^3$, preserving the same estimates. The proof uses the filtered coefficients themselves, even if some are zero. Thus each retained block converges strongly by dominated convergence. The finite sums generate unitaries $U_\eta$, where $\eta$ names the entire approximation.
+
+**Deduction / Checks 306, 317, 324, 325, 334**  Do not assume a common bound over growing regulated lists. Let $\mathcal H^{[L]}$ keep only the first $L$ exact lists, with propagator $U^{[L]}$. For a vector $\psi$ supported through pair $L$, the trajectory $U^{[L]}(\tau,s)\psi$ stays there. Variation of constants gives, for $s\le t$,
+
+$$
+\|(U_\eta-U^{[L]})(t,s)\psi\|\le
+ h^{-1}\int_s^t\|(\mathcal H_{\eta,\tau}-\mathcal H^{[L]}_\tau)
+ U^{[L]}(\tau,s)\psi\|\,d\tau .
+$$
+
+Only lists through $L+1$ enter on the right. By listwise domination the limiting integrand is bounded by the exact tail norm times $\|\psi\|$. Send $L$ to infinity, using the same bound for $U-U^{[L]}$. Density and unitarity give strong convergence for every state, uniformly in the final time on compact intervals for fixed start. Backward times follow identically.
+
+## 296  A signal at fixed quantum scale
+
+### For Advanced Placement students
+
+**Deduction / Checks 317, 324, 326, 333**  Test the vacuum at a late time. Divide the energy by the expansion factor so that growth of the cylinder alone cannot explain the signal. Even a small rectangle of possible readings contributes a strictly positive amount. This works at every positive quantum scale.
+
+### For first-year graduate students
+
+**Deduction / Checks 296, 297, 314, 317, 318, 323, 326**  Keep a finite list of inputs fixed. As $a\to\infty$, the momentum part of $I$ tends uniformly to zero and the source in $y$ vanishes uniformly since it carries $H/a$. Write $J_s$ for the spatial part of $J$, including both derivatives. Then $m\to e^{-J_s}$ and
+
+$$
+g_{t,n}/a\longrightarrow
+ F_h(J_s)=2(1-e^{-J_s})\exp[-h(J_s^2+e^{2J_s}-1)] .
+$$
+
+For this future limit use matrix elements on finite occupation vectors only. For fixed list length and raw coefficient vector $\xi$, $|K_t^\infty|/a\le C_n(1+|\xi|^2)e^{C_n|\xi|}$ for $a\ge1$, by $e^{I(r)-J}\le1$ and the fixed basis profiles. This is integrable against every occupation polynomial times the Gaussian. Dominated convergence thus applies without a uniform operator estimate as $t\to\infty$.
+
+**Deduction / Checks 304, 315, 317, 326, 332, 333**  On the first list $\phi=x f,\ Q=z_0 f,\ f=(1+r^2)^{-3}$. Here $x,z_0$ are profile amplitudes. Their orthonormal coefficients are $x/\sqrt{10},z_0/\sqrt{40}$, since the two squared radial norms of $f$ are $1/10,1/40$. On $1/2\le x\le1,\ |z_0|\le1$,
+
+$$
+3/112\le J_s\le 3/28+3e^2/70<1/2 .
+$$
+
+This follows by bounding $e^{2xf}$ in the open shear integral. The area in coefficient coordinates is $1/20$ and the squared radius is at most $1/8$. The real vacuum coefficients have variance $h$. Multiplying the minimum Gaussian density by this area and the first-list probability $1/2$, and using nonnegativity on the other list, yields for the vacuum $\Omega$
+
+$$
+\boxed{\lim_{t\to\infty}\frac{\langle\Omega,\mathcal H_t\Omega\rangle}{a}
+ \ \ge\ \frac{1-e^{-3/112}}{40\pi h}
+ e^{-1/(16h)-h(e-3/4)}>0 .}
+$$
+
+This is a lower bound in the chosen background subtraction convention.
+
+## 297  Can a wave reach a higher pair?
+
+### For Advanced Placement students
+
+**Deduction / Checks 317, 325, 326, 327**  If a wave could never connect to the next pair, the lists would be separate theories placed alongside each other. A common list lets us test that possibility. The response varies with the extra stretch, and that variation supplies a transition.
+
+### For first-year graduate students
+
+**Deduction / Checks 304, 317, 326, 327**  Fix $k\ge1$. Take a single occupation vector $v$ of highest pair $k$, such as one stretch quantum there. In list $k+1$, keep $v$ on the lower pairs. Leave the new shear oscillator empty and vary only the new stretch occupation from zero to $l\ge1$. The corresponding matrix element between the two highest sectors comes from this list alone, with coefficient $1/2$. In the future limit divided by $a$, integrate $F_h(J_s)$ over the lower readings with density $|V_kv|^2$ relative to their Gaussian, and over the new shear vacuum. Denote this average by $D(x)$, where $x$ is the extra real stretch coefficient.
+
+**Deduction / Checks 319, 326, 327**  The function is bounded, continuous and strictly positive for finite $x$. Indeed the lower stretch is nonconstant almost surely by absolute continuity and linear independence. For fixed remaining readings $J_\phi\to\infty$ as $|x|\to\infty$, since the extra shape has nonzero derivative. Hence $D(x)\to0$ by domination. It cannot be constant.
+
+**Deduction / Checks 304, 307, 317, 326, 327**  In the Gaussian integral the extra complex coordinate is $(X+iY)/\sqrt2$, with $X,Y$ independent standard real normals and $x=\sqrt h X$. Averaging its $l$-th power over $Y$ gives $2^{-l/2}\mathrm{He}_l(X)$, also for the conjugate, by expanding $e^{sX-s^2/2}$. These monic Hermite polynomials have zero Gaussian mean for $l>0$. If all the transition elements vanished, $D(\sqrt h X)$ minus its mean would be orthogonal to every polynomial. Expanding $e^{i t X}$ under the integrable Gaussian bound then gives zero Fourier transform. Convolution with narrower Gaussians recovers the centered density, forcing it to vanish. This contradicts continuity and decay.
+
+**Deduction / Checks 306, 317, 325, 326, 327**  Thus some finite $l$ gives a nonzero element for all sufficiently late finite times, with onset allowed to depend on $k,h$. The derivative of the corresponding propagator element is then nonzero at equal times. No uniform transfer rate or single trajectory reaching every pair has been established.
+
+## 298  An interaction test using product states
+
+### For Advanced Placement students
+
+**Deduction / Checks 324, 326, 328, 333**  An energy offset could give a signal without changing any probabilities. A stronger test starts with independently prepared stretch and shear. We show that some such preparation evolves into a state that cannot be written as a product. This distinguishes an interaction from a common phase.
+
+### For first-year graduate students
+
+**Deduction / Checks 317, 324, 326, 328, 333**  Fix $h>0$ and a sufficiently late finite $t$. Write $\mathcal F=\mathcal F_\phi\otimes\mathcal F_Q$ by grouping occupations by polarization. Both factors are infinite dimensional. The operator $A=\mathcal H_t$ is compact and nonzero by the vacuum bound. Suppose every matrix element $\langle u'v',Auv\rangle$ were zero for unit vectors $u'\perp u,\ v'\perp v$, writing $uv=u\otimes v$.
+
+**Deduction / Checks 324, 328**  For fixed $u'\perp u$ the partial matrix element on the shear factor would send every $v$ into its own span. Applying linearity to the sum of two independent vectors makes this map scalar. It is compact, being an insertion and a projection of a compact operator. A nonzero scalar maps an orthonormal sequence to mutually separated vectors, so this scalar is zero. Now for arbitrary $v',v$ the partial matrix element on the stretch factor has all orthogonal entries zero. The identical argument makes it zero. This forces every product matrix element of $A$ to vanish, contradicting the vacuum bound.
+
+**Deduction / Checks 306, 324, 328**  Choose a nonzero double transition $d=\langle u'v',Auv\rangle$. In the two chosen orthonormal pairs, form the $2\times2$ matrix of amplitudes of $U(t+\delta,t)uv$. A product vector gives rank at most one, hence zero determinant. At $\delta=0$ only the top left entry is one. Differentiation gives
+
+$$
+\det\begin{pmatrix}
+ \langle uv,Uuv\rangle&\langle uv',Uuv\rangle\\
+ \langle u'v,Uuv\rangle&\langle u'v',Uuv\rangle
+ \end{pmatrix}=-i\delta d/h+o(\delta).
+$$
+
+It is nonzero for all sufficiently small positive $\delta$. This proves entangling evolution. The state equation remains linear in the state vector. Nonlinearity concerns gravity's dependence on its canonical fields.
+
+**Deduction / Checks 317, 318, 328, 335**  The measurement rule enters the generator and affects neighboring transitions. The test cannot separate its contribution to entanglement from that of the classical shear term. A separate response test isolates the classical nonlinear dependence.
+
+## 299  Recover the nonlinear initial response
+
+### For Advanced Placement students
+
+**Deduction / Checks 310, 315, 329, 330, 332**  Prepare a wave with a definite average shape. Keep a small shear and ask how the generator changes as a stretch is added. We compare both the energy and its slope. The slope tests the initial force. It does not predict the entire subsequent motion.
+
+### For first-year graduate students
+
+**Deduction / Checks 304, 310, 317, 329**  Use the bare canonical quadratures $X_j,P_j$, with $[X_j,P_l]=ih\delta_{jl}$ on finite occupation vectors. Distinguish them from the new reported moments. Even before acceptance, each ladder matrix element from highest pair $k$ to $l$ is multiplied by
+
+$$
+\tfrac12\max(0,2-|k-l|)
+$$
+
+under the list average, by counting common lists. In particular the bare canonical algebra cannot be inferred for the measured fields.
+
+**Deduction / Checks 304, 311, 317, 318, 323, 329, 330**  At a fixed finite center with $m>0$, let $k$ be the last nonzero pair, or 1 for zero data. Take the coherent state $\psi_h$ with complex amplitudes $(x_j^0+i p_j^0)/\sqrt{2h}$. For $k>1$ let $b>0$ be half the squared real phase-space length of pair $k$. The probability it is empty is $e^{-b/h}$. Thus up to an exponentially small norm error, only lists $k,k+1$ occur, each with vector $\psi_h/\sqrt2$. For $k=1$ this is exact. Derivatives in center directions through $k$ have the same exponential control up to powers of $1/h$, by differentiating the empty-pair coefficient and the other normalized coherent factors.
+
+**Deduction / Checks 304, 311, 317, 318, 323, 329, 330**  For detail, the expectation errors and their derivatives remain exponentially small. There are only $k+1$ possible lists. Let $T^{[j]}$ project onto an empty tail beyond pair $j$. Then $E_1=T^{[1]}$ includes the vacuum. For $j\ge2$, $E_j=T^{[j]}-T^{[j-1]}$. Each empty-tail projection of a coherent state is an exponential scalar times a shorter coherent state. On these vectors and derivatives the raw bound $C_k(1+|\xi|^2)e^{C_k|\xi|}$ at fixed time gives at most polynomial growth in $1/h$ in the multiplication norm, by shifted Gaussian moments. Cauchy–Schwarz controls cross terms. Thus the first derivative reduces to the mean of two ordinary finite Gaussian derivatives, in which all tested directions are present.
+
+## 300  Directions outside the prepared wave
+
+### For Advanced Placement students
+
+**Deduction / Checks 330, 331, 332**  To test a higher shape, put a single quantum still farther up the list. It fixes which lists participate while its contribution to the classical shape shrinks. The preparation matters. A sharp measurement of the vacuum would not perform the same experiment.
+
+### For first-year graduate students
+
+**Deduction / Checks 304, 311, 317, 330, 331**  For any fixed finite collection of finitely supported directions choose $k$ strictly beyond them and the center. Prepare a coherent state below $k$, one stretch quantum at $k$ and vacuum elsewhere. This gives exactly lists $k,k+1$ with equal weights. Relative to the centered Gaussian at the extra mode the density is multiplied by $|\alpha|^2$. Its $l$-th radial moment in $|\alpha|^2$ is $(l+1)!$. Thus the extra coefficient is centered and of root mean square order $\sqrt h$, independent of every tested displacement. This family of preparations covers any fixed set of finitely many mode directions.
+
+**Deduction / Checks 297, 311, 314, 318, 323, 330, 331**  For either preparation each surviving expectation integrates $g_{t,n}$ at the center plus noise of size $\sqrt h$. In a fixed small neighborhood inside $m>0$, $1-b_h=O(h)$ uniformly. The classical $K_t^\infty$ has bounded second derivatives there by differentiating the absolutely convergent radial integrals with the fixed basis. No derivative of the minimum is needed. Taylor expansion and the fourth moments give root mean square remainder $O(h)$. The complement is exponentially small even with the raw exponential bound, by completing the Gaussian square. Hence the energy expectation converges to $K_t^\infty$.
+
+**Deduction / Checks 310, 311, 330, 331**  For a tested real component $v$, differentiating the shifted density inserts its centered noise divided by $h$, of norm $h^{-1/2}$. The constant integrates to zero, the selected linear coefficient survives with factor one and the error is $O(\sqrt h)$. Put $k_h=\langle\mathcal H_t\rangle$. Displacement of the state by the bare conjugate operator consequently gives the form identities and limits
+
+$$
+\frac{\langle[X_j,\mathcal H_t]\rangle}{ih}
+ =\partial_{p_j^0}k_h\to\partial_{p_j^0}K_t^\infty,\qquad
+ \frac{\langle[P_j,\mathcal H_t]\rangle}{ih}
+ =-\partial_{x_j^0}k_h\to-\partial_{x_j^0}K_t^\infty .
+$$
+
+Only the initial Hamiltonian part is tested. Finite-time convergence to Einstein histories is **NOT COMPUTED**.
+
+## 301  Two tests that answer different questions
+
+### For Advanced Placement students
+
+**Deduction / Checks 315, 326, 332, 333, 335**  The left curve measures how strongly shear affects the initial stretch force when the quantum scale becomes small. The right curve gives a guaranteed contribution to the late signal while that scale stays positive. A small lower bound can coexist with a larger actual signal.
+
+### For first-year graduate students
+
+**Checks 304, 315, 317, 330, 332**  For $(\phi,Q)=(xf,z_0 f)$, $f=(1+r^2)^{-3}$, zero momenta and $z_0\ne0$, pair one suffices. With $w=3z_0^2/70$,
+
+$$
+\lim_{h\downarrow0} a^{-1}\partial_x k_h(0,z_0)
+ =2e^{-w}\left.\partial_x J_s\right|_{0}
+ =\frac{z_0^2}{20}e^{-w}=\frac76 w e^{-w}.
+$$
+
+The shear energy contains $e^{2xf}$, giving $\partial_xJ_s|_0=z_0^2/40$. The derivative uses the profile amplitude $x$, so the corresponding bare momentum force divided by $a$ in the normalized first mode has the opposite sign and an additional factor $\sqrt{10}$.
+
+![sharp tests](figures/sharp-tests.png)
+
+**Classical response and quantum bound.** Left, the limiting normalized slope versus $w$. Right, the lower bound on the late normalized vacuum expectation multiplied by $40\pi/(1-e^{-3/112})$, versus $h$. Neither curve is a time integration. Checks 315, 326, 330, 332 and 333.
+
+**Deduction / Checks 317, 318, 325, 327, 334, 335**  For bounded continuous functions of finitely many solved metric entries at $r>0$, the same listwise convergence and the isometry give strong convergence of the readings. First use states in finitely many pairs, then density and the common supremum bound. Unitarity gives convergence also in evolved states. This concerns bounded observables. A limit of all unbounded composite fields is **NOT COMPUTED**.
+
+## 302  What remains a choice?
+
+### For Advanced Placement students
+
+**Deduction / Checks 308, 317, 325, 327, 334, 335**  A more accurate calculation of the same experiment must give the same limiting answer. Changing the experiment can change it. We can demonstrate the difference by changing the chance of keeping the shorter list. When it is always kept, the transition to the next pair disappears.
+
+### For first-year graduate students
+
+**Deduction / Checks 317, 325, 327, 329, 335**  Replace $R_n$ by $\sqrt p\,E_n+\sqrt{1-p}\,E_{n-1}$, $0\le p\le1$, using the same identification with $\mathcal F_n$. The squared column norms still sum to one. A neighboring block now has coefficient $\sqrt{p(1-p)}$. This is maximal at $p=1/2$, since $1/4-p(1-p)=(p-1/2)^2$. At $p=1$ every neighboring block vanishes. The demonstrated late transition distinguishes these prescriptions after regulator removal. The overlap cannot be treated as an auxiliary numerical choice.
+
+![sharp choice](figures/sharp-choice.png)
+
+**A falsifiable distinction between rules.** The squared prefactor of a neighboring transition for an unchanged chart integral. The choice $p=1/2$ is used in the construction. Checks 317, 327 and 335.
+
+**Deduction / Checks 308, 317, 318, 325, 329, 334, 335**  The old fixed-$h$ zero limit stands. The new rule changes which empty oscillators contribute noise. It keeps a state-dependent distribution of finite lists, even with all regulators removed. It also keeps $b_h$, which damps high integrated energies. In a stronger usage that calls any such suppression a regulator, this construction does not establish independence from it. The result is independence of the explicit approximation family at fixed quantization law.
+
+**Assumption**  Equivalence under changes of radial basis, continuation beyond the gauge domain, removal of the intrinsic response and local covariance of the quantum dynamics are **NOT COMPUTED**.
+
+## 303  Verification of the sharp limit
+
+### For Advanced Placement students
+
+**Deduction / Checks 317, 319, 320, 321, 325, 327, 328, 333, 335**  The computer tests finite examples and symbolic identities. The proof must also explain why no larger example can overturn the conclusion. The determinant bounds control long lists. Unitarity lets us compare approximations on short lists first. The positive vacuum bound and the product-state test establish different properties.
+
+### For first-year graduate students
+
+### Verification register
+
+| Check | Test | Per language |
+|---|---|---|
+| 317 | Overlap and isometry | 412 |
+| 318 | Rejection and joint residuals | 243 |
+| 319 | Triangular radial derivative | 145 |
+| 320 | Monic norm and weight bounds | 33 |
+| 321 | Gaussian volume and factorials | 148 |
+| 322 | Interpolation and middle interval | 73 |
+| 323 | Radial source and growth estimates | 27 |
+| 324 | Compact blocks and tails | 2,032 |
+| 325 | Propagation and cutoff comparison | 3,092 |
+| 326 | Normalized future generator | 324 |
+| 327 | Adjacent occupations and Hermite moments | 26 |
+| 328 | Polarization factors and product minor | 849 |
+| 329 | Bare and measured ladder entries | 440 |
+| 330 | Gaussian response and remainders | 256 |
+| 331 | Extra occupied pair | 20 |
+| 332 | Normalized mixed force | 256 |
+| 333 | Vacuum rectangle and positive bound | 506 |
+| 334 | Spatial filter and noise cost | 32 |
+| 335 | Dependence on overlap probability | 192 |
+
+**Source**  Each of six implementations recorded 9,106 new component comparisons and 432,873 overall. They share the integer instruction stream. A separate symbolic implementation checks the exact Gram matrices through order six, the positive lower bound, Hermite integrals and Gaussian derivatives. These counts exclude that second derivation. The statements about infinite limits rest on the proofs, not extrapolation of the counts.
+
+**Source**  The checks identify the tested algebra in each proof. No finite test verifies an infinite-dimensional theorem in isolation. No numerical evolution solver, time step or fitted cosmological constant enters these tests.
+
+## 304  Provenance of the revised quantization rule
+
+### For Advanced Placement students
+
+**Source**  I kept the classical equations and changed how an observation samples the oscillators. I allowed neighboring lists to share modes.
+
+**Deduction / Checks 303, 304, 305, 306, 308, 309, 314, 317, 324, 325, 327, 334, 335**  Adding modes at fixed smoothing preserved the old dynamics. Removing smoothing at fixed $h$ erased it. In the revised theory the proof gives a common limit on refinement. Changing the overlap can change that limit.
+
+### For first-year graduate students
+
+### Sources and notation
+
+**Source**  The first identifier names the starting revision. The second is the deterministic Git object identifier calculated from the twelve calculation paths, independent of the later publication commit.\par`5ef1469d922dde65c35134c686fd39c53c005232`\par`499c141e58abd4d6285bc943f67894bdb1efe178`
+
+**Source**  The classical generator and the finite coherent-state embedding are inherited. The overlapping lists, determinant estimate, limiting proof and fixed-$h$ witnesses are proposed here.
+
+**Source**  The comparison with [Ashtekar and Pierri, 1996](https://arxiv.org/abs/gr-qc/9606085), abstract on p. 1, concerns asymptotically flat boundary conditions only. No prior result is invoked for the expanding model and no priority claim is made.
+
+**Definition**  Here $E_k$ is a sector projection, $G_n$ an energy matrix, $R_n$ a map into a finite list and $R$ a taper radius. $b_h$ is a probability, distinct from $b=\log B$ in the reduction. $J_s$ is spatial energy, not the drift density $j$. $\mathcal H_t$ generates evolution and $H$ sets expansion. The probability $p$ in the comparison differs from indexed momenta $p_j$.
+
+### Reproduction and corrections
+
+**Source**  Activate `source my-venv/bin/activate` at the repository root. Run `make verify`. The driver `scripts/verify.sh` builds and runs Rust with Cargo, C with CMake, C++, Python, Ruby and the local Wolfram kernel. The common program is `checks/program.py`. The symbolic Gaussian comparison required simplification with positive width, and the late limit required algebraic simplification. I corrected both comparisons. Review removed a contradictory open item about the old limit, clarified the orbit dimension and distinguished the first sector, which includes the vacuum, from higher sectors. We specified the confined trajectory, finite supports and force normalization. We limited the interpretation of entanglement, corrected source attributions and separated checks for fixed and vanishing smoothing. I added tests of the vacuum case, matrix entries and adjacent sectors and reran all six. Regenerate with `python scripts/documents.py --write`, then `make build` and `make check`. Match the assignments and replies for /root/terminology, /root/record_audit and /root/master_audit to the independent terminology and ledger reviews in the activity record.

@@ -4622,4 +4622,233 @@ for i in range(9):
     check(316,-140*power_int(t,3)*power_int(8-t,3),
           -140*power_int(t,3)*512+420*power_int(t,4)*64-
           420*power_int(t,5)*8+140*power_int(t,6))
+# 317--335. Open cylinder. Checks are algebraic and use no time stepper.
+# 317. Two charts per highest occupied pair k. Values below are twice
+# the overlap. Include the chart beyond the last tested shell.
+for k,l in product(range(1,13),repeat=2):
+    overlap=sum(input_value(int(k<=n<=k+1))*input_value(int(l<=n<=l+1))
+                for n in range(1,14))
+    check(317,overlap,max(0,2-abs(k-l)))
+    if k==l: check(317,overlap-2,0)
+# 318. Squared rejection exponent after deleting the old weighted
+# norm, conditional normalization and joint constraint residuals.
+for t,d,i,h in product(map(input_value,(1,2,3)),repeat=4):
+    check(318,h*(i*i*t*t+d*d-t*t),h*(i*t)*(i*t)+h*(d-t)*(d+t))
+    check(318,t*i+(d-t)*i-d*i,0)
+    check(318,(t*i-t*i)*(t*i-t*i)+(d*h-d*h)*(d*h-d*h),0)
+# 319. With u=r^2/(1+r^2), 2 I_phi=integral u(1-u) phi_u^2.
+# D[(1-u)^3 p]=(1-u)^2 A p. In monomials A is triangular.
+for n in range(1,11):
+    mat=matrix(n,lambda r,c:input_value(c*int(c==r+1)-(c+3)*int(c==r)))
+    det=1
+    for j in range(n): det=det*mat[j][j]
+    check(319,2*det,(-1)**n*cyl_math.factorial(n+2))
+    for j in range(n):
+        for i in (1,2):
+            x=input_value(i)
+            check(319,sum(mat[l][j]*power_int(x,l) for l in range(n)),
+                  (1-x)*j*power_int(x,max(j-1,0))-3*power_int(x,j))
+# 320. Monic shifted Legendre squared norm L_d = 1/[(2d+1) C(2d,d)^2].
+# Bound L_(d+1)/L_d by 1/16 from below, and test the Gram weight gap.
+for j in range(12):
+    t=input_value(j+1)
+    b=input_value(cyl_math.comb(2*j,j))
+    c=input_value(cyl_math.comb(2*j+2,j+1))
+    check(320,t*c,2*(2*t-1)*b)
+    check(320,16*t*t-4*(2*t-1)*(2*t+1),4)
+for i in range(9):
+    u=input_value(i)
+    check(320,64*u*power_int(8-u,5)-u*u*power_int(8-u,6),
+          u*power_int(8-u,5)*(64-u*(8-u)))
+# 321. Compression, real marginal and factorial suppression. Complete
+# the square in I, and telescope the determinant bound n! / 256^n.
+for i,h,t in product(map(input_value,(1,2,3,4)),repeat=3):
+    check(321,4*h*h*i*i-4*h*i+1,(2*h*i-1)*(2*h*i-1))
+    check(321,2*(i-t)*(i-t),2*i*i-4*i*t+2*t*t)
+for n in range(1,11):
+    k=input_value(n)
+    check(321,k*cyl_math.factorial(n-1),cyl_math.factorial(n))
+    check(321,(k+2)*cyl_math.factorial(n+1),cyl_math.factorial(n+2))
+# 322. Endpoint control via polynomial interpolation, finite-dimensional
+# norms. On [1/4,1/2], u(1-u) >= 1/8; u^(i-1)(1-u)^(5-i)>=1/32.
+# The sums of absolute cardinal bounds at d+1 separated nodes are
+# bounded by (16(d+1))^d/d! on this subinterval, for evaluation on [0,1].
+for d in range(1,10):
+    check(322,sum(input_value(cyl_math.comb(d,k)) for k in range(d+1)),2**d)
+    for j in range(d+1):
+        t=input_value(j)
+        check(322,2*(4*d+t)*(4*d-t),32*d*d-2*t*t)
+for i in range(4,9):
+    u=input_value(i)
+    check(322,u*(16-u)-32,32-(u-8)*(u-8))
+    check(322,32*u*power_int(16-u,3)-16**4,32*i*(16-i)**3-16**4)
+# 323. Source weights for the two derivative and momentum channels.
+# Each r^p/(1+r^2)^q is integrable for 0 <= p < 2q-1.
+for j in range(1,4):
+    r=input_value(j)
+    s=1+r*r
+    check(323,[r*(r*r*r),r*r*r*r,r*(r*r*r)*r],[power_int(r,4),power_int(r,4),power_int(r,5)])
+    check(323,4*s*s-4*r*r*s,4*s)
+    check(323,[r*r*r*r*s-r*r*r*r*r*r,r*r*s-r*r*r*r],[power_int(r,4),r*r])
+for t,v in product(map(input_value,(1,2,3)),repeat=2):
+    check(323,t*t-2*t*v+v*v,(t-v)*(t-v))
+# 324. Compression of compact chart blocks. Check the finite projection
+# identity and the tail estimate in the sum of overlapping charts.
+for d in range(2,10):
+    x=diag([input_value(i+1) for i in range(d)])
+    for j in range(1,d+1):
+        p=diag([input_value(int(l<j)) for l in range(d)])
+        check(324,add(mul(p,x),scale(-1,mul(p,x,p))),scale(0,p))
+    v=[input_value(i+1) for i in range(d)]
+    check(324,sum(a*a+b*b for a,b in zip([0]+v,v+[0])),2*sum(a*a for a in v))
+# 325. Expansion paths in the two resolutions. A band-one operator
+# raised to order p has no entries at distance >p. The finite-window
+# difference formula uses the actual (unbounded in cutoff) generator
+# only on the test path through the fixed smaller window.
+for d in (4,7,10):
+    x=matrix(d,lambda i,j:input_value((i+j+1)*int(abs(i-j)<=1)))
+    z=diag([input_value(1)]*d)
+    for q in range(4):
+        for i,j in product(range(d),repeat=2):
+            if abs(i-j)>q: check(325,z[i][j],0)
+        z=mul(x,z)
+    for m in range(1,d):
+        p=diag([input_value(int(j<m)) for j in range(d)])
+        y=mul(p,x,p)
+        check(325,add(mul(x,p),scale(-1,mul(y,p))),add(mul(x,p),scale(-1,mul(p,x,p))))
+        check(325,add(mul(p,x,p),scale(-1,y)),scale(0,y))
+# 326. Future limit of normalized K and m; positive weight at I>0.
+for a,b,v,j in product(map(input_value,(1,2,3)),repeat=4):
+    check(326,2*(a-b)+2*v*j,2*a-2*b+2*v*j)
+    check(326,2*(a-b)+2*v*j-2*v*j-2*a+2*b,0)
+    check(326,2*((1+a)-1),2*a)
+    check(326,(1+b)*(1+b)-1,2*b+b*b)
+# 327. Conditional Gaussian moments for an adjacent-shell transition.
+# Multiplication by x on Hermite polynomials, H_(r+1)=x H_r-r H_(r-1).
+# Integrals under the unit Gaussian are zero above order zero.
+def sharp_moment(n):
+    return 0 if n%2 else cyl_math.factorial(n)//(2**(n//2)*cyl_math.factorial(n//2))
+prev,cur=[],[input_value(1)]
+for n in range(13):
+    check(327,sum(x*sharp_moment(i) for i,x in enumerate(cur)),int(n==0))
+    check(327,sum(x*sharp_moment(i+2) for i,x in enumerate(cur)),int(n==0)+2*int(n==2))
+    nxt=[0]+cur
+    for i,z in enumerate(prev): nxt[i]=nxt[i]-n*z
+    prev,cur=cur,nxt
+# 328. A compact additive operator on two infinite factors must vanish.
+# Test the opposite-corner matrix element in rotated product coordinates
+# and the derivative of the two by two minor at the product vector.
+for a,b,c,d in product(map(input_value,(-1,0,1,2)),repeat=4):
+    check(328,(a+b)-(a+d)-(c+b)+(c+d),0)
+    check(328,(1+a)*d-b*c-a*d+b*c,d)
+    check(328,(a+b+c+d)-(a-b+c-d)-(a+b-c-d)+(a-b-c+d),4*d)
+# 329. Matrix element of a ladder operator before acceptance: one
+# shared chart gives one half, two give unity, a gap gives zero.
+for k,l,j in product(range(1,7),range(1,7),range(1,6)):
+    q=input_value(j)
+    c=sum(input_value(int(k<=n<=k+1))*int(l<=n<=l+1) for n in range(1,8))
+    check(329,c*c*q,max(2-abs(k-l),0)**2*j)
+    check(329,(q+1)-q-1,0)
+# 330. Translation of coherent Gaussians. Score tested on constants,
+# linear terms and all quadratic remainders in four independent inputs.
+for j,k,l in product(range(4),repeat=3):
+    def sharp_wick(indices):
+        v=input_value(1)
+        for i in range(4): v=v*sharp_moment(indices.count(i))
+        return v
+    check(330,sharp_wick([j]),0)
+    check(330,sharp_wick([j,k]),int(j==k))
+    check(330,sharp_wick([j,k,l]),0)
+    check(330,sharp_wick([j,j,k,k]),1+2*int(j==k))
+# 331. One extra occupied mode as a vanishing classical preparation.
+# Gamma(2) moment of one complex radius, factorial derivative correction.
+for n in range(10):
+    x=input_value(n)
+    check(331,(x+1)*cyl_math.factorial(n),cyl_math.factorial(n+1))
+    check(331,2*(x+1)*cyl_math.factorial(n),2*cyl_math.factorial(n+1))
+# 332. Mixed open response. For f=(1+r^2)^-3 the two masses are
+# 1/10 and 1/40; canonical change of coordinate includes their roots.
+for x,z,t in product(map(input_value,(1,2,3,4)),repeat=3):
+    check(332,40*2*z*z,4*20*z*z)
+    check(332,7*3*z*z*20,6*70*z*z)
+    check(332,10*x*x+40*z*z,10*(x*x+4*z*z))
+    check(332,(x+t)*(x+t)-(x-t)*(x-t),4*x*t)
+# 333. Nonzero lower bound for the late vacuum. Physical amplitudes
+# x,z are sqrt(10),sqrt(40) times the normalized coordinates.
+for j in range(5,11):
+    for k in range(-10,11):
+        x,z=map(input_value,(j,k))
+        check(333,4*x*x-100,(2*x-10)*(2*x+10))
+        check(333,125-(x*x+input_value(25)),(10-x)*(10+x))
+        check(333,100-z*z,(10-z)*(10+z))
+        check(333,4*x*x+z*z,500-4*(10-x)*(10+x)-(10-z)*(10+z))
+check(333,10*input_value(40),20*input_value(20))
+check(333,3*input_value(5)+3*2*8,63)  # 63/140 < 1/2
+# 334. Control against the previous prescription: exact single-entry
+# damping and the dyadic weighted cost of a single nonzero component.
+for n in range(1,9):
+    a=input_value(2**n)
+    for x in map(input_value,(1,2,3)):
+        check(334,a*a*x*x+2*a*x+1,(a*x+1)*(a*x+1))
+    check(334,a*2,2**(n+1))
+# 335. Non-universality. Replace the two probabilities by p and 1-p.
+# Squared adjacent amplitude is p(1-p); test normalization and deficit.
+for n in range(1,13):
+    for i in range(0,n+1):
+        x,y=map(input_value,(i,n))
+        check(335,x+(y-x)-y,0)
+        check(335,y*y-4*x*(y-x),(2*x-y)*(2*x-y))
+        if i==n: check(335,x*(y-x),0)
+# Cross-check the full chart compression on binary-occupation states
+# for one polarization in four pairs. The all-empty state belongs to
+# E1 together with a state supported only in the first oscillator.
+# For both real channels the projections have the same incidence law.
+def sharp_tail(n,j):
+    return input_value(int(n < (1<<j)))
+def sharp_sector(n,j):
+    if j==0: return 0
+    if j==1: return sharp_tail(n,1)
+    return sharp_tail(n,j)-sharp_tail(n,j-1)
+def sharp_read(n,j):
+    return sharp_sector(n,j)+sharp_sector(n,j-1)
+for a in range(16):
+    for k in range(1,6):
+        check(329,sharp_sector(a,k),int(k==max(1,a.bit_length())))
+    for b in range(16):
+        # Compare a bounded compression with its explicitly assembled
+        # diagonal / first subdiagonal form, without a fictitious E0.
+        i,j=max(1,a.bit_length()),max(1,b.bit_length())
+        z=input_value(a+b+1)
+        y=sum(sharp_read(a,l)*sharp_read(b,l)*l*z for l in range(1,6))
+        exact=(2*i+1 if i==j else max(i,j) if abs(i-j)==1 else 0)*z
+        check(317,y,exact)
+        for m in (1,2,3):
+            if j<=m:
+                check(325,sum(sharp_read(a,l)*sharp_read(b,l)*l*z
+                              for l in range(m+2,6)),0)
+# Entries of the derivative-energy Gram matrix, computed with
+# denominator-cleared polynomial integrals. Compare against A^T W A
+# without forming either transformed polynomial by differentiation.
+def sharp_beta(j,k):
+    return cyl_math.factorial(j)*cyl_math.factorial(k)*(
+        cyl_math.factorial(16)//cyl_math.factorial(j+k+1))
+for i,j in product(range(5),repeat=2):
+    # derivative of u^i (1-u)^3 by its four-term expansion
+    w=[1,-3,3,-1]
+    actual=0
+    for a,b in product(range(4),repeat=2):
+        if i+a and j+b:
+            actual=actual+input_value(w[a]*w[b])*(i+a)*(j+b)*sharp_beta(i+j+a+b-1,1)
+    expected=0
+    for a,b in product(range(2),repeat=2):
+        if i>=a and j>=b:
+            expected=expected+input_value((i if a else -i-3)*(j if b else -j-3))*sharp_beta(i+j+1-a-b,5)
+    check(319,actual,expected)
+# Partial matrix elements of a general diagonal product operator.
+# A nonzero mixed difference produces a double transition after two
+# local real basis rotations. Work with the squared modulus numerator.
+for i,j,k,l in product(map(input_value,(-1,0,1)),repeat=4):
+    a=diag([i,j,k,l])
+    v=mul([[1,-1,-1,1]],a,[[1],[1],[1],[1]])[0][0]
+    check(328,v*v,(i-j-k+l)*(i-j-k+l))
 stream.close()

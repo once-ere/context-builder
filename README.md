@@ -1,6 +1,6 @@
 # Context Builder
 
-A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the nonlinear cylinder on pages 268–287. The eight studies below preserve zero-Lambda controls.
+A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the nonlinear cylinder and sharp limit on pages 268–304. The eight studies below preserve zero-Lambda controls.
 
 [Read the proposal](docs/context-proposed.md)  ·  [Open the PDF](docs/context-proposed.pdf)  ·  [LaTeX source](docs/context-proposed.tex)
 
@@ -58,9 +58,9 @@ A proposed research context on loops, spinors and gravitation for use with OpenA
 
 ## Reading paths
 
-**For Advanced Placement students.** Try the table on page 2, the graphs on page 4 and the two trees on page 5. Follow the square on page 26. For gravity, start with the revised model table on page 85 and the two horizons on page 87. For the quantum cylinder, start on page 268.
+**For Advanced Placement students.** Try the table on page 2, the graphs on page 4 and the two trees on page 5. Follow the square on page 26. For gravity, start with the revised model table on page 85 and the two horizons on page 87. For the quantum cylinder, start on page 268 and compare the new rule on page 288.
 
-**For graduate students.** Pages 3–24 cover loops, translations and the no-go results. Pages 25–58 develop Loom and compare the models. Pages 59–84 give the field calculations, corrections and checks. Pages 85–102 revisit the eight studies with a positive cosmological constant. Pages 103–267 collect the original studies, provenance and comparisons at zero Lambda. Pages 268–287 develop the two-polarization quantum model in a cavity and on the open cylinder at fixed resolution. The master records both revisions on pages 334–371.
+**For graduate students.** Pages 3–24 cover loops, translations and the no-go results. Pages 25–58 develop Loom and compare the models. Pages 59–84 give the field calculations, corrections and checks. Pages 85–102 revisit the eight studies with a positive cosmological constant. Pages 103–267 collect the original studies, provenance and comparisons at zero Lambda. Pages 268–287 develop the two-polarization quantum model in a cavity and on the open cylinder at fixed resolution. Pages 288–304 present a different measurement rule and test its sharp limit. The master records the revisions on pages 334–388.
 
 [Master provenance](docs/MASTER-provenance.md)  ·  [PDF](docs/MASTER-provenance.pdf)  ·  [LaTeX source](docs/MASTER-provenance.tex)  ·  [Claims ledger](checks/evidence/claims.json)  ·  [Recorded results](checks/evidence/run.txt)
 

@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,316];
+  counts=ConstantArray[0,335];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,316}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,335}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -2813,5 +2813,118 @@ Module[{r,s,i,j,u,z,v,h,a,k,phi,x,f,g,n,t,b,y,p,w,d,e,q,l},
  require[(v/.u->0)==1&&(v/.u->1)==0];
  Do[require[(D[v,{u,n}]/.u->0)==0&&(D[v,{u,n}]/.u->1)==0],{n,1,3}];
  require[Limit[Integrate[r^-5,{r,t,Infinity},Assumptions->t>0],t->Infinity]==0]];
+(* 317--321. Independent symbolic frame, Gram determinants and density.
+   The Gaussian representation uses dimensionless coordinates. *)
+Module[{r0,r,n,k,l,q,u,v,t,h,j,x,y,z,p,w,d,m,a,b,e,f,g,mat,base,energy},
+ r=Table[Boole[k<=n<=k+1],{n,1,13},{k,1,12}];
+ require[Transpose[r].r==Table[Max[0,2-Abs[k-l]],{k,12},{l,12}]];
+ require[Diagonal[Transpose[r].r/2]==ConstantArray[1,12]];
+ require[Simplify[Exp[-h(x^2+m^-2-1)]<=1,h>0&&0<m<=1&&Element[x,Reals]]];
+ require[Limit[Exp[-h(m^-2-1)],m->0,Assumptions->h>0]==0];
+ require[Expand[q x+(1-q)x-x]===0];
+ require[Expand[q (x-x)^2+(1-q)(y-y)^2]===0];
+ u=r0^2/(1+r0^2);
+ require[Together[r0 D[u,r0]/2-u(1-u)]===0];
+ Do[f=(1-t)^3 t^j;
+    require[Together[D[f,t]-(1-t)^2(j t^(j-1)-(j+3)t^j)]===0],{j,0,9}];
+ (* Exact Gram matrix in monomials. Compare to the triangular transform. *)
+ Do[mat=Table[Coefficient[Expand[Cancel[D[(1-t)^3 t^j,t]/(1-t)^2]],t,k],
+              {k,0,n-1},{j,0,n-1}];
+    require[Det[mat]==(-1)^n (n+2)!/2];
+    base=Table[Beta[k+j+1,5],{k,0,n-1},{j,0,n-1}];
+    energy=Table[Integrate[Expand[t(1-t)D[(1-t)^3 t^j,t] D[(1-t)^3 t^k,t]],{t,0,1}],
+                 {j,0,n-1},{k,0,n-1}];
+    require[energy==Transpose[mat].Table[Beta[k+j+2,6],{j,0,n-1},{k,0,n-1}].mat];
+    require[Det[energy]/Det[base]>=(n!/256^n)^2],{n,1,6}];
+ Do[f=LegendreP[k,2t-1];
+    require[Integrate[Expand[f^2],{t,0,1}]/Coefficient[f,t,k]^2==
+            1/((2k+1)Binomial[2k,k]^2)],{k,0,8}];
+ require[Simplify[(k+1)^2/(4(2k+1)(2k+3))>1/16,k>=0]];
+ require[Simplify[t(1-t)^5>=t^2(1-t)^6,0<=t<=1]];
+ require[Expand[h x^2-x+1/(4h)-(2h x-1)^2/(4h)]===0];
+ require[Integrate[Exp[-x^2/h]/Sqrt[Pi h],{x,-Infinity,Infinity},Assumptions->h>0]==1];
+ require[FullSimplify[Integrate[Exp[-x^2 y],{x,-Infinity,Infinity},Assumptions->y>0]==Sqrt[Pi]/Sqrt[y],y>0]];
+ require[Limit[a^n/n!,n->Infinity,Assumptions->a>0]==0]];
+(* 322--324. Radial control and shrinking compressed tails. *)
+Module[{n,k,d,j,s,x,r,f,p,a,m,u,v,i,z,g,q,h,t,c,b,w},
+ require[Minimize[{s(1-s),1/4<=s<=1/2},s][[1]]>=1/8];
+ Do[require[Minimize[{s^(i-1)(1-s)^(5-i),1/4<=s<=1/2},s][[1]]>=1/32],{i,1,2}];
+ require[FullSimplify[Sum[1/(k!(d-k)!),{k,0,d}]==2^d/d!,Element[d,Integers]&&d>=1]];
+ require[FullSimplify[Integrate[1/(s(1-s)),{s,x,1-x},Assumptions->0<x<1/2]==2Log[(1-x)/x],0<x<1/2]];
+ f=(1+r^2)^-3;
+ require[Together[D[f,r]+6r/(1+r^2)^4]===0];
+ Do[require[Integrate[r^j/(1+r^2)^7,{r,0,Infinity}]<Infinity],{j,1,5,2}];
+ require[Integrate[r/(1+r^2)^3,{r,0,Infinity}]==1/4];
+ require[FullSimplify[Limit[Exp[c Sqrt[t]-h t^2](1+t),t->Infinity,Assumptions->h>0&&c>0],
+                       h>0&&c>0]==0];
+ require[Limit[Exp[c n]/n!,n->Infinity,Assumptions->c>0]==0];
+ require[Sum[t^n/n!,{n,0,Infinity}]==Exp[t]];
+ require[FullSimplify[Exp[-x]Sum[x^k/k!,{k,0,Infinity}]==1,x>0]]];
+(* 325--327. Duhamel sign, late time and adjacent shell Hermite test. *)
+Module[{x,n,q,u,v,b,g,p,h,t,r,a,k,d,w,z},
+ require[Expand[D[u[t]v[t],t]/.{u'[t]->I u[t]b/h,v'[t]->-I d v[t]/h}]
+         ==Expand[I u[t](b-d)v[t]/h]];
+ require[FullSimplify[Limit[2(1-Exp[-x](1+q/a))+2b/a,a->Infinity]==2(1-Exp[-x])]];
+ require[FullSimplify[2(1-Exp[-x])Exp[-h(x^2+Exp[2x]-1)]>0,x>0&&h>0]];
+ require[Limit[2(1-Exp[-x])Exp[-h(x^2+Exp[2x]-1)],x->Infinity,Assumptions->h>0]==0];
+ Do[p=Expand[HermiteH[n,x/Sqrt[2]]/Sqrt[2]^n];
+    require[Integrate[p Exp[-x^2/2]/Sqrt[2 Pi],{x,-Infinity,Infinity}]==Boole[n==0]];
+    require[Integrate[p x^2 Exp[-x^2/2]/Sqrt[2 Pi],{x,-Infinity,Infinity}]==
+          Boole[n==0]+2Boole[n==2]],{n,0,10}]];
+(* 328--332. Product minor, ladder moments, Gaussian response and the
+   derivative of the exact two-shape energy in canonical coordinates. *)
+Module[{x,y,a,b,c,d,t,h,j,m,q,n,k,g,p,r,s,f,w,z,u,v,l},
+ require[Expand[D[Det[{{1+t a,t b},{t c,t d}}],t]/.t->0]==d];
+ require[Expand[(a+b)-(a+c)-(d+b)+(d+c)]===0];
+ require[Expand[(a+b+c+d)-(a-b+c-d)-(a+b-c-d)+(a-b-c+d)]==4d];
+ require[Table[(k+1)-k-1,{k,12}]==ConstantArray[0,12]];
+ require[FullSimplify[Exp[-t]Sum[t^n/n!,{n,1,Infinity}]==1-Exp[-t],t>0]];
+ require[Limit[t^3 Exp[-t],t->Infinity]==0];
+ g=Exp[-(x-y)^2/(2h)]/Sqrt[2Pi h];
+ require[FullSimplify[D[g,y]-(x-y)g/h]==0];
+ Do[require[Integrate[x^n D[g,y]/.y->0,{x,-Infinity,Infinity},Assumptions->h>0]==Boole[n==1]],
+        {n,0,2}];
+ require[Integrate[x^4 Exp[-x^2/2]/Sqrt[2Pi],{x,-Infinity,Infinity}]==3];
+ Do[require[Integrate[s^(n+1)Exp[-s],{s,0,Infinity}]==(n+1)!],{n,0,6}];
+ f=(1+r^2)^(-3);
+ require[Integrate[r f^2,{r,0,Infinity}]==1/10];
+ require[Integrate[r^3 f^2,{r,0,Infinity}]==1/40];
+ p=r ((x D[f,r])^2+r^2 Exp[2x f](z D[f,r])^2)/4;
+ u=Integrate[p/.x->0,{r,0,Infinity}];
+ v=Integrate[D[p,x]/.x->0,{r,0,Infinity}];
+ require[Simplify[2Exp[-u]v==z^2 Exp[-3z^2/70]/20]];
+ require[FullSimplify[2Exp[-u]v>0,z>0]];
+ require[FullSimplify[2Exp[-u]v/.z->0]==0];
+ require[Simplify[2Exp[-u]v==7/6(3z^2/70)Exp[-3z^2/70]]]];
+(* 333--335. Closed-form late vacuum lower bound, removal of the spatial
+   filter, and a test distinguishing a measurement change from a cutoff. *)
+Module[{h,p,i,g,k,r,z,x,w,a,s,t,b},
+ require[FullSimplify[3/28+3Exp[2]/70<1/2]];
+ require[Minimize[{3x^2/28,1/2<=x<=1},x][[1]]==3/112];
+ require[Maximize[{x^2/10+z^2/40,1/2<=x<=1&&-1<=z<=1},{x,z}][[1]]==1/8];
+ require[Integrate[1/Sqrt[10*40],{x,1/2,1},{z,-1,1}]==1/20];
+ g=2(1-Exp[-i]) Exp[-h(i^2+Exp[2i]-1)];
+ b=(1-Exp[-3/112])Exp[-1/(16h)-h(E-3/4)]/(40 Pi h);
+ require[FullSimplify[b>0,h>0]];
+ require[FullSimplify[(g/.i->0)==0]];
+ require[FullSimplify[Limit[Exp[-s 2^k w],s->0]==1,w>0]];
+ require[Limit[Exp[-t 2^k w],k->Infinity,Assumptions->t>0&&w>0]==0];
+ require[Limit[Exp[-s t],s->0]==1];
+ require[FullSimplify[1/4-p(1-p)==(p-1/2)^2]];
+ require[FullSimplify[Sqrt[p(1-p)]/.p->1]==0]];
+(* Cross-check the exceptional first sector, the one-step band and
+   a mixed double transition in two rotated local bases. *)
+Module[{d,i,j,k,n,t,e,r,a,b,c,f,z},
+ d=16;
+ t[j_]:=DiagonalMatrix[Table[Boole[k<2^j],{k,0,d-1}]];
+ e[0]=ConstantArray[0,{d,d}]; e[1]=t[1];
+ Do[e[j]=t[j]-t[j-1],{j,2,5}];
+ require[First[Diagonal[e[1]]]==1&&Tr[e[1]]==2];
+ require[Sum[e[k],{k,1,5}]==IdentityMatrix[d]];
+ r[j_]:=(e[j]+e[j-1])/Sqrt[2];
+ require[Sum[r[j].r[j],{j,1,5}]==IdentityMatrix[d]];
+ Do[require[r[j].t[k]==e[0]],{k,1,3},{j,k+2,5}];
+ z=KroneckerProduct[{{1,1},{1,-1}},{{1,1},{1,-1}}]/2;
+ require[Expand[(z.DiagonalMatrix[{a,b,c,f}].Transpose[z])[[4,1]]-(a-b-c+f)/4]===0]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];
