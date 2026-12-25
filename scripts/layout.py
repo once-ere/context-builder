@@ -46,7 +46,8 @@ CELL_DIR = 'docs/full-metric'
 LAMBDA_FIGURES = ('lambda-horizons', 'lambda-core', 'lambda-charge', 'lambda-signals', 'lambda-laboratory')
 CYLINDER_FIGURES = ('cylinder-flow', 'cylinder-response', 'cylinder-limits', 'cylinder-open')
 SHARP_FIGURES = ('sharp-overlap', 'sharp-tests', 'sharp-choice')
-FIGURES += SHARP_FIGURES + CYLINDER_FIGURES + LAMBDA_FIGURES + CELL_FIGURES + WAVE_FIGURES + METRIC_FIGURES + CORRELATION_FIGURES + TENSOR_FIGURES + NEUTRAL_FIGURES + ELASTIC_FIGURES + TRAPPING_FIGURES + GRAVITY_FIGURES + ENERGY_FIGURES + CONSTRAINT_FIGURES + FLOW_FIGURES + COLLAPSE_FIGURES
+FIELD_FIGURES = ('field-order', 'field-corners', 'field-phase')
+FIGURES += FIELD_FIGURES + SHARP_FIGURES + CYLINDER_FIGURES + LAMBDA_FIGURES + CELL_FIGURES + WAVE_FIGURES + METRIC_FIGURES + CORRELATION_FIGURES + TENSOR_FIGURES + NEUTRAL_FIGURES + ELASTIC_FIGURES + TRAPPING_FIGURES + GRAVITY_FIGURES + ENERGY_FIGURES + CONSTRAINT_FIGURES + FLOW_FIGURES + COLLAPSE_FIGURES
 # The owner requested one folder for the collapse study and its assets.
 COLLAPSE_DIR = 'docs/locality-and-collapse'
 # Frozen distribution of the 118 registered files prior to packaging.

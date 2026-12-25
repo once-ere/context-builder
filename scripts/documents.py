@@ -2,7 +2,7 @@
 Only --write creates a ledger. The build uses --gate, which cannot bless edited text.
 """
 from pathlib import Path
-from layout import CALCULATIONS, EDITIONS, FIGURES, SHARP_FIGURES, CYLINDER_FIGURES, LAMBDA_FIGURES, GRAVITY_FIGURES, ENERGY_FIGURES, CONSTRAINT_FIGURES, FLOW_FIGURES, COLLAPSE_FIGURES, COLLAPSE_DIR, TRAPPING_FIGURES, TRAPPING_DIR, ELASTIC_FIGURES, ELASTIC_DIR, NEUTRAL_FIGURES, NEUTRAL_DIR, TENSOR_DIR, TENSOR_FIGURES, CORRELATION_DIR, CORRELATION_FIGURES, METRIC_DIR, METRIC_FIGURES, WAVE_DIR, WAVE_FIGURES, CELL_DIR, CELL_FIGURES, edition_path
+from layout import CALCULATIONS, EDITIONS, FIGURES, FIELD_FIGURES, SHARP_FIGURES, CYLINDER_FIGURES, LAMBDA_FIGURES, GRAVITY_FIGURES, ENERGY_FIGURES, CONSTRAINT_FIGURES, FLOW_FIGURES, COLLAPSE_FIGURES, COLLAPSE_DIR, TRAPPING_FIGURES, TRAPPING_DIR, ELASTIC_FIGURES, ELASTIC_DIR, NEUTRAL_FIGURES, NEUTRAL_DIR, TENSOR_DIR, TENSOR_FIGURES, CORRELATION_DIR, CORRELATION_FIGURES, METRIC_DIR, METRIC_FIGURES, WAVE_DIR, WAVE_FIGURES, CELL_DIR, CELL_FIGURES, edition_path
 from guide import render_guide
 from policy import render_policy, RULEBOOK
 import re, sys, json, hashlib
@@ -24,6 +24,7 @@ cell_commit='247ee8c5f7e09d2df9323ab5a2bbc318a4a43a05'
 lambda_commit='f04ec9062d6c01727ce349569735bf3af5dda4df'
 cylinder_commit='14550ba6acebe2b0fee691e69f0f92a0b8680ef4'
 sharp_commit='499c141e58abd4d6285bc943f67894bdb1efe178'
+field_commit='992bd2bdc40cfc06a49f12d1441e486010450d37'
 names=EDITIONS
 evidence=Path('checks/evidence/run.txt').read_text().splitlines()
 counts={}
@@ -33,7 +34,7 @@ for line in evidence:
         number,count=map(int,line.split())
         counts[engine][number]=count
 assert set(counts)=={'rust','c','cpp','python','ruby','mathematica'}
-assert all(r==counts['rust'] and set(r)==set(range(1,336)) and min(r.values())>0 for r in counts.values())
+assert all(r==counts['rust'] and set(r)==set(range(1,356)) and min(r.values())>0 for r in counts.values())
 # Only a short fixed set of markup commands is needed in the shared prose.
 def markdown(s):
     s=re.sub(r'\\hyperlink\{page\.(\d+)\}\{([^{}]+)\}',r'[\2](#gravity-\1)',s)
@@ -169,6 +170,7 @@ def render(name,blocks):
     return '\n'.join(tex)+'\n','\n\n'.join(md)+'\n',records
 
 def checked_revision(numbers):
+    if max(numbers)>=336: return field_commit
     if max(numbers)>=317: return sharp_commit
     if max(numbers)>=293: return cylinder_commit
     if max(numbers)>=277: return lambda_commit
@@ -344,7 +346,7 @@ def validate_definitions(records):
         question=questions[row['case']-1]
         assert all(row[k]==question[k] for k in ('reference','source_page'))
         assert 98 in row['checks']
-    assert {r['figure'] for r in records if 'figure' in r}==set(FIGURES)-set(SHARP_FIGURES)-set(CYLINDER_FIGURES)-set(LAMBDA_FIGURES)-set(GRAVITY_FIGURES)-set(ENERGY_FIGURES)-set(CONSTRAINT_FIGURES)-set(FLOW_FIGURES)-set(COLLAPSE_FIGURES)-set(TRAPPING_FIGURES)-set(ELASTIC_FIGURES)-set(NEUTRAL_FIGURES)-set(TENSOR_FIGURES)-set(CORRELATION_FIGURES)-set(METRIC_FIGURES)-set(WAVE_FIGURES)-set(CELL_FIGURES)
+    assert {r['figure'] for r in records if 'figure' in r}==set(FIGURES)-set(FIELD_FIGURES)-set(SHARP_FIGURES)-set(CYLINDER_FIGURES)-set(LAMBDA_FIGURES)-set(GRAVITY_FIGURES)-set(ENERGY_FIGURES)-set(CONSTRAINT_FIGURES)-set(FLOW_FIGURES)-set(COLLAPSE_FIGURES)-set(TRAPPING_FIGURES)-set(ELASTIC_FIGURES)-set(NEUTRAL_FIGURES)-set(TENSOR_FIGURES)-set(CORRELATION_FIGURES)-set(METRIC_FIGURES)-set(WAVE_FIGURES)-set(CELL_FIGURES)
     assert set(range(1,106))=={k for r in records for k in r.get('checks',[])}
 
 def calculation_revision(paths):
@@ -376,17 +378,17 @@ def calculation_revision(paths):
         parent[path.name]=path
     identity='Context Builder <evidence@localhost> 1798070400 +0000'
     payload=(f'tree {tree(root).hex()}\nauthor {identity}\ncommitter {identity}\n\n'
-             'Exact calculation inputs and results for checks 1-335\n')
+             'Exact calculation inputs and results for checks 1-355\n')
     return object_id('commit',payload.encode()).hex()
 
 def finish(versions):
     paths=CALCULATIONS
-    if calculation_revision(paths)!=sharp_commit:
+    if calculation_revision(paths)!=field_commit:
         raise SystemExit("Calculation snapshot mismatch. Verify and review the calculation revision.")
     for path,record in inputs.items():
         if Path(path).exists() and digest(path)!=record['sha256']:
             raise SystemExit('Input version changed. Review the comparison with '+path)
-    ledger=dict(inputs=inputs,calculation_commit=sharp_commit,cylinder_calculation_commit=cylinder_commit,lambda_calculation_commit=lambda_commit,cell_calculation_commit=cell_commit,wave_calculation_commit=wave_commit,metric_calculation_commit=metric_commit,correlation_calculation_commit=correlation_commit,tensor_calculation_commit=tensor_commit,neutral_calculation_commit=neutral_commit,elastic_calculation_commit=elastic_commit,trapping_calculation_commit=trapping_commit,collapse_calculation_commit=collapse_commit,flow_calculation_commit=flow_commit,constraint_calculation_commit=constraint_commit,energy_calculation_commit=energy_commit,gravity_calculation_commit=gravity_commit,prior_calculation_commit=commit,sources={p:digest(p) for p in sorted(paths)},results=counts['rust'],documents={})
+    ledger=dict(inputs=inputs,calculation_commit=field_commit,sharp_calculation_commit=sharp_commit,cylinder_calculation_commit=cylinder_commit,lambda_calculation_commit=lambda_commit,cell_calculation_commit=cell_commit,wave_calculation_commit=wave_commit,metric_calculation_commit=metric_commit,correlation_calculation_commit=correlation_commit,tensor_calculation_commit=tensor_commit,neutral_calculation_commit=neutral_commit,elastic_calculation_commit=elastic_commit,trapping_calculation_commit=trapping_commit,collapse_calculation_commit=collapse_commit,flow_calculation_commit=flow_commit,constraint_calculation_commit=constraint_commit,energy_calculation_commit=energy_commit,gravity_calculation_commit=gravity_commit,prior_calculation_commit=commit,sources={p:digest(p) for p in sorted(paths)},results=counts['rust'],documents={})
     outputs={}
     for name,blocks in zip(names,versions,strict=True):
         tex,md,records=render(name,blocks)
@@ -560,7 +562,7 @@ def finish(versions):
             raise SystemExit('Incomplete study in master: '+extra)
         cursor=last
     pages=cursor  # Original final study, before the additional review pages.
-    assert pages==328 and master_rows[-1]['page']==333+extra_pages+cylinder_pages+sharp_pages and proposal_rows[-1]['page']==249+extra_pages+cylinder_pages+sharp_pages
+    assert pages==328 and master_rows[-1]['page']==333+extra_pages+cylinder_pages+sharp_pages+field_pages and proposal_rows[-1]['page']==249+extra_pages+cylinder_pages+sharp_pages+field_pages
     assert {r['figure'] for r in master_rows if 'figure' in r}==set(FIGURES)
     assert {k for r in master_rows for k in r.get('checks',[])}==set(counts['rust'])
     def sections(tex):
@@ -601,7 +603,7 @@ def finish(versions):
                           (r'-\Box_h W/W',287),(r'6d\epsilon(1-\epsilon)-24\epsilon',292)]:
         if not any(phrase in r['text'] and number in r.get('checks',[]) for r in updated):
             raise SystemExit('Missing positive Lambda result: '+phrase)
-    ledger['positive_lambda']=dict(controls_at=gravity_source,calculation_commit=lambda_commit,reverified_in=sharp_commit,
+    ledger['positive_lambda']=dict(controls_at=gravity_source,calculation_commit=lambda_commit,reverified_in=field_commit,
         proposal_pages=[85,84+n],master_pages=[334,333+n],
         checks={str(i):counts['rust'][i] for i in range(277,293)})
     # Preserve the fixed-resolution chapter in both volumes.
@@ -624,7 +626,7 @@ def finish(versions):
         (r'\frac{a z_0^2}{20}e^{-3z_0^2/70}',315),('strongly by the same domination',316)]:
         if not any(term in row['text'] and number in row.get('checks',[]) for row in new):
             raise SystemExit('Missing nonlinear cylinder result: '+term)
-    ledger['nonlinear_cylinder']=dict(parent=cylinder_parent,calculation_commit=cylinder_commit,reverified_in=sharp_commit,
+    ledger['nonlinear_cylinder']=dict(parent=cylinder_parent,calculation_commit=cylinder_commit,reverified_in=field_commit,
          proposal_pages=[first,first+cylinder_pages-1],master_pages=[record,record+cylinder_pages-1],
          checks={str(i):counts['rust'][i] for i in range(293,317)})
     # Check the additional proof, limits, transition and scope in both books.
@@ -632,7 +634,7 @@ def finish(versions):
     new=at(proposal_rows,first,first+sharp_pages)
     if shifted(new,record-first)!=at(master_rows,record,record+sharp_pages):
         raise SystemExit('Sharp-limit records differ across volumes')
-    if [s for _,s in printed[names[0]][first-1:]]!=[s for _,s in printed[names[1]][record-1:]]:
+    if [s for _,s in printed[names[0]][first-1:first-1+sharp_pages]]!=[s for _,s in printed[names[1]][record-1:record-1+sharp_pages]]:
         raise SystemExit('Sharp-limit chapter differs across volumes')
     assert {r['figure'] for r in new if 'figure' in r}==set(SHARP_FIGURES)
     assert {i for r in new for i in r.get('checks',[]) if i>=317}==set(range(317,336))
@@ -644,9 +646,33 @@ def finish(versions):
         ('independence of the explicit approximation family',335)]:
         if not any(term in row['text'] and number in row.get('checks',[]) for row in new):
             raise SystemExit('Missing sharp-limit result: '+term)
-    ledger['sharp_limit']=dict(parent=sharp_parent,calculation_commit=sharp_commit,
+    ledger['sharp_limit']=dict(parent=sharp_parent,calculation_commit=sharp_commit,reverified_in=field_commit,
          proposal_pages=[first,first+sharp_pages-1],master_pages=[record,record+sharp_pages-1],
          checks={str(i):counts['rust'][i] for i in range(317,336)})
+    # The direct field Hamiltonian must keep the new assumptions,
+    # counterexample, continuum limits and observable in both editions.
+    first,record=first+sharp_pages,record+sharp_pages
+    new=at(proposal_rows,first,first+field_pages)
+    if shifted(new,record-first)!=at(master_rows,record,record+field_pages):
+        raise SystemExit('Field records differ across volumes')
+    if [s for _,s in printed[names[0]][first-1:]]!=[s for _,s in printed[names[1]][record-1:]]:
+        raise SystemExit('Field chapter differs across volumes')
+    assert {r['figure'] for r in new if 'figure' in r}==set(FIELD_FIGURES)
+    assert {i for r in new for i in r.get('checks',[]) if i>=336}==set(range(336,356))
+    for term,number in [('Interchange the basis pairs',336),
+       (r'K_t^\infty=2a(1-e^{-J_{t,0}})',337),
+       (r'P(v)=-ih(\partial_v-\ell_v/2)',339),
+       (r'B_*=4H\sqrt{\sum_i\int w^{-2}d_i}',343),
+       (r'\mathfrak b_t[\psi]+h\mathcal R[\psi]',344),
+       (r'T M^{-1}T^*',346),('strong resolvent convergence',347),
+       (r'U(T+hs/A,T)\ \longrightarrow\ e^{-isD(q)}',351),
+       (r'4|\det Z|^2\ \longrightarrow\ \sin^2(s\Delta/2)',352),
+       ('broader independence is not established',355)]:
+        if not any(term in row['text'] and number in row.get('checks',[]) for row in new):
+            raise SystemExit('Missing field result: '+term)
+    ledger['field_model']=dict(parent=field_parent,calculation_commit=field_commit,
+         proposal_pages=[first,first+field_pages-1],master_pages=[record,record+field_pages-1],
+         checks={str(i):counts['rust'][i] for i in range(336,356)})
     if at(master_rows,331,334)!=shifted(at(proposal_rows,247+n,250+n),84-n):
         raise SystemExit('Gravity comparison record differs across volumes')
     for vol,rows in [(names[0],proposal_rows),(names[1],master_rows)]:
@@ -664,7 +690,7 @@ def finish(versions):
     paired=at(proposal_rows,87+n,247+n)
     assert {n for row in paired for n in row.get('checks',[])}==set(range(167,277))
     assert len([row for row in paired if 'figure' in row])==26
-    ledger['gravity_integration']=dict(source_commit=gravity_source,verified_in=sharp_commit,
+    ledger['gravity_integration']=dict(source_commit=gravity_source,verified_in=field_commit,
                 comparisons_per_language=sum(counts['rust'][i] for i in range(167,277)),
                 editions=manifest)
     guide, ledger['documents']['README'] = render_guide(preamble)
@@ -676,55 +702,55 @@ def finish(versions):
     ledger['documents']['agent-instructions'] = [row for row in rules if row['rule'].startswith('K')]
     # Keep the local study reproducible without duplicating the full project ledger.
     portable = dict(edition='locality-and-collapse',
-                    calculation_commit=collapse_commit, reverified_in=sharp_commit, programs=sorted(paths),
+                    calculation_commit=collapse_commit, reverified_in=field_commit, programs=sorted(paths),
                     checks={str(i):counts['rust'][i] for i in range(153,167)},
                     sha256={name:ledger['sources'][name] for name in sorted(paths)},
                     pages_in_master=[152,151+ledger['documents']['locality-and-collapse'][-1]['page']],
                     claims=ledger['documents']['locality-and-collapse'])
     outputs[COLLAPSE_DIR+'/provenance.json']=json.dumps(portable,indent=2,ensure_ascii=False)+'\n'
-    detailed=dict(edition='trapped-surfaces',calculation_commit=trapping_commit,reverified_in=sharp_commit,
+    detailed=dict(edition='trapped-surfaces',calculation_commit=trapping_commit,reverified_in=field_commit,
                   checks={str(i):counts['rust'][i] for i in range(167,182)},
                   sha256={n:ledger['sources'][n] for n in sorted(paths)},
                   master_pages=[169,187],claims=ledger['documents']['trapped-surfaces'],
                   provenance=ledger['documents']['trapping-provenance'])
     outputs[TRAPPING_DIR+'/checks.json']=json.dumps(detailed,indent=2,ensure_ascii=False)+'\n'
-    elastic=dict(edition='elastic-collapse',calculation_commit=elastic_commit,reverified_in=sharp_commit,
+    elastic=dict(edition='elastic-collapse',calculation_commit=elastic_commit,reverified_in=field_commit,
                  checks={str(i):counts['rust'][i] for i in [167,168,*range(182,192)]},
                  sha256={n:ledger['sources'][n] for n in sorted(paths)},
                  master_pages=[188,204],claims=ledger['documents']['elastic-collapse'],
                  provenance=ledger['documents']['elastic-provenance'])
     outputs[ELASTIC_DIR+'/checks.json']=json.dumps(elastic,indent=2,ensure_ascii=False)+'\n'
-    neutral=dict(edition='neutral-collapse',calculation_commit=neutral_commit,reverified_in=sharp_commit,
+    neutral=dict(edition='neutral-collapse',calculation_commit=neutral_commit,reverified_in=field_commit,
                  checks={str(i):counts['rust'][i] for i in range(192,207)},
                  sha256={n:ledger['sources'][n] for n in sorted(paths)},
                  master_pages=[205,224],claims=ledger['documents']['neutral-collapse'],
                  provenance=ledger['documents']['neutral-provenance'])
     outputs[NEUTRAL_DIR+'/checks.json']=json.dumps(neutral,indent=2,ensure_ascii=False)+'\n'
-    tensor=dict(edition='tensor-stability',calculation_commit=tensor_commit,reverified_in=sharp_commit,
+    tensor=dict(edition='tensor-stability',calculation_commit=tensor_commit,reverified_in=field_commit,
                 checks={str(i):counts['rust'][i] for i in range(207,220)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[225,245],claims=ledger['documents']['tensor-stability'],
                 provenance=ledger['documents']['tensor-provenance'])
     outputs[TENSOR_DIR+'/checks.json']=json.dumps(tensor,indent=2,ensure_ascii=False)+'\n'
-    correlation=dict(edition='correlated-gravity',calculation_commit=correlation_commit,reverified_in=sharp_commit,
+    correlation=dict(edition='correlated-gravity',calculation_commit=correlation_commit,reverified_in=field_commit,
                 checks={str(i):counts['rust'][i] for i in range(220,235)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[246,268],claims=ledger['documents']['correlated-gravity'],
                 provenance=ledger['documents']['correlation-provenance'])
     outputs[CORRELATION_DIR+'/checks.json']=json.dumps(correlation,indent=2,ensure_ascii=False)+'\n'
-    metric=dict(edition='quantum-metric',calculation_commit=metric_commit,reverified_in=sharp_commit,
+    metric=dict(edition='quantum-metric',calculation_commit=metric_commit,reverified_in=field_commit,
                 checks={str(i):counts['rust'][i] for i in range(235,249)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[269,288],claims=ledger['documents']['quantum-metric'],
                 provenance=ledger['documents']['metric-provenance'])
     outputs[METRIC_DIR+'/checks.json']=json.dumps(metric,indent=2,ensure_ascii=False)+'\n'
-    wave=dict(edition='wave-locality',calculation_commit=wave_commit,reverified_in=sharp_commit,
+    wave=dict(edition='wave-locality',calculation_commit=wave_commit,reverified_in=field_commit,
               checks={str(i):counts['rust'][i] for i in range(249,263)},
               sha256={n:ledger['sources'][n] for n in sorted(paths)},
               master_pages=[289,308],claims=ledger['documents']['wave-locality'],
               provenance=ledger['documents']['wave-provenance'])
     outputs[WAVE_DIR+'/checks.json']=json.dumps(wave,indent=2,ensure_ascii=False)+'\n'
-    cell=dict(edition='full-metric',calculation_commit=cell_commit,reverified_in=sharp_commit,
+    cell=dict(edition='full-metric',calculation_commit=cell_commit,reverified_in=field_commit,
               checks={str(i):counts['rust'][i] for i in range(263,277)},
               sha256={n:ledger['sources'][n] for n in sorted(paths)},
               master_pages=[309,pages],claims=ledger['documents']['full-metric'],
@@ -774,7 +800,7 @@ level('A spacetime built from the associator')
 consequence('75 76 77 78 79 81 91',r'''Loom spacetime has three spatial directions, one time direction and complete geodesics. A square of area one quarter shifts a circle coordinate by one half. A transport model on this geometry gives a detector that stays dark and then fires. Its energy is unbounded below. A separate driven model below has nonnegative instantaneous energy.''')
 consequence('63 65 88 89 91 92 95',r'''The Loom detector array combines a delayed internal response with sharp site projections in one system. A joint realization of all twelve outcomes is impossible with positive physical norms. The eleventh test explicitly asks for a negative physical squared norm. ''')
 consequence('63 96 97 98 99 100 101 102 103 104 105',r'''For cases 1--10 and 12, the Loom grating model supplies eleven outcomes in one nonlocal, driven probe theory, using invariant sectors and controlled limits. Compactification occurs on a defect. No local relativistic completion is asserted.''')
-source('Integration of the gravity studies','Positive Lambda, proposal 85–102 and master 334–351. Nonlinear cylinder and sharp limit, proposal 268–304 and master 352–388',r"""\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Sharp limit” for the new quantum rule. “Zero Lambda” marks controls.""")
+source('Integration of the gravity studies','Positive Lambda, proposal 85–102 and master 334–351. Nonlinear cylinder, sharp limit and field Hamiltonian, proposal 268–323 and master 352–407',r"""\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Field Hamiltonian” for the latest model. “Zero Lambda” marks controls.""")
 level('How to use the evidence')
 assume(r"""Specify the field, dimension, metric signs, index order, transformations and varied quantities. Distinguish definitions from equations of motion. The loop name confers no supersymmetry.""")
 original('12--18',r"""\textbf{The original loop alone establishes no physical evasion.} The abstract overstates the result. A physical exception from the original loop alone is \textbf{NOT COMPUTED}.""")
@@ -8748,7 +8774,7 @@ sharp_topics=['Overlap and isometry','Rejection and joint residuals','Triangular
  'Normalized mixed force','Vacuum rectangle and positive bound','Spatial filter and noise cost',
  'Dependence on overlap probability']
 table([('Check','Test','Per language')]+[(str(i),sharp_topics[i-317],format(counts['rust'][i],',')) for i in range(317,336)],[computed([i]) for i in range(317,336)])
-source('Local comparison record '+sharp_commit,'Checks 317 through 335 and recheck of 1 through 316',r"""Each of six implementations recorded """+format(sum(counts['rust'][i] for i in range(317,336)),',')+r""" new component comparisons and """+format(sum(counts['rust'].values()),',')+r""" overall. They share the integer instruction stream. A separate symbolic implementation checks the exact Gram matrices through order six, the positive lower bound, Hermite integrals and Gaussian derivatives. These counts exclude that second derivation. The statements about infinite limits rest on the proofs, not extrapolation of the counts.""")
+source('Local comparison record '+sharp_commit,'Checks 317 through 335 and recheck of 1 through 316',r"""Each of six implementations recorded """+format(sum(counts['rust'][i] for i in range(317,336)),',')+r""" new component comparisons and """+format(sum(counts['rust'][i] for i in range(1,336)),',')+r""" overall. They share the integer instruction stream. A separate symbolic implementation checks the exact Gram matrices through order six, the positive lower bound, Hermite integrals and Gaussian derivatives. These counts exclude that second derivation. The statements about infinite limits rest on the proofs, not extrapolation of the counts.""")
 source('Definition of scope','Computation and analytic review',r"""The checks identify the tested algebra in each proof. No finite test verifies an infinite-dimensional theorem in isolation. No numerical evolution solver, time step or fitted cosmological constant enters these tests.""")
 
 section('Provenance of the revised quantization rule')
@@ -8768,6 +8794,343 @@ sharp_pages=page_count(sharp_part)
 assert sharp_pages==17
 
 
+
+# The field Hamiltonian is defined by closed forms. Its test spaces
+# approximate the operator and are never inputs to its physical law.
+field_parent='856a47044dbf56646fe417bd46665ff6e0e02aef'
+body=[]
+section('Can gravity evolve before a detector is chosen?')
+school()
+consequence('317 327 335 336 337 343 344 346 354',r"""Imagine sending two gravitational waves along an expanding cylindrical universe. Should the choice of a detector determine how the waves travel before they reach it? In the preceding model a detector rule enters the energy. Even changing the order of the shapes in a list can change a direct coupling. Here we start with a wave function of two whole fields. We choose how to read the state only after defining its evolution.""")
+graduate()
+consequence('296 297 314 337 340 341 342 343 344 345 346 347 348 349 350 351 352 353 354',r"""\textbf{Result.} On the open expanding cylinder with \(\Lambda>0\), the following reduced quantum model has a self-adjoint, unbounded Hamiltonian and unitary propagation. It uses no list measurement, preferred radial basis or acceptance factor. All nested form-dense approximations specified below have the same strong limit. We obtain the nonlinear classical generator on smooth compact test data by an iterated limit and a nonseparable late-time unitary phase at every fixed \(h>0\).""")
+figure('field-order','337 343 345 354',r"""\textbf{Where a detector enters.} The state preparation and clock are fixed. Either final apparatus can be chosen after the same evolution. Checks 337, 343, 345 and 354.""",r"""
+\begin{tikzpicture}[font=\sffamily\small,bx/.style={draw=sea,fill=mist,rounded corners=2pt,align=center,inner sep=7pt}]
+\node[bx](a)at(0,0){initial\\state};
+\node[bx](b)at(3.1,0){field\\Hamiltonian};
+\node[bx](c)at(6.3,0){evolved\\state};
+\node[bx,draw=rust,fill=sand](d)at(10,.85){apparatus A};
+\node[bx,draw=rust,fill=sand](e)at(10,-.85){apparatus B};
+\foreach \i/\j in {a/b,b/c,c/d,c/e}{\draw[ink,thick,-{Stealth}](\i)--(\j);}
+\end{tikzpicture}""")
+assume(r"""This is a replacement theory. Keep the gauge and both gravitational polarizations. Choose a Gaussian representation of the fields, an ordering of the drift, and a positive quantum correction \(h\mathcal R\). These choices are not derived from the vacuum Einstein equations. They are part of the answer and specify its limits. Equivalence of all quantizations is \textbf{NOT COMPUTED}.""")
+consequence('343 344 347 351 355',r"""The correction increases the energy cost of rapidly oscillating states. It supplies the lower bound used here. It tends to zero in the classical test and drops out of the late phase. We do not remove this correction at fixed \(h\) and finite time.""")
+
+section('Why three old choices mattered')
+school()
+consequence('317 327 335 336',r"""A change of notation should preserve a direct coupling between states. Exchanging two pairs in the old list can erase that coupling because the rule uses the positions of occupied pairs. The same physical waves then get different treatment.""")
+graduate()
+consequence('317 325 327 335 336',r"""\textbf{Overlap.} Keep the old physical vectors and a fixed \(h>0\). The highest occupied pair \(k\) was read in neighboring lists with probabilities \(p,1-p\). The off-diagonal block between \(k\) and \(k+1\) carries \(\sqrt{p(1-p)}\). The late direct Hamiltonian matrix element proved nonzero above for \(p=1/2\) vanishes identically for \(p=1\). A scalar energy offset cannot change this matrix element.""")
+consequence('317 325 327 336',r"""\textbf{Basis ordering.} In the nonzero transition take the lower vector with a stretch excitation at \(k\) and the upper one with an additional excitation at \(k+1\). Interchange the basis pairs \(k+1,k+2\) and rebuild the prescription, keeping the physical vectors fixed. Their highest indices are now \(k,k+2\). No list contains both sectors in the overlapping map. The new matrix element is zero at every time. This changes the nested subspaces. A zero direct element alone leaves higher orders undecided. For example, a symmetric three-state chain with couplings \(M_{12}=u,M_{23}=v\) and other upper triangular entries zero has \(M_{13}=0\) but \((M^2)_{13}=uv\).""")
+consequence('318 326 333 336',r"""\textbf{Energy response.} In the old rule replace \(h\) only in the acceptance exponent by \(\gamma>0\). In the future vacuum expectation divided by \(a\), the integrand at spatial energy \(v\) becomes
+\[
+ 2(1-e^{-v})e^{-\gamma(v^2+e^{2v}-1)} .
+\]
+It decreases strictly with \(\gamma\) for \(v>0\), a set of positive vacuum probability. Thus even this fixed reference expectation depends on the response. This comparison alone is sensitive to the energy origin.""")
+consequence('336 337 343 354',r"""Consequently no unchanged family can agree on all these tests. The construction below removes the three inputs from the evolution law itself. For a unit state \(\psi\), a final measurement with positive effects \(M_j\) summing to the identity has probabilities \(\langle U\psi,M_j U\psi\rangle\). The sum is \(\|\psi\|^2\). The individual probabilities can depend on the apparatus. No claim about an intervening measurement is made.""")
+
+section('Isolate the energy outside each ring')
+school()
+consequence('296 297 314 337',r"""Measure distance outward from a ring. Each larger ring contributes some wave energy. Adding only those contributions gives the exterior energy. Writing the classical generator this way separates two jobs. One term determines the energy at the far end. A second accounts for the motion of the radial labels.""")
+graduate()
+define(r"""In dimensionless units keep the proper end clock, \(H=L_*\sqrt{\Lambda/3}>0,\ a(t)=e^{Ht}\), signature \((-+++)\), regular axis and spatial topology \(\mathbb R^2\times S^1\). Use the marked, orthogonally transitive sector with orbit area density \(W=a^2 r\). In this chapter \(q=(\phi,Q)\) denotes the regular stretch and shear, replacing the singular first entry \(P=\log r+\phi\). Set
+\[
+ \rho_1=r,\quad \rho_2=r^3,\quad p_i=\pi_i/\rho_i,\quad
+ C_1=1+r\phi',\quad C_2=rQ',\quad d_i=\rho_i(r)\,dr.
+\]
+Here \(d_i\) denotes a radial measure and prime means radial derivative. The canonical pairing is \(\sum_i\int p_i\,\delta q_i\,d_i\).""")
+consequence('296 297 299 313 314 337',r"""For each lower radius \(r\) define
+\[
+ \begin{aligned}
+ V_r(q)&=\tfrac14\int_r^\infty [s(\phi')^2+s^3e^{2\phi}(Q')^2]\,ds,\\
+ J_{t,r}(q,p)&=V_r(q)+\frac1{4a^4}\int_r^\infty
+ [s p_1^2+s^3 e^{-2\phi}p_2^2]\,ds .
+ \end{aligned}
+\]
+The integrands use \(s\). Then \(J_{t,r}=I_\infty-I(r)\) and \(rj\,dr=\sum_i C_i p_i\,d_i\). Substituting the integrating-factor solution for \(y_\infty\) into \(2a(1-y_\infty)+2H\int rj\,dr\) gives
+\[
+ \boxed{K_t^\infty=2a(1-e^{-J_{t,0}})
+ +2H\sum_i\int C_i p_i(1-e^{\phi/2}e^{-J_{t,r}})\,d_i .}
+\]
+This exponential is already present in classical gravity. It is distinct from the discarded factor \(b_h\) multiplying the whole reading.""")
+assume(r"""Extend this real function to regular data even when the earlier \(m=\min y\) fails to be positive. Use the metric interpretation only for \(m>0\). There is no postselection or fallback geometry. Continuation of a spacetime through gauge failure is \textbf{NOT COMPUTED}.""")
+
+section('Choose a representation without radial modes')
+school()
+consequence('338 339 346',r"""To say how large a wave function is, we need a way to integrate over possible shapes. We use a random reference curve with four continuous derivatives almost surely. A state changes the probabilities through its squared amplitude. The reference curve is generated directly from radius, so it never asks which radial wave comes first.""")
+graduate()
+assume(r"""Use two independent copies of a real Gaussian field. With \(u=r^2\), a standard Brownian motion \(B_0\) in \(u\) and independent standard real normals \(Z_0,\dots,Z_4\), set
+\[
+ q_i(r)=e^{-u}\left[\sum_{j=0}^4 Z_j u^j/j!
+ +\int_0^u (u-s)^4\,dB_0(s)/24\right].
+\]
+Each channel uses its own variables. Let \(\mu=\mu_1\otimes\mu_2\) be their law and \(\mathscr H=L^2(\mu;\mathbb C)\), with inner product linear in the second slot. Here \(B_0\) denotes Brownian motion and \(B\) denotes the radial metric coefficient. The quantum parameter is \(h=\hbar/C_*>0\) with \(C_*=2\pi\ell L_*^2/(16\pi G)\).""")
+consequence('313 338 339',r"""The integral has variance \(u^9/5184\) by integrating the squared kernel. Its fourth derivative is Brownian motion, by ordinary integration of the continuous Brownian path four times. Brownian growth is almost surely polynomial, for example by the maximal second-moment inequality on dyadic intervals and summation. The even fields lie in the separable space of \(C^3\) profiles with weighted derivatives \((1+r)^{6+j}q_i^{(j)}\) tending to zero for \(0\le j\le3\). Use the sum of those supremum norms. Linear combinations of evaluations are Gaussian, and continuous linear functionals follow by approximation on compact intervals and truncation. Exponential moments of every linear multiple of this norm are finite.""")
+source('M. Hairer, arXiv:0907.4178v2','pp. 21–22, Thm. 4.13 and p. 31, Thm. 4.44',r"""The Gaussian results used here are Fernique integrability and the Cameron--Martin translation formula in \href{https://arxiv.org/pdf/0907.4178}{Hairer, 2023 edition}. The former gives a finite exponential moment of a small positive multiple of the squared norm. The latter specifies the density under the translations used below.""")
+consequence('338 339 346',r"""The reference law is a representation choice. Its covariance depends on radius, with no spectral cutoff or preferred ordering. A passive orthogonal change of coordinates in the noise leaves its law unchanged because every finite linear observation has the same covariance. Changing that covariance is a different question.""")
+
+section('Translations and canonical fields')
+school()
+consequence('338 339 340',r"""A momentum moves a shape a little. A shift changes how the reference law counts curves. The square root of the change in density corrects the shifted wave function so that total probability stays one. This also explains why a plain derivative alone is not the symmetric momentum.""")
+graduate()
+define(r"""Let \(X=L^2(d_1)\oplus L^2(d_2)\) over the reals. Use smooth compactly supported functions of \(r^2\) as test profiles. Write \((v,q)_X=\sum_i\int v_i q_i\,d_i\). Let \(\mathscr D\) consist of smooth bounded functions of finitely many such pairings with all derivatives bounded. These are called cylinder functions on configuration space. Denote their \(X\)-gradient by \(\nabla\), so a direction \(v\) differentiates by \(\partial_v=(v,\nabla)_X\).""")
+consequence('338 339',r"""Every test shift \(v\) belongs to the Gaussian translation space. For one channel put \(g(u)=e^u v(\sqrt u)\). Shift the five normals by \(g^{(j)}(0)\) and the Brownian increments by \(g^{(5)}(s)ds\). Taylor's formula with integral remainder gives the required \(v\). The squared translation norm \(\|v\|_\mu^2\) is the sum of the five squares and \(\int |g^{(5)}|^2ds\), added over channels. The inputs are recoverable by differentiating the unweighted curve at zero and subtracting its fourth derivative at zero from its fourth derivative at \(u\). Let \(\ell_v\) be the corresponding Gaussian linear functional of the inputs, with the same coefficients and Brownian integral.""")
+consequence('338 339 340',r"""The density of translation by \(sv\) is \(e^{s\ell_v-s^2\|v\|_\mu^2/2}\). Thus
+\[
+ T_v(s)\psi(q)=e^{s\ell_v(q)/2-s^2\|v\|_\mu^2/4}\psi(q-sv)
+\]
+is a strongly continuous unitary group, by change of variables and continuity on bounded cylinder functions followed by density. With \(T_v(s)=e^{-isP(v)/h}\), its generator on these tests is \(P(v)=-ih(\partial_v-\ell_v/2)\). Multiplying by \(X(f)=(f,q)_X\) gives the canonical relation \([X(f),P(v)]=ih(f,v)_X\) on polynomial tests by the product rule. The same Gaussian moment estimates justify these domains.""")
+consequence('339 340 347',r"""The countable pairings from a dense family of test functions separate continuous profiles and generate the Borel sets. Bounded smooth cylinder functions are therefore dense in \(L^2\) also for every finite positive weighted law here, by finite-coordinate approximation and ordinary smooth approximation.""")
+
+
+section('Turn exterior energy into an operator')
+school()
+consequence('337 339 340 341 342',r"""A wave function can vary when we change a curve within a narrow radial interval. Squaring those rates of change and adding them outside a ring gives the kinetic part of its energy. We first define energies of states. An operator is then determined by all the resulting pairings between states.""")
+graduate()
+define(r"""On \(\mathscr D\) set \(D_i=-ih\nabla_i\), a gradient used in squared norms, distinct from the symmetric translation generator \(P(v)\). Let \(l_1=1,l_2=e^{-2\phi}\). Use the positive quadratic forms
+\[
+ \mathfrak j_{t,r}[\psi]=\|\sqrt{V_r}\,\psi\|^2+
+ (4a^4)^{-1}\sum_i\int_r^\infty
+ \|\sqrt{l_i(s)}D_i(s)\psi\|^2\,d_i(s).
+\]
+Unless subscripted, norms are in \(\mathscr H\). The notation \(d_i(s)\) means \(s^{2i-1}ds\). Close each form from this common test space. Call the associated nonnegative operator \(A_{t,r}\), and write \(E_{t,r}=e^{-A_{t,r}}\) by spectral calculus.""")
+consequence('338 339 340 341',r"""Here is the closure argument. For a positive multiplier \(M_i(q,s)\) equal to \(\sqrt{l_i}\) or the weight on the next page, test \(M_iD_i\psi\) against \(\chi(q)v_i(s)/M_i(q,s)\), with \(\chi\in\mathscr D\) and \(v_i\) a test direction supported in the open tail. These vectors are square integrable by Gaussian exponential moments. They are total in the joint \(L^2\) space there. Indeed products are dense for the measure weighted by \(M_i^{-2}\) on compact radial intervals, then exhaust the tail. After cancellation the pairing tends to zero with \(\psi\to0\) in \(\mathscr H\), since \(\partial_v^*=-\partial_v+\ell_v\) on tests by Gaussian integration by parts. Thus the only possible strong gradient limit at zero is zero. Multiplication by \(\sqrt{V_r}\) is closed on its natural domain. This proves closability of the sum of squares.""")
+consequence('340 341 342',r"""For fixed radius all positive \(a\) give equivalent shifted form norms. A nonnegative closed form determines a self-adjoint operator. Indeed solving the variational equation for the form plus the norm squared by Hilbert space representation gives a bounded positive injective self-adjoint inverse with dense range. Invert it there and subtract the identity. In particular \(0\le E_{t,r}\le1\). The exponential belongs to the exterior energy term only.""")
+
+section('Control the drift without rejecting a state')
+school()
+consequence('337 341 343 344 345 355',r"""The moving radial coordinates add a term that can have either sign. A positive square can control a term linear in the rate of change. The new term adds to the energy of the state. Every state keeps its probability, including a state with very high energy.""")
+graduate()
+assume(r"""Choose \(w=(1+r)^3\) and \(M_i=w\sqrt{(1+C_i^2)(1+e^\phi+e^{-2\phi})}\). On the same tests close the positive form
+\[
+ \mathcal R[\psi]=\|\sqrt{V_0}\psi\|^2+
+ \sum_i\int_0^\infty\|M_i D_i\psi\|^2\,d_i .
+\]
+Let \(\mathscr V\) be this domain with squared norm \(\|\psi\|^2+\mathcal R[\psi]\). Add \(h\mathcal R\) to the quantized energy. Its weight, size and ordering are model assumptions.""")
+define(r"""With all radial multipliers on the differentiated side, define the real drift form by
+\[
+ \mathfrak b_t[\psi]=2H\,\mathrm{Re}\sum_i\int_0^\infty
+ \left(\langle C_iD_i\psi,\psi\rangle
+ -\langle C_i e^{\phi/2}D_i\psi,E_{t,r}\psi\rangle\right)d_i .
+\]
+Derivatives, \(C_i\) and the exponential of \(\phi\) in the integrand are evaluated at \(r\). Use Hermitian polarization for cross terms. The configuration gradient acts only on the state.""")
+consequence('337 340 341 342 343 353',r"""Since \(V_r\le V_0\) and \(l_i\le M_i^2\), the common form controls every exterior form up to a time-dependent constant. Both derivative multipliers have magnitude at most \(M_i/w\). Hence by Cauchy--Schwarz and contraction of \(E_{t,r}\),
+\[
+ |\mathfrak b_t[\psi]|\le B_* \sqrt{\mathcal R[\psi]}\,\|\psi\|,\qquad
+ B_*=4H\sqrt{\sum_i\int w^{-2}d_i}=4H/\sqrt{10}.
+\]
+Both integrals are \(1/20\). Completing the square gives
+\[
+ |\mathfrak b_t[\psi]|\le(h/2)\mathcal R[\psi]+B_*^2\|\psi\|^2/(2h).
+\]
+Measurability follows from the finite form approximations below. The derivative order avoids requiring \(E_{t,r}\) to commute with the fields.""")
+consequence('340 341 343 355',r"""Thus a fixed positive \(h\) controls the signed drift on a single dense space. This specifies how we achieve stability. The argument does not imply a lower bound for the theory with the extra term deleted.""")
+
+section('A self-adjoint generator at every time')
+school()
+consequence('337 342 343 344 345',r"""The energy has a bounded surface contribution, a signed contribution from the coordinates and the added positive term. The sum can grow without limit. To see this, prepare states of the same amplitude but ever more rapidly changing phase. Their probabilities at preparation stay the same.""")
+graduate()
+consequence('337 340 341 342 343 344',r"""On \(\mathscr V\) use the Hamiltonian form
+\[
+ \boxed{\mathfrak k_t[\psi]=2a\langle\psi,(1-E_{t,0})\psi\rangle+
+ \mathfrak b_t[\psi]+h\mathcal R[\psi].}
+\]
+With \(c=1+B_*^2/(2h)\),
+\[
+ \|\psi\|^2+(h/2)\mathcal R[\psi]\le
+ \mathfrak k_t[\psi]+c\|\psi\|^2\le
+ (2a+c+B_*^2/(2h))\|\psi\|^2+(3h/2)\mathcal R[\psi].
+\]
+These equivalent norms prove closedness. Applying the inverse construction for positive forms after the shift gives the self-adjoint Hamiltonian \(\mathsf K_t\), bounded below by \(-B_*^2/(2h)\).""")
+consequence('339 341 343 344 347 355',r"""For a nonzero real test profile \(f\) take the normalized vector \(\psi_n=e^{in(f,q)_X}\). Then \(D_i\psi_n=hn f_i\psi_n\). Its added energy is
+\[
+ h\,\mathbb E_\mu V_0+h^3n^2\sum_i\int
+ \mathbb E_\mu M_i^2\, f_i^2\,d_i .
+\]
+The coefficient is finite and strictly positive. The drift grows at most linearly with \(|n|\) by the bound, and the surface term lies in \([0,2a]\). The Hamiltonian is unbounded above at every finite time. No factor of the old accepted energy multiplies this expression.""")
+consequence('337 342 343 344 355',r"""There are two different exponential functions to keep apart. The original \(e^{-J_{t,r}}\) becomes \(E_{t,r}\). The extra acceptance probability \(\exp[-h(I_\infty^2+m^{-2}-1)]\) is absent. The polynomially growing radial weight in the new positive term penalizes certain gradients. It changes finite-time physics. For instance doubling the correction increases a test state's energy by \(h\mathcal R[\psi]\).""")
+
+section('Why a changing clock still gives a unitary')
+school()
+consequence('342 343 345',r"""Expansion changes the kinetic coefficient smoothly. To compare nearby clocks we use the inverse of energy plus one. This is bounded even where energy itself is very large. The comparison gives control over the whole evolution on any finite interval.""")
+graduate()
+consequence('340 341 342',r"""For a fixed lower radius write \(\mathfrak j_{t,r}=V_r+\lambda L_r\), where \(L_r\) denotes the kinetic form without \(\lambda=(4a^4)^{-1}\). At time \(t_0\) put the norm of \(1+\mathfrak j_{t_0,r}\) on its domain, and write \(J\) for the inclusion into \(\mathscr H\). The form \(\lambda(t_0)L_r\) is represented there by a positive contraction \(D_0\). The variational inverse satisfies
+\[
+ S_{t,r}=(1+A_{t,r})^{-1}
+ =J[1+(e^{-4H(t-t_0)}-1)D_0]^{-1}J^* .
+\]
+The relative coefficient is independent of \(r,t_0\). A geometric series near \(t_0\) gives norm derivatives of every fixed order uniformly in radius and base time.""")
+consequence('342 343 345',r"""Now \(E_{t,r}=F(S_{t,r})\), where \(F(s)=e^{1-1/s}\) on \(0<s\le1\), \(F(0)=0\). Extend it by zero on the left and smoothly cut it off beyond 1. Fourier inversion expresses \(F(S)\) by integrating \(e^{ivS}\). Differentiation inserts \(iv S'\) between unitary factors integrated over the unit interval. Further derivatives grow at most polynomially in \(|v|\) by the product rule, integrable against the rapidly decaying transform. This proves in particular a uniform first derivative bound. The drift estimate now gives continuously differentiable forms on \(\mathscr V\), uniformly on each compact time interval.""")
+source('A. Balmaseda, D. Lonigro and J. M. Pérez-Pardo, arXiv:2112.11063v2','pp. 12–13, Assumption 3.8 and Theorem 3.10',r"""The \href{https://arxiv.org/pdf/2112.11063}{constant form domain theorem of Kisyński} gives a unique unitary propagator preserving the common form domain for a continuously differentiable family of positive inner products there. The evolution equation holds into the dual of that space.""")
+consequence('342 343 345',r"""Apply this result to the shifted forms divided by \(h\), then undo the constant shift by the scalar phase \(e^{ic(t-s)/h}\). We obtain \(ih\,\partial_t U(t,s)=\mathsf K_t U(t,s)\) in the form sense, on every compact time interval. Uniqueness joins the intervals.""")
+
+section('Remove the choice of radial basis')
+school()
+consequence('338 340 341 346 353',r"""A finite calculation needs coordinates. The equations that define the theory do not. We can change the coordinates of a fixed calculation, or choose entirely different sequences of larger spaces. For the second comparison it matters that those spaces approximate both the states and their energy.""")
+graduate()
+consequence('338 339 340 341 346',r"""Use every smooth compactly supported radial test profile in defining \(\mathscr D\). No ordered list occurs. For a finite approximation choose nested finite-dimensional trial spaces \(Y_n\subset\mathscr D\) with union dense in \(\mathscr V\). Such spaces exist since the graph embeds into a finite sum of separable \(L^2\) spaces and the tests are a core by construction. The same union is dense in every shifted exterior form norm. Indeed the common norm dominates each such norm and each exterior domain is the completion of the same tests.""")
+consequence('340 342 346',r"""For \(f\in\mathscr H\), solving the shifted exterior form on \(Y_n\) gives the orthogonal projection of \(S_{t,r}f\) in that form norm. Thus \(S^{(n)}_{t,r}\to S_{t,r}\) strongly with the finite inverses extended by zero. The matrices are measurable in \(r\) by integration of tails. So are the limits. Polynomial approximation of \(F\), with \(F(0)=0\), yields strong convergence of the extended finite exponentials \(E^{(n)}_{t,r}\). In a basis of \(Y_n\) with column map \(T\) the inverse is \(T M^{-1}T^*\), where \(M\) is the shifted form matrix. Replacing \(T\) by \(TL\) for any invertible matrix \(L\) gives exactly the same inverse, since \(M\) becomes \(L^*ML\).""")
+consequence('341 343 346 353',r"""One may also cut the drift integral at \(R\to\infty\). The omitted part satisfies the drift bound with \(1/10\) replaced by
+\[
+ \int_R^\infty\frac{r+r^3}{(1+r)^6}dr
+ =\frac{1}{2u^2}-\frac{1}{u^3}+\frac{1}{u^4}-\frac{2}{5u^5},
+ \qquad u=1+R.
+\]
+This tends to zero independently of \(n\). The finite operators in the drift are contractions and have the same time regularity estimates. The spatial domain of the exterior energies remains the half-line.""")
+assume(r"""We require nested trial spaces of tests whose union is dense in the common form norm. Mere completeness of a sequence in an unweighted radial norm would not supply the approximation hypothesis used in this proof.""")
+
+
+section('Do the approximate states converge?')
+school()
+consequence('343 345 346 353',r"""We must check that two increasingly accurate calculations predict the same state after a time interval. A bound on energy prevents a hidden loss of control as new directions enter. Preservation of probability then turns agreement of all test amplitudes into agreement of the states themselves.""")
+graduate()
+consequence('342 343 345 346 353',r"""Restrict \(\mathfrak k_t\) to \(Y_n\) using its finite exterior exponentials and optionally an exhausting drift radius. Extend the evolution by the identity on \(Y_n^\perp\). First fix initial data in one \(Y_j\) and \(n\ge j\). Along the finite evolution the derivative of the shifted energy equals the explicit time derivative of the form. The terms from the state derivative cancel by Hermiticity. The preceding bounds give
+\[
+ |\partial_t\mathfrak k_t^{(n)}[\psi]|
+ \le C(\mathfrak k_t^{(n)}[\psi]+c\|\psi\|^2)
+\]
+with \(C\) uniform in the approximations on compact times. Integration bounds the states uniformly in \(\mathscr V\).""")
+consequence('340 343 345 346 353',r"""Against any fixed vector in the union the Schrödinger equation gives equicontinuous scalar amplitudes for sufficiently large \(n\). A diagonal subsequence on a countable dense set gives a weak \(\mathscr H\) limit at each time, uniformly in each fixed test. The uniform domain bound gives weak convergence also in \(\mathscr V\) at each time, since every weak domain cluster point has that same image. Pass to the integrated equation against union tests. The derivative factor in each polarized drift term either converges weakly in joint \(L^2\) with its weight, or is fixed. In the first case the exponential on the fixed test converges strongly in joint \(L^2\) after division by \(w\), by domination. In the second case the exponential on the evolving vector converges weakly at each radius by self-adjointness and strong convergence on fixed tests. The integrable estimate uses \(\int w^{-2}d_i\). Time integration is dominated by the common bounds.""")
+consequence('345 346 353',r"""The limit thus solves the same weak equation by density. Uniqueness also follows by differentiating the squared norm of a difference in the domain--dual pairing, justified by time mollification for \(L^2\) domain paths with \(L^2\) dual derivative. The real part vanishes. Hence the entire sequence converges weakly. All norms agree by unitarity, so convergence is strong, uniform on compact final times by a finite net of the exact continuous trajectory. Density and unitarity extend this to every initial state. The argument applies to each eligible sequence, even with different radial subspaces.""")
+
+section('Recover the unsuppressed classical energy')
+school()
+consequence('337 343 347 348 355',r"""A rapidly varying phase carries a momentum. We can therefore test the proposed quantum energy at any smooth compactly supported pair of shapes and momenta. First make the quantum scale small with the shape distribution fixed. Then concentrate that distribution near the desired shapes.""")
+graduate()
+define(r"""Take real test profiles \(p\) and a normalized amplitude \(\chi\in\mathscr D\). Multiply by the phase \(L_{h,p}(q)=\exp[i(p,q)_X/h]\), also denoting the multiplication operator by \(L_{h,p}\). All limits on this page are at fixed finite time.""")
+consequence('339 340 342 347 348',r"""On the common tests, \(L_{h,p}^*D_i L_{h,p}=D_i+p_i\). For every \(r\),
+\[
+ L_{h,p}^*E_{t,r}L_{h,p}\ \longrightarrow\
+ \text{multiplication by } e^{-J_{t,r}(q,p)}
+ \quad\text{strongly as }h\downarrow0 .
+\]
+Here are details of the singular limit. For the conjugated positive forms, if \(\chi_h\rightharpoonup\chi_0\) with bounded form values, take weak cluster points of the weighted gradients and potential factors. Testing the gradients against \(\eta v_i/\sqrt{l_i}\) as in the closure proof transfers the derivative with a factor \(h\), so its contribution tends to zero. The remaining pairing identifies the limit with \(\sqrt{l_i}p_i\chi_0\). Localizing the weights or using the same dense adjoint tests identifies the potential factor too. Weak lower semicontinuity gives the lower bound by \(\int J_{t,r}|\chi_0|^2d\mu\).""")
+consequence('340 342 347 348',r"""Conversely each fixed cylinder test attains its limiting value by expansion. Such tests are dense for the finite weighted law \((1+J_{t,r})\mu\). Diagonal approximation gives a strongly convergent recovery sequence for every vector of finite limiting energy. To obtain strong resolvent convergence, minimize the form plus \(\|v-f\|^2\). The lower and recovery bounds force weak convergence of minimizers to the unique limiting minimizer and convergence of minima. The same lower bound then gives convergence of \(\|v-f\|\), hence strong convergence. Apply the continuous function \(F\) of the shifted inverse as above. The identical argument with \(p=0\) and \(a^{-2}\) replacing the small derivative scale gives \(E_{t,r}\to e^{-V_r}\) strongly at fixed \(h\) as \(t\to\infty\).""")
+
+section('What the classical test measures')
+school()
+consequence('337 343 347 349 355',r"""We can now compare exact energies without a detector. At a fixed shape the two waves interact because stretching the cylinder changes the energy of shear. The test retains that entire nonlinear dependence, even when the shear is too large for a linear approximation.""")
+graduate()
+consequence('337 341 343 347 348 355',r"""Since \(M_i(D_i+p_i)\chi\to M_i p_i\chi\) in joint \(L^2\), the polarized drift converges by the same inverse-weight estimate. Moreover \(h\mathcal R[L_{h,p}\chi]\to0\). Therefore
+\[
+ \lim_{h\downarrow0}\mathfrak k_t[L_{h,p}\chi]
+ =\int K_t^\infty(q,p)|\chi(q)|^2d\mu(q).
+\]
+This retains the full exterior exponential and the signed expansion drift. There is no acceptance weight.""")
+consequence('313 337 338 339 347',r"""Every norm ball about a test profile has positive measure. For a centered Gaussian, two independent samples lie in the same sufficiently small ball with positive probability by separability. Their difference divided by \(\sqrt2\) has the original law. This proves the assertion at zero, and the shift formula gives the rest. The generator is continuous in the weighted shape topology for fixed test momenta. Its absolute value is integrable by the Gaussian moment bound and the compact momentum support. Take normalized indicators of successively smaller balls and approximate them by cylinder amplitudes in \(L^2((1+|K_t^\infty|)\mu)\), then normalize. The iterated limit recovers \(K_t^\infty(q_0,p)\) for each test center \(q_0\). This is an expectation statement, with no finite-time classical trajectory assertion.""")
+consequence('297 315 337 338 349',r"""For a particularly informative family put \(f=(1+r^2)^{-3}\), \(\phi=xf,\ Q=z f,\ p=0\). Here \(z\) denotes an amplitude only. These centers can be used by first approximating with smooth compact tapers. For clarity, use the weaker norm \(\max_{j\le1}\sup(1+r)^{4+j}|\partial_r^j q_i|\) here. Tapers converge in it and \(V_0\) is continuous there by an integrable majorant. Consequently each such neighborhood has positive probability. The mixed response is
+\[
+ V_0=\frac{3x^2}{28}+9z^2\int_0^\infty
+ \frac{r^5e^{2xf}}{(1+r^2)^8}\,dr,\qquad
+ \left.\partial_x(K_t^\infty/a)\right|_{x=0}
+ =\frac{z^2}{20}e^{-3z^2/70}.
+\]
+This differentiates the limiting classical expression only.""")
+
+section('An exact late-time quantum experiment')
+school()
+consequence('337 348 349 351',r"""Wait for a large expansion factor. Then evolve for a time inversely proportional to that factor. This short interval still accumulates a finite phase. The result depends on the stretch and shear fields together. No limit of small Planck constant is needed.""")
+graduate()
+define(r"""Fix \(h>0\). Let \(T\) be the start time, \(A=a(T)\), \(t=T+hs/A\), with \(0\le s\le S_*\) for fixed \(S_*>0\). Write \(\Psi_T(s)=U(t,T)\psi\) and \(D(q)=2(1-e^{-V_0(q)})\). The letter \(D\) here denotes the bounded real phase rate, distinct from the indexed gradients.""")
+consequence('342 343 345 348 351',r"""We claim the strong limit
+\[
+ \boxed{U(T+hs/A,T)\ \longrightarrow\ e^{-isD(q)}}
+ \qquad (T\to\infty).
+\]
+Start with \(\psi\in\mathscr V\). Use the enlarged energy \(G_t[v]=\mathfrak k_t[v]+(c+a(t))\|v\|^2\). Then \(G_T[\psi]=O_\psi(A)\). Since \(\dot a=Ha\) and the derivative of \(E_{t,r}\) is uniformly bounded, the explicit time derivative at fixed \(v\) is bounded in magnitude by \(C G_t[v]\) uniformly for large \(T\). Along the finite evolutions the state-derivative terms cancel. The finite-space energy estimate and weak lower semicontinuity then give \(\mathcal R[\Psi_T(s)]=O_\psi(A)\) uniformly. For general domain data use approximating initial vectors converging in the domain norm.""")
+consequence('343 345 348 351 355',r"""In the \(s\) equation the form is divided by \(A\). Against a fixed domain test, the additional term is \(O(A^{-1/2})\) by Cauchy--Schwarz. The two drift pairings are \(O(A^{-1/2})\) and \(O(A^{-1})\). The remaining bounded operators \(2(a(t)/A)(1-E_{t,0})\) converge strongly to \(D\), uniformly on bounded \(s\), since \(a(t)/A=e^{Hhs/A}\) and the late exterior limit holds. Test amplitudes are equicontinuous. The same weak subsequence argument now gives \(i\partial_s\Psi=D\Psi\), uniquely solved by the displayed multiplication phase. Equality of norms and density give strong convergence on all of \(\mathscr H\).""")
+consequence('348 351 355',r"""This isolates a finite effect of the gravitational surface term. For any fixed positive multiple of the added form the same estimates give the same late phase. The finite-time theories can differ.""")
+
+
+section('Separate a gravitational phase from a local phase')
+school()
+consequence('315 349 350 351 352',r"""Use two stretch preparations and two shear preparations. This gives four combinations. A phase contributed by stretch alone cancels when we subtract corners along each row. A phase contributed by shear alone cancels in the next subtraction. Gravity leaves a nonzero difference.""")
+graduate()
+consequence('315 337 349 350',r"""Fix \(x,z>0\) and use the four profiles \((\pm xf,0),(\pm xf,zf)\). Abbreviate their phase rates by \(D_{\pm,0},D_{\pm,z}\). Then
+\[
+ \Delta=(D_{+,z}-D_{+,0})-(D_{-,z}-D_{-,0})
+ =2\big(e^{-V_0(-xf,zf)}-e^{-V_0(xf,zf)}\big),\qquad 0<\Delta<2.
+\]
+The zero-shear corners agree and \(e^{2xf}>e^{-2xf}\) throughout the positive radial integral. Local additive energies give zero in this test.""")
+figure('field-corners','349 350 352',r"""\textbf{Four preparations.} Add the green corners and subtract the orange ones. The alternating sum is invariant under independent row and column phase offsets. Checks 349, 350 and 352.""",r"""
+\begin{tikzpicture}[font=\sffamily\small,bx/.style={draw,rounded corners=3pt,minimum width=3.2cm,minimum height=.85cm}]
+\node[slate] at (0,1.42){zero shear};
+\node[slate] at (5,1.42){shear $zf$};
+\node[anchor=east]at(-2,.48){stretch $+xf$};
+\node[anchor=east]at(-2,-1.08){stretch $-xf$};
+\node[bx,draw=rust,fill=sand](a)at(0,.48){$-D_{+,0}$};
+\node[bx,draw=sea,fill=mist](b)at(5,.48){$+D_{+,z}$};
+\node[bx,draw=sea,fill=mist](c)at(0,-1.08){$+D_{-,0}$};
+\node[bx,draw=rust,fill=sand](d)at(5,-1.08){$-D_{-,z}$};
+\draw[slate,dashed](a)--(b) (c)--(d) (a)--(c) (b)--(d);
+\end{tikzpicture}""")
+consequence('338 339 349 350 351 352',r"""In each channel take the normalized indicators of small disjoint neighborhoods of its two centers. These are orthonormal pairs by positivity of the neighborhoods. Prepare the equal positive superposition in each channel and tensor them together. After the limiting pulse the amplitude in each original product direction is half the conditional mean of \(e^{-isD}\) on its rectangle. By continuity those means approach the four corner phases as the neighborhoods shrink. No vector concentrated at a single field configuration is needed.""")
+
+section('A quantum prediction without a detector model')
+school()
+consequence('349 350 351 352 354',r"""In a product state the four amplitudes factor into one column times one row. The determinant of their square array then vanishes. A positive squared determinant rules out that factorization. The curve below shows the limiting test as the duration of the pulse changes.""")
+graduate()
+consequence('349 350 351 352',r"""Let \(Z\) be the two by two matrix of those amplitudes, using the original two local pairs as probes. Take \(T\to\infty\) first and then shrink the preparation neighborhoods. Since the limiting entries have modulus \(1/2\),
+\[
+ \boxed{4|\det Z|^2\ \longrightarrow\ \sin^2(s\Delta/2).}
+\]
+Indeed the two diagonal products have modulus \(1/4\) and relative phase \(\pm s\Delta\). At \(s=1\) the result is strictly positive since \(0<\Delta<2\). Choose sufficiently small but fixed neighborhoods first to make the limiting determinant test positive. Strong convergence then makes the same determinant test positive at all sufficiently large finite start times. Thus the exact evolution entangles some product preparations for each \(h>0\).""")
+figure('field-phase','349 350 351 352',r"""\textbf{The limiting determinant test.} The horizontal variable is \(s\Delta/\pi\). A product amplitude gives the zero line. The plotted function is the iterated limit. It need not be the exact value for finite packets or finite start time. Checks 349 through 352.""",r"""
+\begin{tikzpicture}[x=2.47cm,y=3cm,font=\sffamily\small]
+\draw[slate,->](0,0)--(4.32,0)node[right]{$s\Delta/\pi$};
+\draw[slate,->](0,0)--(0,1.24)node[above]{$4|\det Z|^2$};
+\draw[rust,dashed,thick](0,0)--(4,0);
+\draw[sea,very thick]plot[domain=0:4,samples=145](\x,{sin(90*\x)^2});
+\foreach \i in {0,...,4}{\node[below]at(\i,0){\i};}
+\foreach \i in {1,3}{\draw[slate,dotted](\i,0)--(\i,1);\fill[sea](\i,1)circle(2pt);}
+\draw[slate,dotted](0,1)node[left]{1}--(3,1);
+\end{tikzpicture}""")
+consequence('349 350 352 354',r"""For a product state the projected matrix always has rank at most one, even with probability outside these probes. A nonzero determinant suffices. Estimating the complex amplitudes would require phase-sensitive probes. The squared determinant is a nonlinear criterion for entanglement of a pure state.""")
+
+section('Precisely what is independent')
+school()
+consequence('336 343 344 346 351 352 353 354 355',r"""Three questions have different answers. We can change the final detector without changing the preceding motion. We can change the basis used in a convergent calculation. We can also remove the old rejection of high energies. Changing a physical term in the new Hamiltonian is a different experiment and can give a different answer.""")
+graduate()
+level('The three removals')
+consequence('337 343 345 354',r"""\textbf{Measurement.} The Hamiltonian and propagator contain no measurement effects, probabilities of overlapping lists, or rule for reporting a rejected sample. A later choice of effects changes what question is asked of the evolved state. This independence concerns closed evolution before the apparatus couples.""")
+consequence('338 340 341 342 345 346 353',r"""\textbf{Basis.} Radial functions and gradients use the measures \(r\,dr,r^3dr\) from the reduced variables. The representation uses \(u=r^2\) and Brownian covariance, without an ordered sequence of radial subspaces. Finite changes of coordinates in a trial space cancel identically. Different nested form-dense sequences of trial spaces have the same limit. Even an outer truncation of the drift can be removed simultaneously. A change of gauge or physical covariance is outside this assertion.""")
+consequence('337 343 344 345 347 348 351 355',r"""\textbf{Energy.} All amplitudes evolve unitarily. There is no accept-or-return probability, no spatial list filter and no multiplicative damping of the Hamiltonian. The classical exterior exponential remains in its derived position. The added positive energy grows quadratically on a family of phase states. It can be important at high momentum. If energy suppression includes every energetic penalty or a choice of regular reference fields, that broader independence is not established.""")
+level('Boundary of the result')
+assume(r"""The Gaussian covariance fixes a representation. Its status as a preferred gravitational vacuum is unproved. The correction \(h\mathcal R\) fixes a quantum dynamics. Neither is forced by the classical equations. Independence from covariance at general finite times, elimination of the extra term, a lower bound for the unmodified ordering, equivalence across gauges and a full quantum metric satisfying the unreduced constraint algebra are \textbf{NOT COMPUTED}.""")
+consequence('337 344 347 348 349 351 352 355',r"""Changing the coefficient of the positive term changes the finite-time form on the phase states. The controlled gravitational predictions are the recovered nonlinear classical generator in the stated iterated test and the late entangling phase at fixed \(h\). These are distinct limits. Neither uses the other in its proof.""")
+
+section('Tests for the continuum field construction')
+school()
+consequence('336 337 343 346 349 350 351 352',r"""One test exchanges two shapes in the old model. Another changes coordinates in a finite calculation of the new one. The first changes a direct coupling while the second preserves the inverse matrix as an operator. The phase test then checks a prediction of the new model. The proofs explain why the conclusions extend beyond the finite examples.""")
+graduate()
+level('Verification register')
+field_topics=['Old radial permutation and response','Classical exterior-energy identity','Gaussian kernel and test translations',
+ 'Canonical shift and adjoint','Weighted tail and local pairing','Radial integration and form bounds',
+ 'Inverse and time regularity','Drift ordering and square bound','Unsuppressed growth on phase states',
+ 'Clock and conservation identities','Basis change and variational inverse','Phase conjugation and small scale',
+ 'Exterior energy at late times','Exact profile and mixed derivative','Four corners and product test',
+ 'Short pulse and energy bounds','Phase determinant and squared modulus','Exact radial remainder',
+ 'Final apparatus completeness','Positive quantum correction']
+table([('Check','Test','Per language')]+[(str(i),field_topics[i-336],format(counts['rust'][i],',')) for i in range(336,356)],[computed([i]) for i in range(336,356)])
+source('Local six-language comparison '+field_commit,'Checks 336 through 355 and rerun of 1 through 335',r"""Each implementation made """+format(sum(counts['rust'][i] for i in range(336,356)),',')+r""" new comparisons and """+format(sum(counts['rust'].values()),',')+r""" overall in the shared integer program. The separate symbolic path also integrates the covariance and radial tails, differentiates a noncommuting matrix inverse and checks the complex determinant. Counts exclude these symbolic derivations. The programs test identities in the proofs. They cannot certify operator domains, infinite limits or physical uniqueness by finite sampling.""")
+
+section('Provenance of the field Hamiltonian')
+school()
+source('Owner request for the expanding positive-Lambda cylinder','25 December 2026, following the overlapping-list proposal',r"""I asked which parts of the construction were gravitational and which entered with a proposed detector. I retained the two classical fields and changed the way they become a quantum Hamiltonian. I used the field energy outside each ring to keep the radial dependence explicit.""")
+consequence('335 336 337 343 346 351 355',r"""The earlier overlap test and the new permutation test explain why a change of theory was necessary to eliminate those choices. The positive term used to control the moving coordinates is an additional hypothesis. Its contribution to the late phase vanishes in the proved limit.""")
+graduate()
+level('Lineage and notation')
+source('Open endpoint and previous sharp-limit record','Parent '+field_parent+' and twelve-path calculation object '+field_commit,r"""The first identifier is the starting revision. The second is the deterministic calculation snapshot, independent of the later publication commit.\par\texttt{"""+field_parent+r"""}\par\texttt{"""+field_commit+r"""}""")
+source('Derivation and conventions in this edition','Classical checks 293 through 316, overlapping lists 317 through 335, field construction 336 through 355',r"""The signed open endpoint and drift come from the two-symmetry classical reduction. The Gaussian realization, gradient ordering, added form and late pulse are proposed here. The cited Gaussian and unitary evolution theorems supply mathematical tools. They make no claim about this gravitational model. No priority assertion is intended.""")
+define(r"""Here \(V_r\) is the spatial energy outside radius \(r\), \(J_{t,r}\) includes momentum and \(E_{t,r}\) is a spectral exponential, distinct from the former sector projection \(E_k\). \(A_{t,r}\) is its energy operator, \(A=a(T)\) the initial expansion factor. \(\mathsf K_t\) generates evolution and \(\mathcal R\) is a positive form. \(C_i\) multiplies momentum, while \(C_*\) normalizes the action. The pair \(p_i\) denotes regular momenta.""")
+level('Reproduction and review')
+source('Independent text and terminology review','Correction record for both editions',r'''Review distinguished direct couplings from higher orders, corrected the sample regularity and clarified the Brownian and metric symbols. I specified unit states, radial intervals, gradient placement, nested trials and the enlarged energy for the pulse bound. I separated a proved finite-time dependence from open questions and identified the determinant as an analytic pure-state test. A second review caught a reversed description of the erased coupling. I corrected it, specified the pulse interval, extended the matrix and energy checks and repeated all six implementations.''')
+source('Local Mac verification procedure','Calculation driver, rendering gate and review activity',r"""At the repository root activate \texttt{source my-venv/bin/activate}. Run \texttt{make verify}. The integer emitter \texttt{checks/program.py} and driver \texttt{scripts/verify.sh} exercise Rust through Cargo, C through CMake, C++, Python, Ruby and the installed Wolfram kernel. This proof uses no time stepping. Regenerate via \texttt{python scripts/documents.py --write}. Use \texttt{make build} and \texttt{make check}. The independent terminology and text-to-ledger assignments and replies are recorded under /root/terminology, /root/record\_audit and /root/master\_audit in the activity record.""")
+field_part=body[:]
+field_pages=page_count(field_part)
+assert field_pages==19
+
+
 volume_pages={names[0]:gravity_ranges(87+extra_pages),names[1]:gravity_ranges(169)}
 def volume_headings(name):
     """Mark part boundaries for the running heads, PDF outline and Markdown."""
@@ -8784,6 +9147,7 @@ def volume_headings(name):
         starts.update({85:'Earlier gravity studies',329:'Zero Lambda / Eight gravity studies',334:'Positive Lambda'})
     starts[(250 if name==names[0] else 334)+extra_pages]='Nonlinear cylinder / Positive Lambda'
     starts[(250 if name==names[0] else 334)+extra_pages+cylinder_pages]='Sharp limit / Positive Lambda'
+    starts[(250 if name==names[0] else 334)+extra_pages+cylinder_pages+sharp_pages]='Field Hamiltonian / Positive Lambda'
     return starts
 
 def gravity_guide(name):
@@ -8902,6 +9266,6 @@ master_guide=gravity_guide(names[1])
 assert page_count(proposal)==page_count(master)==84
 assert page_count(proposal_guide)==page_count(master_guide)==2
 assert page_count(gravity_comparison)==3 and page_count(gravity_chapters)==160
-finish([proposal+lambda_part+proposal_guide+gravity_chapters+gravity_comparison+cylinder_part+sharp_part,
-        master+sum(prior_studies,[])+gravity_chapters+master_guide+gravity_comparison+lambda_part+cylinder_part+sharp_part,
+finish([proposal+lambda_part+proposal_guide+gravity_chapters+gravity_comparison+cylinder_part+sharp_part+field_part,
+        master+sum(prior_studies,[])+gravity_chapters+master_guide+gravity_comparison+lambda_part+cylinder_part+sharp_part+field_part,
         *prior_studies,*gravity_parts])

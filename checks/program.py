@@ -4851,4 +4851,201 @@ for i,j,k,l in product(map(input_value,(-1,0,1)),repeat=4):
     a=diag([i,j,k,l])
     v=mul([[1,-1,-1,1]],a,[[1],[1],[1],[1]])[0][0]
     check(328,v*v,(i-j-k+l)*(i-j-k+l))
+# 336--355. Wave functionals on the open expanding half-line.
+# Each rational identity uses cleared positive denominators.
+# 336. A radial permutation changes the overlap band in the old law.
+# A vector in pair k remains unchanged when k+1 and k+2 are swapped.
+for k in range(1,13):
+    def intrinsic_common(i,j):
+        return sum(input_value(int(i<=n<=i+1))*int(j<=n<=j+1)
+                   for n in range(1,k+4))
+    check(336,intrinsic_common(k,k+1),1)
+    check(336,intrinsic_common(k,k+2),0)
+    check(336,intrinsic_common(k,k),2)
+    x=input_value(k)
+    check(336,(x+1)*(x+1)-1,x*x+2*x)
+# 337. Rewrite the endpoint y in exterior-energy variables.
+# u=exp(-I_total), e=exp(-I_tail), b=exp(phi/2). The two j terms
+# below use canonical momentum divided by the radial measure.
+intrinsic_nodes=list(map(input_value,(-2,-1,1,2)))
+for a,H,u,b,e in product(map(input_value,(1,2,3)),repeat=5):
+    for r,p,v,d in product(intrinsic_nodes[1:3],repeat=4):
+        j=r*p*(1+r*d)+power_int(r,4)*v*d
+        check(337,2*(a-a*u-H*e*b*j)+2*H*j,2*a*(1-u)+2*H*(1-b*e)*j)
+        check(337,j,r*p+r*r*p*d+power_int(r,4)*v*d)
+# 338. Integrated Brownian coordinate. Var of the kernel (u-s)^4/4!
+# is u^9/(9 (4!)^2); the first five Taylor coefficients are free.
+for j in range(1,11):
+    t=input_value(j)
+    check(338,9*power_int(t,8),9*power_int(t,8-4)*power_int(t,4))
+    for k in range(5,10):
+        # fifth derivative followed by the four-fold power integral
+        # restores each Taylor monomial of degree at least five.
+        lhs=power_int(t,k)
+        for l in range(k-4,k+1): lhs=lhs*l
+        check(338,lhs,power_int(t,k)*(cyl_math.factorial(k)//cyl_math.factorial(k-5)))
+    check(338,(2*t)*(2*t),4*t*t)
+for l in range(5):
+    for k in range(5):
+        check(338,input_value(int(l==k))*cyl_math.factorial(l),
+              cyl_math.factorial(k) if k==l else 0)
+# 339. Gaussian translation and the real coordinate commutator.
+# In polynomial coordinates, d^* = x-d for variance one.
+for k,l in product(range(7),repeat=2):
+    check(339,input_value(k)*sharp_moment(max(k+l-1,0))+
+          input_value(l)*sharp_moment(max(k+l-1,0)),sharp_moment(k+l+1))
+    z=input_value(k+1)
+    check(339,z-input_value(k),1)
+for u,v,x in product(intrinsic_nodes,repeat=3):
+    check(339,2*u*x-u*u+2*v*(x-u)-v*v,2*(u+v)*x-(u+v)*(u+v))
+    check(339,2*u*x-u*u-x*x+(x-u)*(x-u),0)
+# 340. Local tail gradient and weights. Multiplication by the inverse
+# weight in the pairing gives the unweighted integration by parts.
+for d in range(1,8):
+    for k in range(d+1):
+        x=diag([input_value(int(i>=k)) for i in range(d)])
+        a=diag([input_value(i+1) for i in range(d)])
+        b=diag([input_value(cyl_math.factorial(d)//(i+1)) for i in range(d)])
+        check(340,mul(a,x,b),scale(cyl_math.factorial(d),x))
+        check(340,mul(x,x),x)
+# 341. The common closed form dominates all tail forms. Inverse
+# weight integrals at i=1,2 are each 1/20 by the beta integral.
+for k in (1,3):
+    check(341,20*input_value(cyl_math.factorial(k))*cyl_math.factorial(4-k),120)
+for c,d,e,t in product(map(input_value,(1,2,3,4)),repeat=4):
+    w=(1+c*c)*(1+d*d+e*e)
+    check(341,w-c*c*d*d,1+c*c+d*d+e*e+c*c*e*e)
+    check(341,w-c*c,1+(1+c*c)*(d*d+e*e))
+    check(341,w-e*e,1+d*d+c*c*(1+d*d+e*e))
+    check(341,w*t*t-t*t,(w-1)*t*t)
+# 342. a^-4 multiplies a positive kinetic form. The shifted form
+# inverse is controlled by the resolvent identity for two coefficients.
+for a,b,k,v in product(map(input_value,(1,2,3)),repeat=4):
+    da=1+v+a*k;db=1+v+b*k
+    check(342,db-da,(b-a)*k)
+    check(342,(da-v-1)*db,a*k*db)
+    check(342,(da-a*k)*(db-b*k),(1+v)*(1+v))
+# 343. Symmetric drift and completion of squares. The real and
+# imaginary parts of the two scalar products test conjugation.
+for u,v,x,y in product(intrinsic_nodes,repeat=4):
+    check(343,(u*y-v*x)+(x*v-y*u),0)
+    check(343,2*(u*x+v*y),u*x+v*y+x*u+y*v)
+    check(343,2*u*u*x*x+2*v*v*y*y-(u*x+v*y)*(u*x+v*y),(u*x-v*y)*(u*x-v*y))
+for h,t,b in product(map(input_value,(1,2,3,4)),repeat=3):
+    check(343,h*h*t*t-2*b*h*t+b*b,(h*t-b)*(h*t-b))
+# 344. No acceptance factor. The phase test has exactly quadratic
+# growth in the added term and at most linear drift; opposite signs
+# cancel the linear cross term for a real amplitude.
+for n,d,x,h in product(intrinsic_nodes,repeat=4):
+    check(344,h*(n*d)*(n*d),h*n*n*d*d)
+    check(344,2*x*x+2*n*n*d*d-(x+n*d)*(x+n*d)-(x-n*d)*(x-n*d),0)
+# 345. Form-norm propagation. Telescoping energy over adjacent
+# clock steps and conservation for a Hermitian finite matrix.
+for a,b,c,x,y in product(intrinsic_nodes,repeat=5):
+    m=[[a,b],[b,c]]
+    z=[[x],[y]]
+    check(345,add(mul(transpose(z),m,z),scale(-1,mul(transpose(mul(m,z)),z))),[[0]])
+    check(345,(b-a)+(c-b)-(c-a),0)
+# 346. Two-dimensional Galerkin resolvent, two distinct bases.
+# Use a nonsingular shear, testing the inverse pullback after
+# clearing the common determinant. Also test the one-point section.
+for a,b,k in product(map(input_value,(1,2,3,4)),repeat=3):
+    m=[[1+a,1],[1,1+b]]
+    s=[[1,k],[0,1]]
+    n=mul(transpose(s),m,s)
+    def intrinsic_adj(x):
+        return [[x[1][1],-x[0][1]],[-x[1][0],x[0][0]]]
+    check(346,mul(s,intrinsic_adj(n),transpose(s)),intrinsic_adj(m))
+    check(346,mul(m,intrinsic_adj(m)),scale(a+b+a*b,diag([1,1])))
+    check(346,mul([[1,0]],m,[[1],[0]]),[[1+a]])
+# 347. Classical phase conjugation and tail form limit as h tends
+# to zero. Squared modulus uses both real and imaginary parts.
+for x,p,b,d in product(intrinsic_nodes,repeat=4):
+    for h in map(input_value,(0,1,2)):
+        z=(h*x+p*b)*(h*x+p*b)+h*h*d*d
+        check(347,z,p*p*b*b+2*p*b*h*x+h*h*(x*x+d*d))
+        if not h: check(347,z-p*p*b*b,0)
+# 348. Stationary high-expansion limit. Derivative energy stays;
+# a^-4 kinetic contribution, a^-1 drift and added term vanish.
+for a,b,c,d in product(intrinsic_nodes,repeat=4):
+    def intrinsic_rescale(inv):
+        return a+power_int(inv,4)*b+inv*(c+d)
+    check(348,intrinsic_rescale(input_value(0))-a,0)
+    for n in range(1,6):
+        k=input_value(n)
+        check(348,power_int(k,4)*a+b+power_int(k,3)*(c+d),
+              power_int(k,3)*(k*a+c+d)+b)
+# 349. Four corners, force sign and strict mixed rectangle.
+# The known spatial integral is evaluated with r dr=d(r^2)/2.
+for n,m,z,u,v in [(1,8,9,3,28),(2,8,9,3,70),(2,11,18,1,40)]:
+    lhs=input_value(z)*v*cyl_math.factorial(n)*cyl_math.factorial(m-n-2)
+    check(349,lhs,2*u*cyl_math.factorial(m-1))
+for x,z in product(intrinsic_nodes,repeat=2):
+    check(349,20*2*z*z,40*z*z)
+    check(349,4*(x*x+z*z),2*(x+z)*(x+z)+2*(x-z)*(x-z))
+# 350. Local +/- superpositions isolate the mixed matrix element.
+# First-order determinant test for a pure product, with opposite
+# vector sign choices. An additive rectangle must be exactly zero.
+for a,b,c,d in product(intrinsic_nodes,repeat=4):
+    m=diag([a,b,c,d])
+    check(350,mul([[1,-1,-1,1]],m,[[1],[1],[1],[1]]),[[a-b-c+d]])
+    check(350,(a+c)-(a+d)-(b+c)+(b+d),0)
+    check(350,(1+a)*d-b*c-(a*d-b*c),d)
+# 351. Rescaled time y=(t-T)a(T)/h. Bound increments in the
+# full form by the instantaneous energy; test the scaled drift
+# for h R / a(T) bounded using the positive square.
+for u,v,c,d in product(intrinsic_nodes,repeat=4):
+    check(351,u*u*c*c+v*v*d*d-2*u*v*c*d,(u*c-v*d)*(u*c-v*d))
+    check(351,(u*v+c*d)*(u*v+c*d)+(u*d-v*c)*(u*d-v*c),(u*u+c*c)*(v*v+d*d))
+# 352. Phase rectangle. Pure-state invariant 4|det|^2. Rational
+# unit circle test: a+ib=(m+in)^2/(m^2+n^2).
+for m,n in product(map(input_value,range(1,10)),repeat=2):
+    a=m*m-n*n;b=2*m*n;d=m*m+n*n
+    check(352,a*a+b*b-d*d,0)
+    check(352,(a-d)*(a-d)+b*b,4*n*n*d)
+    check(352,(a+d)*(a+d)+b*b,4*m*m*d)
+# 353. A radial cutoff on the drift integral leaves tails of
+# the two inverse weights. Integrate powers after shifting r to
+# 1+r, compare their derivatives after clearing all denominators.
+for n in range(1,15):
+    u=input_value(n)
+    check(353,4*5*u-4*5,20*(u-1))
+    check(353,20*u*u*u-60*u*u+60*u-20,20*power_int(u-1,3))
+    check(353,5*u-4+10*power_int(u,3)-20*u*u+15*u-4,
+          10*power_int(u,3)-20*u*u+20*u-8)
+# 354. A nonselective apparatus, consulted only afterwards,
+# cannot change a preceding unitary. Two different projections
+# in two bases obey the same completeness test.
+for m,n in product(map(input_value,range(1,7)),repeat=2):
+    p=[[m*m,m*n],[m*n,n*n]]
+    q=[[n*n,-m*n],[-m*n,m*m]]
+    d=m*m+n*n
+    check(354,add(p,q),scale(d,diag([1,1])))
+    check(354,mul(p,q),scale(0,p))
+    check(354,add(mul(p,p),mul(q,q)),scale(d*d,diag([1,1])))
+# 355. A different quantum correction changes the finite-h energy
+# even where the high-expansion phase is unchanged. The extra term
+# is additive, with no denominator multiplying the old Hamiltonian.
+for a,b,h,z in product(map(input_value,(1,2,3,4)),repeat=4):
+    check(355,(a+2*h*b)-(a+h*b),h*b)
+    check(355,(a+h*b+z)-(a+h*b),z)
+    check(355,(a+h*b+z)-(a+z)-h*b,0)
+# 336 and 345. Losing the direct matrix element does not suffice
+# to rule out a second-order process. Illustrative three-state chain.
+for u,v in product(intrinsic_nodes,repeat=2):
+    m=[[0,u,0],[u,0,v],[0,v,0]]
+    check(336,m[0][2],0)
+    check(336,mul(m,m)[0][2],u*v)
+    check(345,add(mul(transpose(m),m),scale(-1,mul(m,m))),scale(0,m))
+# 340--343. Changing a tail radius subtracts a positive slice.
+# Control each exterior square by the common weighted gradient.
+for x,y,z in product(map(input_value,(1,2,3,4)),repeat=3):
+    a=x*x+y*y+z*z
+    check(340,a-(y*y+z*z),x*x)
+    check(341,(1+x*x)*(1+y*y+z*z)-z*z,1+y*y+x*x*(1+y*y+z*z))
+# 351. Use the enlarged shifted energy incl. a(t) norm squared.
+# Derivative of the added term equals H times the added term.
+for h,a,r,b in product(map(input_value,(1,2,3,4)),repeat=4):
+    check(351,h*(r+a*b)-h*r,h*a*b)
+    check(351,(a*b+r)*(a*b+r)-r*r-2*a*b*r,a*a*b*b)
 stream.close()

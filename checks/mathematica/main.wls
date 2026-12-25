@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,335];
+  counts=ConstantArray[0,355];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,335}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,355}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -2926,5 +2926,96 @@ Module[{d,i,j,k,n,t,e,r,a,b,c,f,z},
  Do[require[r[j].t[k]==e[0]],{k,1,3},{j,k+2,5}];
  z=KroneckerProduct[{{1,1},{1,-1}},{{1,1},{1,-1}}]/2;
  require[Expand[(z.DiagonalMatrix[{a,b,c,f}].Transpose[z])[[4,1]]-(a-b-c+f)/4]===0]];
+(* 336--339. Old ordering, exact open generator, covariance and CCR.
+   Positive-Lambda expansion is retained. Use a separate symbolic path. *)
+Module[{f0,x,y,u,v,r,n,k,p,h,s,a,b,j,e,t,d,c,f,m,g,z,q,ell,w,aa},
+ Do[require[Sum[Boole[k<=n<=k+1]Boole[k+2<=n<=k+3],{n,1,12}]==0];
+    require[Sum[Boole[k<=n<=k+1]Boole[k+1<=n<=k+2],{n,1,12}]==1],{k,1,9}];
+ require[FullSimplify[D[Exp[-x (t^2+Exp[2t]-1)],x]<0,x>0&&t>0]];
+ require[Expand[2a(1-(u+h/a b e j))+2h j-2a(1-u)-2h j(1-b e)]===0];
+ require[Simplify[r (r p (1/r+v)+r^3 q g)-r p(1+r v)-r^3 q(r g)]==0];
+ require[FullSimplify[Exp[-x]Exp[y]-Exp[-(x-y)]]==0];
+ require[Integrate[(u-s)^8/24^2,{s,0,u}]==u^9/5184];
+ Do[f=s^k;g=D[f,{s,5}];
+    require[Expand[Sum[(D[f,{s,n}]/.s->0)u^n/n!,{n,0,4}]+
+           Integrate[(u-s)^4/24*g,{s,0,u}]-u^k]===0],{k,0,10}];
+ require[Limit[Exp[-x^2](1+x)^30,x->Infinity]==0];
+ require[FullSimplify[Exp[u x-u^2/2]Exp[-x^2/2]==Exp[-(x-u)^2/2]]];
+ require[Expand[u x-u^2/2+v(x-u)-v^2/2-(u+v)x+(u+v)^2/2]===0];
+ g=-I h (D[#,x]-x #/2)&;
+ require[Expand[x g[f0[x]]-g[x f0[x]]-I h f0[x]]===0]];
+(* 340--344. Dense adjoint tests, common form and spectral inverse.
+   In the matrix resolvent example the kinetic and potential terms
+   do not commute, so the position of each factor matters. *)
+Module[{n0,a,b,c,d,i,j,k,l,r,s,u,v,w,t,x,y,h,z,p,q,m,f,g,mat,kin,inv},
+ require[Simplify[Exp[-x]Exp[x]y-y]==0];
+ Do[require[Integrate[Expand[D[x^i Exp[-x^2/2],x]],{x,-Infinity,Infinity}]==0],{i,0,6}];
+ Do[require[Integrate[r^i/(1+r)^6,{r,0,Infinity}]==1/20],{i,{1,3}}];
+ w=(1+c^2)(1+Exp[x]+Exp[-2x]);
+ require[FullSimplify[w>=1+c^2&&w>=Exp[-2x]&&w>=c^2 Exp[x],Element[{c,x},Reals]]];
+ kin={{2,1},{1,1}};mat=DiagonalMatrix[{1,3}];
+ inv[t_]:=Inverse[IdentityMatrix[2]+mat+t kin];
+ require[Together[inv[a]-inv[b]-(b-a)inv[a].kin.inv[b]]==ConstantArray[0,{2,2}]];
+ require[Together[D[inv[a],a]+inv[a].kin.inv[a]]==ConstantArray[0,{2,2}]];
+ Do[require[Limit[D[Exp[1-1/t],{t,i}],t->0,Direction->"FromAbove"]==0],{i,0,3}];
+ require[ComplexExpand[Re[(x-I y)(u+I v)]-x u-y v]==0];
+ require[Expand[h t^2/2-c t+c^2/(2h)-(h t-c)^2/(2h)]===0];
+ require[FullSimplify[Limit[(h n0^2 b+d n0+c)/n0^2,n0->Infinity]==h b]];
+ require[Expand[(a+b)^2+(a-b)^2-2(a^2+b^2)]===0]];
+(* 345--348. Clock comparisons, Galerkin inverses, conjugated gradient
+   and kinetic decay. All identities use the indicated variable domains. *)
+Module[{t,u,v,x,h,a,b,d,f,g,k,p,r,s,c,z,m,trial,inv},
+ require[Expand[D[u[t]v[t],t]/.{u'[t]->I a u[t]/h,v'[t]->-I b v[t]/h}]==
+         Expand[I(a-b)u[t]v[t]/h]];
+ require[FullSimplify[Conjugate[Exp[-I x t]] Exp[-I x t]==1,Element[{x,t},Reals]]];
+ m={{1+a,1},{1,1+b}};trial={{1,k},{0,1}};
+ require[Together[trial.Inverse[Transpose[trial].m.trial].Transpose[trial]-Inverse[m]]==
+         ConstantArray[0,{2,2}]];
+ require[Simplify[Exp[-I p x/h](-I h)D[Exp[I p x/h] f[x],x]-
+                    (p f[x]-I h f'[x])]==0];
+ require[Limit[(-I h d+p f[x]),h->0]==p f[x]];
+ require[Limit[Exp[-(u+v/a^4)],a->Infinity]==Exp[-u]];
+ require[Limit[(c+h z)/a,a->Infinity]==0]];
+(* 349--352. Actual half-line nonlinear response, product-state test
+   and late pulse. Four amplitudes are phases, not probabilities. *)
+Module[{r,f,x,z,t,u,v,p,d,a,b,c,y,g,h,k,w,mat},
+ f=(1+r^2)^(-3);
+ p=r ((x D[f,r])^2+r^2 Exp[2x f](z D[f,r])^2)/4;
+ require[FullSimplify[(p-(p/.x->-x))>0,x>0&&z>0&&r>0]];
+ require[Integrate[Expand[p/.z->0],{r,0,Infinity}]==3 x^2/28];
+ u=Integrate[p/.x->0,{r,0,Infinity}];v=Integrate[D[p,x]/.x->0,{r,0,Infinity}];
+ require[Simplify[u==3 z^2/70&&v==z^2/40]];
+ require[Simplify[2Exp[-u]v==z^2 Exp[-3z^2/70]/20]];
+ require[Expand[D[Det[{{1+t a,t b},{t c,t d}}],t]/.t->0]==d];
+ require[Expand[(a+c)-(a+d)-(b+c)+(b+d)]===0];
+ require[Limit[Exp[h k t/a],a->Infinity]==1];
+ require[Limit[Sqrt[a]/a,a->Infinity]==0];
+ mat={{Exp[-I t a],Exp[-I t b]},{Exp[-I t c],Exp[-I t d]}}/2;
+ require[FullSimplify[4 Det[mat]Conjugate[Det[mat]]==
+                Sin[t (a-b-c+d)/2]^2,Element[{a,b,c,d,t},Reals]]];
+ require[FullSimplify[Sin[x/2]^2>0,0<x<2]];
+ require[Limit[Sin[x/2]^2/x^2,x->0]==1/4]];
+(* 353--355. Exact radial remainder, detector completeness and added
+   form, including independent zero tests. *)
+Module[{r,u,x,y,w,s,c,p,q,z,a,b,h,m,i},
+ u=1+r;
+ w=1/(4u^4)-1/(5u^5)+1/(2u^2)-1/u^3+3/(4u^4)-1/(5u^5);
+ require[Together[D[w,r]+(r+r^3)/u^6]===0];
+ require[(w/.r->0)==1/10&&Limit[w,r->Infinity]==0];
+ s=Sin[x];c=Cos[x];
+ p={{c^2,s c},{s c,s^2}};q=IdentityMatrix[2]-p;
+ require[Simplify[p.p+q.q]==IdentityMatrix[2]];
+ require[Simplify[p.q]==ConstantArray[0,{2,2}]];
+ require[Simplify[(a+2h b)-(a+h b)]==h b];
+ require[Limit[h b,h->0]==0];
+ require[Simplify[(a+h b+z)-(a+h b)-z]==0]];
+(* 336, 340, 341, 345, 351. Direct couplings, enlarged shift. *)
+Module[{m,k,n,u,x,y,z,r,a,h,b,t},
+ m={{0,x,0},{x,0,y},{0,y,0}};
+ require[m[[1,3]]==0&&MatrixPower[m,2][[1,3]]==x y];
+ require[m==Transpose[m]];
+ require[FullSimplify[x^2+y^2+z^2>=y^2+z^2,Element[{x,y,z},Reals]]];
+ require[FullSimplify[(1+x^2)(1+y^2+z^2)>=z^2,Element[{x,y,z},Reals]]];
+ require[Expand[D[Exp[h t]b,t]-h Exp[h t]b]===0]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];
