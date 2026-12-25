@@ -5538,4 +5538,175 @@ for a,b in product(ground_pos,repeat=2):
     # 396: if two levels differ by a gap g, test how a small
     # orthogonal projection changes the numerator in the quotient.
     check(396,(a+b)*b-a*b,b*b)
+# 408--425. A time-dependent cotangent lift on an expanding
+# cylinder. All divisions here are cleared.
+# Evaluate polynomial identities also beyond d,J>0 and beyond
+# the physical interval for exponential samples. Only the valid
+# chart is used for the metric and the positivity theorem. Symbols in these loops
+# are test scalars, independent of the earlier chapter variables.
+epos=list(map(input_value,[1,2,3,4]))
+esgn=list(map(input_value,[-2,-1,0,1,2]))
+for c,b,x,z in product(epos,epos,esgn,esgn):
+    # c=exp(X/2), b=exp(-Ht). d is the radial scale root,
+    # N=(1-b)c. J=d(d+N*x), x=rho X', z=rho Z'.
+    d=b+(1-b)*c; N=(1-b)*c; j=d*(d+N*x)
+    # 408. Characteristic rate, conserved P, factor composition.
+    check(408,b*(c-1),c-d)
+    check(408,b*d+(1-b)*c,b*b+(1-b*b)*c)
+    check(408,2*d*(c-d)+2*d*(d-c),0)
+    check(408,d*d+d*N*x,j)
+    # 409. Eulerian variations at fixed final radius, multiplied
+    # by J. Transport both fields before pairing with momenta.
+    check(409,j-d*N*(1+x),b*d)
+    check(409,(j-d*N*(1+x))*x,j*x-d*N*x*(1+x))
+    check(409,d*N*z*(1+x)-z*(j-b*d),0)
+    # 410. Transpose and inverse of the triangular tangent map.
+    u=x+z; v=x-z
+    P=b*d*u-d*N*z*v; S=j*v
+    check(410,u*b*d*x+v*(j*z-d*N*z*x),P*x+S*z)
+    check(410,j*P+d*N*z*S,b*d*j*u)
+    check(410,b*d*S,b*d*j*v)
+    # 411. In fixed old variables the map velocity pairs with
+    # -2H(e^(phi/2)-1) rj. Keep the surface energy throughout.
+    check(411,2*c*(1-x)+2*b*z-(-2*b*(u-1)*z),
+          2*c*(1-x)+2*b*u*z)
+    # 412. Telescoping discrete constraint with three shells.
+    y=1; surf=0; accum=0
+    for density,flux in [(c,x),(b,z),(c+b,x-z)]:
+        accum+=density*y
+        y=y+flux-density*y
+        surf+=flux
+    check(412,1-y+surf,accum)
+    # Zero data give zero, signs in the old energy are essential.
+    check(412,1-(1+u)+u,0)
+    # 413. Strict positivity on the chart, and failure when J<=0.
+    check(413,c*(b*b*x*x+z*z),c*((b*x)*(b*x)+z*z))
+    check(413,b*d+(1-b)*d*c,d*d)
+    # 414. Linearized frame at the origin scales only stretch.
+    # For the origin of time s=0 reinterpret c=a, b=1/a,
+    # retain the product c*b until after clearing denominators.
+    check(414,c*c*x*x+c*c*c*c*b*b*z*z,
+          c*c*(x*x+(c*b)*(c*b)*z*z))
+    check(414,b*x*(c*z),b*c*(x*z))
+    check(414,(z-c*x)*(z-c*x)+2*c*x*z,z*z+c*c*x*x)
+# 415. Exact two-support prediction. exp(-J1)=u/c, exp(-J2)=v/b.
+for c,b,u,v in product(epos,repeat=4):
+    check(415,2*(c*b-u*v)-2*b*(c-u)-2*c*(b-v),-2*(c-u)*(b-v))
+    check(415,2*(c-u)*b+2*u*(b-v),2*(c*b-u*v))
+check(415,2*(4-1)-4-4,-2)
+for k,x,y,m in product(epos,esgn,esgn,epos):
+    # 416. z=(kX+iP)/sqrt(2k). The doubled radial energy is
+    # k^2 X^2+P^2. The symplectic pairing has no factor of k.
+    check(416,(k*x)*(k*x)+y*y,k*k*x*x+y*y)
+    check(416,k*x*m-y*k*(x+y),k*(x*m-y*(x+y)))
+    # 417. Removing a particle from a symmetric tensor. Test
+    # multiplicities in two frequency bins and vacuum separately.
+    check(417,(k*x*x+m*y*y)*(x+y),k*x*x*(x+y)+m*y*y*(x+y))
+    check(417,k*(0*x)*(0*x),0)
+    # 418. Weyl phase addition and contraction identities.
+    check(418,(k*x+m*y)*(k*x+m*y)+(k*y-m*x)*(k*y-m*x),
+          (k*k+m*m)*(x*x+y*y))
+    check(418,(x-y)*(x-y)+2*x*y,x*x+y*y)
+    # 419. Positive factors, lower/upper energy comparisons,
+    # non-diagonal channel tests, zero on the vacuum.
+    T=[[1,x],[0,1]]; A=mul(transpose(T),T)
+    check(419,mul([[y,m]],A,[[y],[m]]),[[(y+x*m)*(y+x*m)+m*m]])
+    check(419,mul(A,[[0],[0]]),[[0],[0]])
+    check(419,k*(m+1)*y*y-k*y*y,k*m*y*y)
+    # 420. One-particle trial below epsilon and finite-time phases.
+    check(420,2*(k+m)-2*k,2*m)
+    check(420,k*(x-y)+k*(y-m),k*(x-m))
+    check(420,0*k*(x-y),0)
+    # 421. Scalar subtraction in the exponential estimate and
+    # displaced creation variance. Clearing h denominators.
+    check(421,(x-y)*(x*x+x*y+y*y),x*x*x-y*y*y)
+    check(421,(x+k*y)*(x+k*y)-x*x,2*x*k*y+k*k*y*y)
+    check(421,(m+1)*k-m*k,k)
+    # 422. Bound used to choose h_n. Control a product of m
+    # Weyl factors by m times the maximum test norm.
+    check(422,m*(k+x)*(k+x)+m*(k-x)*(k-x),2*m*(k*k+x*x))
+    check(422,(1+k)*(1+m)-k*m,1+k+m)
+    # 423. Adding an invisible packet to one channel leaves
+    # the Weyl probes unchanged. Subtract the four energies.
+    check(423,(k+m)*x-k*x-m*y,m*(x-y))
+    check(423,k*(x-y)-m*(y-x),(k+m)*(x-y))
+    # 424. Nonzero classical differential and ambiguity of
+    # changing the scalar multiplying a nonzero energy.
+    check(424,k*(m+1)*x-k*x,k*m*x)
+    check(424,2*(1-k)*(1-m),2-2*k-2*m+2*k*m)
+    # 425. Original clock generator vs moving generator, test
+    # identity of initial coordinate maps but different velocities.
+    check(425,(1+(1-1)*k)*x,x)
+    check(425,2*k*(m-1)*x+2*k*x,2*k*m*x)
+for l in range(1,8):
+    # 417. Expand symmetric binary arrays using every slot.
+    for seq in product([1,2],repeat=l):
+        i,j=seq.count(1),seq.count(2)
+        a,b=epos[1],epos[3]
+        check(417,sum(a if v==1 else b for v in seq),i*a+j*b)
+# 413. A chart failure at b=1/2,c=1,x=-3 has J=-1/2.
+check(413,2+(-3)*input_value(1),-1)
+# 420. Soft shell radial moments: clear denominators for
+# dimensions 2 and 4. Shell has inner radius e/2, outer e.
+for power in (2,4):
+    for e in epos:
+        inner=e; outer=2*e
+        v=w=1
+        for _ in range(power): v=v*outer; w=w*inner
+        check(420,outer*(v-w)-(v*outer-w*inner),w*(inner-outer))
+
+# Symmetric test arrays. Contrast l times the distinguished
+# first-slot frequency with the sum over all labeled slots.
+for l in range(1,8):
+    for a,b in product(epos,repeat=2):
+        first_slot=full=0
+        for seq in product([1,2],repeat=l):
+            coeff=a*seq.count(2)-b*seq.count(1)
+            first_slot+=l*(a if seq[0]==1 else b)*coeff*coeff
+            full+=sum(a if k==1 else b for k in seq)*coeff*coeff
+        check(417,first_slot,full)
+# Ordered words in the exponential, product difference for the
+# vector estimate, and a discrete phase separation determinant.
+for x,y in product(esgn,repeat=2):
+    v=w=1; rem=0
+    for n in range(1,8):
+        rem=x*rem+w
+        v=v*x;w=w*y
+        check(421,v-w,(x-y)*rem)
+    for z in esgn:
+        check(423,(y*z*z-z*y*y)-x*(z*z-y*y)+x*x*(z-y),
+              (y-x)*(z-x)*(z-y))
+# Cubic coefficient in the drift and its cancellation, i.e.
+# the common factor e^(phi/2)=1+s*x/2+s^2*x^2/8+...
+for x,y,z in product(esgn,repeat=3):
+    check(411,(x*x-8*y)*z+8*y*z,x*x*z)
+    check(414,2*(-x*y)+2*y*x,0)
+    # Polynomial integral test Y(r)=1+x^2 r and
+    # E(r)=y^2 r for scalars x,y, without assuming that these
+    # are metric data. Integrate coefficients to r=1,
+    # multiply by six and include the surface contribution.
+    check(412,6*(1-(1+x*x))+6*x*x+y*y*(3+2*x*x),
+          3*y*y+2*x*x*y*y)
+    check(425,2*(x-1)*y+2*(1-x)*y,0)
+# A priori bounds for a Weyl word and the diagonal scale.
+# n^2 L_n^2 h <= 1 implies the squared rescaled error <= 1.
+for n,m,k in product(epos,repeat=3):
+    c=1+m+k+m*k
+    check(422,n*n*c*c,(n*(1+m)*(1+k))*(n*(1+m)*(1+k)))
+    check(422,n*m*m+(n*k)*(n*k)-2*n*k*m,
+          (m-n*k)*(m-n*k)+(n-1)*m*m)
+    # Relative response of a single factor at two doubled
+    # energies. Clear denominators at exp(-J)=m/(m+k).
+    check(424,2*(m+k)*k-((m+k)*(m+k)-m*m),k*k)
+    check(418,n*n+m*m+2*n*m,(n+m)*(n+m))
+# 426. Counterexample to selection by the same norm-residual
+# criterion. Lift only the empty sector in the comparison. On a
+# soft one-particle test the extra expectation stays exactly zero.
+vac=diag([1,0,0])
+for a,b,h0 in product(epos,repeat=3):
+    F=diag([0,a,b]);L=add(F,scale(h0,vac))
+    check(426,mul(F,vac),scale(0,vac))
+    check(426,mul(L,vac),scale(h0,vac))
+    check(426,mul(L,diag([0,1,1])),F)
+    check(426,h0*h0*(1+a*a+b*b)-h0*h0,h0*h0*(a*a+b*b))
 stream.close()

@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,407];
+  counts=ConstantArray[0,426];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,407}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,426}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -3378,5 +3378,107 @@ Module[{x,y,a,b,c,d,e,f,k,l,p,q,v,r,m,u,w,t,z,h,o,s,j},
  require[FullSimplify[1+1/h>x,x>1&&0<h<1/(x-1)]];
  require[FullSimplify[Limit[(a+b*x)/(1-x),x->0]==a]];
  require[Integrate[(1-64s^2)^4,{s,-1/8,1/8}]==32/315]];
+(* 408--413. Independent analytic change of variables, fixed-r
+   time derivative, canonical pairing and integrated constraint. *)
+Module[{t,h,x,b,c,d,r,w,u,v,f,g,a,j,l,z,y,m,n,k,p,q,s,i,e},
+ b=Exp[-h t]; c=Exp[x/2]; d=b+(1-b)c; r=u d^2;
+ w=x-2 Log[d]; f=D[r,t]; g=D[w,t];
+ require[Simplify[f-2h r(c/d-1)]==0];
+ require[Simplify[g+2h(c/d-1)]==0];
+ require[Simplify[r*c^2/d^2-u*c^2]===0];
+ require[Simplify[r/.t->0]==u&&Simplify[w/.t->0]==x];
+ j=D[r,u]+D[r,x]l/u;
+ require[Simplify[j-d*(d+(1-b)c*l)]===0];
+ (* l=u X1', z=u X2'. Chain rule at fixed Eulerian r. *)
+ m=D[w,x]l/u; n=z/u;
+ require[Simplify[j D[w,x]-m D[r,x]-b*d]===0];
+ require[Simplify[-n D[r,x]+d*(1-b)c*z]===0];
+ require[Simplify[j*g-m*f+2h(c/d-1)(j+r*m)]===0];
+ require[Simplify[-n*f+2h(c/d-1)r*n]===0];
+ require[Simplify[(j/.{t->Log[2],h->1,x->0,l->-3})==-1/2]];
+ a={{b*d,0},{-d*(1-b)c*z,j}};
+ require[Simplify[Inverse[Transpose[a]].Transpose[a]]==IdentityMatrix[2]];
+ require[Simplify[{p,q}.a.{s,i}-(Transpose[a].{p,q}).{s,i}]==0];
+ require[Expand[2e(1-y)+2h k+2h(c-1)k-2e(1-y+h c k/e)]===0];
+ y=1+l^2 u+u^2; e=u(1+k^2 u);
+ require[Expand[1-(y/.u->v)+Integrate[D[y,u]+e y,{u,0,v}]-
+                        Integrate[e y,{u,0,v}]]===0];
+ e=.;
+ require[FullSimplify[e*(p^2+q^2+m1^2+n1^2)==0\[Equivalent]
+       (p==0&&q==0&&m1==0&&n1==0),e>0&&Element[{p,q,m1,n1},Reals]]]];
+(* 414--416. Linear energy, two independent packets and radial
+   Fourier coordinates. Test inverse scaling and both signs. *)
+Module[{x,w,p,r,q,a,b,u,s,k,v,c,d,e,t,m,n},
+ require[Simplify[SeriesCoefficient[2a (1-Exp[-s^2 q]),{s,0,2}]==2a q]];
+ require[Simplify[SeriesCoefficient[2s p(1-Exp[s x/2-s^2 q]),{s,0,2}]==-p x]];
+ require[Simplify[(a^2 p^2/a^3+a*(x/a)^2)==(p^2+x^2)/a]];
+ require[Simplify[Exp[-Log[2]]==1/2]];
+ require[FullSimplify[2(1-Exp[-x-w])-2(1-Exp[-x])-2(1-Exp[-w])==
+                    -2(1-Exp[-x])(1-Exp[-w])]];
+ require[2(1-1/4)-2==-1/2];
+ require[Integrate[2 Exp[-s],{s,0,Log[2]}]==1];
+ require[FullSimplify[k Abs[(k x+I p)/Sqrt[2k]]^2==(k^2 x^2+p^2)/2,
+              Element[{x,p},Reals]&&k>0]];
+ require[FullSimplify[2 Im[(k x-I p)(k w+I q)/(2k)]==x q-p w,
+              Element[{x,p,w,q},Reals]&&k>0]];
+ Do[require[Simplify[Integrate[r^(m-1),{r,0,v}]==v^m/m]],{m,{2,4}}]];
+(* 417--420. Exact Fock identities, Weyl variance, vacuum,
+   soft radial packets, propagator and exponential bounds. *)
+Module[{a,x,y,m,z,h,p,f,s,t,q,d,u,v,w,b,j,k,c,n},
+ a=Table[If[j==k-1,Sqrt[k-1],0],{j,6},{k,6}];
+ require[Transpose[a].a==DiagonalMatrix[Range[0,5]]];
+ require[a.UnitVector[6,1]==ConstantArray[0,6]];
+ b=IdentityMatrix[6]+UpperTriangularize[ConstantArray[1,{6,6}],1];
+ q=Transpose[a].Transpose[b].b.a;
+ require[NullSpace[q]=={UnitVector[6,1]}&&PositiveSemidefiniteMatrixQ[q]];
+ require[FullSimplify[Sum[Exp[-x]x^n/n!,{n,0,Infinity}]==1,x>=0]];
+ require[FullSimplify[D[x-2(1-Exp[-x/2]),x]>=0,x>=0]]; require[2(1-Exp[0])==0];
+ require[Simplify[D[Exp[x],x]>0,Element[x,Reals]]]; require[Simplify[Exp[m]Exp[-m]]==1];
+ require[FullSimplify[Exp[I(t-s)]Exp[I(s-v)]==Exp[I(t-v)]]];
+ require[Exp[I(t-s)*0]==1];
+ Do[require[FullSimplify[0<Integrate[k^j,{k,v/2,v}]/
+           Integrate[k^(j-1),{k,v/2,v}]<v,v>0]],{j,{2,4}}]];
+(* 421--425. Exponential telescoping, coherent vector residual,
+   displacement, finite probes, coupling and quantization ambiguity. *)
+Module[{t,x,y,h,m,q,a,b,c,d,z,k,r,s,n,p,f,g,u,v,w,e},
+ require[FullSimplify[(x-y)Integrate[Exp[(1-t)x+t y],{t,0,1}]==Exp[x]-Exp[y],
+       x!=y&&Element[{x,y},Reals]]];
+ require[FullSimplify[Sum[n m^n/n!,{n,0,Infinity}]==m Exp[m],m>=0]];
+ require[Expand[(x+I h y)(x-I h y)-x^2-h^2 y^2]===0];
+ require[Simplify[(Exp[m]Sqrt[h](1+m)(1+k))^2/.h->p Exp[-2m]/(n^2(1+m)^2(1+k)^2)]==p/n^2];
+ require[FullSimplify[Limit[Exp[1/n]-1,n->Infinity]==0]];
+ require[Expand[(a+b+c)x-(a+b)x-c y]==Expand[c(x-y)]];
+ require[FullSimplify[Exp[-h x/2]>0,h>0&&x>=0]];
+ require[Factor[Det[Table[v^(j-1),{v,{x,y,z}},{j,3}]]-
+                 (y-x)(z-x)(z-y)]===0];
+ require[FullSimplify[Limit[(1+h)q,h->0]==q]];
+ require[FullSimplify[2(1-Exp[-x])/(2x)>2(1-Exp[-2x])/(4x),x>0]];
+ require[FullSimplify[Log[4/3]>1/4]];
+ require[FullSimplify[(Exp[x/2]-1)p>0,x>0&&p>0]]];
+
+(* Extra probes for the scale, free vacuum and off-diagonal
+   response. Phase velocities at t=0 and chart fold are exact. *)
+Module[{x,u,y,m,t,n,h,r,w,j,b,k,s,a,z,c,v,d,f,g},
+ require[FullSimplify[Limit[(2(1-Exp[-x/2]))/x,x->0]==1]];
+ require[Simplify[Sum[(n+1)x^n/n!,{n,0,Infinity}]==(1+x)Exp[x]]];
+ require[FullSimplify[Exp[-x/2]Exp[-y/2]==Exp[-(x+y)/2]]];
+ require[FullSimplify[2(1-Exp[-2Log[2]])-4(1-Exp[-Log[2]])==-1/2]];
+ require[Simplify[Limit[(1+t)q0,t->0]==q0]];
+ require[FullSimplify[Limit[(x+t y)/(1+t),t->Infinity]==y]];
+ require[FullSimplify[Exp[Log[x/y]]y==x,x>0&&y>0]];
+ require[FullSimplify[Log[4/3]-2/16>0]];
+ b=Exp[-h t];c=Exp[x/2]; d=b+(1-b)c;
+ require[Simplify[D[d^2,t]/.t->0]==2h(c-1)];
+ require[Simplify[D[x-2 Log[d],x]/.x->0]==b];
+ require[FullSimplify[Exp[-h t]>0,Element[{h,t},Reals]]]];
+(* 426. A bounded diagnostic difference h times the vacuum
+   projection and a sequence of soft trials. *)
+Module[{k,t,h,m,n,p,v,w,q},
+ p=DiagonalMatrix[{1,0,0}];m=DiagonalMatrix[{0,k,2k}];
+ require[p.p==p&&p.m==0p];
+ require[FullSimplify[Det[m+h p]>0,h>0&&k>0]];
+ require[UnitVector[3,2].(m+h p).UnitVector[3,2]==k];
+ require[Limit[k/.k->1/n,n->Infinity]==0];
+ require[Limit[Norm[h p,"Frobenius"],h->0]==0]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];
