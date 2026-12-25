@@ -48,7 +48,8 @@ CYLINDER_FIGURES = ('cylinder-flow', 'cylinder-response', 'cylinder-limits', 'cy
 SHARP_FIGURES = ('sharp-overlap', 'sharp-tests', 'sharp-choice')
 FIELD_FIGURES = ('field-order', 'field-corners', 'field-phase')
 FINITE_FIGURES = ('finite-state', 'finite-rings', 'finite-sine', 'finite-pulse')
-FIGURES += FINITE_FIGURES + FIELD_FIGURES + SHARP_FIGURES + CYLINDER_FIGURES + LAMBDA_FIGURES + CELL_FIGURES + WAVE_FIGURES + METRIC_FIGURES + CORRELATION_FIGURES + TENSOR_FIGURES + NEUTRAL_FIGURES + ELASTIC_FIGURES + TRAPPING_FIGURES + GRAVITY_FIGURES + ENERGY_FIGURES + CONSTRAINT_FIGURES + FLOW_FIGURES + COLLAPSE_FIGURES
+FLOOR_FIGURES = ('floor-law', 'floor-shift', 'floor-classical', 'floor-mixing')
+FIGURES += FLOOR_FIGURES + FINITE_FIGURES + FIELD_FIGURES + SHARP_FIGURES + CYLINDER_FIGURES + LAMBDA_FIGURES + CELL_FIGURES + WAVE_FIGURES + METRIC_FIGURES + CORRELATION_FIGURES + TENSOR_FIGURES + NEUTRAL_FIGURES + ELASTIC_FIGURES + TRAPPING_FIGURES + GRAVITY_FIGURES + ENERGY_FIGURES + CONSTRAINT_FIGURES + FLOW_FIGURES + COLLAPSE_FIGURES
 # The owner requested one folder for the collapse study and its assets.
 COLLAPSE_DIR = 'docs/locality-and-collapse'
 # Frozen distribution of the 118 registered files prior to packaging.

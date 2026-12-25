@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,375];
+  counts=ConstantArray[0,391];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,375}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,391}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -3129,5 +3129,140 @@ Module[{t,u,s,h,p,r,x,a,y,z,q,v,f,b,g,c,d},
  require[FullSimplify[Exp[2b(t+h s/a)]Exp[-2b t]-Exp[2b h s/a]]===0];
  require[Expand[(x-y)^2+(z-v)^2-(x^2+y^2+z^2+v^2-2(x y+z v))]===0];
  require[Expand[D[(x-s y)^2+(z-s v)^2,s]/.s->0]==-2(x y+z v)//Simplify]];
+(* 376--379. Lower branch, defect, uniform floor and integrated drift.
+   h f_h(x) = g(h x) with g(-z)=-2+1/z, z>1. *)
+Module[{n,h,x,y,k,r,u,c,a,z,p,b,d,m,s,t,j},
+ require[Limit[-2 a n+c,n->Infinity,Assumptions->a>0]==-Infinity];
+ p=-2-1/x;
+ require[(p/.x->-1)==-1&&(D[p,x]/.x->-1)==1];
+ require[FullSimplify[p> -2&&p>x&&0<D[p,x]<1,x< -1]];
+ require[Limit[p,x->-Infinity]==-2];
+ require[Together[(p/.x->-z)+z-(z-1)^2/z]===0];
+ require[Expand[4z^3-27(z-1)^2-(z-3)^2(4z-3)]===0];
+ require[FullSimplify[(z-1)^2/z<=4z^2/27,z>=1]];
+ require[Together[(p/.x->-3)+3-4*9/27]===0];
+ require[FullSimplify[Limit[h x/h,h->0]==x]];
+ require[FullSimplify[(p/.x->-z)+z>0,z>1]];
+ require[FullSimplify[(2a(-4/h)-2a c/h)==-(2a/h)(4+c),a>0&&h>0]];
+ c=Integrate[(2r+r^3)/(1+r^2)^64,{r,0,Infinity}];
+ require[c==125/7812];
+ require[Sum[2^(-64n),{n,0,Infinity}]==1/(1-2^-64)];
+ m={{x,y},{y,z}};b={{u,t},{t,k}};
+ require[Transpose[m.b+b.m]==m.b+b.m];
+ require[FullSimplify[0<=1-Exp[-x]<=1,x>=0]]];
+(* 380--383. Endpoint, strictly translating conjugation, edge,
+   invariant remainder and nonzero commutator slope. *)
+Module[{s,t,u,w,c,d,x,y,z,v,k,r,l,p,f,m,b,h,j,a,n,g},
+ d=1+(Exp[2s]-1)u;
+ require[FullSimplify[(w[Exp[2s]u/d]/d^3/.u->1)==Exp[-6s]w[1]]];
+ require[FullSimplify[Log[Abs[Exp[6s]x]]/6-Log[Abs[x]]/6==s,
+    Element[{x,s},Reals]&&x!=0]];
+ require[FullSimplify[Exp[I k (t+s)] Exp[-I k t]-Exp[I k s]==0]];
+ require[FullSimplify[Exp[-I s x/h]Exp[I k s]==Exp[-I s(x-h k)/h],h>0]];
+ require[FullSimplify[u+2(1-u)/4<1,0<=u<1]];
+ require[FullSimplify[(x+c==x)==False,Element[c,Reals]&&c!=0]];
+ require[FullSimplify[Abs[Exp[I k x]]==1,Element[{k,x},Reals]]];
+ m=DiagonalMatrix[{x,x,y}];b={{a,c,0},{d,z,0},{0,0,v}};
+ require[m.b-b.m==ConstantArray[0,{3,3}]];
+ require[Expand[m.b.b-b.b.m]==ConstantArray[0,{3,3}]];
+ f[t_]:=(-2-1/(h t))/h;
+ require[Limit[2a(f[x-h k]+f[y-h k])+z,k->Infinity,Assumptions->h>0]==z-8a/h//Simplify];
+ require[FullSimplify[D[f[x],x]==1/(h^2 x^2),h>0&&x< -1/h]];
+ require[FullSimplify[Limit[(f[x-h k]-f[x])/k,k->0]==-1/(h x^2),h>0&&x< -1/h]];
+ require[Expand[(x-h k-x)+h k]===0];
+ require[FullSimplify[-2a h/(h x)^2<0,x< -1/h&&h>0&&a>0]];
+ require[Expand[z v-v z]===0]];
+(* 384--385. Ordered propagator, edge limit and expectation recovery. *)
+Module[{x,y,z,h,a,n,s,t,p,q,c,k,e,f,j},
+ require[Sum[x^n/n!,{n,0,Infinity}]==Exp[x]];
+ require[FullSimplify[Exp[-I t x/h]Exp[I t x/h]==1,h>0]];
+ require[FullSimplify[Limit[Exp[-I s 2a(-4-1/(x-k)-1/(y-k))/h^2],
+           k->Infinity]==Exp[I s 8a/h^2],h>0]];
+ require[FullSimplify[Limit[8a h ((h x+y)^2+(h z+p)^2)/27,h->0]==0]];
+ require[Expand[2(x^2+y^2)-(x+y)^2-(x-y)^2]===0]];
+(* 386--388. Smooth non-compact field and compact momentum.  The
+   radius r=R x scales the spatial energy and the kinetic bound
+   independently, leaving the integrated signed momentum linear. *)
+Module[{x,r,f,v,c,p,a,b,y,z,t,h,k,s,R,u,j,g,q,w,m},
+ f=(1+x^2)^(-3); c=Together[1+x D[f,x]];
+ require[FullSimplify[c==1-6x^2/(1+x^2)^4]];
+ require[FullSimplify[c>=47/128,Element[x,Reals]]];
+ require[FullSimplify[(c/.x->1/Sqrt[3])==47/128]];
+ require[FullSimplify[f/2>=32/125,0<=x<=1/2]];
+ require[Integrate[x D[f,x]^2/4,{x,0,Infinity}]==3/28];
+ require[Integrate[x/4,{x,0,1/2}]==1/32];
+ require[Integrate[x,{x,0,1/4}]==1/32];
+ require[3/28+1/32==31/224&&32/125-31/224==3293/28000];
+ require[FullSimplify[1-Exp[z]<=-z,z>=0]];
+ require[FullSimplify[31/224-z>=0,0<=z<=31/224]];
+ require[FullSimplify[D[Exp[t],t]>0,Element[t,Reals]]&&Exp[0]==1];
+ require[FullSimplify[Integrate[Exp[t],{t,0,31/224-z}]==Exp[31/224-z]-1]];
+ require[FullSimplify[Exp[-z] y>=0,Element[z,Reals]&&y>=0]];
+ require[FullSimplify[(Exp[-z](1+y)-Exp[-31/224])-
+      (Exp[-31/224](Exp[31/224-z]-1)+Exp[-z] y)==0]];
+ require[FullSimplify[1/(1+u/((1-u)R^2))^3/(1-u)^3==
+       R^6/(R^2(1-u)+u)^3,0<=u<1&&R>0]];
+ require[FullSimplify[(R x)(a^2/R)R==a^2 R x,R>0]];
+ require[FullSimplify[(R x)(a^2/R)^2 R/(4a^4)==x/4,a>0&&R>0]];
+ require[FullSimplify[R*(R x)(D[f,x]/R)^2==x D[f,x]^2,R>0]];
+ k=2a-2h a^2 R (47/128)(3293/28000)/32;
+ require[Limit[k,R->Infinity,Assumptions->a>0&&h>0]==-Infinity]];
+(* 389--391. Relative dispersion, tensor test, and finite-time
+   pulse. A nonlinear function of the sum need not have zero minor. *)
+Module[{z,x,y,t,u,p,q,h,a,b,c,d,e,f,g,k,s,r,m,v,j,n,l},
+ require[FullSimplify[(-2+1/z)+z==(z-1)^2/z,z>1]];
+ require[FullSimplify[Exp[-I t x] Exp[I t x]-1==0]];
+ require[(-2+1/2)-2(-1)+0==1/2];
+ p={{a,b},{c,d}}; q={{u,x},{y,z}};
+ m=KroneckerProduct[p,IdentityMatrix[2]]+KroneckerProduct[IdentityMatrix[2],q];
+ require[m[[4,1]]===0];
+ require[Expand[D[Det[{{1+t a,t b},{t c,t d}}],t]/.t->0]==d];
+ require[Expand[Det[{{a c,a d},{b c,b d}}]]===0];
+ require[Limit[Exp[-I s x/a],a->Infinity]==1];
+ require[Limit[Exp[x s h/a],a->Infinity]==1];
+ require[Limit[1/a+1/a^4,a->Infinity]==0];
+ m={{Exp[-I s a],Exp[-I s b]},{Exp[-I s c],Exp[-I s d]}}/2;
+ require[FullSimplify[4 Det[m] Conjugate[Det[m]]==Sin[s(a-b-c+d)/2]^2,
+              Element[{a,b,c,d,s},Reals]]]];
+(* Additional checks for the trial family, tensor response, free
+   comparison and loss of a common h-independent lower bound. *)
+Module[{x,y,s,h,k,b,t,a,r,z,u,p,m,l,q,j,v,d,e,w,c},
+ require[FullSimplify[Limit[x-2h k,k->Infinity,Assumptions->h>0]==-Infinity]];
+ require[FullSimplify[Limit[(x-h k)+(y-h k),k->-Infinity,Assumptions->h>0]==Infinity]];
+ require[FullSimplify[Limit[Exp[I s(-2+1/k)]-Exp[-2I s],k->Infinity]==0]];
+ require[FullSimplify[(-2+1/z)+z<=4z^2/27,z>=1]];
+ require[FullSimplify[Limit[1/(y-h k)-1/(x-h k),k->Infinity]==0,h>0]];
+ require[FullSimplify[Limit[h (x+1/h),h->0]==1]];
+ require[Expand[(a+b)-(a+d)-(c+b)+(c+d)]===0];
+ require[FullSimplify[(1+x^2)^3<=125/64,0<=x<=1/2]];
+ require[FullSimplify[Exp[-31/224]>0]];
+ require[FullSimplify[Limit[-(2a/h)(4+125/(7812(1-2^-64))),h->0,
+    Direction->"FromAbove",Assumptions->a>0]==-Infinity]]];
+(* Independent review tests. Expectation versus action, the
+   Lipschitz bound at a crossing, and the plotted witness. *)
+Module[{x,y,p,v,q,w,z,t,k,a,b,m,r,s,g},
+ p=DiagonalMatrix[{x,y}];v={1,0};q={{0,1},{1,0}};
+ m=p.q-q.p;
+ require[v.m.v===0];
+ require[FullSimplify[m.v=={0,y-x}]];
+ require[FullSimplify[(m.v).(m.v)>0,Element[{x,y},Reals]&&x!=y]];
+ require[FullSimplify[0<y-(-2+1/z)<=y+z,y>=-1&&z>1]];
+ w=(Exp[I x]-Exp[I y])/4;
+ require[FullSimplify[4 w Conjugate[w]==Sin[(x-y)/2]^2,
+     Element[{x,y},Reals]]];
+ require[Expand[4 (a-b)^2+4(a+b)^2-8(a^2+b^2)]===0];
+ require[FullSimplify[Exp[-I k x]Exp[I k x]-1==0]]];
+
+(* Separate channels act with a tensor identity on opposite sides. *)
+Module[{u,v,a,b,c,d,x,y,z,t,p=IdentityMatrix[2]},
+ u=KroneckerProduct[{{a,b},{c,d}},p];
+ v=KroneckerProduct[p,{{x,y},{z,t}}];
+ require[Expand[u.v-v.u]===ConstantArray[0,{4,4}]]];
+(* Check 381. Both adjacent windows miss the endpoint; d_0
+   bounds each width, including when there is only one term. *)
+Module[{u,d},
+ require[FullSimplify[u+2d<=u+4d<=(1+u)/2<1,
+      0<=u<1&&0<d<=(1-u)/8]];
+ require[FullSimplify[u+2(1-u)/4==(1+u)/2&& (1+u)/2<1,0<=u<1]]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

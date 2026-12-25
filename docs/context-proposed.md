@@ -26,7 +26,7 @@
 
 **Deduction / Checks 63, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105**  For cases 1–10 and 12, the Loom grating model supplies eleven outcomes in one nonlocal, driven probe theory, using invariant sectors and controlled limits. Compactification occurs on a defect. No local relativistic completion is asserted.
 
-**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Finite time” for the latest model. “Zero Lambda” marks controls.
+**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Energy bound” for the latest model. “Zero Lambda” marks controls.
 
 ### How to use the evidence
 
@@ -10105,3 +10105,479 @@ Whenever $b(t)\ne0$, every sufficiently short nonzero duration gives an entangle
 **Source**  An added reflection test used $2-z$ for a window on $[1,2]$. Check 362 failed. I changed the reflection to $3-z$ in the normalization and product tests, then repeated all six runs. Review identified a derivative with an unstated topology and an implicit change of frame. I specified $C^2$ for the scale derivative and reset the pulse frame at $T$. I clarified the root distance, chart and momentum restrictions, kinetic cost and tail threshold. I corrected a figure's check list, named the momentum source, added check references and extended the tests for the derivative, frame and distance before repeating verification. A second review found a duplicate window label and an incorrect positivity claim for the shifted cost. I removed the duplicate, described the cost as quadratic and repeated the checks.
 
 **Source**  Activate `source my-venv/bin/activate` at the project root. Run `make verify`. The emitter `checks/program.py` and `scripts/verify.sh` exercise Rust through Cargo, C through CMake, C++, Python, Ruby and the local Wolfram kernel. Regenerate with `python scripts/documents.py --write`, then `make build` and `make check`. Match the independent assignments and replies in the activity record for /root/terminology, /root/record_audit and /root/master_audit.
+
+<a id="gravity-346"></a>
+
+**Energy bound / Positive Lambda**
+
+## 346  Can the clock energy have a lower bound?
+
+### For Advanced Placement students
+
+**Deduction / Checks 367, 370, 376, 377, 378, 379**  In the last model one part of the clock energy could run down without limit. It came from rescaling the radial labels of the two waves. Adding a fixed number to the energy cannot fix this. Here we let the energy follow the old straight line until a negative threshold. Below it the line bends and approaches a finite lower value. We apply this rule separately to stretch and shear.
+
+### For first-year graduate students
+
+**Deduction / Checks 357, 358, 367, 368, 376, 377, 378, 379, 380, 381, 382, 383, 384**  **Result for the open expanding cylinder.** With $H=L_*\sqrt{\Lambda/3}>0$, scale factor $a=e^{Ht}$ and fixed $h=\hbar/C_*>0$, we construct a self-adjoint Hamiltonian $\mathsf K_t^{\rm low}$ and unitary evolution for every finite pair of times. In the dimensionless end clock,
+
+$$
+\boxed{\mathsf K_t^{\rm low}\ \ge\
+ -\frac{2H}{h}\left(4+\frac{125}{7812(1-2^{-64})}\right)\mathbf 1 .}
+$$
+
+One bound works for all real $t$. We also determine the exact spectral infimum in terms of the bounded interaction. For each fixed time the Hamiltonian has no eigenvectors, even at that infimum. Thus this lower bound gives no normalizable ground state.
+
+**Assumption**  Retain the two-symmetry reduction, the regular half-density space and the bounded current prescription. Change the relation between the dilation generator and the clock energy. The particular bend and its location are new quantum assumptions. There is no choice of a Gaussian law or addition of the old $h\mathcal R$ form.
+
+**Deduction / Checks 337, 370, 372, 375, 377, 385, 386, 387, 388, 390, 391**  The construction preserves the full nonlinear classical generator in the earlier iterated expectation test and the interaction between the two polarizations. A uniform lower bound independent of $h$ would actually contradict that test. We give a family of admissible classical data proving the obstruction, with the metric chart bounded away from failure.
+
+**Deduction / Checks 367, 376, 377, 382, 389**  The price is a different finite-time evolution. The old dilation law on the entire Hilbert space and its unbounded energy range cannot both be retained in a lower-bounded Hamiltonian with the same bounded remainder.
+
+## 347  Keep the interacting part fixed
+
+### For Advanced Placement students
+
+**Deduction / Checks 359, 364, 365, 366, 367, 376, 379**  Separate the energy into three pieces. One describes the rescaling of the rings. The second measures the gravitational field at the open end. The third contains currents that depend on both wave shapes. The last two pieces already have finite bounds at a fixed time. We change only the first piece.
+
+### For first-year graduate students
+
+**Definition**  Use the regular axis and open spatial slice $\mathbb R^2\times S^1$. Write $q=(\phi,Q)$, $u=r^2/(1+r^2)$, $Y=1-u$, $q_i=Y^3w_i(u)$, $w_i\in C^3[0,1]$. Use $d_i=r^{2i-1}dr$, $C_i=\delta_{i1}+r q_i'$, $(\ell_1,\ell_2)=(1,e^{-\phi})$. In the tensor product of regular half-density spaces let $G_i$ generate $q_i(r)\mapsto q_i(e^s r)$ by the pushforward $e^{-isG_i/h}$ in its own channel.
+
+**Deduction / Checks 359, 360, 364, 365, 366, 367, 376, 378, 379**  The groups in distinct channels commute because they act on separate tensor factors. Use the currents $S_i[\gamma]$ defined above by translations with windows to the right of each ring in $w_i$. Put $R_i=S_i[C_i e^{\phi/2}]$ and
+
+$$
+\begin{aligned}
+ V_r&=\tfrac14\int_r^\infty[s(\phi')^2+s^3 e^{2\phi}(Q')^2]\,ds,\\
+ E_{t,r}&=\exp\!\left[-V_r-\tfrac1{4a^4}\sum_i\int_r^\infty S_i[\ell_i]^2d_i\right],\\
+ B_t&=2a(1-E_{t,0})+2H\left[\int S_1[1]\,d_1
+ -\tfrac12\sum_i\int(R_i E_{t,r}+E_{t,r} R_i)\,d_i\right].
+ \end{aligned}
+$$
+
+Unmarked radial integrals extend from the axis to infinity. The old generator is $2H G+B_t$, where $G$ is the spectral sum of $G_1,G_2$. On its phase tests the expectation of $G$ has either signed linear slope in the phase number. At fixed time $B_t$ is bounded. Every further bounded perturbation still leaves arbitrarily negative expectations.
+
+**Source**  For the spectral calculus, Stone's theorem and bounded symmetric perturbations we use [Teschl, second edition](https://radon.mat.univie.ac.at/~gerald/ftp/book-schroe/schroe2.pdf), Theorems 3.6, 5.3 and 6.4, pp. 109, 147 and 159. The two-factor spectral measure here is the product of the channel projections.
+
+## 348  Bend only the negative branch
+
+### For Advanced Placement students
+
+**Deduction / Checks 377, 378, 389**  Measure the old dilation value in units of $1/h$. At $-1$ join the straight line to a curve with the same height and slope. The curve rises strictly from a limiting value of $-2$. This keeps every positive value unchanged and avoids a flat segment on which many different wave motions would have exactly the same energy.
+
+### For first-year graduate students
+
+**Assumption**  Define a real response and its rescaling by
+
+$$
+g(x)=\begin{cases}x & x\ge-1,\\ -2-1/x & x<-1,\end{cases}
+ \qquad f_h(x)=h^{-1}g(hx).
+$$
+
+Our free and full Hamiltonians are
+
+$$
+\boxed{D_h=2H\big(f_h(G_1)+f_h(G_2)\big),\qquad
+ \mathsf K_t^{\rm low}=D_h+B_t.}
+$$
+
+The response relates energy to the dilation generator. It acts on each channel before addition. No energy-dependent selection of states is performed.
+
+![floor law](figures/floor-law.png)
+
+**One channel.** The dashed line continues the original law. The horizontal guide is the lower asymptote. The joined curve has matching slope at the marked point. Checks 377 and 378.
+
+**Deduction / Checks 377, 378, 389**  The derivative is one above the join and $1/x^2$ below it, with common value one at the join. Thus $0<f_h'\le1$, $f_h>-2/h$, and $f_h(x)=x$ for $x\ge-1/h$. In scaled variables $g(-2)+g(2)=1/2$ whereas $g(0)=0$. Taking a nonlinear function of the sum would give a different theory.
+
+## 349  A bound uniform in clock time
+
+### For Advanced Placement students
+
+**Deduction / Checks 365, 366, 367, 377, 378, 379**  Each wave now contributes at worst a fixed negative amount. The surface energy can grow with expansion, but it is always positive or zero. We need to count only the possible losses from the currents. The stretch current occurs twice in the bound.
+
+### For first-year graduate students
+
+**Deduction / Checks 359, 377, 378, 379**  Write $G_{i,+}$ for the spectral positive part of $G_i$. The difference $f_h(x)-\max(x,0)$ lies between $-2/h$ and zero. On the joint spectral space, square integrability of the sum of the two nonnegative parts is equivalent to square integrability of each, by $v^2+w^2\le(v+w)^2\le2(v^2+w^2)$. Thus $D_h$ is self-adjoint on
+
+$$
+\mathcal X={\rm Dom}(G_{1,+})\cap{\rm Dom}(G_{2,+}),\qquad
+ D_h\ge-8H/h .
+$$
+
+This is the maximal multiplication domain for the new real sum. Bounded $B_t=B_t^*$ leaves that domain and self-adjointness intact. We need no identification with the domain of the old signed sum.
+
+**Deduction / Checks 364, 365, 366, 367, 379**  Since $0\le E_{t,r}\le1$, the surface term is positive and each symmetric product divided by two has norm at most $\|R_i\|$. Every current is bounded by $Y^{64}/[h(1-2^{-64})]$. Consequently
+
+$$
+\begin{aligned}
+ c_{\rm rad}&=\frac{\int_0^\infty (2r+r^3)(1+r^2)^{-64}dr}{1-2^{-64}}
+ =\frac{125}{7812(1-2^{-64})},\\
+ -2Hc_{\rm rad}/h&\le B_t\le 2a+2Hc_{\rm rad}/h .
+ \end{aligned}
+$$
+
+For the numerator add $2/126$ and $1/(126\cdot62)$. All scalar bounds on operators mean multiples of the identity. Adding the lower estimates gives the claimed time-independent bound.
+
+**Deduction / Checks 358, 365, 368, 369, 379, 384**  The proof uses the intrinsic half-density operations. Changing the reference for the same state changes neither the estimate nor the evolution. The exterior kinetic energy remains in $E_{t,r}$. The new response uses none of the former weighted configuration-gradient form $h\mathcal R$.
+
+## 350  Use the outer end to move the spectrum
+
+### For Advanced Placement students
+
+**Deduction / Checks 359, 360, 362, 380, 381**  Far from the axis the fields decay. Their leading coefficients can still be read by multiplying by the sixth power of radius before taking the limit. Rescaling the rings changes these coefficients. Every individual current shift leaves them alone. This gives us a handle that changes the dilation energy while preserving the interaction.
+
+### For first-year graduate students
+
+**Deduction / Checks 357, 358, 359, 360, 380**  Let $\zeta_i=w_i(1)=\lim_{r\to\infty}r^6 q_i(r)$. Every vector gives zero mass to $\zeta_i=0$. Indeed the projection onto this Borel set preserves the regular space. A nonzero projected vector translated in $w_i$ by any nonzero constant has disjoint support from the original and is orthogonal to it. This contradicts strong continuity as the constant tends to zero. This proof applies to each channel independently.
+
+**Definition**  Put $X_i=\tfrac16\log|\zeta_i|$ on the full-mass set and zero on the exceptional null set. Let $\mathcal M_{i,k}$ multiply by $e^{ikX_i}$ for real $k$, and set $\mathcal M_k=\mathcal M_{1,k}\mathcal M_{2,k}$.
+
+**Deduction / Checks 358, 359, 360, 380, 381**  The multipliers are unitary by modulus one and strongly continuous by dominated convergence. The forward profile dilation multiplies $\zeta_i$ by $e^{-6s}$. The inverse in the amplitude thus adds $s$ to $X_i$. It follows that
+
+$$
+\mathcal M_k^*e^{-isG_i/h}\mathcal M_k=e^{iks}e^{-isG_i/h},
+ \qquad \mathcal M_k^*G_i \mathcal M_k=G_i-hk .
+$$
+
+The other channel phase commutes separately. This identity translates the spectrum by any real amount, so each $G_i$ has spectrum $\mathbb R$.
+
+**Deduction / Checks 362, 363, 364, 366, 380, 381**  For $u<1$ each window $v_{i,m,u}$, $m\ge0$, ends at $u+2d_m\le(1+u)/2<1$. This covers both windows in $\delta v_{i,n,u}$, including the wider one at $n-1$ when $n\ge1$. For $n=0$ there is only the initial window. Thus each current translation fixes $\zeta_i$. The phase therefore commutes with the translation groups and their spectral projections, and with field multipliers. Passing through the current sums, integrals, positive energy and its exponential gives both identities
+
+$$
+\mathcal M_{i,k}^* B_t \mathcal M_{i,k}=B_t,\qquad \mathcal M_k^* B_t \mathcal M_k=B_t .
+$$
+
+No assumed symmetry of a reference probability measure is used.
+
+## 351  Locate the exact lower edge
+
+### For Advanced Placement students
+
+**Deduction / Checks 377, 379, 380, 381, 382**  First choose a state with interaction energy as close as desired to its lowest possible value. Then change only the phase at the end of the cylinder. Both dilation contributions approach their lower limits together. The interaction energy stays exactly where it was. This makes the two lower estimates compatible even though the operators need not commute.
+
+### For first-year graduate students
+
+**Deduction / Checks 377, 378, 379, 380, 381, 382**  Fix $t$ and put $\beta_t=\inf\sigma(B_t)$. Then
+
+$$
+\boxed{\inf\sigma(\mathsf K_t^{\rm low})=\beta_t-8H/h .}
+$$
+
+The lower inequality follows from the separate bounds. For the reverse inequality choose a unit vector with $B_t$ expectation within $\epsilon$ of $\beta_t$. Joint spectral projections onto $|G_1|,|G_2|\le N$ increase strongly to the identity. Project and normalize. By boundedness of $B_t$ we obtain a unit vector $\psi$ in some such box with expectation within $2\epsilon$.
+
+**Deduction / Checks 377, 380, 381, 382**  The phase $\mathcal M_k$ translates the two spectral coordinates by $-hk$. If $hk>N+1/h$, the shifted box is on the curved branch. For $|x|\le N$,
+
+$$
+0<f_h(x-hk)+2/h=\frac1{h^2(hk-x)}
+ \le\frac1{h^2(hk-N)}.
+$$
+
+The expectation on $\mathcal M_k\psi$ is therefore at most
+$\beta_t-8H/h+2\epsilon+4H/[h^2(hk-N)]$.
+Take $k\to+\infty$ first and then $\epsilon\downarrow0$. In the opposite direction the free energy grows without bound on such shifted boxes, so the Hamiltonian is unbounded above.
+
+![floor shift](figures/floor-shift.png)
+
+**Moving a spectral interval.** Both dilation coordinates undergo the indicated translation. The expectation of $B_t$ stays fixed. Checks 380 through 382.
+
+**Deduction / Checks 379, 382**  The edge identity is exact. The explicit uniform bound uses a norm estimate on $B_t$. A closed numerical formula for $\beta_t$ is **NOT COMPUTED**.
+
+## 352  Why there is no ground vector
+
+### For Advanced Placement students
+
+**Deduction / Checks 377, 380, 381, 382, 383**  A lower limit need never be reached. Here the curve always has a positive slope, however far down it goes. A tiny phase shift therefore changes energy to first order. In an exact energy eigenstate the expectation of the commutator with that shift would be zero. The two statements conflict.
+
+### For first-year graduate students
+
+**Deduction / Checks 377, 378, 380, 381, 383**  Fix a finite $t$ and write $K=\mathsf K_t^{\rm low}$. The multipliers $\mathcal M_{1,k}$ preserve $\mathcal X$, since shifting a spectral coordinate by a constant changes its positive part by at most the absolute shift. Thus on $\mathcal X$
+
+$$
+[K,\mathcal M_{1,k}]=2H \mathcal M_{1,k}\big(f_h(G_1-hk)-f_h(G_1)\big).
+$$
+
+The bracket denotes $AB-BA$. For $k\ne0$ the quotient by $k$ extends to a bounded operator of norm at most $2Hh$. The scalar difference quotients converge pointwise and are dominated by $h$. Spectral dominated convergence and strong continuity of the phase give
+
+$$
+\frac{[K,\mathcal M_{1,k}]}{k}\ \longrightarrow\
+ -2Hh f_h'(G_1)\quad\text{strongly as }k\to0 .
+$$
+
+**Deduction / Checks 377, 380, 383**  Suppose $K\psi=\lambda\psi$, $\|\psi\|=1$. The expectation of the commutator is zero for every $k$ because self-adjointness moves $K$ onto the bra in the first term and $\lambda$ is real. The limiting expectation must be zero as well. Instead it is
+
+$$
+-2Hh\int_{\mathbb R} f_h'(x)\,d\mu_\psi^{G_1}(x)<0 ,
+$$
+
+where $\mu_\psi^{G_1}$ is the unit spectral mass of $G_1$ in $\psi$. The derivative is strictly positive at every finite spectral coordinate. No lower bound on that derivative away from zero is required. The contradiction rules out every eigenvalue. We never differentiate the vector with respect to the unbounded logarithmic coordinate.
+
+**Deduction / Checks 379, 382, 383**  At each frozen clock time the lower edge is in the spectrum by closedness. It is not an eigenvalue. This conclusion alone does not classify continuous spectral measures or select a vacuum for a time-dependent theory.
+
+## 353  Evolution with a lower energy bound
+
+### For Advanced Placement students
+
+**Deduction / Checks 368, 369, 378, 379, 384**  Even without a lowest-energy state, the evolution exists. Let each wave evolve under its own new rule first. In the coordinates following this motion, add the interaction in time order. The size of this series can be controlled on every finite time interval.
+
+### For first-year graduate students
+
+**Deduction / Checks 365, 366, 368, 369, 378, 379, 384**  Let $F_h(v)=e^{-ivD_h/h}$, a tensor product. On a compact time interval $B_t$ is bounded, norm continuous and self-adjoint as proved above. Put $C(t)=F_h(t)^*B_t F_h(t)$ and solve
+
+$$
+W(t,s)=1-\frac ih\int_s^t C(v)W(v,s)\,dv,\qquad
+ U_{\rm low}(t,s)=F_h(t)W(t,s)F_h(s)^* .
+$$
+
+Strong continuity suffices for vector integrals. With $L=\sup\|B_t\|$ on the interval, ordered terms have norm at most $(L|t-s|/h)^j/j!$. Iteration proves convergence and uniqueness. Composition follows from uniqueness. Differentiating inner products in this frame preserves them. Reverse time gives the inverse. Thus $U_{\rm low}$ is unitary and solves the equation in the mild sense, with strong equal-time derivative on $\mathcal X$.
+
+**Deduction / Checks 365, 368, 369, 379, 384**  The same argument for a second interaction on this free group bounds the propagator difference by $h^{-1}\int\|B_v-\widetilde B_v\|\,dv$ over the interval between endpoints. Hence the earlier radial exhaustion and current sums still converge in propagator norm on compact time intervals at fixed $h$.
+
+**Deduction / Checks 377, 380, 381, 382, 384**  There is also a dynamical interpretation of the lower edge. For $k\to+\infty$ the conjugated free group tends strongly to $e^{i8Hv/h^2}\mathbf1$ by the shifted spectral formula, uniformly on compact $v$ intervals by truncation to spectral boxes. Since $B_t$ commutes with $\mathcal M_k$, each ordered term converges strongly by dominated convergence. The factorial bound controls the tail. If $U_B$ denotes the evolution generated by $B_t$ alone,
+
+$$
+\mathcal M_k^* U_{\rm low}(t,s) \mathcal M_k\ \longrightarrow\
+ e^{i8H(t-s)/h^2} U_B(t,s)\qquad\text{strongly}.
+$$
+
+The finite interaction survives this limit.
+
+## 354  Does the classical energy change?
+
+### For Advanced Placement students
+
+**Deduction / Checks 370, 377, 385**  The new rule differs from the old one only far down the negative branch. A state can still have a small portion of its amplitude there. We must bound that portion's effect on the mean energy. The square of the old dilation value supplies a useful estimate.
+
+### For first-year graduate students
+
+**Deduction / Checks 377, 385**  For every real $x$ one has the sharp estimate
+
+$$
+0\le f_h(x)-x\le \tfrac4{27} h x^2 .
+$$
+
+Above the join the difference is zero. For $z=-hx>1$, multiply by $h$. The difference becomes $(z-1)^2/z$. The upper estimate is exactly
+
+$$
+4z^3-27(z-1)^2=(z-3)^2(4z-3)\ge0 ,
+$$
+
+with equality at $z=3$. The quadratic expression $4hx^2/27$ bounds an error. It does not occur in the Hamiltonian.
+
+**Deduction / Checks 357, 359, 370, 377, 385**  Use fixed normalized tests $\psi\in\mathcal D$ from the half-density construction. For smooth real $p_i$ in $u$ vanishing near $1$, set $L_{h,p}=\exp(i\sum_i\int p_i q_i\,d_i/h)$ and $\Psi_h=L_{h,p}\psi$. Each component of the dilation calculation gives
+
+$$
+L_{h,p}^*G_i L_{h,p}\psi
+ =G_i\psi+\left(\int r q_i' p_i\,d_i\right)\psi .
+$$
+
+The first norm on the right is $O_\psi(h)$ by regularity. The second is bounded uniformly in $h$ by the bounded profile support. Thus $\Psi_h$ belongs to both individual domains and to $\mathcal X$. By spectral integration,
+
+$$
+0\le\langle\Psi_h,(\mathsf K_t^{\rm low}-\mathsf K_t)\Psi_h\rangle
+ \le \tfrac{8Hh}{27}\sum_i\|G_i\Psi_h\|^2=O_{\psi,p}(h).
+$$
+
+The same $B_t$ occurs on both sides. The estimate needs no second operator derivative of the test vector.
+
+**Deduction / Checks 337, 361, 370, 371, 372, 385**  Consequently for tests localized within $C^1$ distance $\epsilon$ of $w^0$ we again obtain $K_t^\infty(Y^3w^0,p)$ by taking $h\downarrow0$ first and $\epsilon\downarrow0$ second, at any finite $t$. The geometric interpretation requires the classical chart $\min y>0$.
+
+## 355  A family far from chart failure
+
+### For Advanced Placement students
+
+**Deduction / Checks 297, 313, 337, 373, 386, 387, 388**  Imagine making a wave twice as wide and giving it half as much momentum per unit radial weight. Its total positive wave energy stays controlled. But more rings contribute to the signed energy. To show this matters physically we check that the coordinate system still works all the way to infinity.
+
+### For first-year graduate students
+
+**Assumption**  Fix any finite time. Choose a smooth real function $\chi(x)$ of $x^2$, between zero and one, equal to one for $0\le x\le1/4$ and zero for $x\ge1/2$. For each $R>0$ set
+
+$$
+x=r/R,\qquad \phi=(1+x^2)^{-3},\qquad p_1=(a^2/R)\chi(x),
+ \qquad Q=p_2=0 .
+$$
+
+These are instantaneous data. No common bound on their weighted norms as $R$ grows is imposed.
+
+**Deduction / Checks 313, 357, 373, 386, 387, 388**  Each profile is admitted because $w_1=R^6/[R^2(1-u)+u]^3$ is smooth up to both endpoints. Each momentum is smooth and vanishes near $u=1$. Moreover
+
+$$
+C_1=1-\frac{6x^2}{(1+x^2)^4}\ge\frac{47}{128}.
+$$
+
+Indeed $6v/(1+v)^4$ peaks at $v=1/3$ for $v=x^2\ge0$. Inside the momentum support $\phi/2\ge32/125$. The total positive exterior energy satisfies
+
+$$
+J_{t,0}=\tfrac14\int_0^\infty x\left[(\partial_x\phi)^2+\chi(x)^2\right]dx
+ \le \tfrac3{28}+\tfrac1{32}=\tfrac{31}{224}.
+$$
+
+Both factors of $R$ in $r\,dr$ cancel against the inverse squared scale in each term.
+
+**Deduction / Checks 296, 297, 313, 337, 386, 387**  Let $I(r)=J_{t,0}-J_{t,r}$. Here $rj=r C_1p_1\ge0$. The reconstructed metric variable obeys
+
+$$
+y(r)=e^{-I(r)}\left[1+\frac Ha\int_0^r e^{I(s)+\phi(s)/2}s j(s)\,ds\right]
+ \ge e^{-31/224}.
+$$
+
+This includes the outer limit. Each datum lies inside the valid classical chart with the same positive margin.
+
+## 356  Why one bound cannot cover every quantum scale
+
+### For Advanced Placement students
+
+**Deduction / Checks 337, 385, 386, 387, 388**  The positive part of the classical clock energy has a fixed ceiling at this time. The remaining contribution is negative over the momentum support. Its magnitude grows at least in proportion to the radial coordinate scale $R$. This gives a test that any proposed universal bound would fail.
+
+### For first-year graduate students
+
+**Deduction / Checks 337, 386, 387, 388**  Where $p_1$ is supported,
+
+$$
+\phi/2-J_{t,r}\ge \delta,\qquad
+ \delta=\tfrac{32}{125}-\tfrac{31}{224}=\tfrac{3293}{28000}>0 .
+$$
+
+Thus $1-e^{\phi/2-J_{t,r}}\le-\delta$. Substitute into the reduced generator with $Q=p_2=0$. Since $\int_0^{1/4}x\,dx=1/32$,
+
+$$
+\begin{aligned}
+ K_t^\infty
+ &=2a(1-e^{-J_{t,0}})+2H\int C_1p_1(1-e^{\phi/2-J_{t,r}})\,r\,dr\\
+ &\le 2a-2H a^2 R\frac{47}{128}\frac{\delta}{32}
+ \ \longrightarrow-\infty\quad(R\to\infty).
+ \end{aligned}
+$$
+
+![floor classical](figures/floor-classical.png)
+
+**Classical upper estimate.** With $b=(47/128)\delta/32$, the shaded side contains the allowed energies of this family. The line shows the analytic upper estimate. Checks 386 through 388.
+
+**Deduction / Checks 337, 385, 386, 387, 388**  Suppose a finite lower bound independent of small $h$ held at this time in the same energy convention. It would pass to both expectation limits for every fixed $R$. Choosing $R$ sufficiently large contradicts the displayed estimate. We never exchange $R$ and $h$ limits. This argument forces loss of a uniform bound. It specifies no unique rate of loss.
+
+## 357  Which motions are preserved?
+
+### For Advanced Placement students
+
+**Deduction / Checks 376, 377, 378, 380, 381, 389**  Two instruments can agree over a whole range and disagree outside it. Here the range of agreement is exact for free motion. With interactions switched on, a state might move out of that range. We can still compare the two full motions at their starting instant.
+
+### For first-year graduate students
+
+**Deduction / Checks 377, 378, 380, 389**  Let $P_h$ be the product of the two channel spectral projections onto $[-1/h,\infty)$. There
+
+$$
+e^{-ivD_h/h}P_h=e^{-2iHvG/h}P_h
+$$
+
+for every real $v$. The same equality holds for the two instantaneous generators including $B_t$ on vectors in this band in the common operator domain. Invariance of the band under $B_t$ is **NOT COMPUTED**.
+
+**Deduction / Checks 376, 377, 380, 381, 382, 384, 389**  For clarity, each open interval carries a nonzero spectral projection of each $G_i$, since its spectrum is all of $\mathbb R$. Products of nonzero channel projections are nonzero. On bounded boxes of strictly positive coordinates the energy difference is zero. On a bounded box strictly below the join in both coordinates it is strictly positive by
+
+$$
+2H\sum_i(f_h(x_i)-x_i)=
+ \frac{2H}h\sum_i\frac{(z_i-1)^2}{z_i},\qquad z_i=-hx_i>1 .
+$$
+
+The difference is not a scalar. In particular the generators cannot give identical propagators up to a common phase on every interval. If they did, the ratio of diagonal amplitudes near equal times on one test in the positive box would determine a differentiable phase. Taking the derivative for both boxes would give the same scalar energy shift, a contradiction.
+
+**Deduction / Checks 357, 358, 361, 364, 369, 377, 380, 381, 389**  The earlier projection $\Pi$ onto $w_1'''(u)-w_1'''(0)=o(\sqrt u)$ still reduces the motion. Its condition is invariant under first-channel dilation and the second channel acts on a different factor. It thus commutes with the spectral functions defining $D_h$ as well as $B_t$. Distinct preparation sectors can persist even with a lower bound. No Gaussian covariance has been used to compare them.
+
+## 358  Does the bend create spurious coupling?
+
+### For Advanced Placement students
+
+**Deduction / Checks 373, 375, 378, 389, 390**  Let the two waves first evolve independently. Their joint amplitude table stays a product. Changing one energy rule for their sum could destroy that simple test. Keeping two separate rules gives a way to identify coupling from the gravitational interaction.
+
+### For first-year graduate students
+
+**Deduction / Checks 377, 378, 380, 389, 390, 391**  For a purely arithmetic test at $h=1$, give each channel the two values $0,-1$. The mixed difference of $g(x)+g(y)$ on these four corners vanishes. That of $g(x+y)$ is $g(0)-2g(-1)+g(-2)=1/2$. The four arguments are spectral values. Our free unitary is a tensor product and every projected product minor remains zero for a product input.
+
+**Deduction / Checks 361, 373, 374, 375, 378, 384, 390**  For the actual interacting test let $f(r)=(1+r^2)^{-3}$. Choose the earlier normalized test packets in disjoint narrow $C^1$ neighborhoods of $w_1=x,-x$ and $w_2=z,0$, $x,z>0$. Write $+$ and $-$ for their normalized sum and difference in each channel. Each packet belongs to the original channel generator domain, hence also to that of $f_h(G_i)$. Each summand of $D_h$ changes one factor only, so
+
+$$
+\langle --|D_h|++\rangle=0 .
+$$
+
+For the evolved product $|++\rangle$, let $Z_\pm(\tau)$ denote the projected two by two amplitude table in these bases after time $\tau$ starting at $t$. It starts at ${\rm diag}(1,0)$. Therefore
+
+$$
+\left.\frac d{d\tau}\det Z_\pm(\tau)\right|_0
+ =-\frac ih \langle --|B_t|++\rangle .
+$$
+
+**Deduction / Checks 366, 373, 374, 375, 390, 391**  The matrix element on the right is unchanged from the finite-time model. For sufficiently narrow fixed packets its ratio to $a$ has a nonzero late limit by the mixed surface energy. It is real analytic in $t$, so its zeros are isolated. Every open time interval contains a start admitting entanglement at all sufficiently short positive durations. No additional coupling between channels is needed.
+
+## 359  The late pulse survives
+
+### For Advanced Placement students
+
+**Deduction / Checks 373, 374, 378, 384, 390, 391**  When the universe is large, even a short clock interval can produce a finite change in the relative phases of four combinations of the two waves. A phase that cannot be separated into one contribution from each wave signals an interaction. The bounded-below rule gives the same limiting test.
+
+### For first-year graduate students
+
+**Deduction / Checks 366, 369, 373, 374, 378, 384, 391**  Set $A=a(T)$, $t=T+hs/A$, $D(q)=2(1-e^{-V_0})$. At fixed $h$ the unchanged interaction satisfies
+$\|B_t/a(t)-D\|\le\|M_0\|/(2a(t)^4)+C_h/a(t)$,
+where $M_0=\sum_i\int S_i[\ell_i]^2d_i$ and $C_h$ bounds the signed drift. Since $a(t)/A=e^{Hhs/A}$, we have $B_t/A\to D$ in norm. Reset the frame at $T$. Its free group is $e^{-isD_h/A}\to1$ strongly by spectral dominated convergence. Both limits are uniform for bounded $s$ on fixed vectors. The ordered series then gives $U_{\rm low}(T+hs/A,T)\to e^{-isD}$ strongly.
+
+**Deduction / Checks 361, 373, 374, 390, 391**  Use the four packets just defined. Denote $D(x,z)=D(xf,zf)$ in amplitude coordinates and set
+$\Delta=D(x,z)-D(x,0)-D(-x,z)+D(-x,0)$.
+The positive mixed difference proved above gives $0<\Delta<2$. In the original packet basis take the late limit first and then narrow the packets. The four coefficients approach $e^{-isD_{ij}}/2$ from the four corner values $D_{ij}$. Thus $4|\det Z|^2\to\sin^2(s\Delta/2)$. At unit scaled duration this is nonzero.
+
+![floor mixing](figures/floor-mixing.png)
+
+**Two predictions.** Dashed is the free product test. The surface pulse yields the solid limiting curve. Here $v=s\Delta$ is a phase and the vertical variable is four times the squared modulus of the amplitude determinant. Checks 373, 374, 390 and 391.
+
+## 360  Tests for the lower bound
+
+### For Advanced Placement students
+
+**Deduction / Checks 376, 377, 379, 380, 381, 382, 383, 386, 387, 388, 390, 391**  We checked the join in the curve, the sign of the phase shift and the weight of every current. We also tested a classical family designed to defeat a stronger claim. The test of the two-wave amplitude distinguishes a real interaction from a side effect of bending the energy curve.
+
+### For first-year graduate students
+
+### Verification register
+
+| Check | Test | Per language |
+|---|---|---|
+| 376 | Original unbounded signed slope | 432 |
+| 377 | Join, derivative and sharp error | 384 |
+| 378 | Two-channel spectral sum | 1,161 |
+| 379 | Integrated current bound | 1,512 |
+| 380 | Endpoint phase and shift sign | 864 |
+| 381 | Commutation with the interaction | 35,028 |
+| 382 | Shifted box and lower edge | 1,024 |
+| 383 | Commutator slope and eigenstate test | 648 |
+| 384 | Ordered series and limiting phase | 39 |
+| 385 | Classical expectation error | 648 |
+| 386 | Profile and radial derivative | 63 |
+| 387 | Chart margin and energy estimate | 60 |
+| 388 | Growth with radial scale R | 375 |
+| 389 | Band agreement and unequal shifts | 24 |
+| 390 | Product derivative and tensor test | 3,888 |
+| 391 | Free product and mixed pulse | 2,628 |
+
+**Source**  The shared integer program made 48,778 new comparisons per implementation, 523,384 overall. The symbolic program separately differentiates the response, verifies signs, integrates radial weights, checks limits and expands commutators and the complex determinant. These additional tests are outside the integer count. The infinite-dimensional arguments use the proofs on the preceding pages. No differential equation solver was needed.
+
+### What remains open
+
+**Assumption**  The chosen threshold, bend and current prescription are model inputs. Physical uniqueness, a preferred vacuum, a full quantum spacetime outside the reduced sector and agreement with observations are **NOT COMPUTED**.
+
+## 361  Provenance of the lower energy law
+
+### For Advanced Placement students
+
+**Source**  I retained the cylinder, its positive cosmological constant, the two wave shapes and their interaction. I asked which operation caused the lack of a lower bound. I changed its negative branch separately for each wave.
+
+**Deduction / Checks 367, 370, 376, 377, 379, 382, 383, 385, 388**  Only the dilation term could run down without limit at a fixed time in the preceding half-density model. The new energy has a finite lower edge for each quantum scale. No vector attains that edge. The wide-wave test explains why we must allow the bound to change with the quantum scale to recover all the tested classical energies.
+
+### For first-year graduate students
+
+### Identification and lineage
+
+**Source**  The starting revision and the deterministic snapshot of calculation sources and verified output are, respectively,\par`2b29ea7ec72a4a2faa8d9487550ba165ed9b689d`\par`bdd5e858ebf359d7c574d3772d8ff276f662ac16`. The classical endpoint is from checks 293 through 316 and 337. The regular states, translations, bounded currents and packet experiments come from checks 356 through 375. The spectral bend, endpoint shift, sharp edge relation, commutator proof and classical obstruction are developed here. The spectral tools are identified at their use. No priority claim is made.
+
+**Definition**  Here $G_i$ generates one radial dilation and $G$ their simultaneous action. $D_h$ is the new free energy, whereas $D(q)$ is the late surface energy divided by expansion in the limit. $\beta_t$ is the lower edge of $B_t$, unrelated to the window $\beta$. The phase operators $\mathcal M_k,\mathcal M_{i,k}$ with a frequency argument are distinct from the earlier kinetic integral $M_r$, which uses a radial lower limit. $R$ scales a classical wave, $R_i$ is a current and $\mathcal R$ denotes the old extra form.
+
+### Verification and review
+
+**Source**  The symbolic comparison of a matrix square commutator required expansion. Direct simplification of the chart bound and then its exponential factor was inconclusive. I split the difference into nonnegative terms and checked the exponential derivative and integral identity. A pulse check simplified after writing the squared modulus as a product with its complex conjugate. Review distinguished a zero commutator expectation from a zero operator, restricted endpoint invariance to current windows and clarified the radial scale and the factor of four in the graph. I specified both channel phases, the quadratic estimate and the evolution domain, moved results from definitions and history into checked deductions and added test references. I extended the tensor, commutator, slope and pulse tests and repeated all six runs. A further review prompted an explicit support check for both windows in each difference. I updated the proof and repeated verification.
+
+**Source**  At the repository root activate `source my-venv/bin/activate`. Run `make verify`. The emitter `checks/program.py` and `scripts/verify.sh` exercise Cargo Rust, C with CMake, C++, Python, Ruby and the installed Wolfram kernel. Regenerate using `python scripts/documents.py --write`, then `make build` and `make check`. Consult the activity record for the assignments and replies of /root/terminology, /root/record_audit and /root/master_audit.

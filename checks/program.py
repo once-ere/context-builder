@@ -5235,4 +5235,160 @@ for k in range(1,6):
     for u in finite_nodes:
         check(359,2*u*(1-u)*k*power_int(u,k-1)-6*u*power_int(u,k),
               2*k*power_int(u,k)-2*(k+3)*power_int(u,k+1))
+# 376--391. Lower energy for the open cylinder, positive Lambda.
+# Rational identities below clear positive denominators. Independent
+# calculus and exact limits are in the local Wolfram program.
+floor_nodes=tuple(map(input_value,(-3,-2,-1,1,2,3)))
+# 376. Existing sign obstruction: the bounded remainder cannot change
+# the signed slope on the family of phase tests for the old clock.
+for H,m,n in product(map(input_value,range(1,7)),repeat=3):
+    check(376,2*H*(-n*m)+m,m-2*H*n*m)
+    check(376,2*H*((n+1)*m)-2*H*n*m,2*H*m)
+# 377. Write z=-h*x >= 1. New response h*f=-2+1/z.
+# The excess h(f-x) is (z-1)^2/z, with both jets matching at one.
+for j in range(1,51):
+    z=input_value(j)
+    check(377,(-2*z+1)+z*z,(z-1)*(z-1))
+    check(377,(-2*z+1)+2*z,1)
+    check(377,(z+1)*(-2*z+1)-z*(-2*(z+1)+1),1)
+    check(377,4*z*z*z-27*(z-1)*(z-1),(z-3)*(z-3)*(4*z-3))
+    check(377,z*z-1,(z-1)*(z+1))
+for j in (1,3):
+    z=input_value(j)
+    check(377,(z-1)*(z-3),0)
+# 378. Add the two channel responses separately. The old and new
+# drift can differ on cancelling eigenvalues x,-x. Test the two
+# positive parts after moving the common lower bound to zero.
+for n,m in product(range(-8,9),repeat=2):
+    x,y=map(input_value,(n,m))
+    def shifted_floor_pair(k,x):
+        # At unit h, return numerator and denominator of f(x)+2.
+        return (x+2,1) if k>=-1 else (input_value(1),-x)
+    v,d=shifted_floor_pair(n,x)
+    w,e=shifted_floor_pair(m,y)
+    check(378,(e*v+d*w)*(e*v+d*w)-e*e*v*v-d*d*w*w,2*e*d*v*w)
+    check(378,e*v+d*w-4*d*e,e*(v-2*d)+d*(w-2*e))
+    if n>1 and m==-n:
+        check(378,e*v+d*w-4*d*e,(x-1)*(x-1))
+# 379. Current bounds integrate Y^64 with weights d1 and d2.
+# The first current occurs twice. Test the sharp factor of two
+# in the real part of the anticommutator and its Hermiticity.
+for a,b,c in product(floor_nodes,repeat=3):
+    x=[[a,b],[b,c]];y=[[c,a],[a,b]]
+    check(379,transpose(add(mul(x,y),mul(y,x))),add(mul(x,y),mul(y,x)))
+    k=input_value(64)
+    check(379,2*(k-2)+1,125)
+    check(379,2*(k-2)*(k-1),7812)
+    check(379,2*a*(-4*b-c),-8*a*b-2*a*c)
+# 380. Transport of the endpoint phase. A bump supported below
+# u=1 fixes w(1). A scale step shifts log|w(1)|/6 by -s.
+for a,b,c in product(floor_nodes,repeat=3):
+    check(380,(a-6*b)+6*b-a,0)
+    check(380,(a+6*b)*c-a*c,6*b*c)
+    check(380,a+(1-1)*b-a,0)
+    check(380,a-b*c+b*c-a,0)
+# 381. The endpoint phase commutes with the bounded remainder.
+# Test block algebra with a non-diagonal two-by-two block.
+for a,b,c,d in product(floor_nodes,repeat=4):
+    m=diag([a,a,b])
+    x=[[a,b,0],[b,c,0],[0,0,d]]
+    check(381,bracket(x,m),scale(0,x))
+    check(381,bracket(mul(x,x),m),scale(0,x))
+    check(381,bracket(diag([c,0,d]),m),scale(0,x))
+# 382. Sharp edge after a common phase shift. Each positive excess
+# contributes 1/z. This test includes a signed remainder.
+for a,b,c in product(map(input_value,range(1,9)),repeat=3):
+    check(382,2*((1-2*a)*b+(1-2*b)*a)+c*a*b,
+          (c-8)*a*b+2*(a+b))
+    check(382,(a+b)*a-(a*a+a*b),0)
+# 383. Difference quotient in the negative tail, x=-z,
+# (f(x-d)-f(x))/d=-1/(z(z+d)). Eigenvector commutator is zero.
+for z,d in product(map(input_value,range(1,13)),repeat=2):
+    check(383,z*(1-2*(z+d))-(z+d)*(1-2*z),-d)
+    check(383,z*(z+d)-1,(z-1)*(z+1)+z*d)
+    check(383,z*d-d*z,0)
+# 384. Ordered evolution, removal of spatial truncations, and
+# moving to the asymptotic lower edge by conjugation.
+for j in range(1,14):
+    k=input_value(j)
+    check(384,k*cyl_math.factorial(j-1),cyl_math.factorial(j))
+    check(384,sum((-1)**i*cyl_math.comb(j,i)*k for i in range(j+1)),0)
+    check(384,(k-8)*k+8*k,k*k)
+# 385. Sharp excess at z=3 and summing independent channel errors.
+for a,b,c in product(floor_nodes,repeat=3):
+    check(385,(a+b)*(a+b)+(a-b)*(a-b),2*(a*a+b*b))
+    check(385,2*a*4*(b*b+c*c),8*a*(b*b+c*c))
+    check(385,4*27*a-27*4*a,0)
+# 386. Scale x=r/R. Set v=x^2. Global minimum of C1:
+# 81*(1+v)^4-768*v = (3v-1)^2*(9v^2+42v+81).
+for n in range(21):
+    u=input_value(n)
+    check(386,81*power_int(1+u,4)-768*u,
+          (3*u-1)*(3*u-1)*(9*u*u+42*u+81))
+    check(386,128*(power_int(1+u,4)-6*u)-47*power_int(1+u,4),
+          81*power_int(1+u,4)-768*u)
+    check(386,2*32*power_int(5,3)*u,power_int(4,3)*125*u)
+# 387. Total classical energy bound, chart sign and negative
+# drift. Use the smooth bump, one up to 1/4 and zero past 1/2.
+for n in range(1,13):
+    u=input_value(n)
+    check(387,(3*8+7)*u,31*u)
+    check(387,(32*224-31*125)*u,3293*u)
+    check(387,u*(2*4*4),32*u)
+    check(387,2*47*3293*u,309542*u)
+    check(387,128*32*28000*u,114688000*u)
+# 388. The chart bound does not depend on R; the drift alone
+# grows as R. Two radii at the same clock time have parallel tests.
+for H,a,R in product(map(input_value,range(1,6)),repeat=3):
+    check(388,R*R*a*a,R*(a*a*R))
+    check(388,(2*a-2*H*a*a*(R+1))-(2*a-2*H*a*a*R),-2*H*a*a)
+    check(388,R*R*a*a*a*a-power_int(a,4)*R*R,0)
+# 389. Old free evolution agrees on the unmodified band.
+# In the negative tail the relative phase has numerator (z-1)^2.
+for z in map(input_value,range(1,13)):
+    check(389,(1-2*z)-(-z*z),(z-1)*(z-1))
+    check(389,2*z-2*z,0)
+# 390. A local tensor sum cannot contribute to the mixed product
+# derivative. The determinant of the corner phases uses conjugation.
+for a,b,c,d in product(floor_nodes,repeat=4):
+    check(390,(a+b)-(a+d)-(c+b)+(c+d),0)
+    check(390,(1+a)*d-b*c-a*d+b*c,d)
+    check(390,(a-b)*(a-b)+(c-d)*(c-d),a*a+b*b+c*c+d*d-2*(a*b+c*d))
+# 391. A factorized free evolution leaves product minors zero.
+# In a pulse the constant 8H/h is divided by the scale a(T).
+for a,b,c,d in product(floor_nodes,repeat=4):
+    check(391,a*c*b*d-a*d*b*c,0)
+    check(391,(8*a+b)*c-8*a*c,b*c)
+# Review checks. The diagonal expectation of a commutator with a
+# swap in an energy eigenvector vanishes even when its action does
+# not. Verify the latter for separated real eigenvalues. Also test
+# the squared-modulus factor for entries a/2,b/2,c/2,d/2.
+for a,b in product(floor_nodes,repeat=2):
+    x=diag([a,b])
+    m=[[0,1],[1,0]]
+    q=bracket(x,m)
+    check(383,q[0][0],0)
+    check(383,q[1][0],b-a)
+    check(383,bracket(x,diag([a,a])),scale(0,x))
+    check(391,4*((a-b)*(a-b)+(a+b)*(a+b)),8*(a*a+b*b))
+# Verify the mean value bound across the join for g.
+# At -z<-1 and y>=-1, clear z in (z+y)-(g(y)-g(-z)).
+for n,m in product(range(2,14),range(-1,10)):
+    z,y=map(input_value,(n,m))
+    check(377,z*(z+y)-(z*y+2*z-1),(z-1)*(z-1))
+# Independent channel actions commute. Retain every zero entry.
+for a,b in product(floor_nodes,repeat=2):
+    u=[[0,0,a,0],[0,0,0,a],[b,0,0,0],[0,b,0,0]]
+    v=[[0,b,0,0],[a,0,0,0],[0,0,0,b],[0,0,a,0]]
+    check(378,bracket(u,v),scale(0,u))
+# Check 381, both windows of a difference. In units of Y=1-u,
+# the far ends are 2/2^(n+2) and 4/2^(n+2) from the base ring.
+# Their spare distances up to Y/2 are nonnegative, with equality
+# for the preceding window when n=1. All gaps to 1 are positive.
+for n in range(1,13):
+    d=power_int(input_value(2),n+2)
+    y=input_value(2**(n-1)-1)
+    check(381,d-8,8*y)
+    check(381,d-4,8*y+4)
+    check(381,d-2,8*y+6)
 stream.close()
