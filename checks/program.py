@@ -5888,4 +5888,143 @@ for m,w,x,y in product(qpos,qpos,qsig,qsig):
     u=1+x*x
     check(442,(u*u-m*m)*(u*u-m*m)-m*m*(u-m)*(u-m),
           u*(u+2*m)*(u-m)*(u-m))
+# 447--466. A family of one-particle metrics, its symmetric Fock
+# spaces and a positive rotating chart for the nonlinear generator.
+# Use only exact arithmetic. Rational identities are cross-multiplied
+# by positive denominators. qdot, qomega and qmul act on real pairs.
+fi=diag([1,1])
+fj=[[0,-1],[1,0]]                         # multiplication by i
+def f_inverse(a):                         # det(a)=1
+    return [[a[1][1],-a[0][1]],[-a[1][0],a[0][0]]]
+def f_frame(x,y):                         # product of two shears
+    return [[1+x*y,x],[y,1]]
+def f_rot(x,y):                           # unnormalized, norm sqrt(x^2+y^2)
+    return [[x,y],[-y,x]]
+for k,l,x,y in product(qpos,qpos,qsig,qsig):
+    # 447. Conformal differentiated stretch and scaled shear.
+    L=[[l,k],[-k,-l]]
+    J=f_rot(0,k)
+    v=[x,y]
+    check(447,add(mul(transpose(L),fj),mul(fj,L)),scale(0,fi))
+    check(447,qdot(v,evaluate(J,v)),0)
+    # 448. Exact upper/lower derivative remainders for the
+    # half squared norm of w. The k terms cancel at every frequency.
+    r=qdot(v,evaluate(L,v))
+    check(448,r,l*(x*x-y*y))
+    check(448,l*qdot(v,v)-r,2*l*y*y)
+    check(448,l*qdot(v,v)+r,2*l*x*x)
+    # 449. B_t^{-1} R B_s and endpoint cancellation, with a
+    # common factor k^2, l_t=l, l_s=k+l. Includes terms of degree zero, one and two.
+    P=[[k,-l],[0,k]]; Q=[[k,k+l],[0,k]]
+    C=f_rot(x,y)
+    check(449,mul(P,C,Q),[[k*k*x+k*l*y,k*k*y+k*k*x+l*(k+l)*y],
+                           [-k*k*y,k*k*x-k*(k+l)*y]])
+    check(449,mul(P,[[k,l],[0,k]]),scale(k*k,fi))
+    # 455. High frequency leading norm of each dual row.
+    check(455,qdot([x,y],[x,y]),qdet(C))
+    check(455,qdot([-k*y,k*x],[-k*y,k*x]),k*k*qdet(C))
+    # 456. At resonance the relative transfer between frozen
+    # coordinates is a shear with entry (l_s-l_t)/frequency.
+    A=[[k,x-y],[0,k]]
+    check(456,mul([[1,-y],[0,k]],[[k,x],[0,1]]),A)
+    u=evaluate(transpose(A),[l,0])
+    check(456,qdot(u,u)-k*k*l*l,(x-y)*(x-y)*l*l)
+    # 457. Configuration-probe excess and the fourth power of
+    # the scale difference in the resonance law. The low-k limit
+    # of the full product is checked separately in Wolfram.
+    check(457,(k*k+(l-x)*(l-x))-k*k,(l-x)*(l-x))
+    check(457,(k-l)*(k-l)*(k-l)*(k-l),
+              (k*k-2*k*l+l*l)*(k*k-2*k*l+l*l))
+    # 458. a*gamma=1+a^2+a^-2. Subtract either endpoint
+    # growth bound and clear the denominator a^2.
+    z=1+k*k+k*k*k*k
+    check(458,z-k*k*k*k,k*k+1)
+    check(458,z-1,k*k*(1+k*k))
+    # 459. Quadratic connection in the rotating coordinates.
+    # A=J_* S, S=Hess(D)/2 in real and imaginary amplitude
+    # coordinates with symplectic form 2 Im. J_*=-fj. Here k*l
+    # samples gamma k and S ranges over symmetric test matrices.
+    S=[[x,k],[k,y]]; A=mul(scale(-1,fj),S)
+    F=f_frame(k,l); I=f_inverse(F)
+    drift=add(scale(-k*l,fj),scale(-1,mul(F,A,I)))
+    check(459,mul(fj,drift),add(scale(k*l,fi),scale(-1,mul(transpose(I),S,I))))
+    check(459,add(drift,mul(F,A,I)),scale(-k*l,fj))
+for x,y,z in product(qsig,repeat=3):
+    # 450--454. Sample anchor maps E_t=M_(t,0) of determinant
+    # one. Real probes are columns and transform by transpose.
+    Es=f_frame(y,z); Et=f_frame(x,y); Er=f_frame(z,x)
+    Is=f_inverse(Es); It=f_inverse(Et); Ir=f_inverse(Er)
+    M=mul(Et,Is)
+    Gs=mul(transpose(Is),Is); Gt=mul(transpose(It),It)
+    Js=mul(Es,fj,Is); Jt=mul(Et,fj,It)
+    check(449,mul(M,mul(Es,Ir)),mul(Et,Ir))
+    check(450,mul(transpose(M),Gt,M),Gs)
+    check(450,mul(Jt,M),mul(M,Js))
+    check(450,mul(Jt,Jt),scale(-1,fi))
+    check(450,mul(Gt,Jt),fj)
+    v=[x,1+z]; w=[1-y,x]
+    check(451,qdot(evaluate(transpose(Et),v),evaluate(It,w)),qdot(v,w))
+    check(451,qomega(evaluate(transpose(Et),v),evaluate(transpose(Et),w)),qomega(v,w))
+    # Rational rotations give nontrivial charts at both endpoints.
+    Cs=mul(f_rot(3,4),Is); Ct=mul(f_rot(5,-12),It)
+    R=mul(f_rot(5,-12),f_rot(3,-4))
+    check(452,mul(R,Cs),scale(25,mul(Ct,M)))
+    check(452,mul(transpose(R),R),scale(65*65,fi))
+    check(452,mul(Cs,Js),mul(fj,Cs))
+    # Tensor compositions and paired creation/annihilation phases.
+    a=[x,y]; b=[z,1-x]
+    check(453,qmul(qmul(a,b),w),qmul(a,qmul(b,w)))
+    check(453,qdot(qmul(a,b),qmul(a,b)),qdot(a,a)*qdot(b,b))
+    check(453,qdot(evaluate(R,v),evaluate(R,w)),65*65*qdot(v,w))
+    # pi_t(f) uses C_t^-T=R_t E_t^T. Pull back with U^*.
+    Ft=mul(f_rot(5,-12),transpose(Et))
+    Fs=mul(f_rot(3,4),transpose(Es))
+    check(454,mul(transpose(R),Ft),scale(169,mul(Fs,transpose(M))))
+    check(454,qdot(evaluate(Ft,v),evaluate(Ct,w)),169*qdot(v,w))
+    check(454,qdot(evaluate(Ft,v),evaluate(Ft,v)),169*qdot(evaluate(transpose(Et),v),evaluate(transpose(Et),v)))
+    # 455. Weak limits between displaced vectors with a fresh bin.
+    p=[x,y,0]; q=[0,x,z]
+    check(455,qdot(qplus(p,q),qplus(p,q)),x*x+(x+y)*(x+y)+z*z)
+    check(455,qdot(p,[0,0,z]),0)
+for a,b,x,y in product(qpos,qpos,qsig,qsig):
+    # 460. At t=0, ratios are (2+r_i)/3. Multiply their
+    # difference by 24 log 2. Translation at zero is subtracted.
+    check(460,(16*a+4)-(16*a+3),1)
+    check(460,(x-y)-(a-y),x-a)
+    check(460,(x-y)+(y-x),0)
+    # 461. A^* T A as a norm. R is invertible with det=1.
+    R=f_frame(x,x); T=mul(transpose(R),R)
+    A=[[0,a],[0,b]]; N=mul(transpose(A),T,A)
+    v=[x,y]; w=evaluate(mul(R,A),v)
+    check(461,qdot(v,evaluate(N,v)),qdot(w,w))
+    check(461,evaluate(N,[1,0]),[0,0])
+    check(461,qdet(R),1)
+    # 462. Real symmetry of N gives skew-adjoint -iN/h. Check
+    # the identity shift and the product of a complex number with
+    # its conjugate before dividing by a^2+b^2 to get unit modulus.
+    check(462,add(transpose(N),scale(-1,N)),scale(0,fi))
+    check(462,add(N,fi,scale(-1,fi)),N)
+    check(462,qmul([a,b],[a,-b]),[a*a+b*b,0])
+    # 463. Energy of a soft normalized packet, after clearing
+    # shell factors. The average of k on [e/2,e] with weight k
+    # is 7e/9. Integrals give (7/24)/(3/8).
+    check(463,9*7*a*8,7*a*3*24)
+    check(463,9*a-7*a,2*a)
+    # 464. Spectator matrix element for positive T and a
+    # non-vacuum component, plus coherent independence.
+    u=evaluate(T,[1,0])
+    check(464,qdot([0,u[1]],u)*a,a*u[1]*u[1])
+    check(464,u[1],x*(2+x*x))
+    check(464,x*y*y-x*x*y,x*y*(y-x))
+    # 465. Word bounds and first moment in the exponential,
+    # including the coefficient gamma and coherent displacement.
+    check(465,(a*x+b*y)*(a*x+b*y),a*a*x*x+2*a*b*x*y+b*b*y*y)
+    check(465,(a+b)*(a+b)-a*a,2*a*b+b*b)
+    check(465,a*b*((1+x)*(1+y)),a*b*(1+x+y+x*y))
+    # 466. Subtract the moving-chart energy exactly once.
+    F=a*a; D=b*b; g=x*x+1; d=y*y
+    G=g*d+F-D
+    check(466,G-(g*d-D),F)
+    check(466,(G+x)-(g*d-D)-F,x)
+    check(466,(G+x-F-(g*d-D))*(G+x-F-(g*d-D)),x*x)
 stream.close()

@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,446];
+  counts=ConstantArray[0,466];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,446}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,466}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -3600,5 +3600,112 @@ Module[{c,t,v,m,w,delta,res,a,b,x,y},
  require[Expand[res-a-b]==Expand[m w delta]];
  require[FullSimplify[y(Sqrt[x]-Sqrt[y])^2<=(x-y)^2,x>=0&&y>=0]];
  require[FullSimplify[x(Sqrt[x]-Sqrt[y])^2<=(x-y)^2,x>=0&&y>=0]]];
+(* 447--449. Independent conformal equations and both endpoints.
+   Conformal times s,t<0 are independent of the clock labels in print.
+   The individual triangular factors have poles. Check their product. *)
+Module[{a,l,s,t,x,y,m,j,d,k,h,u,v,b,r,z,q},
+ a[t_]:=-1/(h t); l[t_]:=-1/t;
+ j={{0,1},{-1,0}}; d[t_]:=DiagonalMatrix[{a[t],1/a[t]}];
+ b[t_]:={{1,l[t]/k},{0,1}}; r[u_]:={{Cos[u],Sin[u]},{-Sin[u],Cos[u]}};
+ m[t_,s_]:=Inverse[d[t]].Inverse[b[t]].r[k(t-s)].b[s].d[s];
+ require[Simplify[D[r[k(t-s)],t]-k j.r[k(t-s)]]==ConstantArray[0,{2,2}]];
+ require[Simplify[D[m[t,s],t]-{{0,k/a[t]^2},{-k a[t]^2,0}}.m[t,s]]==ConstantArray[0,{2,2}]];
+ require[Simplify[m[t,t]]==IdentityMatrix[2]];
+ require[FullSimplify[Det[m[t,s]]==1]];
+ require[FullSimplify[m[t,u].m[u,s]==m[t,s]]];
+ z={{l[t],k},{-k,-l[t]}};
+ require[Simplify[{x,y}.z.{x,y}==l[t](x^2-y^2)]];
+ require[FullSimplify[Abs[l[t](x^2-y^2)]<=l[t](x^2+y^2),
+   t<0&&Element[{x,y},Reals]]];
+ require[Simplify[Map[Limit[#,k->0]&,m[t,s],{2}]]==IdentityMatrix[2]];
+ (* 455--457. Treat the bounded sine and cosine as indeterminates. *)
+ q=Inverse[d[t]].Inverse[b[t]].{{x,y},{-y,x}}.b[s].d[s];
+ require[Simplify[Map[Limit[#,k->Infinity]&,q,{2}]]==
+     Simplify[Inverse[d[t]].{{x,y},{-y,x}}.d[s]]];
+ require[Simplify[((d[t].m[t,s].Inverse[d[s]])/.k->2Pi/(t-s))==
+   {{1,(l[s]-l[t])(t-s)/(2Pi)},{0,1}}]];
+ v=Transpose[Inverse[b[t]].b[s]].{1,0};
+ require[FullSimplify[v.v-1==(l[s]-l[t])^2/k^2]];
+ require[FullSimplify[Limit[(l[s]-l[t])^2/k^2,k->Infinity]==0]]];
+(* 450--454. Use a symbolic symplectic matrix with independent
+   parameters. Keep the transpose order in both dual tests. *)
+Module[{r,g,m,o,a,b,c,d,e,f,u,v,x,y,z,w,p,t,s,q,l,n,h,j},
+ j={{0,-1},{1,0}};
+ r[x_]:=MatrixExp[-x j];
+ g[x_,y_,z_]:={{x,y},{z,(1+y z)/x}};
+ a=g[x,y,z];b=g[u,v,w];m=a.Inverse[b];
+ o=Inverse[a];p=Inverse[b]; t=r[c].o;s=r[d].p;q=r[c-d];
+ require[Simplify[Transpose[m].Transpose[o].o.m==Transpose[p].p]];
+ require[Simplify[(a.j.o).m==m.(b.j.p)]];
+ require[Simplify[(a.j.o).(a.j.o)==-IdentityMatrix[2]]];
+ require[Simplify[Transpose[o].o.(a.j.o)==j]];
+ require[Simplify[Inverse[t].t==IdentityMatrix[2]]];
+ require[Simplify[t.j.Transpose[t]==j]];
+ require[Simplify[t.m==q.s]];
+ require[Simplify[r[c-d].r[d-e]==r[c-e]]];
+ require[Simplify[Transpose[q].q==IdentityMatrix[2]]];
+ require[Simplify[Transpose[q].Transpose[Inverse[t]]==
+   Transpose[Inverse[s]].Transpose[m]]];
+ require[Simplify[Inverse[t].Transpose[Inverse[t]]==a.Transpose[a]]];
+ require[FullSimplify[Conjugate[Exp[-I(c-d)n]]Exp[-I(c-d)n]==1,
+   Element[{c,d,n},Reals]]];
+ require[Simplify[I h D[Exp[-I(c-d)n],c]==h n Exp[-I(c-d)n]]];
+ require[FullSimplify[Limit[Exp[-h (u+1/n)/2],n->Infinity]==Exp[-h u/2]]]];
+(* 455--459. Narrow-band ratios, smooth clock, connection sign. *)
+Module[{a,g,s,h,t,x,y,k,j,c,p,f,u,m,w,z,b,r,q,n},
+ a[t_]:=Exp[h t]; g[t_]:=a[t]+a[t]^(-1)+a[t]^(-3);
+ s[t_]:=(a[t]-1+1-1/a[t]+(1-a[t]^(-3))/3)/h;
+ require[Simplify[D[s[t],t]==g[t]]];
+ require[Simplify[s[0]==0&&g[0]==3]];
+ require[FullSimplify[a[t]g[t]-Exp[2h Abs[t]]>=1,Element[t,Reals]&&h>0]];
+ require[FullSimplify[((h-h x)/(2Pi n/((1-1/x)/h)))^2==
+    (x-1)^4/(4Pi^2 n^2 x^2),x>1&&h>0&&n>0]];
+ require[Table[1/n^2,{n,1,5}]=={1,1/4,1/9,1/16,1/25}];
+ require[FullSimplify[-b/x^2 < -b/y^2,0<x<y&&b>0]];
+ j={{0,1},{-1,0}};c={{x,y},{z,(1+y z)/x}};p=Inverse[c];q={{u,w},{w,r}};
+ m=g[t] k j-c.j.q.p;
+ require[Simplify[m==j.(g[t]k IdentityMatrix[2]-Transpose[p].q.p)]];
+ require[Simplify[m.c+c.j.q==g[t] k j.c]]];
+(* 460--466. Admissible scalar logarithms, domains, vacuum,
+   spectral edge, spectator amplitude and exact frame subtraction. *)
+Module[{x,y,u,v,n,h,t,k,a,b,m,p,d,f,c,q,r,g,j,w,z},
+ a=(2+1/(2 Log[2]))/3;b=(2+3/(8 Log[2]))/3;
+ require[FullSimplify[0<b<a<1&&a-b==1/(24Log[2])]];
+ require[FullSimplify[Log[a]-Log[b]>2/96]];
+ require[FullSimplify[(g d+f-x)/(g d)>0,g>0&&d>0&&g d>x&&f>=0]];
+ require[FullSimplify[D[Exp[I t x]-1,t]/.t->0]==I x];
+ require[Simplify[(Exp[I t x]-1)/.x->0]==0];
+ r={{1,x},{x,1+x^2}};u={{0,a},{0,b}};
+ q=Transpose[u].Transpose[r].r.u;
+ require[Det[r]==1&&q.{1,0}=={0,0}];
+ require[Simplify[q==Transpose[r.u].(r.u)]];
+ require[Simplify[Transpose[q]-q]==ConstantArray[0,{2,2}]];
+ require[Simplify[I h D[Exp[I t] Exp[-I t(1+x/h)],t]==
+   x Exp[I t] Exp[-I t(1+x/h)]]];
+ require[FullSimplify[Integrate[k^2,{k,x/2,x}]/Integrate[k,{k,x/2,x}]==7x/9,x>0]];
+ require[Limit[7g h x Exp[m]/9,x->0]==0];
+ require[Expand[Det[{{1,1,1},{x,y,z},{x^2,y^2,z^2}}]-(x-y)(x-z)(z-y)]===0];
+ require[Simplify[(r.r.{1,0})[[2]]==x(2+x^2)]];
+ require[FullSimplify[g x y>0,g>0&&x>0&&y>0]];
+ require[FullSimplify[Sum[j m^j/j!,{j,0,Infinity}]==m Exp[m]]];
+ require[FullSimplify[Limit[Exp[1/(96n)]-1,n->Infinity]==0]];
+ require[Simplify[(Sqrt[h] Exp[m](1+m)(1+p))^2/.
+   h->Exp[-2m]/(n^2(1+m)^2(1+p)^2)]==1/n^2];
+ require[Simplify[(g d+f-x)-(g d-x)==f]];
+ require[Simplify[g d Exp[Log[(g d+f-x)/(g d)]]-g d+x==f]]];
+(* 462. Exercise domain-independent unitary and composition identities
+   on a time-dependent two-state problem with changing eigendirections.
+   Differentiate a known product. No numerical time integrator is used. *)
+Module[{p,v,r,t,s,z,y,b,c,q},
+ p[t_]:={{Cos[t],Sin[t]},{-Sin[t],Cos[t]}};
+ v[t_]:=p[t].DiagonalMatrix[{1,Exp[-I t^2]}];
+ r[t_]:=DiagonalMatrix[{1,Exp[I t^2]}].Transpose[p[t]];
+ b[t_]:=I D[v[t],t].r[t];
+ q[t_,s_]:=v[t].r[s];
+ require[FullSimplify[ConjugateTranspose[v[t]]==r[t],Element[t,Reals]]];
+ require[FullSimplify[ConjugateTranspose[b[t]]==b[t],Element[t,Reals]]];
+ require[Simplify[q[t,s].q[s,z]==q[t,z]]];
+ require[Simplify[q[t,s].q[s,t]==IdentityMatrix[2]]];
+ require[Simplify[I D[q[t,s],t]==b[t].q[t,s]]]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

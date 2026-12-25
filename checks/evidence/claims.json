@@ -53,7 +53,8 @@
       "sha256": "ff2ad6c06e7e1fb3d60b72c8b8435be60441bd302713ca88ce1a4f04c0010247"
     }
   },
-  "calculation_commit": "2469bbd5c58450cd134f2fca537ca6d5e8c110d8",
+  "calculation_commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+  "quant_calculation_commit": "2469bbd5c58450cd134f2fca537ca6d5e8c110d8",
   "frame_calculation_commit": "245643574453c566c7641897171caf1e0d131923",
   "ground_calculation_commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
   "floor_calculation_commit": "bdd5e858ebf359d7c574d3772d8ff276f662ac16",
@@ -78,11 +79,11 @@
   "prior_calculation_commit": "4a732facdc5c5d1ca1e042735cbffffc63f28afa",
   "sources": {
     "checks/c/CMakeLists.txt": "ae78c9ac873314a2288f48f3a86158bbfe7deb97a7132b7191a48dcec77951b5",
-    "checks/c/main.c": "c3a1ef8cd979468997c689f57fdda80ebb933824f6572478a9f34af494746b24",
+    "checks/c/main.c": "1b104cebc0e7062eee34a2bfd5934060a227b189d3cde7dcf15eca1fb36262ca",
     "checks/cpp/main.cpp": "20cfbe2da4fa90df5df373e993253a28c33b5b2fb921db20245b825e90861e4f",
-    "checks/evidence/run.txt": "b69cd9f770435051f623cc15b5a136db8170ee58acc3dfce9edeefe13db83152",
-    "checks/mathematica/main.wls": "d1c6b73b172f12c6747abeaab4532ab4a2635f9e0b902765604911bed97a5b1a",
-    "checks/program.py": "e726da95f1c38703494d1646c4d6c4fa68addb78fecd667364c5c3c67727cb6c",
+    "checks/evidence/run.txt": "92bf6b619598eb41e4cf6a80627070ef9ee31d4bf1adab0009be3936521fdce6",
+    "checks/mathematica/main.wls": "36a002d2ac604d4c26a090bd1fa50a47a7ea08a8142026b713e0dfeae4803bed",
+    "checks/program.py": "e2efb8a25a3f291df2d22c8af8c92fc5f754b178267ee202d1b1b7c188173f4d",
     "checks/python/main.py": "3f4211b130abaed42f353e9eb76ad977487c231d29fe44d8c2e47e11a140c028",
     "checks/ruby/main.rb": "695c77d49a06080a7a6c6683841a0821095ecb9481810887577d0e9dca67db98",
     "checks/rust/Cargo.lock": "da31357580b782f0a0ab790e5621ad5abcba26d63f27d953d4c1c928a1af728e",
@@ -537,7 +538,27 @@
     "443": 2160,
     "444": 1425,
     "445": 925,
-    "446": 925
+    "446": 925,
+    "447": 2000,
+    "448": 1200,
+    "449": 3700,
+    "450": 2000,
+    "451": 250,
+    "452": 1500,
+    "453": 500,
+    "454": 750,
+    "455": 1050,
+    "456": 2000,
+    "457": 800,
+    "458": 800,
+    "459": 3200,
+    "460": 1200,
+    "461": 1600,
+    "462": 4000,
+    "463": 800,
+    "464": 1200,
+    "465": 1200,
+    "466": 1200
   },
   "documents": {
     "context-proposed": [
@@ -666,10 +687,10 @@
       },
       {
         "page": 1,
-        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Quantum selection” for the latest tests. “Zero Lambda” marks controls.",
+        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Hilbert spaces” for the latest evolution results. “Zero Lambda” marks controls.",
         "status": "cited",
         "reference": "Integration of the gravity studies",
-        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–418 and master 352–502. Quantum selection begins on 399 and 483"
+        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–438 and master 352–522. Hilbert spaces begin on 419 and 503"
       },
       {
         "page": 1,
@@ -25871,7 +25892,7 @@
         "text": "The \\href{https://apps.math.msu.edu/PageSpace/pb/jeffrey-schenker/Teaching/920Notes.pdf}{real approximation theorem} applies on a compact space to a separating real algebra containing the constants.",
         "status": "cited",
         "reference": "J. Schenker, Functional Analysis Lecture Notes",
-        "source_page": "p. 111, Theorem 19.2"
+        "source_page": "p. 127, Theorem 19.2"
       },
       {
         "page": 390,
@@ -27691,6 +27712,1236 @@
         "status": "cited",
         "reference": "Local execution",
         "source_page": "Project root, scripts/verify.sh and scripts/documents.py"
+      },
+      {
+        "page": 419,
+        "text": "Expansion can stretch one reading of a wave while compressing its partner. A fixed ruler then assigns the wave a different length. Give each time a ruler that first traces the wave back to a common starting time. Waves carried forward now keep their lengths and mutual angles. A quantum state can contain any number of waves. Apply the same rule to each of them.",
+        "status": "computed",
+        "checks": [
+          433,
+          435,
+          447,
+          448,
+          450,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 419,
+        "text": "\\textbf{Exact linear transport.} For every pair of finite times \\(s,t\\) on the open expanding cylinder with \\(\\Lambda>0\\), we construct Hilbert spaces \\(\\mathcal H_s,\\mathcal H_t\\) and a strongly continuous unitary propagator \\(U^0(t,s)\\) between them. For the complete linearized Einstein transfer \\(M_{t,s}\\), both polarizations and every probe \\(f\\),\n\\[\n \\boxed{U^0(t,s)^*\\pi_t(W(f))U^0(t,s)=\n            \\pi_s(W(M_{t,s}^{\\mathsf T} f)).}\n\\]\nThe equation preserves all products of readings. No frequency cutoff or time discretization enters it.",
+        "status": "computed",
+        "checks": [
+          433,
+          436,
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 419,
+        "text": "\\textbf{Why the spaces must be distinguished.} Our representations at distinct times are inequivalent under identification of unchanged labels. The equation instead pulls a final reading back along the wave. Independently choosing the frozen ground representation at each endpoint fails even this transport test.",
+        "status": "computed",
+        "checks": [
+          431,
+          435,
+          436,
+          454,
+          455,
+          456,
+          457
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 419,
+        "text": "\\textbf{Interacting evolution.} On the same spaces we construct a second exact unitary propagator \\(U_h(t,s)\\) for a specified quantization of the nonlinear classical Hamiltonian. Its action on quantum states is linear. Its moving coordinates give a positive generator and a normalizable vacuum. After accounting for the motion of those coordinates the coherent energy converges to the full reduced Einstein energy as \\(h\\downarrow0\\) on each fixed compact test set. The interacting evolution differs from \\(U^0\\).",
+        "status": "computed",
+        "checks": [
+          412,
+          419,
+          420,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 419,
+        "text": "Exact linear covariance and exact solution of a specified quantum evolution equation are distinct conclusions. Convergence of complete nonlinear histories and uniqueness of the quantization are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 420,
+        "text": "A displacement and a momentum together specify one oscillation. Draw them as the horizontal and vertical coordinates of a point. In each frequency range the cylinder has two kinds of oscillation. Stretch turns like an ordinary clock in a suitable time coordinate. Shear also changes the relative scales of its two readings.",
+        "status": "computed",
+        "checks": [
+          412,
+          414,
+          427,
+          433,
+          447
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 420,
+        "text": "Use the two marked symmetries, regular axis and open end of the spatial cylinder \\(\\mathbb R^2\\times S^1\\). A dimensionless end-clock reading \\(t\\) means proper time \\(L_*t\\). In length and action units \\(L_*,C_*>0\\), put\n\\[\n H=L_*\\sqrt{\\Lambda/3}>0,\\quad a_t=e^{Ht},\\quad\n \\eta_t=-1/(Ha_t),\\quad h=\\hbar/C_*>0 .\n\\]\nUse the moving canonical profiles \\(X_i\\), momenta \\(U_i\\) and radial Fourier transforms in \\(2i\\) auxiliary dimensions, with \\(i=1\\) for stretch and \\(i=2\\) for shear. Set\n\\[\n Z_i=(k\\widehat X_i+\\mathrm i\\widehat U_i)/\\sqrt{2k},\\qquad\n \\mathfrak h=\\bigoplus_{i=1}^2 L^2((0,\\infty),k^{2i-1}dk;\\mathbb C).\n\\]\nThe reference inner product is linear in its second slot. Work first on the underlying real space with \\(\\omega_0(Z,Y)=2{\\rm Im}\\langle Z,Y\\rangle\\). Transposes refer to \\({\\rm Re}\\langle Z,Y\\rangle\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 420,
+        "text": "Write \\(S_{a_t}\\) for identity on stretch and \\({\\rm diag}(a_t,a_t^{-1})\\) on real and imaginary shear coordinates. The quadratic part of the reduced Einstein energy is\n\\[\n \\mathcal D_t(Z)=a_t^{-1}d(S_{a_t}Z),\\qquad\n d(V)=\\|\\sqrt k V\\|^2 .\n\\]\nBoth real blocks preserve oriented area. In conformal time \\(d\\eta=dt/a_t\\), stretch obeys \\(Z_1'=-\\mathrm i k Z_1\\). On shear \\((x,p)=({\\rm Re}\\,Z_2,{\\rm Im}\\,Z_2)\\) obeys \\(x'=ka_t^{-2}p,\\ p'=-ka_t^2x\\). A prime in the wave equations means differentiation in \\(\\eta\\).",
+        "status": "computed",
+        "checks": [
+          414,
+          416,
+          427,
+          433,
+          447
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 421,
+        "text": "Rescale the two shear readings, add a multiple of the second to the first, and let the resulting arrow rotate. Then undo both steps with the values appropriate to the arrival time. Using the departure scales on arrival would give the wrong wave.",
+        "status": "computed",
+        "checks": [
+          433,
+          434,
+          435,
+          447,
+          449
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 421,
+        "text": "Put \\(\\ell_t=Ha_t=-1/\\eta_t\\). On the shear plane use\n\\[\n B_t(k)=\\begin{pmatrix}1&\\ell_t/k\\\\0&1\\end{pmatrix},\n \\qquad \\mathsf R(\\theta)=\\begin{pmatrix}\\cos\\theta&\\sin\\theta\\\\\n -\\sin\\theta&\\cos\\theta\\end{pmatrix}.\n\\]\nThe latter acts as multiplication by \\(e^{-\\mathrm i\\theta}\\). In a single block interpret \\(S_{a_t}\\) by restriction.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 421,
+        "text": "The column \\(w=S_{a_t}(x,p)^{\\mathsf T}\\) satisfies\n\\[\n w'=\\begin{pmatrix}\\ell_t&k\\\\-k&-\\ell_t\\end{pmatrix}w,\\qquad\n (B_tw)'=k\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}B_tw .\n\\]\nThe extra term in the first component cancels because \\(\\ell_t'=\\ell_t^2\\). With \\(\\theta=k(\\eta_t-\\eta_s)\\), the forward map \\(M_{t,s}\\) is therefore\n\\[\n \\begin{aligned}\n M^{(1)}_{t,s}&=\\mathsf R(\\theta),\\\\\n M^{(2)}_{t,s}&=S_{a_t}^{-1} B_t^{-1}\\mathsf R(\\theta) B_s S_{a_s}.\n \\end{aligned}\n\\]\nIt solves the initial value problem at each \\(k>0\\). The determinant in each plane is one. Cancelling the middle factors and adding rotation angles gives \\(M_{t,t}=1\\), \\(M_{t,s}M_{s,r}=M_{t,r}\\) and \\(M_{t,s}^{-1}=M_{s,t}\\).",
+        "status": "computed",
+        "checks": [
+          433,
+          434,
+          435,
+          447,
+          448,
+          449
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 421,
+        "text": "There is a domain question. Multiplication by \\(B_t\\) alone is unbounded on our shear space because of \\(1/k\\). The displayed product first defines a matrix at each frequency. We next prove an estimate on that whole matrix before using it on a general vector.",
+        "status": "computed",
+        "checks": [
+          434,
+          447,
+          448,
+          449
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 422,
+        "text": "Rapid rotation does not change the length of an arrow. Only the unequal growth of the two coordinates can do that. Bounding this growth gives a single estimate for every wave, including waves too long to complete even one oscillation during the experiment.",
+        "status": "computed",
+        "checks": [
+          447,
+          448,
+          449
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 422,
+        "text": "Direct differentiation in the scaled shear plane gives\n\\[\n (|w|^2)'=2\\ell_t(w_1^2-w_2^2),\\qquad\n -2\\ell_t |w|^2\\le (|w|^2)'\\le2\\ell_t |w|^2 .\n\\]\nIntegration in either direction uses \\(\\ell_t\\,d\\eta=H\\,dt\\). Including stretch, for every \\(k>0\\),\n\\[\n \\boxed{\\|S_{a_t} M_{t,s} S_{a_s}^{-1}\\|\\le e^{H|t-s|}.}\n\\]\nThe inverse obeys the same bound with the times exchanged. Both endpoint scales are bounded on compact time intervals. Thus the map and inverse act boundedly on \\(\\mathfrak h\\) and on the spaces weighted by \\(\\sqrt k\\) or \\(k\\), since scalar real weights commute with these matrices.",
+        "status": "computed",
+        "checks": [
+          433,
+          447,
+          448,
+          449
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 422,
+        "text": "On a compact time interval the original conformal generator has norm at most \\(k\\) times a common constant. Integrate its equation using the bound just proved. This gives \\(\\|M_{t,s}(k)-1\\|\\le C k|\\eta_t-\\eta_s|\\) there, including the small frequency limit \\(M_{t,s}(0)=1\\) by continuation. The measure has no atom at zero. The singular intermediate factors have cancelled.",
+        "status": "computed",
+        "checks": [
+          447,
+          448,
+          449
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 422,
+        "text": "For a fixed vector, pointwise continuous dependence on \\(t,s\\) and this local uniform domination give joint strong continuity by dominated convergence. The identical argument covers transposes, inverses and the weighted norms. The area identities integrate to \\(\\omega_0(M_{t,s}Z,M_{t,s}Y)=\\omega_0(Z,Y)\\). We use strong continuity throughout, without demanding uniform convergence in operator norm.",
+        "status": "computed",
+        "checks": [
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 423,
+        "text": "A quarter turn of an arrow twice gives its negative. After the cylinder distorts the picture, an ordinary quarter turn on the page need no longer do the right job. Trace back, turn there, and carry forward. The resulting operation still squares to minus one and defines multiplication by the imaginary unit at the new time.",
+        "status": "computed",
+        "checks": [
+          449,
+          450,
+          451
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 423,
+        "text": "Choose the clock origin \\(0\\) as anchor and the complex structure \\(J_0 Z=\\mathrm i Z\\) there. This fixes quantum input. Write \\(E_t=M_{t,0}\\). The new symbol \\(E_t\\) is a linear transfer, distinct from the radial wave density \\(E\\).",
+        "status": "assumed"
+      },
+      {
+        "page": 423,
+        "text": "On the real space at time \\(t\\) set\n\\[\n J_t=E_t J_0 E_t^{-1},\\qquad\n \\langle Z,Y\\rangle_t=\\langle E_t^{-1}Z,E_t^{-1}Y\\rangle,\\qquad\n (u+\\mathrm i v)Z=uZ+v J_t Z\n\\]\nfor real \\(u,v\\). Denote this complex inner product space by \\(\\mathfrak h_t\\). Its real metric relative to the initial one is \\(G_t=E_t^{-\\mathsf T}E_t^{-1}\\), where \\(A^{-\\mathsf T}=(A^{-1})^{\\mathsf T}\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 423,
+        "text": "Conjugation gives \\(J_t^2=-1\\). The inverse transfer is a complex-linear surjective isometry to the complete space \\(\\mathfrak h\\), proving completeness. Also \\(2{\\rm Im}\\langle Z,Y\\rangle_t=\\omega_0(Z,Y)\\). In the real pairing \\(G_t J_t=J_0\\), by symplecticity. Since \\(M_{t,s}=E_t E_s^{-1}\\),\n\\[\n J_tM_{t,s}=M_{t,s}J_s,\\qquad\n M_{t,s}^{\\mathsf T}G_t M_{t,s}=G_s .\n\\]\nThus the physical linear transfer is a unitary from \\(\\mathfrak h_s\\) onto \\(\\mathfrak h_t\\). These equations uniquely transport the initial metric and complex structure once the anchor is fixed.",
+        "status": "computed",
+        "checks": [
+          447,
+          448,
+          449,
+          450
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 424,
+        "text": "A state and a measuring instrument play different roles. Doubling the number used for a wave requires halving its calibration if the instrument is to read the same value. This rule explains the inverse transpose in the measurement formula.",
+        "status": "computed",
+        "checks": [
+          428,
+          450,
+          451,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 424,
+        "text": "Let \\(\\mathcal H_t=\\Gamma_{\\rm s}(\\mathfrak h_t)\\) be the Hilbert direct sum of symmetric tensor powers from degree zero upward, with vacuum \\(\\Omega_t=(1,0,\\ldots)\\). Write \\(\\mathscr F=\\Gamma_{\\rm s}(\\mathfrak h)\\). For a complex-linear unitary \\(L\\), \\(\\Gamma(L)\\) acts by \\(L^{\\otimes m}\\) on degree \\(m\\) and by identity on degree zero. For now let \\(C_t:\\mathfrak h_t\\to\\mathfrak h\\) be any unitary, interpreted as a real matrix on the original coordinates. Write \\(I_t=\\Gamma(C_t)\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 424,
+        "text": "Use regular Weyl operators \\(W_h(g)=\\exp[\\mathrm i\\sqrt h(a^\\dagger(g)+a(g))]\\) on \\(\\mathscr F\\), with \\([a(g),a^\\dagger(q)]=\\langle g,q\\rangle\\). For the classical reading \\(e^{2\\mathrm i{\\rm Re}\\langle f,Z\\rangle}\\) in the original coordinates choose\n\\[\n \\mathsf F_t=C_t^{-\\mathsf T},\\qquad \\pi_t(W(f))=I_t^* W_h(\\mathsf F_t f) I_t .\n\\]\nThe sans serif \\(\\mathsf F_t\\) acts on probes. The earlier \\(F_t(X)\\) maps radial profiles to the original configuration. The script letter \\(\\mathcal F_t\\) denotes the full reduced classical energy.",
+        "status": "assumed"
+      },
+      {
+        "page": 424,
+        "text": "Indeed \\({\\rm Re}\\langle \\mathsf F_tf,C_tZ\\rangle={\\rm Re}\\langle f,Z\\rangle\\). Since \\(C_t\\) preserves \\(\\omega_0\\), its inverse transpose does as well. Thus the product phase is always \\(e^{-\\mathrm i h\\,{\\rm Im}\\langle f,g\\rangle}\\) for labels \\(f,g\\). Replacing \\(C_t\\) by \\(L C_t\\) for a reference unitary \\(L\\) replaces \\(\\mathsf F_t\\) by \\(L \\mathsf F_t\\). Conjugation by \\(\\Gamma(L)\\) transforms creation of \\(g\\) to creation of \\(Lg\\), by the tensor definition, and likewise for the adjoint and Weyl exponential. This cancels the chart change in \\(\\pi_t\\).",
+        "status": "computed",
+        "checks": [
+          428,
+          450,
+          451,
+          452,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 424,
+        "text": "Use the \\href{https://arxiv.org/pdf/math-ph/0511030}{regular irreducible Fock representation} with field scale \\(\\sqrt h\\).",
+        "status": "cited",
+        "reference": "J. Dereziński, arXiv:math-ph/0511030",
+        "source_page": "pp. 24–25, Theorem 21, equation 40"
+      },
+      {
+        "page": 425,
+        "text": "We can compare spaces by winding every wave back to the start. We can then let a reference clock rotate the arrows. This second step changes the description of motion while preserving all the lengths. We choose its rate now so that the nonlinear energy in these coordinates will have a lower bound.",
+        "status": "computed",
+        "checks": [
+          449,
+          450,
+          452,
+          458,
+          459
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 425,
+        "text": "Let \\(\\gamma_t\\) be a dimensionless rotation rate and \\(\\sigma_t\\) its integral. Choose\n\\[\n \\gamma_t=a_t+a_t^{-1}+a_t^{-3},\\qquad\n \\sigma_t=\\frac{a_t-a_t^{-1}+(1-a_t^{-3})/3}{H}.\n\\]\nFor real \\(b\\) let \\(P(b)\\) multiply both channels by \\(e^{-\\mathrm i k b}\\). Fix\n\\[\n C_t=P(\\sigma_t) E_t^{-1},\\quad\n \\mathsf F_t=P(\\sigma_t) E_t^{\\mathsf T},\\quad\n P_{t,s}=P(\\sigma_t-\\sigma_s).\n\\]\nThis \\(\\sigma\\) is a choice of coordinates. Physical end time remains \\(L_*t\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 425,
+        "text": "Differentiation gives \\(\\dot\\sigma_t=\\gamma_t\\) and \\(\\sigma_0=0\\). The dot denotes \\(\\partial_t\\). Each \\(P(b)\\) is orthogonal and complex-linear on \\(\\mathfrak h\\). Thus \\(C_t\\) is a unitary from \\(\\mathfrak h_t\\) and the displayed \\(\\mathsf F_t\\) is its real inverse transpose. The coordinate expression for the wave transfer is particularly simple,\n\\[\n C_t M_{t,s} C_s^{-1}=P_{t,s}.\n\\]\nThe maps in this formula act strongly continuously in the reference real space, also with the frequency weights. For rotations use dominated convergence with constant bound one.",
+        "status": "computed",
+        "checks": [
+          449,
+          450,
+          451,
+          452,
+          458
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 425,
+        "text": "\\textbf{Two ways to compare a wave.} Travel along the top and then down, or down and then along the bottom. Both paths give the same vector. Taking symmetric tensor powers gives the quantum square. Checks 449, 450 and 452 through 454.",
+        "figure": "fiber-square",
+        "tikz": "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\sffamily\\small]\n\\foreach \\x/\\u in {0/s,9/t}{\n\\node[draw=sea,fill=mist,rounded corners,minimum width=2.65cm,minimum height=.78cm]at(\\x,2.35){\\(\\mathfrak h_{\\u}\\)};\n\\node[draw=ink,rounded corners,minimum width=2.65cm,minimum height=.78cm]at(\\x,0){\\(\\mathfrak h\\)};\n\\draw[thick,rust,-{Stealth}](\\x,1.88)--node[right]{\\(C_{\\u}\\)}(\\x,.48);}\n\\draw[very thick,sea,-{Stealth}](1.45,2.35)--node[above]{wave transfer \\(M_{t,s}\\)}(7.55,2.35);\n\\draw[very thick,ink,-{Stealth}](1.45,0)--node[above]{rotation \\(P_{t,s}\\)}(7.55,0);\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          449,
+          450,
+          452,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 426,
+        "text": "A two-wave state acquires the product of the two rotation phases. With three waves there are three factors. Each factor has length one, so each part keeps its probability. Even if the state has infinitely many parts, the sum of those probabilities stays one.",
+        "status": "computed",
+        "checks": [
+          449,
+          450,
+          452,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 426,
+        "text": "A section \\(t\\mapsto\\psi_t\\in\\mathcal H_t\\) is continuous when \\(I_t\\psi_t\\) is continuous in \\(\\mathscr F\\). For a map between fibers use the corresponding two endpoint identifications. Set\n\\[\n \\boxed{U^0(t,s)=\\Gamma(M_{t,s}):\\mathcal H_s\\longrightarrow\\mathcal H_t.}\n\\]\nThe superscript \\(0\\) marks the linearized equations at positive \\(\\Lambda\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 426,
+        "text": "By definition \\(U^0(t,s)=\\Gamma(M_{t,s})\\). The single-wave unitary preserves tensor inner products and commutes with permutations when applied in all slots. The inverse on each symmetric power uses \\(M_{s,t}\\). Taking the Hilbert direct sum proves unitarity, preservation of the vacuum, and\n\\[\n U^0(t,t)=1,\\qquad U^0(t,r)U^0(r,s)=U^0(t,s),\\qquad\n U^0(t,s)^*=U^0(s,t).\n\\]\nIn the common coordinates \\(I_t U^0(t,s) I_s^*=\\Gamma(P_{t,s})\\). On degree \\(m\\) the multiplier is\n\\(\\exp[-\\mathrm i(\\sigma_t-\\sigma_s)\\sum_{j=1}^m k_j]\\).\nDominated convergence over frequencies and particle number proves joint strong continuity. No bound on the expected particle number is needed.",
+        "status": "computed",
+        "checks": [
+          449,
+          450,
+          452,
+          453
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 426,
+        "text": "Set \\(D=h\\,d\\Gamma(k)\\), multiplication by \\(h\\sum_j k_j\\) with its maximal square-integrability domain. The phase gives, for \\(\\phi\\in{\\rm Dom}(D)\\),\n\\[\n \\mathrm i h\\partial_t\\Gamma(P_{t,s})\\phi\n     =\\gamma_t D\\,\\Gamma(P_{t,s})\\phi .\n\\]\nFor the norm derivative, difference quotients are dominated on compact time intervals by a constant times \\((\\sum_j k_j)|\\phi_m|\\) in each sector. The free generator depends on the chosen coordinates. The abstract free transfer does not.",
+        "status": "computed",
+        "checks": [
+          417,
+          452,
+          453,
+          458
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 427,
+        "text": "Predict a reading in either of two ways. Carry the state forward and use the final instrument. Or find which combination of earlier readings becomes the desired reading and measure that combination at the start. The mean phase agrees for every state. The comparison also works for averages of ordered products of phase operators.",
+        "status": "computed",
+        "checks": [
+          428,
+          451,
+          452,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 427,
+        "text": "Take the real transpose of \\(C_t M_{t,s}=P_{t,s}C_s\\) and rearrange. This gives\n\\[\n P_{t,s}^* \\mathsf F_t=\\mathsf F_s M_{t,s}^{\\mathsf T}.\n\\]\nHere \\(P_{t,s}^*\\) is also the real transpose. Tensor covariance of the Weyl exponential then gives\n\\[\n \\begin{aligned}\n I_s U^0(t,s)^*\\pi_t(W(f))U^0(t,s) I_s^*\n   &=W_h(P_{t,s}^* \\mathsf F_t f)\\\\\n   &=W_h(\\mathsf F_s M_{t,s}^{\\mathsf T}f).\n \\end{aligned}\n\\]\nThis proves the stated covariance on the entire real label space. The transpose follows from pulling back a reading. It is generally different from the inverse that transports a state backward. Inserting \\(U^0 U^{0*}=1\\) proves the product assertion.",
+        "status": "computed",
+        "checks": [
+          428,
+          450,
+          451,
+          452,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 427,
+        "text": "For a unit coherent state with center \\(Z\\in\\mathfrak h_s\\), the degree \\(m\\) component is\n\\[\n \\Psi^{(s)}_{Z,m}=e^{-\\|Z\\|_s^2/(2h)}\n       (Z/\\sqrt h)^{\\otimes m}/\\sqrt{m!}.\n\\]\nThe exponential series gives unit norm. The transfer sends it to \\(\\Psi^{(t)}_{M_{t,s}Z}\\). In particular, with \\(Z_t=M_{t,s} Z\\),\n\\[\n \\langle\\pi_t(W(f))\\rangle_{\\Psi^{(t)}_{Z_t}}\n =e^{-h\\|E_t^{\\mathsf T} f\\|^2/2}\n  e^{2\\mathrm i{\\rm Re}\\langle f,Z_t\\rangle}.\n\\]\nThe first factor follows from \\(\\|\\mathsf F_t f\\|=\\|E_t^{\\mathsf T}f\\|\\). The second follows from the real pairing. Thus a nonconstant reading can coexist with exact conservation of quantum norm.",
+        "status": "computed",
+        "checks": [
+          418,
+          421,
+          428,
+          451,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 428,
+        "text": "The spaces can all be written using a common set of coordinates. That alone does not mean that unchanged instruments have the same behavior in those coordinates. Very short shear waves distinguish any two times, even when one tests every possible change of quantum state coordinates.",
+        "status": "computed",
+        "checks": [
+          431,
+          436,
+          449,
+          454,
+          455
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 428,
+        "text": "For \\(k\\) large at fixed \\(t\\), on the shear block\n\\[\n E_t=S_{a_t}^{-1}\\mathsf R(k(\\eta_t-\\eta_0))+O_t(k^{-1}).\n\\]\nIndeed \\(S_{a_0}=1\\), both triangular matrices differ from identity by \\(O_t(k^{-1})\\), and rotations have norm one. Choose real shear unit probes \\(f_j\\) on disjoint bands \\(j<k<j+1\\). In the transpose the endpoint scaling acts first. Thus\n\\[\n \\|\\mathsf F_t f_j\\|^2\\longrightarrow a_t^{-2},\\qquad \\mathsf F_t f_j\\rightharpoonup0 .\n\\]\nThe latter follows by disjoint support and bounded norms.",
+        "status": "computed",
+        "checks": [
+          431,
+          434,
+          449,
+          454,
+          455
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 428,
+        "text": "If \\(v_j\\rightharpoonup0\\) and \\(\\|v_j\\|^2\\to b\\), then \\(W_h(v_j)\\to e^{-hb/2}1\\) weakly. Test between \\(W_h(u)\\Omega\\) and \\(W_h(v)\\Omega\\). All phases involving \\(v_j\\) tend to one and \\(\\|v_j+v-u\\|^2\\to b+\\|v-u\\|^2\\). The remaining matrix element is the original overlap times the stated scalar. Density and the uniform operator bound extend this to all vectors. Therefore\n\\[\n \\pi_t(W(f_j))\\ \\longrightarrow\\ e^{-h/(2a_t^2)}1_{\\mathcal H_t}\n \\quad\\hbox{weakly}.\n\\]\nA unitary intertwining unchanged labels at two times would preserve this limit. Since \\(H,h>0\\), the scalar distinguishes all times.",
+        "status": "computed",
+        "checks": [
+          418,
+          431,
+          432,
+          454,
+          455
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 428,
+        "text": "This distinguishes the members of our family. The earlier resonance proof separately ruled out exact linear covariance within every fixed bounded symplectic Fock realization considered there. In the common coordinates the measurements contain \\(\\mathsf F_t\\), which changes with time. A single abstract reference Hilbert space in a calculation does not give a single time-independent representation of the physical labels.",
+        "status": "computed",
+        "checks": [
+          436,
+          452,
+          454,
+          455
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 429,
+        "text": "The lowest-energy choice for the oscillator with its expansion paused is tempting. Test it on a wave that completes one turn in the rotating shear coordinates of the wave equation. Correcting the two endpoint scales cancels the stretch of the axes. One axis still leans into the other. The reading along the first axis detects this remaining effect.",
+        "status": "computed",
+        "checks": [
+          435,
+          436,
+          451,
+          456,
+          457
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 429,
+        "text": "For comparison alone let \\(\\pi_t^{\\rm fr}(W(f))=W_h(S_{a_t}^{-\\mathsf T}f)\\) denote the instantaneous frozen choice. Write \\(S_t^\\circ=S_{a_t}\\) on the shear plane and \\(N_{t,s}=S_t^\\circ M_{t,s}^{(2)}(S_s^\\circ)^{-1}\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 429,
+        "text": "If a unitary from the earlier frozen space to the later one implemented the prescribed pullback, its adjoint action would send \\(W_h(g)\\) to \\(W_h(N_{t,s}^{\\mathsf T}g)\\). Indeed take the final physical probe \\(f=(S_t^\\circ)^{\\mathsf T}g\\). For \\(t>s\\), put \\(k_m=2\\pi m/(\\eta_t-\\eta_s)\\) for positive integer \\(m\\). The rotation at that frequency is identity, leaving\n\\[\n N_{t,s}(k_m)=B_t^{-1} B_s=\n \\begin{pmatrix}1&\\beta_m\\\\0&1\\end{pmatrix},\\qquad\n \\beta_m=(\\ell_s-\\ell_t)/k_m\\ne0 .\n\\]",
+        "status": "computed",
+        "checks": [
+          428,
+          435,
+          451,
+          454,
+          456
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 429,
+        "text": "At fixed \\(m\\) choose real shear unit probes \\(g_j\\) on the disjoint intervals \\((k_m+1/(j+1),k_m+1/j)\\). The squared norm of \\(N_{t,s}^{\\mathsf T}g_j\\) tends to \\(1+\\beta_m^2\\) by continuity. Both sequences are weakly null. The weak limits would require\n\\[\n e^{-h/2}=e^{-h(1+\\beta_m^2)/2},\n\\]\na contradiction. This test uses ordinary wave packets. A pure momentum probe would miss the shear since \\(N_{t,s}(k_m)^{\\mathsf T}(0,1)^{\\mathsf T}=(0,1)^{\\mathsf T}\\). For departure at the anchor \\(s=0\\), the transported vacuum retains this correlation.",
+        "status": "computed",
+        "checks": [
+          431,
+          435,
+          436,
+          455,
+          456,
+          457
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 430,
+        "text": "Compare the first, second and third complete turns over the same interval. The excess in a particular measure of vacuum fluctuations falls to one quarter and then one ninth of its first value. The comparison is between two preparation rules for the same linear instrument.",
+        "status": "computed",
+        "checks": [
+          434,
+          435,
+          454,
+          456,
+          457
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 430,
+        "text": "Take \\(s=0,\\ t>0\\) and the normalized packets \\(g_j\\) of the preceding test. For \\(f_j=(S_t^\\circ)^{\\mathsf T}g_j\\), divide minus twice the logarithm of the vacuum Weyl expectation by \\(h\\). In the frozen prescription this is one. In the transported vacuum it tends to \\(1+\\beta_m^2\\) because \\(E_t=M_{t,0}\\). The excess is\n\\[\n \\boxed{\\beta_m^2=\\frac{(a_t-1)^4}{4\\pi^2 m^2 a_t^2}.}\n\\]\nIndeed \\(\\eta_t-\\eta_0=(1-1/a_t)/H\\) and \\(\\ell_0-\\ell_t=H(1-a_t)\\). The vacuum expectation of \\(W(u f_j)=e^{\\mathrm i u\\Phi(f_j)}\\) is the Gaussian characteristic function of the self-adjoint quadrature \\(\\Phi(f_j)\\). The excess compares variances in units of \\(h\\).",
+        "status": "computed",
+        "checks": [
+          430,
+          435,
+          451,
+          454,
+          456,
+          457
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 430,
+        "text": "\\textbf{Excess variance relative to the first transported resonance.} Each bar represents a separate narrow-band limit. The horizontal line at zero is the frozen prediction for the excess. Checks 435, 454, 456 and 457.",
+        "figure": "fiber-excess",
+        "tikz": "\\begin{tikzpicture}[x=1.63cm,y=3.3cm,font=\\sffamily\\small]\n\\draw[slate,-{Stealth}](0,0)--(0,1.19)node[above right]{\\(\\beta_m^2/\\beta_1^2\\)};\n\\foreach \\y/\\lab in {1/1,.5/{1/2}}{\n\\draw[slate!30](0,\\y)--(5.55,\\y);\\node[left]at(0,\\y){\\(\\lab\\)};}\n\\foreach \\x in {1,2,3,4,5}{\n\\fill[sea](\\x-.23,0)rectangle(\\x+.23,{1/(\\x*\\x)});\n\\node[below]at(\\x,-.015){\\(\\x\\)};}\n\\foreach \\x/\\lab in {2/4,3/9,4/16,5/25}{\n\\node[above,sea]at(\\x,{1/(\\x*\\x)}){\\(1/\\lab\\)};}\n\\draw[thick,rust,-{Stealth}](0,0)--(5.8,0)node[right]{\\(m\\)};\n\\node[left]at(0,0){\\(0\\)};\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          435,
+          454,
+          456,
+          457
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 430,
+        "text": "The graph is a prediction of the two mathematical vacuum prescriptions. Experimental preparation and detection on a physical cylinder are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 431,
+        "text": "A rotating camera changes the apparent speed of a moving point. To describe the point in the camera, remove its old free motion and insert the rotation seen in the new picture. Keep the remaining interaction. When comparing energies with the original picture, undo the camera contribution exactly once.",
+        "status": "computed",
+        "checks": [
+          412,
+          414,
+          447,
+          452,
+          458,
+          459,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 431,
+        "text": "Let \\(V=C_t Z\\). Write \\(\\mathcal F_t(Z)=2a_t\\int y E\\,dr\\) for the positive moving-frame Einstein energy of regular chart data, with radial reconstruction \\(y>0\\) and nonnegative density \\(E\\). Its quadratic part is \\(\\mathcal D_t\\). Put\n\\[\n \\Delta_t(V)=\\gamma_t d(V)-\\mathcal D_t(C_t^{-1}V).\n\\]",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 431,
+        "text": "The linear flow in \\(Z\\) has generator \\(A_t\\) and in \\(V\\) has generator \\(-\\mathrm i k\\gamma_t\\). Differentiate the transfer on bounded frequency bands to get\n\\[\n \\dot C_t C_t^{-1}=-\\mathrm i k\\gamma_t-C_t A_t C_t^{-1}.\n\\]\nOur convention is \\(\\omega_0(X_F,Y)=dF[Y]\\) for a Hamiltonian vector field. Thus in a real pair a quadratic Hamiltonian has generator \\(-J_0\\) times half its real Hessian. For a symplectic \\(C_t\\), \\(C_t X_F(Z)=X_{F\\circ C_t^{-1}}(V)\\) by the chain rule. Hence the displayed difference is precisely \\(X_{\\Delta_t}\\). The linear identity extends on \\(kZ\\in\\mathfrak h\\) by truncation, using the weighted bounds.",
+        "status": "computed",
+        "checks": [
+          412,
+          414,
+          427,
+          447,
+          452,
+          458,
+          459,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 431,
+        "text": "It follows that the transformed classical generator, normalized at zero, is\n\\[\n \\boxed{\\mathcal G_t(V)=\\gamma_t d(V)+\n     (\\mathcal F_t-\\mathcal D_t)(C_t^{-1}V).}\n\\]\nThis is an identity of Hamiltonians on the regular chart. For the equations it applies wherever the classical vector fields and derivatives exist. It makes no global existence assumption for the nonlinear metric. Setting \\(\\mathcal F_t=\\mathcal D_t\\) leaves exactly the coordinate generator of the free transfer.",
+        "status": "computed",
+        "checks": [
+          412,
+          415,
+          416,
+          452,
+          458,
+          459,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 432,
+        "text": "The old free energy is subtracted. If it were larger than the new rotation term the difference might have the wrong sign. The length estimate for the waves tells us how fast the reference arrows can be chosen to turn so that the difference stays positive for every nonzero regular wave of finite energy.",
+        "status": "computed",
+        "checks": [
+          412,
+          427,
+          448,
+          458,
+          459
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 432,
+        "text": "Since \\(C_t^{-1}=E_tP(-\\sigma_t)\\), the estimate from the anchor gives\n\\[\n \\mathcal D_t(C_t^{-1}V)\n =a_t^{-1}\\|\\sqrt k S_{a_t}E_t P(-\\sigma_t)V\\|^2\n \\le a_t^{-1}e^{2H|t|}d(V).\n\\]\nHere the rotations commute with the frequency weight. Now\n\\[\n a_t\\gamma_t=1+a_t^2+a_t^{-2}\n \\ge 1+\\max(a_t^2,a_t^{-2})=1+e^{2H|t|}.\n\\]\nConsequently \\(\\Delta_t(V)\\ge d(V)/a_t\\) and \\(\\mathcal G_t(V)\\ge d(V)/a_t\\) by positivity of \\(\\mathcal F_t\\). The rate is sufficient and is a choice. This lower bound belongs to the moving coordinates.",
+        "status": "computed",
+        "checks": [
+          427,
+          448,
+          449,
+          452,
+          458,
+          459
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 432,
+        "text": "\\textbf{Accounting for the coordinate change.} In each row the indicated sum equals the quantity on the left. Removing the same \\(\\Delta_t\\) from the lower row restores the original Einstein energy. Box widths are schematic. Checks 412, 448, 458, 459 and 466.",
+        "figure": "fiber-balance",
+        "tikz": "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\sffamily\\small]\n\\foreach \\y/\\u/\\v in {1.55/{\\gamma_t d}/{\\mathcal D_t},0/{\\mathcal G_t}/{\\mathcal F_t}}{\n\\node[anchor=east]at(0,\\y){\\(\\u\\ =\\)};\n\\filldraw[draw=sea,fill=mist,rounded corners](.15,\\y-.43)rectangle(4,\\y+.43);\n\\node[sea]at(2.07,\\y){\\(\\v(C_t^{-1}V)\\)};\n\\node at(4.56,\\y){\\(+\\)};\n\\filldraw[draw=rust,fill=sand,rounded corners](5.13,\\y-.43)rectangle(8.25,\\y+.43);\n\\node[rust]at(6.69,\\y){\\(\\Delta_t(V)\\)};}\n\\draw[thick,sea,-{Stealth}](2.06,1.05)--(2.06,.5);\n\\draw[dashed,rust](6.7,1.05)--(6.7,.5);\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          412,
+          448,
+          458,
+          459,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 432,
+        "text": "For \\(V\\ne0\\) in the chart define \\(L(t,V)=\\log[\\mathcal G_t(V)/(\\gamma_t d(V))]\\). The margin makes this real. At the zero profile the energy is zero and a logarithmic ratio is unnecessary.",
+        "status": "computed",
+        "checks": [
+          414,
+          415,
+          458,
+          459,
+          460
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 433,
+        "text": "For a limited collection of regular waves we can approximate the logarithm of the energy ratio using sums of sines and cosines. We choose the sums to be zero at the empty profile. Replacing the phase readings by quantum operations then supplies an interaction. We fix the same list of probes throughout a run.",
+        "status": "computed",
+        "checks": [
+          416,
+          422,
+          437,
+          458,
+          459,
+          460
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 433,
+        "text": "Use nested compact test sets indexed by \\(n\\ge1\\). Bound \\(|t|\\) by \\(n\\). Each of the four profiles \\(X_i,U_i\\) is \\((1-u)^3 w(u)\\) with \\(u=\\rho^2/(1+\\rho^2)\\) and \\(\\|w\\|_{C^2}+{\\rm Lip}(w'')\\le n\\). Require the radial scale, Jacobian, reconstruction \\(y\\) and \\(d(Z)\\) to be at least \\(1/n\\). Include the separated rings and the two nonzero pure stretch tests at zero time in every set. Map the data to \\((t,V)\\) by \\(V=C_tZ\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 433,
+        "text": "The profile compactness and radial continuity proof applies unchanged before the map. Strong continuity with local uniform bounds gives joint continuity on the data, also for \\(kV\\). The map is injective, so the images are compact and the inverse on each image is continuous. Thus \\(L\\) is continuous there. Adjoin \\((t,0)\\) for \\(|t|\\le n\\) with assigned value zero. This new compact piece is disjoint from the other compact piece.",
+        "status": "computed",
+        "checks": [
+          413,
+          416,
+          422,
+          437,
+          448,
+          449,
+          452,
+          458,
+          460
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 433,
+        "text": "Choose a finite paired sum with complex polynomial coefficients in \\(t\\) and complex step probes of bounded frequency support away from zero,\n\\[\n b_n(t,V)=\\sum_f c_f(t)e^{2\\mathrm i{\\rm Re}\\langle f,V\\rangle},\n \\quad c_{-f}=\\overline{c_f},\\quad b_n(t,0)=0,\\quad\n |b_n-L|<1/(96n)\n\\]\non the enlarged compact set. One choice is the first admissible sum in a fixed enumeration with rational data. This is an existence prescription.",
+        "status": "assumed"
+      },
+      {
+        "page": 433,
+        "text": "Indeed the real algebra separates times by polynomials and distinct vectors by taking phases of suitably scaled dense probes. It contains constants. Keep the total error including rational perturbations below \\(1/(192n)\\), then subtract the value at \\(V=0\\). The error is below twice the tolerance. The coefficient of the zero probe is adjusted by this subtraction.",
+        "status": "computed",
+        "checks": [
+          418,
+          422,
+          451,
+          460
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 433,
+        "text": "We use the \\href{https://apps.math.msu.edu/PageSpace/pb/jeffrey-schenker/Teaching/920Notes.pdf}{real Stone--Weierstrass theorem} on each of these compact sets.",
+        "status": "cited",
+        "reference": "J. Schenker, Functional Analysis Lecture Notes",
+        "source_page": "p. 127, Theorem 19.2"
+      },
+      {
+        "page": 434,
+        "text": "Remove one wave with a weight set by its frequency. Apply the square root of the interaction factor to what remains. Square the length and multiply by the positive rotation rate. This makes the energy nonnegative. The rule has a well-defined quantum evolution even as its coefficients change. Place the starting state in the common coordinates, evolve it there, and convert it back at the arrival time.",
+        "status": "computed",
+        "checks": [
+          417,
+          419,
+          420,
+          453,
+          461,
+          462,
+          463
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 434,
+        "text": "Fix \\(h>0\\) and \\(n=n(h)\\) as specified below. In \\(\\mathscr F\\) set \\(B_h(t)=\\sum_f c_f(t) W_h(f)\\), \\(T_h(t)=e^{B_h(t)}\\). Use the weighted removal map \\(A_h\\) with \\(A_h^* A_h=D\\). It extracts one variable \\(\\xi\\) from the symmetric \\((m+1)\\)-particle wave and multiplies by \\(\\sqrt{h k(\\xi)(m+1)}\\). Choose the form\n\\[\n q_t[\\psi]=\\gamma_t\\|(1\\otimes T_h(t)^{1/2})A_h\\psi\\|^2,\n \\qquad \\mathscr V={\\rm Dom}(\\sqrt D).\n\\]",
+        "status": "assumed"
+      },
+      {
+        "page": 434,
+        "text": "With \\(M=\\sum_f|c_f(t)|\\), pairing makes \\(B_h\\) self-adjoint with norm at most \\(M\\). We have \\(\\gamma_t e^{-M}\\|A_h\\psi\\|^2\\le q_t[\\psi]\\le\\gamma_t e^M\\|A_h\\psi\\|^2\\). Thus it is closed and defines a positive self-adjoint \\(K_h(t)\\). Polarizing \\(\\|\\psi\\|^2+q_t[\\psi]/h\\) gives smooth inner products on the same dense space, uniformly equivalent to its graph norm on each compact time interval. This follows from polynomial time dependence, smooth \\(\\gamma_t>0\\) and the norm exponential series.",
+        "status": "computed",
+        "checks": [
+          417,
+          418,
+          419,
+          420,
+          440,
+          458,
+          461,
+          462
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 434,
+        "text": "The constant form domain theorem gives the propagator for \\(1+K_h(t)/h\\). Multiply it by \\(e^{\\mathrm i(t-s)}\\) to obtain \\(Y_h(t,s)\\) for \\(K_h(t)/h\\). Uniqueness joins compact intervals. Define\n\\[\n \\boxed{U_h(t,s)=I_t^*Y_h(t,s)I_s .}\n\\]\nThis gives joint strong continuity, adjoint inverse and composition by cancellation. It carries the time \\(s\\) operator domain onto the time \\(t\\) domain in these coordinates. For initial data there, \\(\\phi(t)=I_t U_h(t,s)\\psi_s\\) solves \\(\\mathrm i h\\dot\\phi=K_h(t)\\phi\\) in norm. For form data the equation holds in the form dual.",
+        "status": "computed",
+        "checks": [
+          419,
+          420,
+          452,
+          453,
+          461,
+          462
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 434,
+        "text": "Apply the \\href{https://arxiv.org/pdf/2112.11063}{form representation and evolution results} after translating the time origin on each interval.",
+        "status": "cited",
+        "reference": "A. Balmaseda, D. Lonigro and J. M. Pérez-Pardo, arXiv:2112.11063",
+        "source_page": "pp. 12–13, Assumption 3.8, Proposition 3.9 and Theorem 3.10, especially (v)"
+      },
+      {
+        "page": 435,
+        "text": "An empty state stays empty. Very long waves cost arbitrarily little. To detect the interaction add a wave outside the frequencies used by the probes. Its energy can now accompany a transition among the other waves. The free evolution cannot produce this transition.",
+        "status": "computed",
+        "checks": [
+          417,
+          420,
+          437,
+          461,
+          462,
+          463,
+          464
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 435,
+        "text": "The form lower bound gives \\(\\ker K_h(t)=\\ker A_h=\\mathbb C\\Omega\\), since positive frequencies have strictly positive sum in each nonempty sector. The constant unit vacuum solves the equation, so \\(U_h(t,s)\\Omega_s=\\Omega_t\\). A normalized constant stretch wave on \\((\\epsilon/2,\\epsilon)\\) with measure \\(k\\,dk\\) has mean frequency \\(7\\epsilon/9\\). Its energy is at most \\(\\gamma_t e^M h\\,7\\epsilon/9\\), proving zero gap. If the classical interaction is switched off, choose \\(b_n=0\\). Then \\(K_h=\\gamma_t D\\) and \\(U_h=U^0\\).",
+        "status": "computed",
+        "checks": [
+          417,
+          420,
+          453,
+          458,
+          461,
+          462,
+          463
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 435,
+        "text": "For the actual interaction take \\(t=0\\). There \\(C_0=1,\\ \\gamma_0=3,\\ \\mathcal D_0=d\\). For pure stretches with zero momenta, zero shear and \\(I=\\tfrac14\\int\\rho(\\partial_\\rho X_1)^2d\\rho\\) equal to \\(\\log 2,2\\log 2\\), the radial result gives \\(\\mathcal F_0=2(1-e^{-I})\\), \\(d=2I\\). The two ratios \\(\\mathcal G_0/(3d)\\) are \\((2+1/(2\\log2))/3\\) and \\((2+3/(8\\log2))/3\\). Both lie below one and differ by \\(1/(24\\log2)\\). Their log separation exceeds \\(2/96\\). Thus \\(b_n(0,\\cdot)\\) is nonconstant for every \\(n\\).",
+        "status": "computed",
+        "checks": [
+          415,
+          424,
+          437,
+          458,
+          459,
+          460,
+          464
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 435,
+        "text": "After combining repeated probes, distinct \\(W_h(f)\\Omega\\) are independent by the coherent Vandermonde argument. Thus \\(B_h(0)\\Omega\\) has a nonvacuum component and so does \\(T_h(0)\\Omega\\) by taking the logarithm. Factor off a normalized one-particle wave in a bounded band outside every probe. On the remaining space write \\(u=(1-|\\Omega\\rangle\\langle\\Omega|)T_h(0)\\Omega\\), using the remaining vacuum and coefficient. The graph bound of check 439 gives \\(u\\) finite form energy. Between remaining ket \\(\\Omega\\) and bra \\(u\\) with that same extra wave, only removal of the extra particle contributes on the ket. The form element is \\(3h\\langle k\\rangle\\|u\\|^2>0\\), whereas the free one is zero by orthogonality.",
+        "status": "computed",
+        "checks": [
+          418,
+          423,
+          439,
+          444,
+          445,
+          460,
+          461,
+          464
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 435,
+        "text": "The derivative in the form dual therefore distinguishes the propagators. If both implemented the same linear Weyl pullback for every interval, irreducibility would make them differ only by phases. Vacuum preservation fixes those phases to one, contradicting this matrix element.",
+        "status": "computed",
+        "checks": [
+          419,
+          420,
+          453,
+          454,
+          461,
+          462,
+          464
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 436,
+        "text": "A wave prepared around specified classical readings should have a sharply concentrated energy as the quantum scale decreases. We bound the entire error vector. Then we remove the known change of coordinates from the answer. This tests the interaction even for large regular waves.",
+        "status": "computed",
+        "checks": [
+          421,
+          422,
+          459,
+          465,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 436,
+        "text": "At level \\(n\\), set \\(M_n=\\max_{|t|\\le n}\\sum_f |c_f(t)|\\), \\(P_n=\\max_f\\|f\\|\\) including zero, and\n\\[\n L_n^*=e^{M_n}(1+M_n)(1+P_n),\\qquad\n s_n=(n\\max_{j\\le n}L_j^*)^{-2}.\n\\]\nChoose the largest \\(n\\) with \\(h\\le s_n\\), or one if none exists. Keep it fixed for all times at this \\(h\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 436,
+        "text": "For \\(V,kV\\in\\mathfrak h\\), write \\(\\Psi_V=I_t\\Psi^{(t)}_Z\\), \\(d=d(V)\\), \\(b=b_n(t,V)\\). The removal estimate gives\n\\[\n \\|(K_h(t)-\\gamma_t d e^b)\\Psi_V\\|\n \\le\\gamma_t e^M[(\\sqrt h+h M P_n)\\|k V\\|+d\\sqrt h M P_n].\n\\]\nIndeed \\(A_h\\Psi_V=\\sqrt k V\\otimes\\Psi_V\\). Acting back uses \\(\\sqrt h\\,a^\\dagger(kV)T_h\\Psi_V\\). Each word of length \\(j\\) displaces the label by at most \\(hjP_n\\), and the centered creation norm is \\(\\sqrt h\\|kV\\|\\). Summing with weights \\(M^j/j!\\) gives the first term and convergence in the adjoint graph. The phase error \\(\\|(T_h-e^b)\\Psi_V\\|\\le e^M\\sqrt h M P_n\\) gives the second.",
+        "status": "computed",
+        "checks": [
+          417,
+          418,
+          421,
+          422,
+          438,
+          439,
+          442,
+          461,
+          465
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 436,
+        "text": "On each fixed compact test set, \\(kV,d,\\gamma_t,\\mathcal G_t\\) are bounded. We have \\(n\\to\\infty\\) and eventually \\(\\sqrt h L_n^*\\le1/n\\) as \\(h\\downarrow0\\). The scalar error is at most \\(\\mathcal G_t(e^{1/(96n)}-1)\\). Thus uniformly there,\n\\[\n \\boxed{\\|(K_h(t)-\\Delta_t(V)-\\mathcal F_t(Z))\\Psi_V\\|\n       =\\|(K_h(t)-\\mathcal G_t(V))\\Psi_V\\|\\longrightarrow0 .}\n\\]\nAt zero the vacuum gives exact equality to zero. The subtraction uses a scalar evaluated at the preparation. It compares classical energy functions and does not construct a new operator by subtracting a state-dependent energy.",
+        "status": "computed",
+        "checks": [
+          415,
+          416,
+          421,
+          422,
+          448,
+          452,
+          458,
+          459,
+          460,
+          465,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 436,
+        "text": "Fixed-\\(h\\) equality with every classical energy, basis independence of the interaction prescription and convergence of nonlinear trajectories are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 437,
+        "text": "We tested the direction in which states travel and the reverse direction in which readings are compared. We also tested a full rotation, the energy correction and a transition between different states. The finite tests check the algebra. Estimates and density arguments in the proofs extend the statements to infinitely many waves.",
+        "status": "computed",
+        "checks": [
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          453,
+          454,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 437,
+        "text": "447 / Generators of stretch and shear / 2,000",
+        "status": "computed",
+        "checks": [
+          447
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "448 / Length growth and both bounds / 1,200",
+        "status": "computed",
+        "checks": [
+          448
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "449 / Transfer products and inverse / 3,700",
+        "status": "computed",
+        "checks": [
+          449
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "450 / Metric and complex structure / 2,000",
+        "status": "computed",
+        "checks": [
+          450
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "451 / Dual pairing and oriented area / 250",
+        "status": "computed",
+        "checks": [
+          451
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "452 / Rotation and two endpoint charts / 1,500",
+        "status": "computed",
+        "checks": [
+          452
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "453 / Tensor phases and norm / 500",
+        "status": "computed",
+        "checks": [
+          453
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "454 / Pullback of all linear probes / 750",
+        "status": "computed",
+        "checks": [
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "455 / High frequency and weak limits / 1,050",
+        "status": "computed",
+        "checks": [
+          455
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "456 / Residual shear after freezing / 2,000",
+        "status": "computed",
+        "checks": [
+          456
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "457 / Resonance excess / 800",
+        "status": "computed",
+        "checks": [
+          457
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "458 / Positive rotation rate / 800",
+        "status": "computed",
+        "checks": [
+          458
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "459 / Hamiltonian of the chart / 3,200",
+        "status": "computed",
+        "checks": [
+          459
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "460 / Log separation and zero label / 1,200",
+        "status": "computed",
+        "checks": [
+          460
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "461 / Positive removal form / 1,600",
+        "status": "computed",
+        "checks": [
+          461
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "462 / Unitary evolution and phase shift / 4,000",
+        "status": "computed",
+        "checks": [
+          462
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "463 / Soft stretch packet / 800",
+        "status": "computed",
+        "checks": [
+          463
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "464 / Transition with an extra wave / 1,200",
+        "status": "computed",
+        "checks": [
+          464
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "465 / Coherent error bounds / 1,200",
+        "status": "computed",
+        "checks": [
+          465
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "466 / Return to the Einstein energy / 1,200",
+        "status": "computed",
+        "checks": [
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 437,
+        "text": "Each implementation ran 30,950 new comparisons and 641,361 overall. The six use a common exact integer program. Separate symbolic Wolfram tests cover the zero-frequency limit and high-frequency estimate of the transfer, the transpose, resonances, the sign of the changing coordinates, a time-dependent two-state propagator and the energy comparison. The counts exclude those symbolic tests. No numerical time stepping was used.",
+        "status": "cited",
+        "reference": "Local comparison 4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "source_page": "Checks 447 through 466 and repeat of 1 through 446"
+      },
+      {
+        "page": 437,
+        "text": "Numerical fitting of the entire sequence of compact sets and experimental tests are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 438,
+        "text": "I started with the failure of the fixed Fock representations tested above to implement the linear wave motion. I tried a new lowest-energy choice at each time and found a shear left after one turn. I then transported the original lengths with the actual waves. The freedom to rotate the resulting coordinates provided a way to keep the nonlinear generator positive.",
+        "status": "computed",
+        "checks": [
+          436,
+          448,
+          450,
+          453,
+          454,
+          456,
+          457,
+          458,
+          459
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 438,
+        "text": "The parent is \\texttt{88718ea19176f85a0e7f2ae3b54f3b5d33f7c2e5}. The calculation object is \\texttt{4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0}. It identifies the exact source and output snapshot. Checks 408 through 426 supply the moving Einstein energy and removal estimates. Checks 427 through 446 supply the linear map, weak limits and ordering tests. The present construction uses an anchor, a rotation, a choice of probes and a positive ordering. No uniqueness of the quantization or priority is claimed.",
+        "status": "cited",
+        "reference": "Previous revision and calculation snapshot",
+        "source_page": "Parent 88718ea19176f85a0e7f2ae3b54f3b5d33f7c2e5 and twelve-path calculation object 4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 438,
+        "text": "The complex amplitude \\(Z\\) is viewed in the underlying real space of the moving canonical profiles. \\(E_t\\) carries waves from zero. \\(C_t\\) gives the rotating coordinates \\(V\\), \\(\\mathsf F_t\\) acts on probes and \\(I_t\\) carries Fock states to common coordinates. \\(U_i\\) in a profile pair is a momentum. \\(U^0\\) and \\(U_h\\) with two time arguments are propagators. \\(D\\) is the frequency sum times \\(h\\), \\(\\mathcal D_t\\) is the quadratic classical energy and \\(\\mathcal G_t=\\mathcal F_t\\circ C_t^{-1}+\\Delta_t\\) includes the coordinate correction.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 438,
+        "text": "I corrected the ledger locator for Schenker's Theorem 19.2 from 111 to printed page 127. I simplified the entire resonant matrix equality after simplification of only one side left the symbolic test undecided. Review clarified the factor of two in the real Hessian, the sampled matrices, the distinction between a quadrature and its Weyl exponential, and the scope of the two inequivalence tests, complex amplitudes as real vectors, the graph estimate citation, the notation for the probe map and the scope of the high-frequency and uniqueness statements. I specified the order of operations, the total approximation tolerance and the distinction between phase products and measurement protocols. I aligned the lift test with its proof. I repeated the six runs after the code clarifications. The activity record gives assignments and replies for /root/terminology, /root/record\\_audit and /root/master\\_audit.",
+        "status": "cited",
+        "reference": "Source and review record",
+        "source_page": "Theorem 19.2, printed p. 127. Checks 447 through 466 and activity record"
+      },
+      {
+        "page": 438,
+        "text": "Run \\texttt{source my-venv/bin/activate} and \\texttt{make verify}. The emitter \\texttt{checks/program.py} supplies Rust via Cargo, C via CMake, C++, Python, Ruby and local Wolfram. Use \\texttt{python scripts/documents.py --write}, then \\texttt{make build} and \\texttt{make check}.",
+        "status": "cited",
+        "reference": "Local execution",
+        "source_page": "Project root, scripts/verify.sh and scripts/documents.py"
       }
     ],
     "MASTER-provenance": [
@@ -28196,10 +29447,10 @@
       },
       {
         "page": 6,
-        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Quantum selection” for the latest tests. “Zero Lambda” marks controls.",
+        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Hilbert spaces” for the latest evolution results. “Zero Lambda” marks controls.",
         "status": "cited",
         "reference": "Integration of the gravity studies",
-        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–418 and master 352–502. Quantum selection begins on 399 and 483"
+        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–438 and master 352–522. Hilbert spaces begin on 419 and 503"
       },
       {
         "page": 6,
@@ -57639,7 +58890,7 @@
         "text": "The \\href{https://apps.math.msu.edu/PageSpace/pb/jeffrey-schenker/Teaching/920Notes.pdf}{real approximation theorem} applies on a compact space to a separating real algebra containing the constants.",
         "status": "cited",
         "reference": "J. Schenker, Functional Analysis Lecture Notes",
-        "source_page": "p. 111, Theorem 19.2"
+        "source_page": "p. 127, Theorem 19.2"
       },
       {
         "page": 474,
@@ -59456,6 +60707,1236 @@
       {
         "page": 502,
         "text": "From the project root run \\texttt{source my-venv/bin/activate} and \\texttt{make verify}. The emitter \\texttt{checks/program.py} supplies Rust through Cargo, C through CMake, C++, Python, Ruby and the installed Wolfram kernel. Run \\texttt{python scripts/documents.py --write}, then \\texttt{make build} and \\texttt{make check}.",
+        "status": "cited",
+        "reference": "Local execution",
+        "source_page": "Project root, scripts/verify.sh and scripts/documents.py"
+      },
+      {
+        "page": 503,
+        "text": "Expansion can stretch one reading of a wave while compressing its partner. A fixed ruler then assigns the wave a different length. Give each time a ruler that first traces the wave back to a common starting time. Waves carried forward now keep their lengths and mutual angles. A quantum state can contain any number of waves. Apply the same rule to each of them.",
+        "status": "computed",
+        "checks": [
+          433,
+          435,
+          447,
+          448,
+          450,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 503,
+        "text": "\\textbf{Exact linear transport.} For every pair of finite times \\(s,t\\) on the open expanding cylinder with \\(\\Lambda>0\\), we construct Hilbert spaces \\(\\mathcal H_s,\\mathcal H_t\\) and a strongly continuous unitary propagator \\(U^0(t,s)\\) between them. For the complete linearized Einstein transfer \\(M_{t,s}\\), both polarizations and every probe \\(f\\),\n\\[\n \\boxed{U^0(t,s)^*\\pi_t(W(f))U^0(t,s)=\n            \\pi_s(W(M_{t,s}^{\\mathsf T} f)).}\n\\]\nThe equation preserves all products of readings. No frequency cutoff or time discretization enters it.",
+        "status": "computed",
+        "checks": [
+          433,
+          436,
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 503,
+        "text": "\\textbf{Why the spaces must be distinguished.} Our representations at distinct times are inequivalent under identification of unchanged labels. The equation instead pulls a final reading back along the wave. Independently choosing the frozen ground representation at each endpoint fails even this transport test.",
+        "status": "computed",
+        "checks": [
+          431,
+          435,
+          436,
+          454,
+          455,
+          456,
+          457
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 503,
+        "text": "\\textbf{Interacting evolution.} On the same spaces we construct a second exact unitary propagator \\(U_h(t,s)\\) for a specified quantization of the nonlinear classical Hamiltonian. Its action on quantum states is linear. Its moving coordinates give a positive generator and a normalizable vacuum. After accounting for the motion of those coordinates the coherent energy converges to the full reduced Einstein energy as \\(h\\downarrow0\\) on each fixed compact test set. The interacting evolution differs from \\(U^0\\).",
+        "status": "computed",
+        "checks": [
+          412,
+          419,
+          420,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 503,
+        "text": "Exact linear covariance and exact solution of a specified quantum evolution equation are distinct conclusions. Convergence of complete nonlinear histories and uniqueness of the quantization are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 504,
+        "text": "A displacement and a momentum together specify one oscillation. Draw them as the horizontal and vertical coordinates of a point. In each frequency range the cylinder has two kinds of oscillation. Stretch turns like an ordinary clock in a suitable time coordinate. Shear also changes the relative scales of its two readings.",
+        "status": "computed",
+        "checks": [
+          412,
+          414,
+          427,
+          433,
+          447
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 504,
+        "text": "Use the two marked symmetries, regular axis and open end of the spatial cylinder \\(\\mathbb R^2\\times S^1\\). A dimensionless end-clock reading \\(t\\) means proper time \\(L_*t\\). In length and action units \\(L_*,C_*>0\\), put\n\\[\n H=L_*\\sqrt{\\Lambda/3}>0,\\quad a_t=e^{Ht},\\quad\n \\eta_t=-1/(Ha_t),\\quad h=\\hbar/C_*>0 .\n\\]\nUse the moving canonical profiles \\(X_i\\), momenta \\(U_i\\) and radial Fourier transforms in \\(2i\\) auxiliary dimensions, with \\(i=1\\) for stretch and \\(i=2\\) for shear. Set\n\\[\n Z_i=(k\\widehat X_i+\\mathrm i\\widehat U_i)/\\sqrt{2k},\\qquad\n \\mathfrak h=\\bigoplus_{i=1}^2 L^2((0,\\infty),k^{2i-1}dk;\\mathbb C).\n\\]\nThe reference inner product is linear in its second slot. Work first on the underlying real space with \\(\\omega_0(Z,Y)=2{\\rm Im}\\langle Z,Y\\rangle\\). Transposes refer to \\({\\rm Re}\\langle Z,Y\\rangle\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 504,
+        "text": "Write \\(S_{a_t}\\) for identity on stretch and \\({\\rm diag}(a_t,a_t^{-1})\\) on real and imaginary shear coordinates. The quadratic part of the reduced Einstein energy is\n\\[\n \\mathcal D_t(Z)=a_t^{-1}d(S_{a_t}Z),\\qquad\n d(V)=\\|\\sqrt k V\\|^2 .\n\\]\nBoth real blocks preserve oriented area. In conformal time \\(d\\eta=dt/a_t\\), stretch obeys \\(Z_1'=-\\mathrm i k Z_1\\). On shear \\((x,p)=({\\rm Re}\\,Z_2,{\\rm Im}\\,Z_2)\\) obeys \\(x'=ka_t^{-2}p,\\ p'=-ka_t^2x\\). A prime in the wave equations means differentiation in \\(\\eta\\).",
+        "status": "computed",
+        "checks": [
+          414,
+          416,
+          427,
+          433,
+          447
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 505,
+        "text": "Rescale the two shear readings, add a multiple of the second to the first, and let the resulting arrow rotate. Then undo both steps with the values appropriate to the arrival time. Using the departure scales on arrival would give the wrong wave.",
+        "status": "computed",
+        "checks": [
+          433,
+          434,
+          435,
+          447,
+          449
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 505,
+        "text": "Put \\(\\ell_t=Ha_t=-1/\\eta_t\\). On the shear plane use\n\\[\n B_t(k)=\\begin{pmatrix}1&\\ell_t/k\\\\0&1\\end{pmatrix},\n \\qquad \\mathsf R(\\theta)=\\begin{pmatrix}\\cos\\theta&\\sin\\theta\\\\\n -\\sin\\theta&\\cos\\theta\\end{pmatrix}.\n\\]\nThe latter acts as multiplication by \\(e^{-\\mathrm i\\theta}\\). In a single block interpret \\(S_{a_t}\\) by restriction.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 505,
+        "text": "The column \\(w=S_{a_t}(x,p)^{\\mathsf T}\\) satisfies\n\\[\n w'=\\begin{pmatrix}\\ell_t&k\\\\-k&-\\ell_t\\end{pmatrix}w,\\qquad\n (B_tw)'=k\\begin{pmatrix}0&1\\\\-1&0\\end{pmatrix}B_tw .\n\\]\nThe extra term in the first component cancels because \\(\\ell_t'=\\ell_t^2\\). With \\(\\theta=k(\\eta_t-\\eta_s)\\), the forward map \\(M_{t,s}\\) is therefore\n\\[\n \\begin{aligned}\n M^{(1)}_{t,s}&=\\mathsf R(\\theta),\\\\\n M^{(2)}_{t,s}&=S_{a_t}^{-1} B_t^{-1}\\mathsf R(\\theta) B_s S_{a_s}.\n \\end{aligned}\n\\]\nIt solves the initial value problem at each \\(k>0\\). The determinant in each plane is one. Cancelling the middle factors and adding rotation angles gives \\(M_{t,t}=1\\), \\(M_{t,s}M_{s,r}=M_{t,r}\\) and \\(M_{t,s}^{-1}=M_{s,t}\\).",
+        "status": "computed",
+        "checks": [
+          433,
+          434,
+          435,
+          447,
+          448,
+          449
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 505,
+        "text": "There is a domain question. Multiplication by \\(B_t\\) alone is unbounded on our shear space because of \\(1/k\\). The displayed product first defines a matrix at each frequency. We next prove an estimate on that whole matrix before using it on a general vector.",
+        "status": "computed",
+        "checks": [
+          434,
+          447,
+          448,
+          449
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 506,
+        "text": "Rapid rotation does not change the length of an arrow. Only the unequal growth of the two coordinates can do that. Bounding this growth gives a single estimate for every wave, including waves too long to complete even one oscillation during the experiment.",
+        "status": "computed",
+        "checks": [
+          447,
+          448,
+          449
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 506,
+        "text": "Direct differentiation in the scaled shear plane gives\n\\[\n (|w|^2)'=2\\ell_t(w_1^2-w_2^2),\\qquad\n -2\\ell_t |w|^2\\le (|w|^2)'\\le2\\ell_t |w|^2 .\n\\]\nIntegration in either direction uses \\(\\ell_t\\,d\\eta=H\\,dt\\). Including stretch, for every \\(k>0\\),\n\\[\n \\boxed{\\|S_{a_t} M_{t,s} S_{a_s}^{-1}\\|\\le e^{H|t-s|}.}\n\\]\nThe inverse obeys the same bound with the times exchanged. Both endpoint scales are bounded on compact time intervals. Thus the map and inverse act boundedly on \\(\\mathfrak h\\) and on the spaces weighted by \\(\\sqrt k\\) or \\(k\\), since scalar real weights commute with these matrices.",
+        "status": "computed",
+        "checks": [
+          433,
+          447,
+          448,
+          449
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 506,
+        "text": "On a compact time interval the original conformal generator has norm at most \\(k\\) times a common constant. Integrate its equation using the bound just proved. This gives \\(\\|M_{t,s}(k)-1\\|\\le C k|\\eta_t-\\eta_s|\\) there, including the small frequency limit \\(M_{t,s}(0)=1\\) by continuation. The measure has no atom at zero. The singular intermediate factors have cancelled.",
+        "status": "computed",
+        "checks": [
+          447,
+          448,
+          449
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 506,
+        "text": "For a fixed vector, pointwise continuous dependence on \\(t,s\\) and this local uniform domination give joint strong continuity by dominated convergence. The identical argument covers transposes, inverses and the weighted norms. The area identities integrate to \\(\\omega_0(M_{t,s}Z,M_{t,s}Y)=\\omega_0(Z,Y)\\). We use strong continuity throughout, without demanding uniform convergence in operator norm.",
+        "status": "computed",
+        "checks": [
+          447,
+          448,
+          449,
+          450,
+          451
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 507,
+        "text": "A quarter turn of an arrow twice gives its negative. After the cylinder distorts the picture, an ordinary quarter turn on the page need no longer do the right job. Trace back, turn there, and carry forward. The resulting operation still squares to minus one and defines multiplication by the imaginary unit at the new time.",
+        "status": "computed",
+        "checks": [
+          449,
+          450,
+          451
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 507,
+        "text": "Choose the clock origin \\(0\\) as anchor and the complex structure \\(J_0 Z=\\mathrm i Z\\) there. This fixes quantum input. Write \\(E_t=M_{t,0}\\). The new symbol \\(E_t\\) is a linear transfer, distinct from the radial wave density \\(E\\).",
+        "status": "assumed"
+      },
+      {
+        "page": 507,
+        "text": "On the real space at time \\(t\\) set\n\\[\n J_t=E_t J_0 E_t^{-1},\\qquad\n \\langle Z,Y\\rangle_t=\\langle E_t^{-1}Z,E_t^{-1}Y\\rangle,\\qquad\n (u+\\mathrm i v)Z=uZ+v J_t Z\n\\]\nfor real \\(u,v\\). Denote this complex inner product space by \\(\\mathfrak h_t\\). Its real metric relative to the initial one is \\(G_t=E_t^{-\\mathsf T}E_t^{-1}\\), where \\(A^{-\\mathsf T}=(A^{-1})^{\\mathsf T}\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 507,
+        "text": "Conjugation gives \\(J_t^2=-1\\). The inverse transfer is a complex-linear surjective isometry to the complete space \\(\\mathfrak h\\), proving completeness. Also \\(2{\\rm Im}\\langle Z,Y\\rangle_t=\\omega_0(Z,Y)\\). In the real pairing \\(G_t J_t=J_0\\), by symplecticity. Since \\(M_{t,s}=E_t E_s^{-1}\\),\n\\[\n J_tM_{t,s}=M_{t,s}J_s,\\qquad\n M_{t,s}^{\\mathsf T}G_t M_{t,s}=G_s .\n\\]\nThus the physical linear transfer is a unitary from \\(\\mathfrak h_s\\) onto \\(\\mathfrak h_t\\). These equations uniquely transport the initial metric and complex structure once the anchor is fixed.",
+        "status": "computed",
+        "checks": [
+          447,
+          448,
+          449,
+          450
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 508,
+        "text": "A state and a measuring instrument play different roles. Doubling the number used for a wave requires halving its calibration if the instrument is to read the same value. This rule explains the inverse transpose in the measurement formula.",
+        "status": "computed",
+        "checks": [
+          428,
+          450,
+          451,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 508,
+        "text": "Let \\(\\mathcal H_t=\\Gamma_{\\rm s}(\\mathfrak h_t)\\) be the Hilbert direct sum of symmetric tensor powers from degree zero upward, with vacuum \\(\\Omega_t=(1,0,\\ldots)\\). Write \\(\\mathscr F=\\Gamma_{\\rm s}(\\mathfrak h)\\). For a complex-linear unitary \\(L\\), \\(\\Gamma(L)\\) acts by \\(L^{\\otimes m}\\) on degree \\(m\\) and by identity on degree zero. For now let \\(C_t:\\mathfrak h_t\\to\\mathfrak h\\) be any unitary, interpreted as a real matrix on the original coordinates. Write \\(I_t=\\Gamma(C_t)\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 508,
+        "text": "Use regular Weyl operators \\(W_h(g)=\\exp[\\mathrm i\\sqrt h(a^\\dagger(g)+a(g))]\\) on \\(\\mathscr F\\), with \\([a(g),a^\\dagger(q)]=\\langle g,q\\rangle\\). For the classical reading \\(e^{2\\mathrm i{\\rm Re}\\langle f,Z\\rangle}\\) in the original coordinates choose\n\\[\n \\mathsf F_t=C_t^{-\\mathsf T},\\qquad \\pi_t(W(f))=I_t^* W_h(\\mathsf F_t f) I_t .\n\\]\nThe sans serif \\(\\mathsf F_t\\) acts on probes. The earlier \\(F_t(X)\\) maps radial profiles to the original configuration. The script letter \\(\\mathcal F_t\\) denotes the full reduced classical energy.",
+        "status": "assumed"
+      },
+      {
+        "page": 508,
+        "text": "Indeed \\({\\rm Re}\\langle \\mathsf F_tf,C_tZ\\rangle={\\rm Re}\\langle f,Z\\rangle\\). Since \\(C_t\\) preserves \\(\\omega_0\\), its inverse transpose does as well. Thus the product phase is always \\(e^{-\\mathrm i h\\,{\\rm Im}\\langle f,g\\rangle}\\) for labels \\(f,g\\). Replacing \\(C_t\\) by \\(L C_t\\) for a reference unitary \\(L\\) replaces \\(\\mathsf F_t\\) by \\(L \\mathsf F_t\\). Conjugation by \\(\\Gamma(L)\\) transforms creation of \\(g\\) to creation of \\(Lg\\), by the tensor definition, and likewise for the adjoint and Weyl exponential. This cancels the chart change in \\(\\pi_t\\).",
+        "status": "computed",
+        "checks": [
+          428,
+          450,
+          451,
+          452,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 508,
+        "text": "Use the \\href{https://arxiv.org/pdf/math-ph/0511030}{regular irreducible Fock representation} with field scale \\(\\sqrt h\\).",
+        "status": "cited",
+        "reference": "J. Dereziński, arXiv:math-ph/0511030",
+        "source_page": "pp. 24–25, Theorem 21, equation 40"
+      },
+      {
+        "page": 509,
+        "text": "We can compare spaces by winding every wave back to the start. We can then let a reference clock rotate the arrows. This second step changes the description of motion while preserving all the lengths. We choose its rate now so that the nonlinear energy in these coordinates will have a lower bound.",
+        "status": "computed",
+        "checks": [
+          449,
+          450,
+          452,
+          458,
+          459
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 509,
+        "text": "Let \\(\\gamma_t\\) be a dimensionless rotation rate and \\(\\sigma_t\\) its integral. Choose\n\\[\n \\gamma_t=a_t+a_t^{-1}+a_t^{-3},\\qquad\n \\sigma_t=\\frac{a_t-a_t^{-1}+(1-a_t^{-3})/3}{H}.\n\\]\nFor real \\(b\\) let \\(P(b)\\) multiply both channels by \\(e^{-\\mathrm i k b}\\). Fix\n\\[\n C_t=P(\\sigma_t) E_t^{-1},\\quad\n \\mathsf F_t=P(\\sigma_t) E_t^{\\mathsf T},\\quad\n P_{t,s}=P(\\sigma_t-\\sigma_s).\n\\]\nThis \\(\\sigma\\) is a choice of coordinates. Physical end time remains \\(L_*t\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 509,
+        "text": "Differentiation gives \\(\\dot\\sigma_t=\\gamma_t\\) and \\(\\sigma_0=0\\). The dot denotes \\(\\partial_t\\). Each \\(P(b)\\) is orthogonal and complex-linear on \\(\\mathfrak h\\). Thus \\(C_t\\) is a unitary from \\(\\mathfrak h_t\\) and the displayed \\(\\mathsf F_t\\) is its real inverse transpose. The coordinate expression for the wave transfer is particularly simple,\n\\[\n C_t M_{t,s} C_s^{-1}=P_{t,s}.\n\\]\nThe maps in this formula act strongly continuously in the reference real space, also with the frequency weights. For rotations use dominated convergence with constant bound one.",
+        "status": "computed",
+        "checks": [
+          449,
+          450,
+          451,
+          452,
+          458
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 509,
+        "text": "\\textbf{Two ways to compare a wave.} Travel along the top and then down, or down and then along the bottom. Both paths give the same vector. Taking symmetric tensor powers gives the quantum square. Checks 449, 450 and 452 through 454.",
+        "figure": "fiber-square",
+        "tikz": "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\sffamily\\small]\n\\foreach \\x/\\u in {0/s,9/t}{\n\\node[draw=sea,fill=mist,rounded corners,minimum width=2.65cm,minimum height=.78cm]at(\\x,2.35){\\(\\mathfrak h_{\\u}\\)};\n\\node[draw=ink,rounded corners,minimum width=2.65cm,minimum height=.78cm]at(\\x,0){\\(\\mathfrak h\\)};\n\\draw[thick,rust,-{Stealth}](\\x,1.88)--node[right]{\\(C_{\\u}\\)}(\\x,.48);}\n\\draw[very thick,sea,-{Stealth}](1.45,2.35)--node[above]{wave transfer \\(M_{t,s}\\)}(7.55,2.35);\n\\draw[very thick,ink,-{Stealth}](1.45,0)--node[above]{rotation \\(P_{t,s}\\)}(7.55,0);\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          449,
+          450,
+          452,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 510,
+        "text": "A two-wave state acquires the product of the two rotation phases. With three waves there are three factors. Each factor has length one, so each part keeps its probability. Even if the state has infinitely many parts, the sum of those probabilities stays one.",
+        "status": "computed",
+        "checks": [
+          449,
+          450,
+          452,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 510,
+        "text": "A section \\(t\\mapsto\\psi_t\\in\\mathcal H_t\\) is continuous when \\(I_t\\psi_t\\) is continuous in \\(\\mathscr F\\). For a map between fibers use the corresponding two endpoint identifications. Set\n\\[\n \\boxed{U^0(t,s)=\\Gamma(M_{t,s}):\\mathcal H_s\\longrightarrow\\mathcal H_t.}\n\\]\nThe superscript \\(0\\) marks the linearized equations at positive \\(\\Lambda\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 510,
+        "text": "By definition \\(U^0(t,s)=\\Gamma(M_{t,s})\\). The single-wave unitary preserves tensor inner products and commutes with permutations when applied in all slots. The inverse on each symmetric power uses \\(M_{s,t}\\). Taking the Hilbert direct sum proves unitarity, preservation of the vacuum, and\n\\[\n U^0(t,t)=1,\\qquad U^0(t,r)U^0(r,s)=U^0(t,s),\\qquad\n U^0(t,s)^*=U^0(s,t).\n\\]\nIn the common coordinates \\(I_t U^0(t,s) I_s^*=\\Gamma(P_{t,s})\\). On degree \\(m\\) the multiplier is\n\\(\\exp[-\\mathrm i(\\sigma_t-\\sigma_s)\\sum_{j=1}^m k_j]\\).\nDominated convergence over frequencies and particle number proves joint strong continuity. No bound on the expected particle number is needed.",
+        "status": "computed",
+        "checks": [
+          449,
+          450,
+          452,
+          453
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 510,
+        "text": "Set \\(D=h\\,d\\Gamma(k)\\), multiplication by \\(h\\sum_j k_j\\) with its maximal square-integrability domain. The phase gives, for \\(\\phi\\in{\\rm Dom}(D)\\),\n\\[\n \\mathrm i h\\partial_t\\Gamma(P_{t,s})\\phi\n     =\\gamma_t D\\,\\Gamma(P_{t,s})\\phi .\n\\]\nFor the norm derivative, difference quotients are dominated on compact time intervals by a constant times \\((\\sum_j k_j)|\\phi_m|\\) in each sector. The free generator depends on the chosen coordinates. The abstract free transfer does not.",
+        "status": "computed",
+        "checks": [
+          417,
+          452,
+          453,
+          458
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 511,
+        "text": "Predict a reading in either of two ways. Carry the state forward and use the final instrument. Or find which combination of earlier readings becomes the desired reading and measure that combination at the start. The mean phase agrees for every state. The comparison also works for averages of ordered products of phase operators.",
+        "status": "computed",
+        "checks": [
+          428,
+          451,
+          452,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 511,
+        "text": "Take the real transpose of \\(C_t M_{t,s}=P_{t,s}C_s\\) and rearrange. This gives\n\\[\n P_{t,s}^* \\mathsf F_t=\\mathsf F_s M_{t,s}^{\\mathsf T}.\n\\]\nHere \\(P_{t,s}^*\\) is also the real transpose. Tensor covariance of the Weyl exponential then gives\n\\[\n \\begin{aligned}\n I_s U^0(t,s)^*\\pi_t(W(f))U^0(t,s) I_s^*\n   &=W_h(P_{t,s}^* \\mathsf F_t f)\\\\\n   &=W_h(\\mathsf F_s M_{t,s}^{\\mathsf T}f).\n \\end{aligned}\n\\]\nThis proves the stated covariance on the entire real label space. The transpose follows from pulling back a reading. It is generally different from the inverse that transports a state backward. Inserting \\(U^0 U^{0*}=1\\) proves the product assertion.",
+        "status": "computed",
+        "checks": [
+          428,
+          450,
+          451,
+          452,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 511,
+        "text": "For a unit coherent state with center \\(Z\\in\\mathfrak h_s\\), the degree \\(m\\) component is\n\\[\n \\Psi^{(s)}_{Z,m}=e^{-\\|Z\\|_s^2/(2h)}\n       (Z/\\sqrt h)^{\\otimes m}/\\sqrt{m!}.\n\\]\nThe exponential series gives unit norm. The transfer sends it to \\(\\Psi^{(t)}_{M_{t,s}Z}\\). In particular, with \\(Z_t=M_{t,s} Z\\),\n\\[\n \\langle\\pi_t(W(f))\\rangle_{\\Psi^{(t)}_{Z_t}}\n =e^{-h\\|E_t^{\\mathsf T} f\\|^2/2}\n  e^{2\\mathrm i{\\rm Re}\\langle f,Z_t\\rangle}.\n\\]\nThe first factor follows from \\(\\|\\mathsf F_t f\\|=\\|E_t^{\\mathsf T}f\\|\\). The second follows from the real pairing. Thus a nonconstant reading can coexist with exact conservation of quantum norm.",
+        "status": "computed",
+        "checks": [
+          418,
+          421,
+          428,
+          451,
+          453,
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 512,
+        "text": "The spaces can all be written using a common set of coordinates. That alone does not mean that unchanged instruments have the same behavior in those coordinates. Very short shear waves distinguish any two times, even when one tests every possible change of quantum state coordinates.",
+        "status": "computed",
+        "checks": [
+          431,
+          436,
+          449,
+          454,
+          455
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 512,
+        "text": "For \\(k\\) large at fixed \\(t\\), on the shear block\n\\[\n E_t=S_{a_t}^{-1}\\mathsf R(k(\\eta_t-\\eta_0))+O_t(k^{-1}).\n\\]\nIndeed \\(S_{a_0}=1\\), both triangular matrices differ from identity by \\(O_t(k^{-1})\\), and rotations have norm one. Choose real shear unit probes \\(f_j\\) on disjoint bands \\(j<k<j+1\\). In the transpose the endpoint scaling acts first. Thus\n\\[\n \\|\\mathsf F_t f_j\\|^2\\longrightarrow a_t^{-2},\\qquad \\mathsf F_t f_j\\rightharpoonup0 .\n\\]\nThe latter follows by disjoint support and bounded norms.",
+        "status": "computed",
+        "checks": [
+          431,
+          434,
+          449,
+          454,
+          455
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 512,
+        "text": "If \\(v_j\\rightharpoonup0\\) and \\(\\|v_j\\|^2\\to b\\), then \\(W_h(v_j)\\to e^{-hb/2}1\\) weakly. Test between \\(W_h(u)\\Omega\\) and \\(W_h(v)\\Omega\\). All phases involving \\(v_j\\) tend to one and \\(\\|v_j+v-u\\|^2\\to b+\\|v-u\\|^2\\). The remaining matrix element is the original overlap times the stated scalar. Density and the uniform operator bound extend this to all vectors. Therefore\n\\[\n \\pi_t(W(f_j))\\ \\longrightarrow\\ e^{-h/(2a_t^2)}1_{\\mathcal H_t}\n \\quad\\hbox{weakly}.\n\\]\nA unitary intertwining unchanged labels at two times would preserve this limit. Since \\(H,h>0\\), the scalar distinguishes all times.",
+        "status": "computed",
+        "checks": [
+          418,
+          431,
+          432,
+          454,
+          455
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 512,
+        "text": "This distinguishes the members of our family. The earlier resonance proof separately ruled out exact linear covariance within every fixed bounded symplectic Fock realization considered there. In the common coordinates the measurements contain \\(\\mathsf F_t\\), which changes with time. A single abstract reference Hilbert space in a calculation does not give a single time-independent representation of the physical labels.",
+        "status": "computed",
+        "checks": [
+          436,
+          452,
+          454,
+          455
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 513,
+        "text": "The lowest-energy choice for the oscillator with its expansion paused is tempting. Test it on a wave that completes one turn in the rotating shear coordinates of the wave equation. Correcting the two endpoint scales cancels the stretch of the axes. One axis still leans into the other. The reading along the first axis detects this remaining effect.",
+        "status": "computed",
+        "checks": [
+          435,
+          436,
+          451,
+          456,
+          457
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 513,
+        "text": "For comparison alone let \\(\\pi_t^{\\rm fr}(W(f))=W_h(S_{a_t}^{-\\mathsf T}f)\\) denote the instantaneous frozen choice. Write \\(S_t^\\circ=S_{a_t}\\) on the shear plane and \\(N_{t,s}=S_t^\\circ M_{t,s}^{(2)}(S_s^\\circ)^{-1}\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 513,
+        "text": "If a unitary from the earlier frozen space to the later one implemented the prescribed pullback, its adjoint action would send \\(W_h(g)\\) to \\(W_h(N_{t,s}^{\\mathsf T}g)\\). Indeed take the final physical probe \\(f=(S_t^\\circ)^{\\mathsf T}g\\). For \\(t>s\\), put \\(k_m=2\\pi m/(\\eta_t-\\eta_s)\\) for positive integer \\(m\\). The rotation at that frequency is identity, leaving\n\\[\n N_{t,s}(k_m)=B_t^{-1} B_s=\n \\begin{pmatrix}1&\\beta_m\\\\0&1\\end{pmatrix},\\qquad\n \\beta_m=(\\ell_s-\\ell_t)/k_m\\ne0 .\n\\]",
+        "status": "computed",
+        "checks": [
+          428,
+          435,
+          451,
+          454,
+          456
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 513,
+        "text": "At fixed \\(m\\) choose real shear unit probes \\(g_j\\) on the disjoint intervals \\((k_m+1/(j+1),k_m+1/j)\\). The squared norm of \\(N_{t,s}^{\\mathsf T}g_j\\) tends to \\(1+\\beta_m^2\\) by continuity. Both sequences are weakly null. The weak limits would require\n\\[\n e^{-h/2}=e^{-h(1+\\beta_m^2)/2},\n\\]\na contradiction. This test uses ordinary wave packets. A pure momentum probe would miss the shear since \\(N_{t,s}(k_m)^{\\mathsf T}(0,1)^{\\mathsf T}=(0,1)^{\\mathsf T}\\). For departure at the anchor \\(s=0\\), the transported vacuum retains this correlation.",
+        "status": "computed",
+        "checks": [
+          431,
+          435,
+          436,
+          455,
+          456,
+          457
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 514,
+        "text": "Compare the first, second and third complete turns over the same interval. The excess in a particular measure of vacuum fluctuations falls to one quarter and then one ninth of its first value. The comparison is between two preparation rules for the same linear instrument.",
+        "status": "computed",
+        "checks": [
+          434,
+          435,
+          454,
+          456,
+          457
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 514,
+        "text": "Take \\(s=0,\\ t>0\\) and the normalized packets \\(g_j\\) of the preceding test. For \\(f_j=(S_t^\\circ)^{\\mathsf T}g_j\\), divide minus twice the logarithm of the vacuum Weyl expectation by \\(h\\). In the frozen prescription this is one. In the transported vacuum it tends to \\(1+\\beta_m^2\\) because \\(E_t=M_{t,0}\\). The excess is\n\\[\n \\boxed{\\beta_m^2=\\frac{(a_t-1)^4}{4\\pi^2 m^2 a_t^2}.}\n\\]\nIndeed \\(\\eta_t-\\eta_0=(1-1/a_t)/H\\) and \\(\\ell_0-\\ell_t=H(1-a_t)\\). The vacuum expectation of \\(W(u f_j)=e^{\\mathrm i u\\Phi(f_j)}\\) is the Gaussian characteristic function of the self-adjoint quadrature \\(\\Phi(f_j)\\). The excess compares variances in units of \\(h\\).",
+        "status": "computed",
+        "checks": [
+          430,
+          435,
+          451,
+          454,
+          456,
+          457
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 514,
+        "text": "\\textbf{Excess variance relative to the first transported resonance.} Each bar represents a separate narrow-band limit. The horizontal line at zero is the frozen prediction for the excess. Checks 435, 454, 456 and 457.",
+        "figure": "fiber-excess",
+        "tikz": "\\begin{tikzpicture}[x=1.63cm,y=3.3cm,font=\\sffamily\\small]\n\\draw[slate,-{Stealth}](0,0)--(0,1.19)node[above right]{\\(\\beta_m^2/\\beta_1^2\\)};\n\\foreach \\y/\\lab in {1/1,.5/{1/2}}{\n\\draw[slate!30](0,\\y)--(5.55,\\y);\\node[left]at(0,\\y){\\(\\lab\\)};}\n\\foreach \\x in {1,2,3,4,5}{\n\\fill[sea](\\x-.23,0)rectangle(\\x+.23,{1/(\\x*\\x)});\n\\node[below]at(\\x,-.015){\\(\\x\\)};}\n\\foreach \\x/\\lab in {2/4,3/9,4/16,5/25}{\n\\node[above,sea]at(\\x,{1/(\\x*\\x)}){\\(1/\\lab\\)};}\n\\draw[thick,rust,-{Stealth}](0,0)--(5.8,0)node[right]{\\(m\\)};\n\\node[left]at(0,0){\\(0\\)};\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          435,
+          454,
+          456,
+          457
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 514,
+        "text": "The graph is a prediction of the two mathematical vacuum prescriptions. Experimental preparation and detection on a physical cylinder are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 515,
+        "text": "A rotating camera changes the apparent speed of a moving point. To describe the point in the camera, remove its old free motion and insert the rotation seen in the new picture. Keep the remaining interaction. When comparing energies with the original picture, undo the camera contribution exactly once.",
+        "status": "computed",
+        "checks": [
+          412,
+          414,
+          447,
+          452,
+          458,
+          459,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 515,
+        "text": "Let \\(V=C_t Z\\). Write \\(\\mathcal F_t(Z)=2a_t\\int y E\\,dr\\) for the positive moving-frame Einstein energy of regular chart data, with radial reconstruction \\(y>0\\) and nonnegative density \\(E\\). Its quadratic part is \\(\\mathcal D_t\\). Put\n\\[\n \\Delta_t(V)=\\gamma_t d(V)-\\mathcal D_t(C_t^{-1}V).\n\\]",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 515,
+        "text": "The linear flow in \\(Z\\) has generator \\(A_t\\) and in \\(V\\) has generator \\(-\\mathrm i k\\gamma_t\\). Differentiate the transfer on bounded frequency bands to get\n\\[\n \\dot C_t C_t^{-1}=-\\mathrm i k\\gamma_t-C_t A_t C_t^{-1}.\n\\]\nOur convention is \\(\\omega_0(X_F,Y)=dF[Y]\\) for a Hamiltonian vector field. Thus in a real pair a quadratic Hamiltonian has generator \\(-J_0\\) times half its real Hessian. For a symplectic \\(C_t\\), \\(C_t X_F(Z)=X_{F\\circ C_t^{-1}}(V)\\) by the chain rule. Hence the displayed difference is precisely \\(X_{\\Delta_t}\\). The linear identity extends on \\(kZ\\in\\mathfrak h\\) by truncation, using the weighted bounds.",
+        "status": "computed",
+        "checks": [
+          412,
+          414,
+          427,
+          447,
+          452,
+          458,
+          459,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 515,
+        "text": "It follows that the transformed classical generator, normalized at zero, is\n\\[\n \\boxed{\\mathcal G_t(V)=\\gamma_t d(V)+\n     (\\mathcal F_t-\\mathcal D_t)(C_t^{-1}V).}\n\\]\nThis is an identity of Hamiltonians on the regular chart. For the equations it applies wherever the classical vector fields and derivatives exist. It makes no global existence assumption for the nonlinear metric. Setting \\(\\mathcal F_t=\\mathcal D_t\\) leaves exactly the coordinate generator of the free transfer.",
+        "status": "computed",
+        "checks": [
+          412,
+          415,
+          416,
+          452,
+          458,
+          459,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 516,
+        "text": "The old free energy is subtracted. If it were larger than the new rotation term the difference might have the wrong sign. The length estimate for the waves tells us how fast the reference arrows can be chosen to turn so that the difference stays positive for every nonzero regular wave of finite energy.",
+        "status": "computed",
+        "checks": [
+          412,
+          427,
+          448,
+          458,
+          459
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 516,
+        "text": "Since \\(C_t^{-1}=E_tP(-\\sigma_t)\\), the estimate from the anchor gives\n\\[\n \\mathcal D_t(C_t^{-1}V)\n =a_t^{-1}\\|\\sqrt k S_{a_t}E_t P(-\\sigma_t)V\\|^2\n \\le a_t^{-1}e^{2H|t|}d(V).\n\\]\nHere the rotations commute with the frequency weight. Now\n\\[\n a_t\\gamma_t=1+a_t^2+a_t^{-2}\n \\ge 1+\\max(a_t^2,a_t^{-2})=1+e^{2H|t|}.\n\\]\nConsequently \\(\\Delta_t(V)\\ge d(V)/a_t\\) and \\(\\mathcal G_t(V)\\ge d(V)/a_t\\) by positivity of \\(\\mathcal F_t\\). The rate is sufficient and is a choice. This lower bound belongs to the moving coordinates.",
+        "status": "computed",
+        "checks": [
+          427,
+          448,
+          449,
+          452,
+          458,
+          459
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 516,
+        "text": "\\textbf{Accounting for the coordinate change.} In each row the indicated sum equals the quantity on the left. Removing the same \\(\\Delta_t\\) from the lower row restores the original Einstein energy. Box widths are schematic. Checks 412, 448, 458, 459 and 466.",
+        "figure": "fiber-balance",
+        "tikz": "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\sffamily\\small]\n\\foreach \\y/\\u/\\v in {1.55/{\\gamma_t d}/{\\mathcal D_t},0/{\\mathcal G_t}/{\\mathcal F_t}}{\n\\node[anchor=east]at(0,\\y){\\(\\u\\ =\\)};\n\\filldraw[draw=sea,fill=mist,rounded corners](.15,\\y-.43)rectangle(4,\\y+.43);\n\\node[sea]at(2.07,\\y){\\(\\v(C_t^{-1}V)\\)};\n\\node at(4.56,\\y){\\(+\\)};\n\\filldraw[draw=rust,fill=sand,rounded corners](5.13,\\y-.43)rectangle(8.25,\\y+.43);\n\\node[rust]at(6.69,\\y){\\(\\Delta_t(V)\\)};}\n\\draw[thick,sea,-{Stealth}](2.06,1.05)--(2.06,.5);\n\\draw[dashed,rust](6.7,1.05)--(6.7,.5);\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          412,
+          448,
+          458,
+          459,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 516,
+        "text": "For \\(V\\ne0\\) in the chart define \\(L(t,V)=\\log[\\mathcal G_t(V)/(\\gamma_t d(V))]\\). The margin makes this real. At the zero profile the energy is zero and a logarithmic ratio is unnecessary.",
+        "status": "computed",
+        "checks": [
+          414,
+          415,
+          458,
+          459,
+          460
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 517,
+        "text": "For a limited collection of regular waves we can approximate the logarithm of the energy ratio using sums of sines and cosines. We choose the sums to be zero at the empty profile. Replacing the phase readings by quantum operations then supplies an interaction. We fix the same list of probes throughout a run.",
+        "status": "computed",
+        "checks": [
+          416,
+          422,
+          437,
+          458,
+          459,
+          460
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 517,
+        "text": "Use nested compact test sets indexed by \\(n\\ge1\\). Bound \\(|t|\\) by \\(n\\). Each of the four profiles \\(X_i,U_i\\) is \\((1-u)^3 w(u)\\) with \\(u=\\rho^2/(1+\\rho^2)\\) and \\(\\|w\\|_{C^2}+{\\rm Lip}(w'')\\le n\\). Require the radial scale, Jacobian, reconstruction \\(y\\) and \\(d(Z)\\) to be at least \\(1/n\\). Include the separated rings and the two nonzero pure stretch tests at zero time in every set. Map the data to \\((t,V)\\) by \\(V=C_tZ\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 517,
+        "text": "The profile compactness and radial continuity proof applies unchanged before the map. Strong continuity with local uniform bounds gives joint continuity on the data, also for \\(kV\\). The map is injective, so the images are compact and the inverse on each image is continuous. Thus \\(L\\) is continuous there. Adjoin \\((t,0)\\) for \\(|t|\\le n\\) with assigned value zero. This new compact piece is disjoint from the other compact piece.",
+        "status": "computed",
+        "checks": [
+          413,
+          416,
+          422,
+          437,
+          448,
+          449,
+          452,
+          458,
+          460
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 517,
+        "text": "Choose a finite paired sum with complex polynomial coefficients in \\(t\\) and complex step probes of bounded frequency support away from zero,\n\\[\n b_n(t,V)=\\sum_f c_f(t)e^{2\\mathrm i{\\rm Re}\\langle f,V\\rangle},\n \\quad c_{-f}=\\overline{c_f},\\quad b_n(t,0)=0,\\quad\n |b_n-L|<1/(96n)\n\\]\non the enlarged compact set. One choice is the first admissible sum in a fixed enumeration with rational data. This is an existence prescription.",
+        "status": "assumed"
+      },
+      {
+        "page": 517,
+        "text": "Indeed the real algebra separates times by polynomials and distinct vectors by taking phases of suitably scaled dense probes. It contains constants. Keep the total error including rational perturbations below \\(1/(192n)\\), then subtract the value at \\(V=0\\). The error is below twice the tolerance. The coefficient of the zero probe is adjusted by this subtraction.",
+        "status": "computed",
+        "checks": [
+          418,
+          422,
+          451,
+          460
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 517,
+        "text": "We use the \\href{https://apps.math.msu.edu/PageSpace/pb/jeffrey-schenker/Teaching/920Notes.pdf}{real Stone--Weierstrass theorem} on each of these compact sets.",
+        "status": "cited",
+        "reference": "J. Schenker, Functional Analysis Lecture Notes",
+        "source_page": "p. 127, Theorem 19.2"
+      },
+      {
+        "page": 518,
+        "text": "Remove one wave with a weight set by its frequency. Apply the square root of the interaction factor to what remains. Square the length and multiply by the positive rotation rate. This makes the energy nonnegative. The rule has a well-defined quantum evolution even as its coefficients change. Place the starting state in the common coordinates, evolve it there, and convert it back at the arrival time.",
+        "status": "computed",
+        "checks": [
+          417,
+          419,
+          420,
+          453,
+          461,
+          462,
+          463
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 518,
+        "text": "Fix \\(h>0\\) and \\(n=n(h)\\) as specified below. In \\(\\mathscr F\\) set \\(B_h(t)=\\sum_f c_f(t) W_h(f)\\), \\(T_h(t)=e^{B_h(t)}\\). Use the weighted removal map \\(A_h\\) with \\(A_h^* A_h=D\\). It extracts one variable \\(\\xi\\) from the symmetric \\((m+1)\\)-particle wave and multiplies by \\(\\sqrt{h k(\\xi)(m+1)}\\). Choose the form\n\\[\n q_t[\\psi]=\\gamma_t\\|(1\\otimes T_h(t)^{1/2})A_h\\psi\\|^2,\n \\qquad \\mathscr V={\\rm Dom}(\\sqrt D).\n\\]",
+        "status": "assumed"
+      },
+      {
+        "page": 518,
+        "text": "With \\(M=\\sum_f|c_f(t)|\\), pairing makes \\(B_h\\) self-adjoint with norm at most \\(M\\). We have \\(\\gamma_t e^{-M}\\|A_h\\psi\\|^2\\le q_t[\\psi]\\le\\gamma_t e^M\\|A_h\\psi\\|^2\\). Thus it is closed and defines a positive self-adjoint \\(K_h(t)\\). Polarizing \\(\\|\\psi\\|^2+q_t[\\psi]/h\\) gives smooth inner products on the same dense space, uniformly equivalent to its graph norm on each compact time interval. This follows from polynomial time dependence, smooth \\(\\gamma_t>0\\) and the norm exponential series.",
+        "status": "computed",
+        "checks": [
+          417,
+          418,
+          419,
+          420,
+          440,
+          458,
+          461,
+          462
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 518,
+        "text": "The constant form domain theorem gives the propagator for \\(1+K_h(t)/h\\). Multiply it by \\(e^{\\mathrm i(t-s)}\\) to obtain \\(Y_h(t,s)\\) for \\(K_h(t)/h\\). Uniqueness joins compact intervals. Define\n\\[\n \\boxed{U_h(t,s)=I_t^*Y_h(t,s)I_s .}\n\\]\nThis gives joint strong continuity, adjoint inverse and composition by cancellation. It carries the time \\(s\\) operator domain onto the time \\(t\\) domain in these coordinates. For initial data there, \\(\\phi(t)=I_t U_h(t,s)\\psi_s\\) solves \\(\\mathrm i h\\dot\\phi=K_h(t)\\phi\\) in norm. For form data the equation holds in the form dual.",
+        "status": "computed",
+        "checks": [
+          419,
+          420,
+          452,
+          453,
+          461,
+          462
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 518,
+        "text": "Apply the \\href{https://arxiv.org/pdf/2112.11063}{form representation and evolution results} after translating the time origin on each interval.",
+        "status": "cited",
+        "reference": "A. Balmaseda, D. Lonigro and J. M. Pérez-Pardo, arXiv:2112.11063",
+        "source_page": "pp. 12–13, Assumption 3.8, Proposition 3.9 and Theorem 3.10, especially (v)"
+      },
+      {
+        "page": 519,
+        "text": "An empty state stays empty. Very long waves cost arbitrarily little. To detect the interaction add a wave outside the frequencies used by the probes. Its energy can now accompany a transition among the other waves. The free evolution cannot produce this transition.",
+        "status": "computed",
+        "checks": [
+          417,
+          420,
+          437,
+          461,
+          462,
+          463,
+          464
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 519,
+        "text": "The form lower bound gives \\(\\ker K_h(t)=\\ker A_h=\\mathbb C\\Omega\\), since positive frequencies have strictly positive sum in each nonempty sector. The constant unit vacuum solves the equation, so \\(U_h(t,s)\\Omega_s=\\Omega_t\\). A normalized constant stretch wave on \\((\\epsilon/2,\\epsilon)\\) with measure \\(k\\,dk\\) has mean frequency \\(7\\epsilon/9\\). Its energy is at most \\(\\gamma_t e^M h\\,7\\epsilon/9\\), proving zero gap. If the classical interaction is switched off, choose \\(b_n=0\\). Then \\(K_h=\\gamma_t D\\) and \\(U_h=U^0\\).",
+        "status": "computed",
+        "checks": [
+          417,
+          420,
+          453,
+          458,
+          461,
+          462,
+          463
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 519,
+        "text": "For the actual interaction take \\(t=0\\). There \\(C_0=1,\\ \\gamma_0=3,\\ \\mathcal D_0=d\\). For pure stretches with zero momenta, zero shear and \\(I=\\tfrac14\\int\\rho(\\partial_\\rho X_1)^2d\\rho\\) equal to \\(\\log 2,2\\log 2\\), the radial result gives \\(\\mathcal F_0=2(1-e^{-I})\\), \\(d=2I\\). The two ratios \\(\\mathcal G_0/(3d)\\) are \\((2+1/(2\\log2))/3\\) and \\((2+3/(8\\log2))/3\\). Both lie below one and differ by \\(1/(24\\log2)\\). Their log separation exceeds \\(2/96\\). Thus \\(b_n(0,\\cdot)\\) is nonconstant for every \\(n\\).",
+        "status": "computed",
+        "checks": [
+          415,
+          424,
+          437,
+          458,
+          459,
+          460,
+          464
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 519,
+        "text": "After combining repeated probes, distinct \\(W_h(f)\\Omega\\) are independent by the coherent Vandermonde argument. Thus \\(B_h(0)\\Omega\\) has a nonvacuum component and so does \\(T_h(0)\\Omega\\) by taking the logarithm. Factor off a normalized one-particle wave in a bounded band outside every probe. On the remaining space write \\(u=(1-|\\Omega\\rangle\\langle\\Omega|)T_h(0)\\Omega\\), using the remaining vacuum and coefficient. The graph bound of check 439 gives \\(u\\) finite form energy. Between remaining ket \\(\\Omega\\) and bra \\(u\\) with that same extra wave, only removal of the extra particle contributes on the ket. The form element is \\(3h\\langle k\\rangle\\|u\\|^2>0\\), whereas the free one is zero by orthogonality.",
+        "status": "computed",
+        "checks": [
+          418,
+          423,
+          439,
+          444,
+          445,
+          460,
+          461,
+          464
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 519,
+        "text": "The derivative in the form dual therefore distinguishes the propagators. If both implemented the same linear Weyl pullback for every interval, irreducibility would make them differ only by phases. Vacuum preservation fixes those phases to one, contradicting this matrix element.",
+        "status": "computed",
+        "checks": [
+          419,
+          420,
+          453,
+          454,
+          461,
+          462,
+          464
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 520,
+        "text": "A wave prepared around specified classical readings should have a sharply concentrated energy as the quantum scale decreases. We bound the entire error vector. Then we remove the known change of coordinates from the answer. This tests the interaction even for large regular waves.",
+        "status": "computed",
+        "checks": [
+          421,
+          422,
+          459,
+          465,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 520,
+        "text": "At level \\(n\\), set \\(M_n=\\max_{|t|\\le n}\\sum_f |c_f(t)|\\), \\(P_n=\\max_f\\|f\\|\\) including zero, and\n\\[\n L_n^*=e^{M_n}(1+M_n)(1+P_n),\\qquad\n s_n=(n\\max_{j\\le n}L_j^*)^{-2}.\n\\]\nChoose the largest \\(n\\) with \\(h\\le s_n\\), or one if none exists. Keep it fixed for all times at this \\(h\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 520,
+        "text": "For \\(V,kV\\in\\mathfrak h\\), write \\(\\Psi_V=I_t\\Psi^{(t)}_Z\\), \\(d=d(V)\\), \\(b=b_n(t,V)\\). The removal estimate gives\n\\[\n \\|(K_h(t)-\\gamma_t d e^b)\\Psi_V\\|\n \\le\\gamma_t e^M[(\\sqrt h+h M P_n)\\|k V\\|+d\\sqrt h M P_n].\n\\]\nIndeed \\(A_h\\Psi_V=\\sqrt k V\\otimes\\Psi_V\\). Acting back uses \\(\\sqrt h\\,a^\\dagger(kV)T_h\\Psi_V\\). Each word of length \\(j\\) displaces the label by at most \\(hjP_n\\), and the centered creation norm is \\(\\sqrt h\\|kV\\|\\). Summing with weights \\(M^j/j!\\) gives the first term and convergence in the adjoint graph. The phase error \\(\\|(T_h-e^b)\\Psi_V\\|\\le e^M\\sqrt h M P_n\\) gives the second.",
+        "status": "computed",
+        "checks": [
+          417,
+          418,
+          421,
+          422,
+          438,
+          439,
+          442,
+          461,
+          465
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 520,
+        "text": "On each fixed compact test set, \\(kV,d,\\gamma_t,\\mathcal G_t\\) are bounded. We have \\(n\\to\\infty\\) and eventually \\(\\sqrt h L_n^*\\le1/n\\) as \\(h\\downarrow0\\). The scalar error is at most \\(\\mathcal G_t(e^{1/(96n)}-1)\\). Thus uniformly there,\n\\[\n \\boxed{\\|(K_h(t)-\\Delta_t(V)-\\mathcal F_t(Z))\\Psi_V\\|\n       =\\|(K_h(t)-\\mathcal G_t(V))\\Psi_V\\|\\longrightarrow0 .}\n\\]\nAt zero the vacuum gives exact equality to zero. The subtraction uses a scalar evaluated at the preparation. It compares classical energy functions and does not construct a new operator by subtracting a state-dependent energy.",
+        "status": "computed",
+        "checks": [
+          415,
+          416,
+          421,
+          422,
+          448,
+          452,
+          458,
+          459,
+          460,
+          465,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 520,
+        "text": "Fixed-\\(h\\) equality with every classical energy, basis independence of the interaction prescription and convergence of nonlinear trajectories are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 521,
+        "text": "We tested the direction in which states travel and the reverse direction in which readings are compared. We also tested a full rotation, the energy correction and a transition between different states. The finite tests check the algebra. Estimates and density arguments in the proofs extend the statements to infinitely many waves.",
+        "status": "computed",
+        "checks": [
+          447,
+          448,
+          449,
+          450,
+          451,
+          452,
+          453,
+          454,
+          455,
+          456,
+          457,
+          458,
+          459,
+          460,
+          461,
+          462,
+          463,
+          464,
+          465,
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 521,
+        "text": "447 / Generators of stretch and shear / 2,000",
+        "status": "computed",
+        "checks": [
+          447
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "448 / Length growth and both bounds / 1,200",
+        "status": "computed",
+        "checks": [
+          448
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "449 / Transfer products and inverse / 3,700",
+        "status": "computed",
+        "checks": [
+          449
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "450 / Metric and complex structure / 2,000",
+        "status": "computed",
+        "checks": [
+          450
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "451 / Dual pairing and oriented area / 250",
+        "status": "computed",
+        "checks": [
+          451
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "452 / Rotation and two endpoint charts / 1,500",
+        "status": "computed",
+        "checks": [
+          452
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "453 / Tensor phases and norm / 500",
+        "status": "computed",
+        "checks": [
+          453
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "454 / Pullback of all linear probes / 750",
+        "status": "computed",
+        "checks": [
+          454
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "455 / High frequency and weak limits / 1,050",
+        "status": "computed",
+        "checks": [
+          455
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "456 / Residual shear after freezing / 2,000",
+        "status": "computed",
+        "checks": [
+          456
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "457 / Resonance excess / 800",
+        "status": "computed",
+        "checks": [
+          457
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "458 / Positive rotation rate / 800",
+        "status": "computed",
+        "checks": [
+          458
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "459 / Hamiltonian of the chart / 3,200",
+        "status": "computed",
+        "checks": [
+          459
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "460 / Log separation and zero label / 1,200",
+        "status": "computed",
+        "checks": [
+          460
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "461 / Positive removal form / 1,600",
+        "status": "computed",
+        "checks": [
+          461
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "462 / Unitary evolution and phase shift / 4,000",
+        "status": "computed",
+        "checks": [
+          462
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "463 / Soft stretch packet / 800",
+        "status": "computed",
+        "checks": [
+          463
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "464 / Transition with an extra wave / 1,200",
+        "status": "computed",
+        "checks": [
+          464
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "465 / Coherent error bounds / 1,200",
+        "status": "computed",
+        "checks": [
+          465
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "466 / Return to the Einstein energy / 1,200",
+        "status": "computed",
+        "checks": [
+          466
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 521,
+        "text": "Each implementation ran 30,950 new comparisons and 641,361 overall. The six use a common exact integer program. Separate symbolic Wolfram tests cover the zero-frequency limit and high-frequency estimate of the transfer, the transpose, resonances, the sign of the changing coordinates, a time-dependent two-state propagator and the energy comparison. The counts exclude those symbolic tests. No numerical time stepping was used.",
+        "status": "cited",
+        "reference": "Local comparison 4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "source_page": "Checks 447 through 466 and repeat of 1 through 446"
+      },
+      {
+        "page": 521,
+        "text": "Numerical fitting of the entire sequence of compact sets and experimental tests are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 522,
+        "text": "I started with the failure of the fixed Fock representations tested above to implement the linear wave motion. I tried a new lowest-energy choice at each time and found a shear left after one turn. I then transported the original lengths with the actual waves. The freedom to rotate the resulting coordinates provided a way to keep the nonlinear generator positive.",
+        "status": "computed",
+        "checks": [
+          436,
+          448,
+          450,
+          453,
+          454,
+          456,
+          457,
+          458,
+          459
+        ],
+        "commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 522,
+        "text": "The parent is \\texttt{88718ea19176f85a0e7f2ae3b54f3b5d33f7c2e5}. The calculation object is \\texttt{4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0}. It identifies the exact source and output snapshot. Checks 408 through 426 supply the moving Einstein energy and removal estimates. Checks 427 through 446 supply the linear map, weak limits and ordering tests. The present construction uses an anchor, a rotation, a choice of probes and a positive ordering. No uniqueness of the quantization or priority is claimed.",
+        "status": "cited",
+        "reference": "Previous revision and calculation snapshot",
+        "source_page": "Parent 88718ea19176f85a0e7f2ae3b54f3b5d33f7c2e5 and twelve-path calculation object 4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0"
+      },
+      {
+        "page": 522,
+        "text": "The complex amplitude \\(Z\\) is viewed in the underlying real space of the moving canonical profiles. \\(E_t\\) carries waves from zero. \\(C_t\\) gives the rotating coordinates \\(V\\), \\(\\mathsf F_t\\) acts on probes and \\(I_t\\) carries Fock states to common coordinates. \\(U_i\\) in a profile pair is a momentum. \\(U^0\\) and \\(U_h\\) with two time arguments are propagators. \\(D\\) is the frequency sum times \\(h\\), \\(\\mathcal D_t\\) is the quadratic classical energy and \\(\\mathcal G_t=\\mathcal F_t\\circ C_t^{-1}+\\Delta_t\\) includes the coordinate correction.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 522,
+        "text": "I corrected the ledger locator for Schenker's Theorem 19.2 from 111 to printed page 127. I simplified the entire resonant matrix equality after simplification of only one side left the symbolic test undecided. Review clarified the factor of two in the real Hessian, the sampled matrices, the distinction between a quadrature and its Weyl exponential, and the scope of the two inequivalence tests, complex amplitudes as real vectors, the graph estimate citation, the notation for the probe map and the scope of the high-frequency and uniqueness statements. I specified the order of operations, the total approximation tolerance and the distinction between phase products and measurement protocols. I aligned the lift test with its proof. I repeated the six runs after the code clarifications. The activity record gives assignments and replies for /root/terminology, /root/record\\_audit and /root/master\\_audit.",
+        "status": "cited",
+        "reference": "Source and review record",
+        "source_page": "Theorem 19.2, printed p. 127. Checks 447 through 466 and activity record"
+      },
+      {
+        "page": 522,
+        "text": "Run \\texttt{source my-venv/bin/activate} and \\texttt{make verify}. The emitter \\texttt{checks/program.py} supplies Rust via Cargo, C via CMake, C++, Python, Ruby and local Wolfram. Use \\texttt{python scripts/documents.py --write}, then \\texttt{make build} and \\texttt{make check}.",
         "status": "cited",
         "reference": "Local execution",
         "source_page": "Project root, scripts/verify.sh and scripts/documents.py"
@@ -73483,7 +75964,7 @@
         "source_page": "Repository organization",
         "section": "Context Builder",
         "page": 1,
-        "text": "A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the cylinder models on pages 268–418. The eight studies below preserve zero-Lambda controls."
+        "text": "A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the cylinder models on pages 268–438. The eight studies below preserve zero-Lambda controls."
       },
       {
         "status": "cited",
@@ -73600,23 +76081,23 @@
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Proposed context, pages 1–418 and master provenance, pages 334–502",
+        "source_page": "Proposed context, pages 1–438 and master provenance, pages 334–522",
         "section": "Reading paths",
         "page": 1,
-        "text": "**For Advanced Placement students.** Try the table on page 2, the graphs on page 4 and the two trees on page 5. Follow the square on page 26. For gravity, start with the revised model table on page 85 and the two horizons on page 87. For the quantum cylinder, start on page 268 and compare pages 288, 305, 324, 346, 362, 380 and 399."
+        "text": "**For Advanced Placement students.** Try the table on page 2, the graphs on page 4 and the two trees on page 5. Follow the square on page 26. For gravity, start with the revised model table on page 85 and the two horizons on page 87. For the quantum cylinder, start on page 268 and compare pages 288, 305, 324, 346, 362, 380, 399 and 419."
       },
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Proposed context, pages 1–418 and master provenance, pages 334–502",
+        "source_page": "Proposed context, pages 1–438 and master provenance, pages 334–522",
         "section": "Reading paths",
         "page": 1,
-        "text": "**For graduate students.** Pages 3–24 cover loops, translations and the no-go results. Pages 25–58 develop Loom and pages 59–84 give field calculations and corrections. Compare the eight positive-Lambda studies on pages 85–102 with their zero-Lambda controls on pages 103–267. The cylinder sequence covers fixed resolution (268–287), the sharp limit (288–304), the field Hamiltonian (305–323), finite-time evolution (324–345), a lower bound (346–361), prescribed binding (362–379), a moving canonical frame (380–398) and tests of representation and ordering (399–418). The master records the revisions on pages 334–502."
+        "text": "**For graduate students.** Pages 3–24 cover loops, translations and the no-go results. Pages 25–58 develop Loom and pages 59–84 give field calculations and corrections. Compare the eight positive-Lambda studies on pages 85–102 with their zero-Lambda controls on pages 103–267. The cylinder sequence covers fixed resolution (268–287), the sharp limit (288–304), the field Hamiltonian (305–323), finite-time evolution (324–345), a lower bound (346–361), prescribed binding (362–379), a moving canonical frame (380–398), tests of representation and ordering (399–418) and unitary evolution between Hilbert spaces (419–438). The master records the revisions on pages 334–522."
       },
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Proposed context, pages 1–418 and master provenance, pages 334–502",
+        "source_page": "Proposed context, pages 1–438 and master provenance, pages 334–522",
         "section": "Reading paths",
         "page": 1,
         "text": "[Master provenance](docs/MASTER-provenance.md)  ·  [PDF](docs/MASTER-provenance.pdf)  ·  [LaTeX source](docs/MASTER-provenance.tex)  ·  [Claims ledger](checks/evidence/claims.json)  ·  [Recorded results](checks/evidence/run.txt)"
@@ -74119,7 +76600,7 @@
   "positive_lambda": {
     "controls_at": "292e4598e551fdb31ca0b813d7938055f88056cb",
     "calculation_commit": "f04ec9062d6c01727ce349569735bf3af5dda4df",
-    "reverified_in": "2469bbd5c58450cd134f2fca537ca6d5e8c110d8",
+    "reverified_in": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
     "proposal_pages": [
       85,
       102
@@ -74150,7 +76631,7 @@
   "nonlinear_cylinder": {
     "parent": "10e3aa617f804d963569148c9132862b11533d5d",
     "calculation_commit": "14550ba6acebe2b0fee691e69f0f92a0b8680ef4",
-    "reverified_in": "2469bbd5c58450cd134f2fca537ca6d5e8c110d8",
+    "reverified_in": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
     "proposal_pages": [
       268,
       287
@@ -74189,7 +76670,7 @@
   "sharp_limit": {
     "parent": "5ef1469d922dde65c35134c686fd39c53c005232",
     "calculation_commit": "499c141e58abd4d6285bc943f67894bdb1efe178",
-    "reverified_in": "2469bbd5c58450cd134f2fca537ca6d5e8c110d8",
+    "reverified_in": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
     "proposal_pages": [
       288,
       304
@@ -74223,7 +76704,7 @@
   "field_model": {
     "parent": "856a47044dbf56646fe417bd46665ff6e0e02aef",
     "calculation_commit": "992bd2bdc40cfc06a49f12d1441e486010450d37",
-    "reverified_in": "2469bbd5c58450cd134f2fca537ca6d5e8c110d8",
+    "reverified_in": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
     "proposal_pages": [
       305,
       323
@@ -74258,7 +76739,7 @@
   "finite_model": {
     "parent": "578c779f7ea03d9c6775ed5104ca1cf6bcbf070c",
     "calculation_commit": "5f03cc88c6dbb5c450a8e4949219d9a31f4d52c9",
-    "reverified_in": "2469bbd5c58450cd134f2fca537ca6d5e8c110d8",
+    "reverified_in": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
     "proposal_pages": [
       324,
       345
@@ -74293,7 +76774,7 @@
   "floor_model": {
     "parent": "2b29ea7ec72a4a2faa8d9487550ba165ed9b689d",
     "calculation_commit": "bdd5e858ebf359d7c574d3772d8ff276f662ac16",
-    "reverified_in": "2469bbd5c58450cd134f2fca537ca6d5e8c110d8",
+    "reverified_in": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
     "proposal_pages": [
       346,
       361
@@ -74324,7 +76805,7 @@
   "ground_model": {
     "parent": "83120958328cf6a3a81878cd772b3fa7b7ea0c00",
     "calculation_commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
-    "reverified_in": "2469bbd5c58450cd134f2fca537ca6d5e8c110d8",
+    "reverified_in": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
     "proposal_pages": [
       362,
       379
@@ -74355,7 +76836,7 @@
   "frame_model": {
     "parent": "b3f076928a2a36453fcbe488a1a2c4e84f99ba52",
     "calculation_commit": "245643574453c566c7641897171caf1e0d131923",
-    "reverified_in": "2469bbd5c58450cd134f2fca537ca6d5e8c110d8",
+    "reverified_in": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
     "proposal_pages": [
       380,
       398
@@ -74389,6 +76870,7 @@
   "quant_model": {
     "parent": "52393ddef2ad85d6678d7f490659d66f6fc8b9f4",
     "calculation_commit": "2469bbd5c58450cd134f2fca537ca6d5e8c110d8",
+    "reverified_in": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
     "proposal_pages": [
       399,
       418
@@ -74420,9 +76902,43 @@
       "446": 925
     }
   },
+  "fiber_model": {
+    "parent": "88718ea19176f85a0e7f2ae3b54f3b5d33f7c2e5",
+    "calculation_commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
+    "proposal_pages": [
+      419,
+      438
+    ],
+    "master_pages": [
+      503,
+      522
+    ],
+    "checks": {
+      "447": 2000,
+      "448": 1200,
+      "449": 3700,
+      "450": 2000,
+      "451": 250,
+      "452": 1500,
+      "453": 500,
+      "454": 750,
+      "455": 1050,
+      "456": 2000,
+      "457": 800,
+      "458": 800,
+      "459": 3200,
+      "460": 1200,
+      "461": 1600,
+      "462": 4000,
+      "463": 800,
+      "464": 1200,
+      "465": 1200,
+      "466": 1200
+    }
+  },
   "gravity_integration": {
     "source_commit": "292e4598e551fdb31ca0b813d7938055f88056cb",
-    "verified_in": "2469bbd5c58450cd134f2fca537ca6d5e8c110d8",
+    "verified_in": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
     "comparisons_per_language": 94472,
     "editions": [
       {
