@@ -140,7 +140,7 @@
 
 **Deduction / Checks 63, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105**  For cases 1–10 and 12, the Loom grating model supplies eleven outcomes in one nonlocal, driven probe theory, using invariant sectors and controlled limits. Compactification occurs on a defect. No local relativistic completion is asserted.
 
-**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Field Hamiltonian” for the latest model. “Zero Lambda” marks controls.
+**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Finite time” for the latest model. “Zero Lambda” marks controls.
 
 ### How to use the evidence
 
@@ -12157,3 +12157,576 @@ Indeed the two diagonal products have modulus $1/4$ and relative phase $\pm s\De
 **Source**  Review distinguished direct couplings from higher orders, corrected the sample regularity and clarified the Brownian and metric symbols. I specified unit states, radial intervals, gradient placement, nested trials and the enlarged energy for the pulse bound. I separated a proved finite-time dependence from open questions and identified the determinant as an analytic pure-state test. A second review caught a reversed description of the erased coupling. I corrected it, specified the pulse interval, extended the matrix and energy checks and repeated all six implementations.
 
 **Source**  At the repository root activate `source my-venv/bin/activate`. Run `make verify`. The integer emitter `checks/program.py` and driver `scripts/verify.sh` exercise Rust through Cargo, C through CMake, C++, Python, Ruby and the installed Wolfram kernel. This proof uses no time stepping. Regenerate via `python scripts/documents.py --write`. Use `make build` and `make check`. The independent terminology and text-to-ledger assignments and replies are recorded under /root/terminology, /root/record_audit and /root/master_audit in the activity record.
+
+<a id="gravity-408"></a>
+
+**Finite time / Positive Lambda**
+
+## 408  Can the two extra inputs be removed now?
+
+### For Advanced Placement students
+
+**Deduction / Checks 344, 356, 358, 361, 364, 367, 368, 369**  Suppose two students describe the same wave. One doubles the weight assigned to each shape in her integration rule. She must divide her amplitude by $\sqrt2$ to keep the probabilities. Should the two descriptions still agree tomorrow? They will in this theory, even if neither student uses a bell curve. The motion also works without the extra positive energy used in the previous construction.
+
+### For first-year graduate students
+
+**Deduction / Checks 296, 314, 337, 357, 358, 359, 360, 361, 364, 365, 366, 367, 368, 369, 372, 375**  **Finite-time result.** Fix $\Lambda>0$ and $h=\hbar/C_*>0$. In the reduced open cylinder model defined here there is a unique unitary propagator for every pair of finite clock readings. It acts on regular half-densities of stretch and shear. It requires neither a Gaussian covariance nor the form $h\mathcal R$. Changing the reference used to express a vector preserves every transition amplitude. A nonlinear interaction can entangle the polarizations within every open time interval.
+
+![finite state](figures/finite-state.png)
+
+**Two descriptions, one state.** The upper arrows absorb the reference density. The lower path evolves that vector. A separate preparation can occupy a disjoint sector. Checks 358, 361, 368 and 369.
+
+**Assumption**  Adopt a new quantization. Treat radial dilation exactly. Replace the other local momentum factors by bounded functions of translations on all radial scales. Keep the exterior exponential. These are physical choices beyond Einstein's equations.
+
+**Deduction / Checks 344, 356, 364, 367, 370, 371, 372**  The new generator is unbounded in both directions. Its bounded currents limit high momenta and fine structure. We recover the classical generator in an iterated test. Equivalence to the preceding dynamics or a limit obtained by turning off its correction is **NOT COMPUTED**.
+
+## 409  What would an unchanged theory have to do?
+
+### For Advanced Placement students
+
+**Deduction / Checks 338, 344, 355, 356**  A random curve can carry a label that one finds by looking at smaller and smaller steps. For a Brownian curve add up the squares of the steps. If we double the curve's height, the answer becomes four times larger. Two rules that generate different labels put their probability on different sets. Merely rewriting amplitudes cannot turn one into the other.
+
+### For first-year graduate students
+
+**Deduction / Checks 338, 356**  Take one old channel. Write $x=r^2$. The fourth derivative in $x$ of $e^x q_i(\sqrt{x})$ is $Z_4+B_0(x)$ with $B_0$ standard Brownian motion. Multiply the field by $c>0$. Let $R_N$ be the squared-increment sum of this fourth derivative on $N$ equal parts of $[0,1]$. Independent increments with variance $c^2/N$ have fourth moment $3c^4/N^2$. Hence
+
+$$
+\mathbb E R_N=c^2,\qquad {\rm Var}(R_N)=2c^4/N .
+$$
+
+Chebyshev's inequality gives summable probabilities of deviations larger than any fixed positive tolerance along $N=2^k$. Applying this to reciprocal integers proves almost sure convergence to $c^2$. Derivatives on these grids are measurable limits of difference quotients. Distinct positive scales give mutually singular laws.
+
+**Deduction / Checks 339, 344, 345, 355, 356**  There is also a dynamical obstruction. In the preceding Gaussian model change the coefficient of $h\mathcal R$ from one to two. On unit phase vectors $e^{in(f,q)_X}$ subtract the change on the constant vector. The result for a nonzero real smooth compact test $f$ is
+
+$$
+h^3 n^2\sum_i\int \mathbb E_\mu[M_i^2] f_i^2\,d_i>0
+ \qquad(n\ne0),
+$$
+
+where $M_i$ are the positive momentum weights of that form. The difference is non-scalar. Coincidence of the two propagators up to scalar phases on all intervals would make their diagonal weak derivatives at equal times differ by a scalar. Indeed the phase is the ratio of two amplitudes near one for the constant vector. The common form-domain evolution above gives those derivatives. The two tests contradict such coincidence.
+
+**Deduction / Checks 356, 358, 369**  Our goal is a common law on a larger space, with exact invariance under changes of density for a given state. The law need not equate different preparations or preserve the old finite-time amplitudes.
+
+## 410  Extract the motion of the radial labels
+
+### For Advanced Placement students
+
+**Deduction / Checks 337, 357, 359, 367**  Moving every ring outward by the same factor changes the argument of each wave. We can perform this motion exactly. After taking it out of the energy we need to describe only the energy at the open end and two remaining terms that involve momentum.
+
+### For first-year graduate students
+
+**Definition**  Use the proper end clock on the regular cylinder $\mathbb R^2\times S^1$ with the same two marked commuting symmetries. Write $H=L_*\sqrt{\Lambda/3}>0,\ a=e^{Ht}$, $q=(\phi,Q)$, $d_i=r^{2i-1}dr$, $p_i=\pi_i/r^{2i-1}$, $C_i=\delta_{i1}+r q_i'$, $\ell_1=1,\ \ell_2=e^{-\phi}$. Prime on $q$ means radial derivative. Use
+
+$$
+V_r=\tfrac14\int_r^\infty [s\phi'(s)^2+s^3e^{2\phi(s)}Q'(s)^2]ds,\quad
+ J_{t,r}=V_r+\tfrac1{4a^4}\sum_i\int_r^\infty(\ell_i p_i)^2d_i .
+$$
+
+**Deduction / Checks 296, 297, 313, 314, 337, 357, 367**  Denote the classical dilation generator by $G_{\rm cl}=\sum_i\int r q_i' p_i\,d_i$. Expanding just the unscreened $C_i$ in the classical open-end result gives exactly
+
+$$
+\begin{aligned}
+ K_t^\infty={}&2H G_{\rm cl}+2a(1-e^{-J_{t,0}})\\
+ &+2H\left[\int p_1d_1-\sum_i\int C_i e^{\phi/2}p_i e^{-J_{t,r}}\,d_i\right].
+ \end{aligned}
+$$
+
+Unmarked radial integrals cover $0\le r<\infty$. The factor $\ell_2$ is the square root of the shear weight inside $J$.
+
+**Assumption**  Keep the extension of this function outside the classical chart. Use the geometric interpretation only where the classical reconstruction has $\min y>0$. No extension of the metric through a failed chart is assumed.
+
+**Deduction / Checks 313, 357, 359**  Use a new coordinate $u=r^2/(1+r^2)$, $Y=1-u$, $q_i=Y^3 w_i(u)$, $w_i\in X=C^3([0,1],\mathbb R)$. This gives even axis data and $q_i^{(j)}=O(r^{-6-j})$ through order three. Since $du=2rY^2dr$,
+
+$$
+Y^3d_i=\lambda_i\,du,\qquad \lambda_1=Y/2,\quad \lambda_2=u/2 .
+$$
+
+These weights preserve the canonical pairing with variations of $w_i$.
+
+## 411  Amplitudes that carry their own density
+
+### For Advanced Placement students
+
+**Deduction / Checks 358, 369**  In a box of shapes of weight $m$, an amplitude $z$ contributes probability $|z|^2m$. Store $z\sqrt m$ together. Now two tables using different weights can be compared after putting both on the same list of boxes. Half-densities implement this idea even for continuous profiles.
+
+### For first-year graduate students
+
+**Definition**  For one channel take all pairs $f\sqrt{\mu}$ with finite positive Borel measure $\mu$ on $X$ and $f\in L^2(\mu;\mathbb C)$. In any finite measure $\eta$ dominating $\mu$, write $f_\eta=f\sqrt{d\mu/d\eta}$. Identify vectors with equal functions almost everywhere in a common dominating measure. Use the sum of the measures when needed. Add the functions there and set
+
+$$
+\langle f\sqrt\mu,g\sqrt\nu\rangle=\int\overline{f_\eta}\,g_\eta\,d\eta .
+$$
+
+**Deduction / Check 358**  The chain rule for densities cancels every extra square root in this inner product. Two choices can be compared in their sum. Even a Cauchy sequence fits in one measure, for example $\sum_{j\ge1}2^{-j}\mu_j/(1+\mu_j(X))$. Ordinary $L^2$ completeness therefore suffices. A vector $\Psi$ has intrinsic mass $|\Psi|^2=|f|^2\mu$. Mutually singular masses give orthogonal vectors.
+
+**Source**  The square-root measure notation and common-density inner product have a precedent in [Pickrell's construction](https://arxiv.org/pdf/math-ph/0702077) (PDF p. 22, equation 162). We specify the profile space, regularity conditions and Hamiltonian here.
+
+**Deduction / Checks 358, 359, 360, 369**  A Borel bijection $F$ with Borel inverse acts by
+
+$$
+(f\sqrt\mu)\longmapsto(f\circ F^{-1})\sqrt{F_*\mu}.
+$$
+
+Here $F_*\mu(B)=\mu(F^{-1}B)$. The same formula in a common measure proves unitarity and the composition law. Multiplication by bounded Borel functions acts directly. Conjugation by the pushforward composes each multiplier with $F^{-1}$. These identities hold before any probability distribution is selected.
+
+## 412  Which vectors move continuously?
+
+### For Advanced Placement students
+
+**Deduction / Checks 358, 359, 360**  A state concentrated at one exact shape can jump to an orthogonal state under the tiniest shift. Such jumps prevent us from defining velocity by taking smaller steps. We keep a closed space generated by states whose changes are bounded by a constant times the size of the step.
+
+### For first-year graduate students
+
+**Definition**  Write $T_v$ for pushforward by $w\mapsto w+v$, $v\in C^5[0,1]$ real. Write $U_s^0$ for pushforward by $q(r)\mapsto q(e^s r)$, or equivalently $w\mapsto L_s w$. Here $s$ is the logarithm of a scale factor. Use supremum norms summed through the indicated derivative order.
+
+**Deduction / Checks 357, 359, 360**  For $w\in C^3$ the scale derivative below holds in $C^2$, by the chain rule and uniform continuity through the third spatial derivative. Substitution gives, with $D_s=1+(e^{2s}-1)u$,
+
+$$
+L_s w=D_s^{-3}w(e^{2s}u/D_s),\qquad
+ \left.\partial_s L_s w\right|_0=2uY w'-6uw .
+$$
+
+Now prime means $u$ derivative. The fractional maps compose by addition of parameters and their denominators multiply under composition. Thus $U_s^0 T_v U_{-s}^0=T_{L_sv}$. The $L_s$ are locally uniformly bounded and strongly continuous on each $C^j$ by the chain rule and uniform continuity.
+
+**Assumption**  Let $\mathcal D_1$ consist of vectors supported in some bounded $C^2$ ball with, near identity,
+
+$$
+\|(U_s^0-1)\psi\|\le C_\psi |s|,\qquad
+ \|(T_v-1)\psi\|\le C_\psi\|v\|_{C^5}.
+$$
+
+Use its closure for one channel. Take two copies in Hilbert tensor product $\mathcal H$, with dense test space $\mathcal D$ of finite sums of test products.
+
+**Deduction / Checks 358, 359, 360**  Dilations preserve $\mathcal D_1$ by conjugation. So do translations with $v\in C^6$, since $\|L_sv-v\|_{C^5}=O(|s|)$ there. Approximate any $C^5$ direction by smooth ones in $C^5$. The test inequality gives convergence on test vectors, hence on their closure by unitarity. Applying the inverse gives invariance in both directions. Both actions are strongly continuous there by density.
+
+## 413  Build a state without a Gaussian field
+
+### For Advanced Placement students
+
+**Deduction / Checks 358, 360, 361**  Draw numbers from a distribution with a sharp peak and exponential tails. Use five numbers to start a curve and the others to bend it. Integrating several times smooths the bends. A small change in the curve now costs only a small change in the amplitude. This example proves that the proposed space has room for waves.
+
+### For first-year graduate students
+
+**Definition**  For this example alone choose any real orthonormal basis $(e_k)$ of $L^2[0,1]$. Take all $Z_0,\ldots,Z_4,\xi_1,\ldots$ independent with Laplace density $e^{-|x|}/2$. Form
+
+$$
+N(u)=\sum_{k\ge1}\xi_k\int_0^u e_k(b)\,db,\qquad
+ w(u)=\sum_{j=0}^4 Z_j u^j/j!+\int_0^u (u-b)^3 N(b)\,db/6 .
+$$
+
+**Deduction / Checks 358, 361**  The draws have mean zero and variance two. Parseval gives $\sum_k|\int_0^u e_k|^2=u$, so the series converges in mean square in $L^2[0,1]$, with $\mathbb E\|N\|_2^2=1$. Four integrations map $L^2$ boundedly to $C^3$ by Cauchy–Schwarz. Thus $\mathbb E\|w\|_{C^3}^2<\infty$. To add $v\in C^5$, shift the five initial coefficients by $v^{(j)}(0)$ and the noise coefficients by $\langle e_k,v^{(5)}\rangle$. Taylor's integral remainder gives exactly $v$. The squared shift length is bounded by $6\|v\|_{C^5}^2$.
+
+**Deduction / Checks 358, 360, 361**  The square root of the one-coordinate density has weak derivative of $L^2$ norm $1/2$. Translation by $b$ therefore moves it by at most $|b|/2$. Positive unit roots $f,g$ have squared distance $2(1-\langle f,g\rangle)$. For finite products these inner products multiply, so squared distances are at most the sum of the individual squares. The bound passes to countably many coordinates. In the sum of the two product measures the conditional densities on the first $n$ coordinates converge in $L^1$ by approximation by cylinder functions. Their roots converge in $L^2$ since $(\sqrt x-\sqrt y)^2\le |x-y|$.
+
+## 414  Give the state a continuous scale motion
+
+### For Advanced Placement students
+
+**Deduction / Checks 358, 359, 360, 361**  A small change of scale may still be easy to detect. Allow a smooth spread of initial scales. Shifting the whole spread a little changes the probabilities gently. We use that spread only to prepare examples. It never enters the equation of motion.
+
+### For first-year graduate students
+
+**Deduction / Checks 358, 360, 361**  A measurable pushforward contracts the distance of two positive roots. In the sum measure, conditioning on the output replaces both densities by conditional means. Conditional Cauchy–Schwarz increases the integral of their geometric mean. This proves the claim. Apply it to the coefficient-to-curve map, choosing a common almost sure subsequence of partial sums for the original and shifted laws. The root of the resulting law $\nu$ satisfies the translation bound.
+
+**Deduction / Checks 358, 359, 360, 361**  Choose smooth compactly supported real $\alpha$ with $\int\alpha^2 ds=1$. Take
+
+$$
+\sigma=\int (L_s)_*\nu\,\alpha(s)^2ds .
+$$
+
+On the joint space of $s,w$ first shift the density of $s$, then push to $L_s w$. This bounds the dilation change of $\sqrt\sigma$ by $|t|\|\alpha'\|_2$ for step $t$. For translation use $L_{-s}v$ before pushing forward, uniformly controlled for $s$ in that compact support. The evaluation at zero under $\sigma$ still has the Laplace law.
+
+**Deduction / Checks 359, 360, 361**  Multiply the root by a bounded Lipschitz cutoff in $\|w\|_{C^2}$, equal to one on a large ball and zero past twice its radius. Translation changes this factor by $O(\|v\|_{C^5})$. For dilation use
+$\|L_t w-w\|_{C^2}\le C|t|\|w\|_{C^3}$
+and the finite second moment. Thus these nonzero truncated vectors belong to $\mathcal D_1$. Their limit is the root itself.
+
+**Deduction / Checks 358, 361**  Every $C^3$ neighborhood has positive mass. Approximate its center by a smooth function and then by finite coefficient data using the Taylor construction. The independent remaining tail has arbitrarily small mean square $C^3$ norm, so is small with positive probability. Every finite coefficient box has positive probability. Each $L_s$ is onto. Lipschitz cutoffs in distance to a center in $C^1$, together with the preceding truncation, now give normalized test vectors in arbitrarily small $C^1$ balls.
+
+## 415  Different preparations can remain distinct
+
+### For Advanced Placement students
+
+**Deduction / Checks 358, 359, 360, 361, 369**  One curve may have a small, sharp change in a higher derivative near the axis that another lacks. Our smooth shifts cannot sharpen a smooth curve in that particular way. Rescaling merely changes the strength of the bend. The example below gives two groups of states that the evolution keeps separate.
+
+### For first-year graduate students
+
+**Deduction / Checks 358, 359, 360**  Bounded Lipschitz functions of finitely many profile values preserve $\mathcal D_1$. On its bounded supports the change of each value is bounded by a constant times the step. Rational evaluations generate the Borel sets of $C^3$, since derivatives are limits of differences and their norms use countable suprema. In each vector's mass measure finite-coordinate functions approximate bounded Borel functions in $L^2$, first by conditioning, then by continuous Lipschitz approximation. Hence every bounded Borel multiplier preserves the closed space. Product roots embed the tensor product isometrically in the pair half-densities. The same argument with both channels applies there.
+
+**Definition**  Let $\Pi$ multiply by the indicator of the following Borel condition in the first channel,
+
+$$
+w'''(u)-w'''(0)=o(\sqrt u)\quad(u\downarrow0).
+$$
+
+It suffices to test the limit along positive rationals by continuity away from zero.
+
+**Deduction / Checks 359, 360, 361, 369**  For the constructed curve the difference is $Z_4u+\int_0^u N(b)\,db$. Its integral part is bounded by $\sqrt u\,\|N\|_{L^2(0,u)}=o(\sqrt u)$. Adding $u^{13/4}$ before the scale average instead adds $(585/64)u^{1/4}$ to the difference. This new $C^3$ preparation satisfies the same translation and moment estimates. The scale average again gives regular vectors.
+
+**Deduction / Checks 359, 360, 361, 369**  A $C^5$ shift contributes $O(u)$. A dilation changes the rough coefficient by $(e^{2s})^{13/4}$, strictly positive. More generally the chain rule leaves the third derivative difference evaluated at the transformed coordinate times a smooth nonzero factor, plus $O(u)$. Thus $\Pi$ commutes with both groups and all field multipliers. It commutes with the entire evolution constructed below. The two examples give unit vectors with probabilities one and zero for $\Pi$ at every time. A common evolution law cannot erase preparation dependence.
+
+## 416  Measure momentum just outside a ring
+
+### For Advanced Placement students
+
+**Deduction / Checks 357, 362, 363**  Take an average just to the right of a point. Move the averaging window closer and add the change in the answer. Repeating this reconstructs a continuous function at the point. Keeping the windows off the point lets us move the field thereabouts without changing the value or slope at the point itself.
+
+### For first-year graduate students
+
+**Definition**  Use $\beta(z)=(z-1)^6(2-z)^6$ on $[1,2]$, zero elsewhere. For $0\le u<1$ put $d_n=2^{-n-2}Y$ and
+
+$$
+v_{i,n,u}(b)=\frac{\beta((b-u)/d_n)}
+ {\int_0^1\lambda_i(c)\beta((c-u)/d_n)\,dc},\qquad
+ \delta v_{i,n,u}=v_{i,n,u}-v_{i,n-1,u},\quad v_{i,-1,u}=0 .
+$$
+
+![finite rings](figures/finite-rings.png)
+
+**Three windows.** Heights scaled to one to show the supports. Each physical average uses its own normalization. The base ring is at the left. Checks 362 and 363.
+
+**Deduction / Checks 357, 362, 363**  The first five derivatives and value vanish at the ends. On each support both weights are at least $d_n/2$, so the denominator is at least $d_n^2\int\beta/2$ and $\|\delta v_{i,n,u}\|_{C^5}\le C d_n^{-7}$. For affine weight $a+bz$ and test $c+ez$ the integral of their product against normalized $\beta$ is $ac+3(ae+bc)/2+34be/15$, by expanding and integrating. In general the averages telescope. For $C^1$ momentum $p_i(u)$ the coefficients $c_{i,n}=\int_0^1\lambda_i p_i\delta v_{i,n,u}\,db$, with integrand evaluated at $b$, sum to $p_i(u)$. For $n\ge1$ they are $O(d_n)$ by the mean value bound.
+
+## 417  Use a bounded current at every scale
+
+### For Advanced Placement students
+
+**Deduction / Checks 360, 363, 364**  A sine curve nearly follows a straight line at the origin but turns back at larger arguments. Use this response on each change of average. All scales are present. The price is that a large momentum can give the same reading as a small one in one term.
+
+### For first-year graduate students
+
+**Deduction / Checks 359, 360, 363**  By the unitary group generator theorem, write $T_{\tau v}=e^{-i\tau P_i(v)/h}$ in channel $i$ and the simultaneous dilation as $U_s^0=e^{-isG/h}$ on the pair. These generators are self-adjoint. The test bounds give $\|P_i(v)\psi\|\le h C_\psi\|v\|_{C^5}$ and $\|G\psi\|\le h C_\psi$ by Fatou's lemma on spectral difference quotients. For $\gamma=1,\ell_i$ or $C_i e^{\phi/2}$ evaluated at the base ring, translation by $\delta v_{i,n,u}$ fixes $\gamma$ exactly. Its spectral projections therefore commute with those of $P_i(\delta v_{i,n,u})$.
+
+**Assumption**  Choose $b_n=2^{-64n}Y^{64}$. Use joint spectral calculus to define the current
+
+$$
+S_i[\gamma] (u)=\sum_{n\ge0}\frac{b_n}{h}
+ \sin\!\left(\frac h{b_n}\gamma P_i(\delta v_{i,n,u})\right).
+$$
+
+The exponent 64 is a sufficient choice for the estimates below. It has no claimed observational calibration.
+
+![finite sine](figures/finite-sine.png)
+
+**One spectral component.** In units $b_n/h$ the response is periodic. The dashed tangent gives its small-argument approximation. Checks 360 and 364.
+
+**Source**  Ashtekar, Fairhurst and Willis use a symmetric translation difference in [their treatment of momentum](https://arxiv.org/pdf/gr-qc/0207106) (PDF p. 19, equation IV.20). Here translations are continuous, with actual generators. The weighted sum of successive averages is our separate prescription.
+
+## 418  Control the axis and the infinite end
+
+### For Advanced Placement students
+
+**Deduction / Checks 362, 364, 365, 366**  The windows near the far end become very narrow. This makes the shifts large. Yet the height of every sine wave is bounded. We arrange the maximum heights so that even their sum over every window and every ring is finite.
+
+### For first-year graduate students
+
+**Deduction / Checks 360, 363, 364**  Each sine is the difference of two unitaries divided by $2i$. In a spectral slice of $\gamma$ with value $c$, use translation parameters $-h^2 c/b_n$ and $+h^2 c/b_n$, respectively. This also constructs the operator as a strongly measurable function of $u$. Indeed $u\mapsto\delta v_{i,n,u}$ is continuous in $C^5$ away from $1$. Approximate $\gamma$ pointwise by bounded finite-valued Borel functions of the field and $u$. Their projections applied to a fixed vector are strongly measurable by simple rectangle approximation in its mass measure, or by the monotone class theorem. Each finite sum is strongly measurable and spectral dominated convergence gives the pointwise strong limit. This argument works even on a nonseparable Hilbert space.
+
+**Deduction / Checks 357, 364, 365**  The series converges uniformly in operator norm. With $B_h=1/[h(1-2^{-64})]$,
+
+$$
+\|S_i[\gamma] (u)\|\le B_h Y^{64},\qquad
+ \int Y^k d_1=\frac1{2(k-1)},\quad
+ \int Y^k d_2=\frac1{2(k-1)(k-2)}\quad(k>2).
+$$
+
+Indeed the two measures in $u$ are $du/(2Y^2)$ and $u\,du/(2Y^3)$. Both the first and second powers of the bound integrate. A sum through $n=N$ leaves at most $2^{-64(N+1)}B_hY^{64}$ in norm.
+
+**Deduction / Checks 365, 366**  Integrate strongly on each vector. Integrating the norm bound controls operator norm. Thus cutting the radial integral at either end and truncating the series gives the same limit in either order. For squares use $S^2-R^2=S(S-R)+(S-R)R$. Every current is self-adjoint, its square is positive, and these properties survive the corresponding integrals. There is no terminal radial window.
+
+## 419  The finite-time Hamiltonian
+
+### For Advanced Placement students
+
+**Deduction / Checks 337, 359, 365, 366, 367**  Separate a motion we can do exactly from one with a finite maximum rate at each fixed time. The second part still contains both fields and their interaction. When two operations give different answers in opposite orders we take their average in the drift term.
+
+### For first-year graduate students
+
+**Definition**  Use $V_r$ as a positive multiplication operator. For this chapter put
+
+$$
+\begin{aligned}
+ M_r&=\sum_i\int_r^\infty S_i[\ell_i]^2\,d_i,\quad
+ A_{t,r}=V_r+(4a^4)^{-1} M_r,\quad E_{t,r}=e^{-A_{t,r}},\\
+ R_i&=S_i[C_i e^{\phi/2}],\qquad \{X,Z\}=XZ+ZX,\\
+ B_t&=2a(1-E_{t,0})+2H\left[\int S_1[1]\,d_1
+ -\tfrac12\sum_i\int\{R_i,E_{t,r}\}\,d_i\right],\\
+ \mathsf K_t&=2H G+B_t,\qquad {\rm Dom}(\mathsf K_t)={\rm Dom}(G).
+ \end{aligned}
+$$
+
+**Deduction / Checks 357, 365, 366, 367, 369**  $M_r$ is uniformly bounded and norm continuous in the lower radius. The finite continuous function $V_r$ of the profiles is bounded on each $C^1$ ball by the falloff above. Its multiplication operator on the maximal domain is self-adjoint by spectral truncation. Bounded symmetric perturbation preserves self-adjointness, here also positivity of $A_{t,r}$. The spectral exponential is a contraction. Strong measurability in radius follows by bounded perturbation expansion around $e^{-\theta V_r}$, $\theta\ge0$, whose values are measurable multipliers.
+
+**Deduction / Checks 365, 366, 367, 368, 369**  For a bounded change $Z$ in $A\ge0$ the term of degree $j$ in $e^{-(A+Z)}$ inserts $j$ copies of $-Z$ between contractions $e^{-\theta A}$ over the ordered unit simplex. Its norm is at most $\|Z\|^j/j!$, by iteration of the integral equation. Thus $E_{t,r}$ is locally analytic in time in norm uniformly in radius. The integrated bounds imply $B_t$ is bounded self-adjoint and locally norm analytic. The bounded perturbation theorem now gives self-adjointness of $\mathsf K_t$ without a positive stabilizing form.
+
+## 420  Every finite pair of clock readings
+
+### For Advanced Placement students
+
+**Deduction / Checks 358, 359, 367, 368, 369**  Follow the expanding labels first. In those moving coordinates we can add one interaction, two interactions and so on. Ordering the times divides the bound for $j$ interactions by $j!$. This wins against any fixed growth per interaction, even on a long finite interval.
+
+### For first-year graduate students
+
+**Deduction / Checks 359, 367, 368**  Set $F(t)=U^0_{2Ht}$, $B_I(t)=F(t)^* B_t F(t)$. The latter is strongly continuous, self-adjoint and bounded by some $L$ on any compact time interval. Define
+
+$$
+W(t,s)=1-\frac{i}{h}\int_s^t B_I(v)W(v,s)\,dv,\qquad
+ U(t,s)=F(t)W(t,s)F(s)^* .
+$$
+
+Iteration gives a series with terms bounded by $(L|t-s|/h)^j/j!$. It converges in operator norm, with vectorwise integrals. Iterating the difference of two solutions proves uniqueness and hence composition. Strong differentiation conserves every inner product. Reverse time supplies the inverse. This proves unitary propagation globally for finite $s,t$.
+
+**Deduction / Checks 359, 367, 368, 369**  Equivalently $ih\partial_t U=\mathsf K_t U$ in the mild sense, or weakly against fixed vectors in ${\rm Dom}(G)$ by differentiating the bra. At $t=s$ it holds strongly on that domain. No differentiability of arbitrary initial states is required. For two bounded remainders on the same free group, differentiation in moving coordinates gives
+
+$$
+\|U(t,s)-\widetilde U(t,s)\|\le h^{-1}
+ \int_{\min(s,t)}^{\max(s,t)}\|B_v-\widetilde B_v\|\,dv .
+$$
+
+The analogous contraction identity for two positive energies differing by a bounded operator gives $\|e^{-A}-e^{-\widetilde A}\|\le\|A-\widetilde A\|$. Thus the current cutoffs can be removed in propagator norm on compact time intervals at fixed $h$, keeping $V_r$ exact.
+
+**Deduction / Checks 358, 360, 361, 363, 364, 366, 368, 369**  Every step uses intrinsic pushforwards, field multipliers, spectral operations and limits. Changing a representative acts identically throughout the series. In particular $\langle\Phi,U(t,s)\Psi\rangle$ is unchanged. The projection $\Pi$ reduces each step, so $(1-\Pi)U(t,s)\Pi=0$. Neither conclusion takes a late-time or small-$h$ limit.
+
+## 421  Test the sign and the energy range
+
+### For Advanced Placement students
+
+**Deduction / Checks 357, 359, 360, 367, 368, 370**  Writing a faster and faster oscillation on a wave tests its momentum. We can choose either direction. One part of the energy grows with signed speed while everything else stays bounded at fixed quantum scale. The evolution preserves probability, but its clock energy has no lowest value.
+
+### For first-year graduate students
+
+**Definition**  Choose real $p_i$ smooth in $u$, zero near $1$. Use the phase operator
+
+$$
+L_{h,p}=e^{iF_p/h},\qquad F_p(w)=\sum_i\int_0^1 \lambda_i p_i w_i\,du .
+$$
+
+Here $L_{h,p}$ multiplies amplitudes. The earlier single-index $L_s$ acts on profiles.
+
+**Deduction / Checks 357, 359, 360, 370**  The inverse shift in the amplitude gives
+
+$$
+L_{h,p}^*T_{\tau v}L_{h,p}
+ =e^{-i\tau\int\lambda_i p_i v\,du/h}T_{\tau v}.
+$$
+
+Consequently conjugating $P_i(v)$ adds $\int\lambda_i p_i v\,du$. The analogous dilation phase is $(F_p(L_{-s}w)-F_p(w))/h$. Its derivative at zero is $-G_{\rm cl}/h$. On $\mathcal D$ the support bounds justify strong differentiation by dominated convergence, giving
+
+$$
+L_{h,p}^*G L_{h,p}\psi=G\psi+G_{\rm cl}(\cdot,p)\psi .
+$$
+
+This fixes the sign of the unbounded part independently of the current approximation.
+
+**Deduction / Checks 357, 359, 361, 367, 370**  Choose a nonconstant smooth stretch and a smooth compact momentum in an interior annulus of the sign of $r\phi'$, with strictly positive pairing. Set the other momentum to zero. Continuity gives a $C^1$ neighborhood with $G_{\rm cl}>c>0$. Choose a normalized test vector there. Replace $p$ by $n p$ for signed integers $n$. The expectation of $2HG$ changes by $2H n\langle G_{\rm cl}\rangle$ and the remainder always has magnitude at most $\|B_t\|$. Hence both spectral directions are unbounded for every finite $t$. A ground state of this generator is excluded. This argument alone makes no claim about stability of other observables.
+
+## 422  Recover the momentum as the scale shrinks
+
+### For Advanced Placement students
+
+**Deduction / Checks 363, 364, 365, 370, 371**  There is a trap in replacing every sine by a straight line. The finest windows can have huge arguments. We divide the sum into a region where the replacement is controlled on our test states and two tails whose total contribution becomes small. The split is used only in the proof.
+
+### For first-year graduate students
+
+**Deduction / Checks 360, 362, 363, 364, 370, 371**  Write a tilde for conjugation by $L_{h,p}$ with the phase on the right. For $\psi\in\mathcal D$, at the base point $\gamma$ is bounded uniformly on its support. With $p$ as above we prove, for $j=1,2$,
+
+$$
+\int\|\widetilde S_i[\gamma]\psi-\gamma p_i\psi\|^j\,d_i\longrightarrow0 .
+$$
+
+Replace $P_i(\delta v)+c_{i,n}$ temporarily by $c_{i,n}$. In this scalar approximation the norm of each term on $\psi$ is bounded by $\|\gamma c_{i,n}\psi\|$. These bounds sum uniformly and vanish near $u=1$, since the windows lie to the right. Dominated convergence and telescoping give the displayed limit for the scalar approximation.
+
+**Deduction / Checks 360, 362, 363, 364, 370, 371**  The error of this replacement per term is at most $C_\psi h d_n^{-7}$. Indeed the spectral sine is Lipschitz with the prefactors cancelling, and the spectral projection bounding $\gamma$ on $\psi$ commutes with $P_i(\delta v)$. Use the test bound for this generator. For $0<h<1$ split at
+
+$$
+N_h=\lfloor\log_2(1/h)/32\rfloor,\qquad Y_h=h^{1/32}.
+$$
+
+On $Y\ge Y_h$ sum through $N_h$. The geometric bound is $O(h^{1-14/32})$ and radial mass is $O(h^{-i/32})$. The integrated $j$-th power is $O(h^{(18j-i)/32})$.
+
+**Deduction / Checks 364, 365, 371**  For $n>N_h$ the sum of the quantum norm bounds is $O(h)Y^{64}$. On $Y<Y_h$ the whole quantum sum contributes $O(h^{(64j-i)/32-j})$ after integration of its $j$-th power. All exponents are positive. The corresponding scalar tails tend to zero by the earlier summable bound. This completes both estimates.
+
+## 423  Pass through the exterior exponential
+
+### For Advanced Placement students
+
+**Deduction / Checks 366, 370, 371, 372**  Squaring an approximate quantity can magnify a small error. We therefore test the energy containing squared currents by minimizing a quadratic cost. One inequality prevents a cheaper answer in the limit. Trial states supply the opposite inequality. Together they determine the limit of the minimizing states.
+
+### For first-year graduate students
+
+**Deduction / Checks 357, 366, 370, 371, 372**  Fix $t,r$. The positive form of $\widetilde A_{t,r}$ adds to $\|\sqrt{V_r}\psi\|^2$ the squared joint norm of $(\widetilde S_i[\ell_i]\psi)_i/(2a^2)$ outside the ring. Its proposed limit is the form of multiplication by $J_{t,r}(\cdot,p)$. Suppose $\psi_h\rightharpoonup\psi$ with bounded energies. Extract weakly converging subsequences of the joint currents. Pair against scalar $L^2(d_i)$ functions times test vectors. Move the bounded current across the pairing and use the strong joint estimate just proved and Cauchy–Schwarz. On bounded profile sets this identifies the weak limit as $\ell_i p_i\psi$.
+
+**Deduction / Checks 358, 359, 366, 371, 372**  In detail, multiply test vectors by Lipschitz cutoffs $\chi_R$ in each $C^1$ norm, one up to $R$ and zero beyond $2R$. These preserve $\mathcal D$ by its bounded $C^2$ supports and the dilation estimate one derivative lower. Now $\chi_R\ell_i p_i$ is uniformly bounded with compact radial support. Density identifies the current after cutoff, and $R\uparrow\infty$ removes it. Weak lower semicontinuity of squared norms and of the potential by bounded truncation gives the lower inequality.
+
+**Deduction / Checks 357, 366, 371, 372**  Conversely, the energy converges on $\mathcal D$. This space is dense in the limiting form norm. First cut off an arbitrary finite-energy vector with $\chi_R$ by dominated convergence. Approximate the original vector in norm by tests and apply the same cutoff. The limiting energy multiplier is bounded there. A diagonal choice therefore gives strongly convergent recovery vectors with converging energies. Both arguments apply along every sequence $h\downarrow0$.
+
+## 424  The full nonlinear classical test
+
+### For Advanced Placement students
+
+**Deduction / Checks 313, 314, 337, 357, 367, 370, 371, 372**  We can now ask a concrete question. For the profiles above and smooth momenta that vanish near $u=1$, does the quantum energy approach the reduced Einstein energy? Yes, within the valid chart $\min y>0$, when we shrink the quantum scale first and then narrow the spread of the shapes. Elsewhere we test only the extended expression. This test retains the exponential dependence of shear energy on stretch.
+
+### For first-year graduate students
+
+**Deduction / Checks 366, 371, 372**  Minimize the exterior form plus $\|x\|^2-2{\rm Re}\langle f,x\rangle$ for fixed $f$. Completing the square gives the unique minimizer $(1+\widetilde A_{t,r})^{-1}f$. Comparison with zero bounds both norms and energies. The two inequalities force every weak cluster point to minimize the limiting cost and the minima to converge. The excess cost of a recovery sequence for the limit minimizer bounds its squared distance to the actual minimizer. Hence the inverses converge strongly. Approximate the continuous function $z\mapsto e^{1-1/z}$ on $[0,1]$, extended by zero at zero, by polynomials. Spectral calculus gives
+
+$$
+\widetilde E_{t,r}\longrightarrow e^{-J_{t,r}(\cdot,p)}
+ \quad\text{strongly for each }r .
+$$
+
+**Deduction / Checks 337, 357, 361, 366, 367, 370, 371, 372**  For fixed normalized $\psi\in\mathcal D$, the symmetric drift expectation integrates ${\rm Re}\langle\widetilde R_i\psi,\widetilde E_{t,r}\psi\rangle$. Use the $L^1$ error and contraction first, then dominated convergence with compactly supported $p$. The same $L^1$ bound treats the lone current. Finally $\|G\psi\|=O_\psi(h)$. Localize unit test vectors $\psi_\epsilon$ within $C^1$ distance $\epsilon$ of any fixed profile $w^0$. By continuity of the classical expression,
+
+$$
+\lim_{\epsilon\downarrow0}\lim_{h\downarrow0}
+ \langle L_{h,p}\psi_\epsilon,\mathsf K_t L_{h,p}\psi_\epsilon\rangle
+ = K_t^\infty(q^0,p),\qquad q^0=Y^3 w^0 .
+$$
+
+**Deduction / Checks 337, 364, 370, 371, 372**  The time is any fixed finite time. This is a generator expectation test. Convergence of whole classical trajectories and equivalence of finite-$h$ prescriptions are **NOT COMPUTED**.
+
+## 425  Find a signal shared by the two waves
+
+### For Advanced Placement students
+
+**Deduction / Checks 357, 366, 367, 369, 373, 374**  Prepare two opposite stretches. Try each with shear switched off and then on. Subtract the two changes. Any energy that simply adds a stretch contribution to a shear contribution cancels. This difference is strictly positive for the surface signal below.
+
+### For first-year graduate students
+
+**Deduction / Checks 359, 365, 366, 367, 368, 369, 374**  At fixed $h>0$, set $D(q)=2(1-e^{-V_0(q)})$. The bounded part has the norm estimate
+
+$$
+\|B_t/a-D\|\le\|M_0\|/(2a^4)+C_h/a ,
+$$
+
+by contraction comparison and the integrated current bounds. The unbounded $G$ has not been divided away in norm. Put $A=a(T)$, $t=T+hs/A$. Reset the moving frame at the start $T$. Its free group and bounded generator in scaled time are
+
+$$
+F_T(s)=F(t)F(T)^*=U^0_{2Hhs/A},\qquad
+ F_T(s)^*(B_t/A)F_T(s) .
+$$
+
+The group tends strongly to identity and $a(t)/A=e^{Hhs/A}\to1$. The bounded generator therefore tends strongly to $D$, uniformly on bounded $s$ on each fixed vector. Termwise convergence under the factorial majorant gives
+
+$$
+U(T+hs/A,T)\longrightarrow e^{-isD}\quad\text{strongly as }T\to\infty .
+$$
+
+**Deduction / Checks 357, 373, 374**  Take $f(r)=(1+r^2)^{-3}$ and denote values on $q=(xf,zf)$ by arguments $x,z$. The corresponding $w$'s are constants. From $f'=-6r(1+r^2)^{-4}$ one obtains by substituting $r^2$ and integrating
+
+$$
+V_0(x,0)=3x^2/28,\quad V_0(0,z)=3z^2/70,\quad
+ \partial_x V_0(0,z)=z^2/40 .
+$$
+
+At $x,z>0$ the difference $V_0(x,z)-V_0(-x,z)$ integrates $r^3 z^2(f')^2(e^{2xf}-e^{-2xf})/4$, strictly positive away from the axis. Thus
+
+$$
+0<\Delta=D(x,z)-D(x,0)-D(-x,z)+D(-x,0)<2 .
+$$
+
+The stretch-only entries cancel and $0\le D<2$.
+
+## 426  Detect a phase that cannot factor
+
+### For Advanced Placement students
+
+**Deduction / Checks 361, 373, 374, 375**  Each wave gets two possible shapes. Prepare equal amplitudes for both shapes of each wave independently. If independence survives, the four amplitudes after evolution still fit into two proportional rows. The determinant measures failure of that test.
+
+### For first-year graduate students
+
+**Deduction / Checks 358, 361, 373, 374**  In channel one choose orthogonal unit test packets near $x,-x$ in the $w$ variables. In channel two do the same near $z,0$. Use disjoint $C^1$ balls of radius $\epsilon$ within each pair. Denote the normalized sum and difference in each channel by $+$ and $-$. Start with the product $|++\rangle$. Let $Z$ be the two by two matrix of amplitudes in the original four packet products after the scaled pulse. A product state has rank at most one in this projection.
+
+**Deduction / Checks 361, 373, 374**  Take $T\to\infty$ first. Disjoint supports eliminate cross entries of the multiplication operator between different packets. Continuity then gives entrywise limits $e^{-isD_{ij}}/2$ as $\epsilon\downarrow0$, with $D_{ij}$ the four corner values in the indicated order. Subtraction of the two products yields
+
+$$
+\lim_{\epsilon\downarrow0}\lim_{T\to\infty}4|\det Z|^2=\sin^2(s\Delta/2).
+$$
+
+At $s=1$ this is positive. Thus sufficiently narrow fixed packets give a nonzero determinant for all sufficiently large finite starts.
+
+![finite pulse](figures/finite-pulse.png)
+
+**Predicted limiting witness.** The argument is the accumulated mixed phase. At unit scaled duration it lies strictly inside the shaded interval. The ordinate is a squared determinant times four. Checks 373 and 374.
+
+## 427  An interaction in every open time interval
+
+### For Advanced Placement students
+
+**Deduction / Checks 367, 368, 373, 374, 375**  Does the interaction require waiting for a very large cylinder? Its signature can be found in any open time interval. The proof uses a smoothness property stronger than having many derivatives. A function given locally by a convergent power series cannot vanish on a whole interval and then become nonzero later.
+
+### For first-year graduate students
+
+**Deduction / Checks 361, 366, 367, 373, 374, 375**  Keep sufficiently narrow fixed packets. The mixed amplitude
+
+$$
+b(t)=\langle --|B_t|++\rangle
+$$
+
+is real analytic in the real parameter $t$, possibly complex valued. Its ratio to $a$ tends at late times to $\langle --|D|++\rangle$, which approaches $\Delta/4>0$ as the packets narrow. Indeed the four diagonal averages enter with signs $+,-,-,+$. Fix the widths so this limit in time is nonzero. Hence $b$ is nonzero except at isolated times. Otherwise its power series at an accumulation point and continuation along the real line would give the identically zero function.
+
+**Deduction / Checks 359, 367, 368, 375**  Project $U(t+\tau,t)|++\rangle$ on the four product vectors of the sum and difference bases. At $\tau=0$ its coefficient matrix is ${\rm diag}(1,0)$. Its determinant derivative is the derivative of the lower right entry. Both input factors are in the dilation domains. The dilation acts as a sum on these products, and each summand has a zero overlap with the opposite factor. Thus
+
+$$
+\left.\frac{d}{d\tau}\det Z_{\pm}(\tau)\right|_0=-i b(t)/h .
+$$
+
+Whenever $b(t)\ne0$, every sufficiently short nonzero duration gives an entangled output. Choose such a start and a positive duration inside any given open interval.
+
+**Deduction / Checks 356, 358, 364, 367, 369, 372, 375**  **Scope.** Evolution between every pair of finite times requires neither a fixed Gaussian law nor $h\mathcal R$. Entanglement for every pair is a different claim, already false at equal times. The model still selects regularity, ordering and a bounded momentum response. Uniqueness across quantizations, experimental viability and unreduced quantum gravity are **NOT COMPUTED**.
+
+## 428  Checks for the finite-time construction
+
+### For Advanced Placement students
+
+**Deduction / Checks 356, 358, 361, 362, 364, 371, 373, 374, 375**  Several tests try to break the argument. Change a density. Reflect a window. Check the power of the small parameter in the worst tail. Compute the determinant with its complex conjugate. Each test checks a step. The proofs explain why those steps give conclusions about all scales and all finite times.
+
+### For first-year graduate students
+
+### Verification register
+
+| Check | Test | Per language |
+|---|---|---|
+| 356 | Old variation and phase energy | 240 |
+| 357 | Radial measure and classical split | 1,054 |
+| 358 | Density changes and root distance | 2,131 |
+| 359 | Dilation group and derivative | 596 |
+| 360 | Translation sign and phase | 768 |
+| 361 | Laplace example and axis sectors | 60 |
+| 362 | Window endpoints and moments | 284 |
+| 363 | Telescope and disjoint supports | 1,033 |
+| 364 | Symmetric translation and sine | 512 |
+| 365 | Integrals of both current bounds | 6 |
+| 366 | Squares and symmetric products | 768 |
+| 367 | Signed dilation and remainder | 8,448 |
+| 368 | Ordered series and inverse | 60 |
+| 369 | Conjugation, differences and sectors | 2,560 |
+| 370 | Classical momentum shift | 128 |
+| 371 | Two tails and bulk exponents | 12 |
+| 372 | Variational minimum | 128 |
+| 373 | Mixed energy and first derivative | 131 |
+| 374 | Pulse scale and phase determinant | 384 |
+| 375 | Finite-time product test | 1,024 |
+
+**Source**  Each of six implementations executed 20,327 additional comparisons and 474,606 overall on the shared integer program. Independent symbolic tests include derivatives of the scale map, the rough axis coefficient, window moments, radial integrals, spectral signs and the squared complex determinant. The count excludes those derivations. Infinite-dimensional assertions rely on the proofs. No time-stepping solver was used.
+
+## 429  Provenance of the finite-time result
+
+### For Advanced Placement students
+
+**Source**  The earlier model chose a random reference field and added energy to control radial motion. I separated radial motion first. That made it possible to change the remaining momentum rule and to keep the reference density with each state.
+
+**Deduction / Checks 356, 364, 367, 369, 370, 372**  The earlier model retains its own assumptions. Here the finite translations change the quantum theory. They bound part of the energy while the signed dilation remains unbounded. This is why finding a common evolution law and keeping the old predictions are separate questions.
+
+### For first-year graduate students
+
+### Lineage and symbols
+
+**Source**  The starting revision and the deterministic calculation snapshot, respectively, are\par`578c779f7ea03d9c6775ed5104ca1cf6bcbf070c`\par`5f03cc88c6dbb5c450a8e4949219d9a31f4d52c9`. The latter labels the verified inputs and outputs before publication. The signed drift and exterior energy use checks 293 through 316 and 337. The old covariance and energy comparison use checks 338 through 356. The density and translation precedents are cited at their use. The regular sector, windows, ordering, limits and finite-time witness are proposed and derived here. No priority claim is intended.
+
+**Definition**  Here $u$ is compactified squared radius, $Y=1-u$ differs from the metric variable $y$, and $N$ in the random example is integrated noise. $G$ in the evolution means the dilation generator, distinct from Newton's constant in the action scale. $M_r$ denotes the integrated kinetic square, distinct from the old $M_i$ weights. $R_i$ is a signed current and $\mathcal R$ the former positive form. $D_s$ is a coordinate denominator and $D(q)$ a limiting energy.
+
+### Corrections and reproduction
+
+**Source**  An added reflection test used $2-z$ for a window on $[1,2]$. Check 362 failed. I changed the reflection to $3-z$ in the normalization and product tests, then repeated all six runs. Review identified a derivative with an unstated topology and an implicit change of frame. I specified $C^2$ for the scale derivative and reset the pulse frame at $T$. I clarified the root distance, chart and momentum restrictions, kinetic cost and tail threshold. I corrected a figure's check list, named the momentum source, added check references and extended the tests for the derivative, frame and distance before repeating verification. A second review found a duplicate window label and an incorrect positivity claim for the shifted cost. I removed the duplicate, described the cost as quadratic and repeated the checks.
+
+**Source**  Activate `source my-venv/bin/activate` at the project root. Run `make verify`. The emitter `checks/program.py` and `scripts/verify.sh` exercise Rust through Cargo, C through CMake, C++, Python, Ruby and the local Wolfram kernel. Regenerate with `python scripts/documents.py --write`, then `make build` and `make check`. Match the independent assignments and replies in the activity record for /root/terminology, /root/record_audit and /root/master_audit.

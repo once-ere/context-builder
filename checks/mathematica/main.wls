@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,355];
+  counts=ConstantArray[0,375];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,355}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,375}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -3017,5 +3017,117 @@ Module[{m,k,n,u,x,y,z,r,a,h,b,t},
  require[FullSimplify[x^2+y^2+z^2>=y^2+z^2,Element[{x,y,z},Reals]]];
  require[FullSimplify[(1+x^2)(1+y^2+z^2)>=z^2,Element[{x,y,z},Reals]]];
  require[Expand[D[Exp[h t]b,t]-h Exp[h t]b]===0]];
+(* 356--360. Old Gaussian quadratic variation, pairings, change of
+   density, fractional-linear radial map and translation sign. *)
+Module[{r,s,x,y,u,v,p,q,a,b,h,w,g,d,f,c,n,k,t,m,z,l},
+ require[Integrate[x^4 Exp[-x^2/2]/Sqrt[2 Pi],{x,-Infinity,Infinity}]==3];
+ require[Simplify[n(3(s^2/n)^2-(s^2/n)^2)==2s^4/n]];
+ require[Limit[2s^4/n,n->Infinity]==0];
+ require[Expand[(h(n^2+1)-h)-h n^2]===0];
+ u=r^2/(1+r^2);g=(1-u)^3;
+ require[Together[g r-(1-u)D[u,r]/2]===0];
+ require[Together[g r^3-u D[u,r]/2]===0];
+ require[FullSimplify[(a Sqrt[x/y])Sqrt[y/z]==a Sqrt[x/z],x>0&&y>0&&z>0]];
+ require[FullSimplify[(a Sqrt[x/y])^2 y-a^2 x==0,x>0&&y>0]];
+ d[s_,v_]:=1+(Exp[2s]-1)v; f[s_,v_]:=Exp[2s]v/d[s,v];
+ require[FullSimplify[f[t,f[s,x]]==f[t+s,x]]];
+ require[FullSimplify[d[s,x] d[t,f[s,x]]==d[t+s,x]]];
+ require[FullSimplify[D[w[f[s,x]]/d[s,x]^3,s]/.s->0]==
+         2x(1-x)w'[x]-6x w[x]//Simplify];
+ require[FullSimplify[(1-f[s,x])^3-(1-x)^3/d[s,x]^3]==0];
+ require[FullSimplify[Exp[I y (x-v)] Exp[-I y x]==Exp[-I y v]]];
+ require[Expand[D[(x-s v)y,s]+v y]===0]];
+(* 361--364. Non-Gaussian vector, bump jets, telescope, holonomy. *)
+Module[{x,y,t,k,n,f,g,u,b,j,m,r,s,l,z,h,a,d,v,w},
+ require[Integrate[Exp[-Abs[x]]/2,{x,-Infinity,Infinity}]==1];
+ require[Integrate[x^2 Exp[-Abs[x]]/2,{x,-Infinity,Infinity}]==2];
+ require[Integrate[Exp[-Abs[x]]/8,{x,-Infinity,Infinity}]==1/4];
+ require[Integrate[u,{u,0,1}]==1/2];
+ Do[f=D[x^j,{x,5}];
+    require[Expand[Sum[(D[x^j,{x,k}]/.x->0)u^k/k!,{k,0,4}]+
+       Integrate[(u-x)^4 f/24,{x,0,u}]-u^j]===0],{j,0,10}];
+ b=(x-1)^6(2-x)^6;
+ Do[require[(D[b,{x,j}]/.x->1)==0&&(D[b,{x,j}]/.x->2)==0],{j,0,5}];
+ require[Integrate[Expand[b],{x,1,2}]==Beta[7,7]];
+ require[FullSimplify[Integrate[x b,{x,1,2}]/Integrate[b,{x,1,2}]==3/2]];
+ require[FullSimplify[1-u-2d>=d&&u+d>=d,0<=u<1&&0<d<=(1-u)/4]];
+ Do[require[Expand[w[0]+Sum[w[k]-w[k-1],{k,1,n}]-w[n]]===0],{n,1,10}];
+ require[FullSimplify[(Exp[I x]-Exp[-I x])/(2I)==Sin[x]]];
+ require[Limit[Sin[h x]/h,h->0]==x];
+ require[FullSimplify[Sin[x+2 Pi]-Sin[x]==0]];
+ require[FullSimplify[Abs[Sin[x]]<=1,Element[x,Reals]]]];
+(* 365--370. Integrated bounds, Hermiticity, Dyson coefficients and
+   dilation of a classical phase. The exterior factor has its own slot. *)
+Module[{r,j,k,m,w,t,u,n,y,x,h,p,s,a,z,f,v,b,c,q,g,l,d},
+ Do[require[Integrate[r/(1+r^2)^k,{r,0,Infinity}]==1/(2(k-1))];
+    require[Integrate[r^3/(1+r^2)^k,{r,0,Infinity}]==1/(2(k-1)(k-2))],{k,{64,128}}];
+ require[Sum[2^(-64n),{n,0,Infinity}]==1/(1-2^-64)];
+ m={{x,y},{y,z}};w={{p,u},{u,v}};
+ require[Transpose[m.w+w.m]==m.w+w.m];
+ require[Expand[2h g+2a(1-l)+2h(p-b l)-(2a(1-l)+2h(g+p-b l))]===0];
+ require[FullSimplify[Exp[-I x t]Conjugate[Exp[-I x t]]==1,Element[{x,t},Reals]]];
+ require[Sum[t^n/n!,{n,0,Infinity}]==Exp[t]];
+ Do[require[Sum[(-1)^k Binomial[n,k],{k,0,n}]==0],{n,1,20}];
+ require[Expand[D[f[t]g[t],t]/.{f'[t]->I a f[t]/h,g'[t]->-I b g[t]/h}]==
+         Expand[I(a-b)f[t]g[t]/h]];
+ require[Expand[(m.(m-w)+(m-w).w)-(m.m-w.w)]==ConstantArray[0,{2,2}]];
+ require[FullSimplify[D[p f[Exp[s]r],s]/.s->0]==p r f'[r]];
+ require[Simplify[Exp[-I x/h] Exp[I(x-h t y)/h]==Exp[-I t y]]]];
+(* 371--375. Bulk and tail exponents, shifted variational inverse,
+   spatial phase contrast, late pulse and finite-start product minor. *)
+Module[{x,y,u,v,f,k,n,a,b,c,d,z,t,r,m,h,q,p,i,j,l,s},
+ Do[require[Limit[h^(j(1-14/32)-i/32),h->0,Direction->"FromAbove"]==0];
+    require[Limit[h^((64j-i)/32-j),h->0,Direction->"FromAbove"]==0],
+    {i,1,2},{j,1,2}];
+ require[Expand[(1+z^2)x^2-2y x+y^2-
+      ((1+z^2)(x-y/(1+z^2))^2+y^2-y^2/(1+z^2))]//Together//PossibleZeroQ];
+ require[Simplify[D[(1+z^2)x^2-2y x,x]/.x->y/(1+z^2)]==0];
+ f=(1+r^2)^(-3);
+ p=r ((x D[f,r])^2+r^2 Exp[2x f](z D[f,r])^2)/4;
+ require[FullSimplify[(p-(p/.x->-x))>0,x>0&&z>0&&r>0]];
+ require[Integrate[p/.z->0,{r,0,Infinity}]==3 x^2/28];
+ require[Integrate[p/.x->0,{r,0,Infinity}]==3 z^2/70];
+ require[Integrate[D[p,x]/.x->0,{r,0,Infinity}]==z^2/40];
+ require[Limit[Exp[h s t/a],a->Infinity]==1];
+ require[Limit[1/a^4,a->Infinity]==0];
+ require[Limit[(a^(-1)+a^(-4)),a->Infinity]==0];
+ m={{Exp[-I t a],Exp[-I t b]},{Exp[-I t c],Exp[-I t d]}}/2;
+ require[FullSimplify[4 Det[m]Conjugate[Det[m]]==Sin[t (a-b-c+d)/2]^2,
+                       Element[{a,b,c,d,t},Reals]]];
+ require[FullSimplify[Sin[x/2]^2>0,0<x<2]];
+ require[Expand[D[Det[{{1+t a,t b},{t c,t d}}],t]/.t->0]==d];
+ require[Expand[(a+b)-(a+c)-(d+b)+(d+c)]===0]];
+(* A finer sector test, the normalized affine response and two
+   independent projections, one on each factor of the product. *)
+Module[{u,x,a,b,c,d,h,e,k,y,t,v,m,p,r,z,w,j,f,g},
+ f=u^(13/4);
+ require[FullSimplify[D[f,{u,3}]==585 u^(1/4)/64,u>0]];
+ require[FullSimplify[Limit[D[(x u/(1-u+x u))^(13/4)/(1-u+x u)^3,
+       {u,3}]/u^(1/4),u->0,Direction->"FromAbove",Assumptions->x>0]==
+        585 x^(13/4)/64,x>0]];
+ require[Limit[u/Sqrt[u],u->0,Direction->"FromAbove"]==0];
+ require[FullSimplify[Exp[-x/2](1+x/2)<=1,x>=0]];
+ w=(z-1)^6(2-z)^6;
+ require[Integrate[(a+b z)(c+e z)w,{z,1,2}]/Integrate[w,{z,1,2}]==
+     (30a c+45(a e+b c)+68b e)/30//Simplify];
+ require[FullSimplify[Limit[Sin[h x/b] b/h,h->0]==x,b>0]];
+ m=DiagonalMatrix[{a,b}];p=DiagonalMatrix[{1,0}];
+ require[m.p-p.m==ConstantArray[0,{2,2}]];
+ require[(IdentityMatrix[2]-p).m.p==ConstantArray[0,{2,2}]];
+ g={{a,b},{c,d}};v={{x,y},{t,z}};
+ k=KroneckerProduct[g,IdentityMatrix[2]]+KroneckerProduct[IdentityMatrix[2],v];
+ require[k[[4,1]]===0];
+ require[Expand[{1,-1}.g.{1,1}-(a+b-c-d)]===0];
+ require[Expand[{1,-1,-1,1}.DiagonalMatrix[{a,b,c,d}].{1,1,1,1}-(a-b-c+d)]===0]];
+(* Review: one spatial derivative is lost for each scale derivative.
+   Differentiate the radial pullback explicitly through two spatial
+   derivatives, and cancel the initial dilation in the pulse frame. *)
+Module[{t,u,s,h,p,r,x,a,y,z,q,v,f,b,g,c,d},
+ d=1+(Exp[2s]-1)u;f=g[Exp[2s]u/d]/d^3;
+ Do[require[FullSimplify[(D[D[f,{u,j}],s]/.s->0)-
+      D[2u(1-u)g'[u]-6u g[u],{u,j}]]===0],{j,0,2}];
+ require[FullSimplify[Exp[2b(t+h s/a)]Exp[-2b t]-Exp[2b h s/a]]===0];
+ require[Expand[(x-y)^2+(z-v)^2-(x^2+y^2+z^2+v^2-2(x y+z v))]===0];
+ require[Expand[D[(x-s y)^2+(z-s v)^2,s]/.s->0]==-2(x y+z v)//Simplify]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

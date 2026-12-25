@@ -5048,4 +5048,191 @@ for x,y,z in product(map(input_value,(1,2,3,4)),repeat=3):
 for h,a,r,b in product(map(input_value,(1,2,3,4)),repeat=4):
     check(351,h*(r+a*b)-h*r,h*a*b)
     check(351,(a*b+r)*(a*b+r)-r*r-2*a*b*r,a*a*b*b)
+# 356--375. Expanding cylinder. No time-discretization solver is used.
+# 356. The old correction is not scalar, and the fourth derivative
+# of the unweighted field distinguishes different Brownian scales.
+# n independent Gaussian increments of variance s^2/n have fourth
+# moment 3s^4/n^2. Variance below is scaled by n^2.
+for n in range(1,17):
+    k=input_value(n)
+    for s in map(input_value,range(1,6)):
+        check(356,k*(3*power_int(s,4)-s*s*s*s),2*k*power_int(s,4))
+        check(356,s*(k*k+1)-s,s*k*k)
+        check(356,s*(k*k+1)-s*(k*k+1),0)
+# 357. Pairing density after u=r^2/(1+r^2); g=(1-u)^3.
+# Multiply both sides of the change of variables by 2(1+r^2)^3.
+finite_nodes=tuple(map(input_value,(-2,-1,1,2)))
+for r in map(input_value,range(1,11)):
+    d=1+r*r
+    check(357,d-r*r,1)
+    check(357,2*r*(d-r*r),2*r)
+    check(357,2*r*r*r,2*r*(d-1))
+for x,p,z,y,r in product(finite_nodes,repeat=5):
+    check(357,r*p*(1+r*x)+power_int(r,3)*z*r*y,
+          r*p+r*r*p*x+power_int(r,4)*z*y)
+# 358. Half-density inner products under changes of reference:
+# square roots of masses b^2 and c^2, with common positive denominator.
+for a,b,c,d in product(map(input_value,range(1,6)),repeat=4):
+    check(358,(a*b)*(d*b)*c*c,(a*b*c)*(d*b*c))
+    check(358,(a*b)*c-a*(b*c),0)
+    check(358,(a*b-c*d)*(a*b-c*d),a*a*b*b+c*c*d*d-2*a*b*c*d)
+# 359. Dilation with x=exp(2s) acts by u -> xu/(1-u+xu).
+# Verify the cocycle, cancellation of the weight and the derivative.
+for j,a,b in product(range(9),range(1,5),range(1,5)):
+    u,x,y=map(input_value,(j,a,b))
+    d=8-u+x*u
+    check(359,d-x*u+y*x*u,8-u+y*x*u)
+    check(359,power_int(d-x*u,3)-power_int(8-u,3),0)
+    check(359,16*u-2*u*u,2*u*(8-u))
+    check(359,d+(8-d),8)
+# 360. Shifts and their generators. Translation and multiplication
+# by phase give the central commutator on a smeared coordinate.
+for x,y,v,s in product(finite_nodes,repeat=4):
+    check(360,(x+s*v)*y-x*y,s*v*y)
+    check(360,(x-s*v)*y-x*y,-s*v*y)
+    check(360,x+y-v-(x-v+y),0)
+# 361. Non-Gaussian existence proof. Laplace increments have unit
+# variance for scale 1/sqrt(2). A fourfold integral of a monomial
+# reproduces its normalization by falling factorials.
+for j in range(1,10):
+    t=input_value(j)
+    check(361,2*t*t-t*t,t*t)
+    check(361,t*(t+1)*(t+2)*(t+3),cyl_math.factorial(j+3)//cyl_math.factorial(j-1))
+    check(361,sum(input_value(n) for n in range(1,j+1))*2,t*(t+1))
+    check(361,2*t*(t+1)-2*t*t,2*t)
+# 362. One-sided bump beta(y)=(y-1)^6(2-y)^6 on [1,2].
+# Its jets through order five vanish at both ends. Compute via
+# expanded coefficients on z=y-1, not from the product rule.
+for j in (0,1):
+    z=input_value(j)
+    coeff=[0]*6+[(-1)**k*cyl_math.comb(6,k) for k in range(7)]
+    for k in range(6):
+        check(362,sum(a*power_int(z,i) for i,a in enumerate(coeff)),0)
+        coeff=[i*a for i,a in enumerate(coeff)][1:]
+for j in range(1,9):
+    z=input_value(j)
+    check(362,power_int(z,6)*power_int(8-z,6),
+          power_int(8-z,6)*power_int(8-(8-z),6))
+    check(362,8*z-2*z*z,2*z*(4-z))
+# 363. A normalized difference of neighboring averages telescopes.
+# The derivative of a coefficient to the left of the bump is zero.
+for n in range(1,10):
+    v=[input_value(2*j*j-j+3) for j in range(n+1)]
+    check(363,v[0]+sum(v[l]-v[l-1] for l in range(1,n+1)),v[n])
+    p=diag([input_value(int(j==0)) for j in range(n+1)])
+    q=diag([input_value(int(j!=0)) for j in range(n+1)])
+    check(363,mul(p,q),scale(0,p))
+    check(363,bracket(p,q),scale(0,p))
+# 364. A finite translation minus its adjoint gives sine. Test the
+# real and imaginary parts on rational points of the unit circle.
+for m,n in product(map(input_value,range(1,9)),repeat=2):
+    x=m*m-n*n;y=2*m*n;d=m*m+n*n
+    check(364,x*x+y*y-d*d,0)
+    check(364,y-(-y),2*y)
+    check(364,x-x,0)
+    check(364,(d-y)*(d+y),x*x)
+# 365. Exact radial integrals int d_i (1-u)^k, k=64 or 128.
+# Subtract the two consecutive antiderivatives at the open end.
+for k in [64,128]:
+    t=input_value(k)
+    check(365,(t-1)-(t-2),1)
+    check(365,(t-1)*(t-2)+(t-1),(t-1)*(t-1))
+    check(365,2*(t-1)*(t-2),2*(k-1)*(k-2))
+# 366. Strong, bounded current integrals. The kinetic square is
+# positive, and hermitian polarization fixes the drift ordering.
+for x,y,z in product(finite_nodes,repeat=3):
+    a=[[x,y],[y,z]];b=[[z,x],[x,y]]
+    check(366,transpose(add(mul(a,b),mul(b,a))),add(mul(a,b),mul(b,a)))
+    check(366,mul(transpose(a),a),mul(a,a))
+    check(366,add(mul(a,b),scale(-1,transpose(mul(b,a)))),scale(0,a))
+# 367. Clock Hamiltonian sign. Expand the surface and signed drift,
+# keeping the unsaturated dilation. l denotes the exterior exponential.
+for a,H,p,g,b,l in product(finite_nodes,repeat=6):
+    check(367,2*H*g+2*a*(1-l)+2*H*(p-b*l),2*a-2*a*l+2*H*(p+g-b*l))
+    check(367,2*a*(1-l)+2*H*(p+g-b*l)-2*H*g-2*a*(1-l),2*H*(p-b*l))
+# 368. Ordered series: product with its inverse, after multiplying
+# the order n identity by n!. Check Hermitian generators separately.
+for n in range(1,16):
+    for z in map(input_value,(-2,1,3)):
+        check(368,sum((-1)**k*cyl_math.comb(n,k)*power_int(z,k)*
+                      power_int(z,n-k) for k in range(n+1)),0)
+    check(368,input_value(n)*cyl_math.factorial(n-1),cyl_math.factorial(n))
+# 369. Duhamel telescoping and unitary change of common density.
+for i,j,k in product(finite_nodes,repeat=3):
+    a=[[i,j],[j,k]];b=[[j,k],[k,i]]
+    d=add(a,scale(-1,b))
+    check(369,add(mul(a,d),mul(d,b)),add(mul(a,a),scale(-1,mul(b,b))))
+    u=[[0,1],[1,0]]
+    check(369,mul(u,a,transpose(u),u,b,transpose(u)),mul(u,a,b,transpose(u)))
+# 370. Localized phase: conjugate a translation, and differentiate
+# only the dilation part of the classical phase.
+for x,y,z in product(finite_nodes,repeat=3):
+    check(370,(x-z)*y-x*y,-z*y)
+    check(370,(x+y)*z-x*z-y*z,0)
+# 371. Semiclassical bounds, in units of 1/32 of the h exponent.
+# Bulk error 1-14/32 in each coefficient, losing 2/32 from d_2.
+# The same tail estimate works for the first and second powers.
+for i,p in product((1,2),(1,2)):
+    t=input_value(p)
+    check(371,64*t-i-32*t,32*p-i)
+    check(371,(32-7-7)*t-i,18*p-i)
+    check(371,(64-32)*t-i,32*p-i)
+# 372. Kinetic form lower bound, recovery and resolvent minimum.
+for x,y,z in product(finite_nodes,repeat=3):
+    check(372,x*x-2*x*y+y*y,(x-y)*(x-y))
+    a=z*z+1
+    check(372,(a*x-y)*(a*x-y),a*(a*x*x-2*x*y)+y*y)
+# 373. Exact mixed spatial energy for f=(1+r^2)^-3, evaluated via
+# beta integrals. Integer powers with signs test mixed differences.
+for n,m,z,u,v in [(1,8,9,3,28),(2,8,9,3,70),(2,11,18,1,40)]:
+    check(373,input_value(z)*v*cyl_math.factorial(n)*cyl_math.factorial(m-n-2),
+          2*u*cyl_math.factorial(m-1))
+for x,y,z in product(finite_nodes,repeat=3):
+    check(373,(x+y)-(x+z)-y+z,0)
+    check(373,2*x*x+2*y*y,(x-y)*(x-y)+(x+y)*(x+y))
+# 374. Short pulse comparison, and complex phase determinant.
+for x,y,z in product(finite_nodes,repeat=3):
+    check(374,(x*x+y*y)*z*z,(x*z)*(x*z)+(y*z)*(y*z))
+    check(374,(x+y)*(x-y)-x*x+y*y,0)
+# 375. Pure state derivative at a finite start: first-order minor.
+for x,y,z,w in product(finite_nodes,repeat=4):
+    check(375,(1+x)*w-y*z-x*w+y*z,w)
+    check(375,(x+y)-(x+w)-(z+y)+(z+w),0)
+# Additional checks. 361: invariant regularity at zero. A third
+# derivative of u^(13/4) is 585 u^(1/4)/64. Raising the rough
+# coefficient of a dilation to its fourth power gives x^13.
+for x in map(input_value,range(1,5)):
+    check(361,(16-3)*(12-3)*(8-3)*x,585*x)
+    check(361,power_int(x*x*x,4)*x,power_int(x,13))
+    for y in map(input_value,range(1,5)):
+        check(361,x*y+(1-x)*y-y,0)
+# 362-364: normalization and action on an affine test p, using
+# moments 1, 3/2 and 34/15 of the symmetric Beta(7,7) plus one.
+# Check the product by reflection. Here a+bz is the
+# density and c+ez is p on a bump. Clear a common denominator.
+for a,b,c,e in product(finite_nodes,repeat=4):
+    check(362,30*a+45*b,30*(a+3*b)-45*b)
+    check(363,30*a*c+45*(a*e+b*c)+68*b*e,
+          30*(a+3*b)*(c+3*e)-45*((a+3*b)*e+(c+3*e)*b)+68*b*e)
+    check(364,a*c*(b*e)-a*b*c*e,0)
+# 367,369,375: exact off-diagonal zeros across invariant sectors
+# and between two orthogonal product pairs for the free part.
+for a,b,c,e in product(finite_nodes,repeat=4):
+    x=diag([a,b]);p=diag([1,0]);q=diag([0,1])
+    check(369,bracket(x,p),scale(0,p))
+    check(369,mul(q,x,p),scale(0,p))
+    check(367,a*(-c)+b*(-e),-(a*c+b*e))
+    check(375,(a+b)-(a+e)-(c+b)+(c+e),0)
+    check(375,power_int(a+b+c+e,2)-power_int(a+b-c-e,2),4*(a+b)*(c+e))
+# Review checks 358, 359, 374: norm difference of two roots,
+# derivative of 2u(1-u)w'-6uw on w=u^k, and the free group
+# parameter with its initial value removed before the pulse.
+for x,y,u,v in product(finite_nodes,repeat=4):
+    check(358,(x-y)*(x-y)+(u-v)*(u-v),
+          x*x+y*y+u*u+v*v-2*(x*y+u*v))
+    check(374,2*x*(y+u*v)-2*x*y-2*x*u*v,0)
+for k in range(1,6):
+    for u in finite_nodes:
+        check(359,2*u*(1-u)*k*power_int(u,k-1)-6*u*power_int(u,k),
+              2*k*power_int(u,k)-2*(k+3)*power_int(u,k+1))
 stream.close()
