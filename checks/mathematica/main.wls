@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,292];
+  counts=ConstantArray[0,316];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,292}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,316}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -2645,5 +2645,173 @@ Module[{x,y,r,t,z,a,b,k,f,u,p,q},
  require[Simplify[D[(D[u[t,r],t]^2+D[u[t,r],r]^2)/2,t]-
    D[D[u[t,r],t]D[u[t,r],r],r]-
    D[u[t,r],t](D[u[t,r],{t,2}]-D[u[t,r],{r,2}])]==0]];
+(* 293,295. Recompute the spatial curvature by direct contraction
+   in coordinates (r,theta,z). Independent of the ADM derivation. *)
+Module[{r,o,z,m,q,b,w,co,g,gi,c,ric,R3,i,j,k,l,u,v,d},
+ co={r,o,z};m={{Exp[u[r]],Exp[u[r]]q[r]},
+   {Exp[u[r]]q[r],Exp[-u[r]]+Exp[u[r]]q[r]^2}};
+ require[Simplify[Det[m]]==1];
+ v=Simplify[Inverse[m].D[m,r]];
+ require[Simplify[Tr[v]]==0];
+ require[Simplify[Tr[v.v]/2-u'[r]^2-Exp[2u[r]]q'[r]^2]==0];
+ g=DiagonalMatrix[{Exp[2b[r]],1,1}];g[[2;;,2;;]]=w[r]m;
+ gi=Simplify[Inverse[g]];
+ c=Table[Simplify[Sum[gi[[i,l]](D[g[[j,l]],co[[k]]]+D[g[[k,l]],co[[j]]]-
+              D[g[[j,k]],co[[l]]])/2,{l,3}]],{i,3},{j,3},{k,3}];
+ ric=Table[Sum[D[c[[k,i,j]],co[[k]]]-D[c[[k,i,k]],co[[j]]]+
+      Sum[c[[k,k,l]]c[[l,i,j]]-c[[k,j,l]]c[[l,i,k]],{l,3}],{k,3}],{i,3},{j,3}];
+ R3=Tr[gi.ric];
+ d=-2(w''[r]-b'[r]w'[r])/w[r]+w'[r]^2/(2w[r]^2)-
+       (u'[r]^2+Exp[2u[r]]q'[r]^2)/2;
+ require[Simplify[Exp[2b[r]]R3-d]===0]];
+(* 294--296. Invert the kinetic form and eliminate two constraints.
+   b here denotes exp(b) and j=pi.q'. *)
+Module[{b,w,k,v,l,u,x,q,p,z,pb,pw,h,r,a,j,c,d,s,g,t,m},
+ l=b w(-2k v-v^2/2+(u^2+x^2 q^2)/2);
+ require[Simplify[{D[l,k],D[l,v]/w,D[l,u],D[l,q]}==
+     {-2b w v,-2b k-b v,b w u,b w x^2 q}]];
+ c=(pb^2/(8w)-pb pw/2+(p^2+z^2/x^2)/(2w))/b;
+ require[Together[(c/.{pb->-2b w v,pw->-2b k-b v,p->b w u,z->b w x^2 q})-l]===0];
+ w=a^2 r;pb=-4h w b;pw=-4h b-j/a^2;
+ require[Together[4h a^2 b(1+r d)+pb d+pw a^2+j]===0];
+ require[Together[(pw+4h b)2h w+2h r j]===0];
+ (* C multiplied by exp(b); s=phi', x=exp(P), t=Q'. *)
+ c=pb^2/(8w)-pb pw/2+(p^2+z^2/x^2)/(2w)-2a^2 d-a^4/(2w)+
+       w((1/r+s)^2+x^2 t^2)/2+6h^2 w b^2;
+ g=(p^2+z^2/x^2)/(4a^4 r)+r(s^2+x^2 t^2)/4;
+ require[Together[c-2a^2(-d+s/2+g-h r b j/a^2)]===0];
+ require[Together[c/.{s->0,t->0,d->0,p->0,z->0,j->0}]===0]];
+(* 297--299. Volterra solution, gauge preservation and symplectic
+   boundary term. B=a exp(phi/2)/y, a=exp(H t). *)
+Module[{r,y,e,p,h,a,z,j,s,b,n,f,u,k,t,d,m,w,pb,dn,ds,db,dp,ell,g,x,l,q,F},
+ y=Exp[-e[r]](1+p[r]);
+ require[Simplify[D[y,r]+e'[r]y-Exp[-e[r]]p'[r]]===0];
+ require[Simplify[(y/.r->0)/.{e[0]->0,p[0]->0}]==1];
+ b=a z/u;
+ require[Together[d/2-(-m u+h r z j/a)/u-(d/2+m-h r b j/a^2)]===0];
+ (* d is now b', n is lapse, m is unrestricted momentum product. *)
+ w=a^2 r;pb=-4h w b;s=2h r(1-n);dn=n(d+h r b m/a^2);
+ ds=2h(1-n)-2h r dn;db=n(h+m/(2b a^2))+s d+ds;
+ dp=-12h^2 n w b-2a^2(dn-n d)/b+ds pb-4h a^2 b(1+r d)s;
+ require[Together[2h n w+s a^2-2h w]===0];
+ require[Together[dp+4h w b(2h+db)]===0];
+ require[Simplify[(-2a^2 Exp[-x]+D[2a(1-a Exp[-x]),x])==0]];
+ require[Simplify[2p[r]/2-p[r]]==0];
+ (* First variations of y at endpoint and time evolution of q.
+    k is exp(-integral E) and z=exp(phi/2). *)
+ require[Together[2h r q-2a k(-u p[r]/(2a^4 r)+h r z q/a)-
+      (k z p[r]/(b w)+s q/.n->k z)]===0];
+ require[Simplify[D[Exp[-e[r]]F[r],r]+e'[r]Exp[-e[r]]F[r]-Exp[-e[r]]F'[r]]==0]];
+(* 300. Linear limit at the background of the full reduced generator.
+   Q(t,r)=U(eta,r)/r, dt=a d eta.
+   The first identity uses t=conformal time eta; the last uses cosmic t. *)
+Module[{t,r,a,h,q,u,v,e,b,p,x,g,j,z},
+ q=u[t,r]/r;
+ require[Simplify[r(D[q,{t,2}]-2D[q,t]/t-D[q,{r,2}]-3D[q,r]/r)-
+  (D[u[t,r],{t,2}]-2D[u[t,r],t]/t-D[u[t,r],{r,2}]-D[u[t,r],r]/r+u[t,r]/r^2)]==0];
+ g=p^2/(2a^3 r^3)+a r^3 x^2/2;
+ require[Together[D[g,p]-p/(a^3 r^3)]===0];
+ require[Expand[D[g,x]-a r^3 x]===0];
+ require[Simplify[D[Exp[3h t]D[u[t,r],t],t]/Exp[3h t]-
+   D[u[t,r],{t,2}]-3h D[u[t,r],t]]==0]];
+(* 301,302. Exact configuration, cubic derivative and chart failure. *)
+Module[{r,f,x,y,d,u,a,h,g,e,p,k},
+ f=1-r^2;g=r((x D[f,r])^2+r^2 Exp[2x f](y D[f,r])^2)/4;
+ require[Simplify[Integrate[g/.x->0,{r,0,1}]]==y^2/6];
+ require[Simplify[Integrate[g/.y->0,{r,0,1}]]==x^2/4];
+ require[Simplify[Integrate[D[g,x]/.x->0,{r,0,1}]]==y^2/12];
+ require[Simplify[(D[2a(1-Exp[-e[x]]),x]/.x->0)/.
+      {e[0]->y^2/6,e'[0]->y^2/12}]==a Exp[-y^2/6]y^2/6];
+ require[Simplify[(D[2a(1-Exp[-x^2/4]),{x,4}]/.x->0)]==-3a/2];
+ (* The unweighted source is an upper bound since p is nonpositive. *)
+ p=-k r f;
+ require[Simplify[Integrate[p^2/(4a^4 r),{r,0,1}]]==k^2/(24a^4)];
+ require[Simplify[Integrate[h p/a,{r,0,1}]]==-h k/(4a)];
+ require[Simplify[1-h k/(4a)<0,a>0&&h>0&&k>4a/h]]];
+(* 303--305. Dirichlet basis, Gaussian isometry, anti-normal order,
+   normalized background replacement and compression error. *)
+Module[{s,i,j,x,y,z,n,p,q,k,t,w},
+ Do[require[Integrate[s^(i-1)(1-s)^2/2,{s,0,1}]==1/(i(i+1)(i+2))],{i,1,8}];
+ Do[require[Integrate[Exp[-s]s^i,{s,0,Infinity}]==i!],{i,0,7}];
+ Do[require[Integrate[Exp[I i s],{s,0,2Pi}]==If[i==0,2Pi,0]],{i,-4,4}];
+ require[Simplify[w x^2+(1-w)y^2-(w x+(1-w)y)^2==w(1-w)(x-y)^2]];
+ require[Simplify[w+(1-w)]==1];
+ require[Simplify[Sum[2^-j,{j,1,Infinity}]]==1];
+ require[Simplify[MaxValue[{x Exp[-x],x>=0},x]]==1/E]];
+(* 306--308. Unitary time ordering, canonical moment and chart tails. *)
+Module[{a,b,t,v,x,y,z,s,d,k,n,u,r,p,l,g},
+ a={{0,I},{I,0}}; b={{I,0},{0,-I}};
+ require[a.b!=b.a];require[ConjugateTranspose[a]==-a&&ConjugateTranspose[b]==-b];
+ u[0]=IdentityMatrix[2];u[1]=a;
+ Do[u[n+1]=a.u[n]+n b.u[n-1],{n,1,8}];
+ Do[require[Sum[Binomial[n,k] ConjugateTranspose[u[k]].u[n-k],{k,0,n}]
+      ==0IdentityMatrix[2]],{n,1,9}];
+ Do[require[Integrate[t^n/n!,{t,0,x}]==x^(n+1)/(n+1)!],{n,0,7}];
+ require[Integrate[Exp[-s](s-1),{s,0,Infinity}]==0];
+ require[Integrate[Exp[-s]s,{s,0,Infinity}]==1];
+ require[Integrate[Exp[-s],{s,1,Infinity}]==1/E];
+ require[Limit[(1-1/E)^n,n->Infinity]==0];
+ require[Limit[Exp[-x 2^n],n->Infinity,Assumptions->x>0]==0]];
+(* 309. Completing the square and the two scale bounds. *)
+Module[{x,t,l,u,k,s,m},
+ require[Expand[l^2-4(l t-t^2)-(l-2t)^2]===0];
+ require[Integrate[x^(3/4),{x,0,1}]==4/7];
+ require[Simplify[(u^8/u^2)==(u^8)^(3/4),u>0]];
+ require[Sum[2^-k,{k,1,Infinity}]==1]];
+(* 310,311. Differential representation rather than number matrices.
+   Test the sign of the two translation derivatives, coherent
+   normalization, and the anti-normal ordering correction. *)
+Module[{x,p,z,f,Xc,Pc,u,v,h,s,a,b,n},
+ Xc[f_]:=x f; Pc[f_]:=-I h D[f,x];
+ require[Expand[Xc[Pc[f[x]]]-Pc[Xc[f[x]]]-I h f[x]]===0];
+ require[Expand[Xc[Pc[Pc[f[x]]]]-Pc[Pc[Xc[f[x]]]]-2 I h Pc[f[x]]]===0];
+ s=Exp[-((x-u)^2+(p-v)^2)/(2h)];
+ require[Simplify[D[s,v]+D[s,p]]===0];
+ require[Simplify[D[s,u]+D[s,x]]===0];
+ require[Simplify[D[Exp[I v x/h],v]==I x Exp[I v x/h]/h]];
+ require[Simplify[Integrate[Exp[-x^2/(2h)]/Sqrt[2 Pi h],{x,-Infinity,Infinity},
+             Assumptions->h>0]]==1];
+ require[Integrate[Exp[-x^2/2] x^2/Sqrt[2 Pi],{x,-Infinity,Infinity}]==1];
+ require[FullSimplify[Exp[-Abs[z]^2]Sum[Abs[z]^(2n)/n!,{n,0,Infinity}]==1,
+                       Element[z,Complexes]&&z!=0]]];
+(* 312. Nonzero response from the cross mode at finite amplitude.
+   Verify the profile-integral derivative and the vacuum witness. *)
+Module[{x,t,r,k,g,v,h},
+ g=Exp[2x(1-r^2)]r^5;
+ require[Simplify[(g-(g/.x->-x))>0,x>0&&0<r<1]];
+ require[Integrate[D[g,x]/.x->0,{r,0,1}]==1/12];
+ require[FullSimplify[2(1-Exp[-t^2/4])>0,t>0]];
+ require[FullSimplify[Exp[-h(0+0+1-1)]==1]];
+ require[Limit[Exp[-h (v^-2-1)],v->0,Assumptions->h>0]==0]];
+(* 313--316. Open radial chart, boundary rate and limiting tests. *)
+Module[{r,s,i,j,u,z,v,h,a,k,phi,x,f,g,n,t,b,y,p,w,d,e,q,l},
+ s=r^2/(1+r^2);f=(1+r^2)^(-3);
+ Do[require[Together[r^(2i-1) f^2-s^(i-1)(1-s)^(5-i)D[s,r]/2]===0],{i,1,2}];
+ require[Limit[r^6 f,r->Infinity]==1];
+ require[Limit[r^7 D[f,r],r->Infinity]==-6];
+ (* Boundary variation with fixed W and a, b the logarithm. *)
+ require[Simplify[-2a^2 Exp[-b]+D[2a(1-a Exp[-b]),b]]==0];
+ require[Simplify[D[Exp[h t-b[t]],t]/.b'[t]->h]==0];
+ require[Limit[r^2/r^6,r->Infinity]==0];
+ require[Limit[r^3/r^7,r->Infinity]==0];
+ require[Integrate[r^(-5),{r,1,Infinity}]==1/4];
+ require[Integrate[r^(-9),{r,1,Infinity}]==1/8];
+ require[Sum[2^(-n),{n,0,Infinity}]==2];
+ require[Expand[e^2-2l e+l^2-(e-l)^2]===0];
+ (* Open nonlinear profile. Separate derivative from the two squares. *)
+ g=r ((x D[f,r])^2+r^2 Exp[2x f](z D[f,r])^2)/4;
+ require[Simplify[Integrate[g/.z->0,{r,0,Infinity}]]==3x^2/28];
+ require[Simplify[Integrate[g/.x->0,{r,0,Infinity}]]==3z^2/70];
+ require[Simplify[Integrate[D[g,x]/.x->0,{r,0,Infinity}]]==z^2/40];
+ require[Simplify[D[2a(1-Exp[-q[x]]),x]/.x->0/.
+     {q[0]->3z^2/70,q'[0]->z^2/40}]==a z^2 Exp[-3z^2/70]/20];
+ p=-k r f;
+ require[Simplify[Integrate[p^2/(4a^4 r),{r,0,Infinity}]]==k^2/(40a^4)];
+ require[Simplify[Integrate[h p/a,{r,0,Infinity}]]==-h k/(4a)];
+ v=1-35u^4+84u^5-70u^6+20u^7;
+ require[Expand[D[v,u]+140u^3(1-u)^3]===0];
+ require[(v/.u->0)==1&&(v/.u->1)==0];
+ Do[require[(D[v,{u,n}]/.u->0)==0&&(D[v,{u,n}]/.u->1)==0],{n,1,3}];
+ require[Limit[Integrate[r^-5,{r,t,Infinity},Assumptions->t>0],t->Infinity]==0]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

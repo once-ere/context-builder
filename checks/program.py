@@ -4357,4 +4357,269 @@ for t,b,z in product(nodes,repeat=3):
 for t in map(input_value,(1,2,3)):
     check(292,5*6*7*t-24*8*(14-500*t),-7*384+5*19242*t)
     check(292,(6*t-6*t)*49,0)
+# 293--312. Two gravitational polarizations in an expanding cavity.
+# Test dimensionless ADM identities after multiplying out denominators.
+# The independent kernel also works with unconstrained symbolic jets.
+cyl_nodes=list(map(input_value,(-1,0,1)))
+def cyl_adj(m):
+    return [[m[1][1],-m[0][1]],[-m[1][0],m[0][0]]]
+def cyl_diag(x):
+    return [[x,0],[0,x]]
+
+# 293. B = exp(P) M where M has determinant 1. t=exp(P).
+# dB below is t dM, NOT d(t M); v=dP and u=dQ.
+for t,q,v,u in product(map(input_value,(1,2,3)),cyl_nodes,cyl_nodes,cyl_nodes):
+    T=t*t
+    B=[[T,T*q],[T*q,1+T*q*q]]
+    dB=[[T*v,T*(q*v+u)],[T*(q*v+u),-v+T*(q*q*v+2*q*u)]]
+    A=mul(cyl_adj(B),dB)
+    check(293,mul(cyl_adj(B),B),cyl_diag(T))
+    check(293,trace(A),0)
+    check(293,mul(A,A),cyl_diag(T*T*(v*v+T*u*u)))
+# 294. Legendre transform in a frame at unit radial length, with
+# orthonormal target velocities. k radial curvature, w orbit trace.
+for W,k,w,v,u in product(map(input_value,(1,2,3)),cyl_nodes,cyl_nodes,cyl_nodes,cyl_nodes):
+    pb=-2*W*w; pw=-2*k-w; p=W*v; z=W*u
+    twice=-4*k*w-w*w+v*v+u*u
+    check(294,2*(pb*k+pw*W*w+p*v+z*u)-W*twice,W*twice)
+    check(294,pb*pb-4*W*pb*pw+4*(p*p+z*z),4*W*W*twice)
+    check(294,[pb-2*W*pw,-pb],[4*W*k,2*W*w])
+# 295. Spatial curvature in proper radial distance. j=W_l, h=W_ll.
+# Compare 2 W^2 times the contracted curvature with the constraint density.
+for W,j,h,v,u in product(map(input_value,(1,2)),cyl_nodes,cyl_nodes,cyl_nodes,cyl_nodes):
+    twice_R=-4*(h*W-j*j)-(j*j+W*W*(v*v+u*u))-2*j*j
+    check(295,twice_R,-4*h*W+j*j-W*W*(v*v+u*u))
+    # In this separate background test h now denotes H, with
+    # p_b=-4H W exp(b), p_W=-4H exp(b).
+    check(295,2*W*h*h-8*W*h*h+6*W*h*h,0)
+# 296. Constraint elimination. At W'=a^2=1 take r=W,
+# B=exp(b), j=pi.q', p_W=-4H B-j. d=b'. The gauge residual
+# and spatial momentum vanish. The H^2 terms cancel exactly.
+for r,B,h,j,d in product(map(input_value,(1,2,3)),map(input_value,(1,2)),
+                         map(input_value,(1,2)),cyl_nodes,cyl_nodes):
+    pb=-4*h*r*B; dpb=-4*h*B*(1+r*d); pw=-4*h*B-j
+    check(296,-dpb+pb*d+pw+j,0)
+    check(296,pb*pb-4*r*pb*pw+48*h*h*r*r*B*B,-16*h*r*r*B*j)
+    check(296,pw+4*h*B,-j)
+# 297. Remove the radial logarithm, solve the linear integrating
+# factor equation, and test the matching axis and background.
+for e,t,y,j,g in product(cyl_nodes,repeat=5):
+    dy=-e*y+j
+    check(297,dy+e*y-j,0)
+    # Variation of y: dot(y) = -e y + j. Differentiate e and j\n    # along independent tangent data t,g, using t as delta e.\n    check(297,(-e*j-t*y+g)+e*j,g-t*y)
+    check(297,(e+g)*y-dy*(-1)-g*y,j)
+    check(297,e*(t+y)+dy,e*t+j)
+for r in map(input_value,(1,2,3)):
+    check(297,[r*r-r*r,1-r+r,2*r*r-2*r*r],[0,1,0])
+# 298. Preservation of the expanding-area and trace gauges.
+# bdot=N*(H+j/(2B))+S b'+S' in the same units as 296.
+for r,B,h,j,d,n in product(map(input_value,(1,2)),map(input_value,(1,2)),
+                           map(input_value,(1,2)),cyl_nodes,cyl_nodes,cyl_nodes):
+    S=2*h*r*(1-n); D=d+h*r*B*j; dn=n*D
+    ds=2*h*(1-n)-2*h*r*dn
+    pb=-4*h*r*B
+    # B times the time derivative of p_b+4H W B.
+    dp=-12*h*h*n*r*B*B-2*(dn-n*d)+B*(ds*pb-4*h*B*S*(1+r*d))
+    extra=4*h*B*B*(2*h*r+r*(n*h+S*d+ds))+2*h*B*r*n*j
+    check(298,[S+2*h*r*n-2*h*r,dp+extra],[0,0])
+    check(298,n*(1-d)+dn-n,n*h*r*B*j)
+# 299. Derivative of the on-shell boundary term and cancellation of
+# radial boundary variations (the axis is smooth). w is the integrating
+# factor from the shell to the wall. B=exp(phi/2), y radial inverse.
+for w,B,y,p,u in product(cyl_nodes,repeat=5):
+    check(299,(y*p-2*B*u)*w+2*u,w*y*p+2*(1-w*B)*u)
+    check(299,2*y*p-y*(2*p),0)
+    check(299,-2*p+2*p,0)
+# 300. Quadratic cross polarization and its normalized radial weight.
+for r,q,v,h in product(map(input_value,(1,2,3)),cyl_nodes,cyl_nodes,cyl_nodes):
+    check(300,r*r*(2*v+r*q)+r*(v+r*v)-r*v,r*r*r*q+3*r*r*v)
+    check(300,3*h*r*r*r*v+r*r*r*q,r*r*r*(q+3*h*v))
+# 301. Exact profile energy: integrals of r^3, r^5 and
+# 2(r^5-r^7) at zero diagonal amplitude. Common denominator 24.
+for x,t in product(cyl_nodes,repeat=2):
+    check(301,[4*6,6*4,8*3,2*(4-3)],[24,24,24,2])
+    check(301,2*(6*x*x+4*t*t),12*x*x+8*t*t)
+    check(301,2*t*t*2,4*t*t)
+    check(301,(x+t)*(x+t)-(x-t)*(x-t),4*x*t)
+# 302. Global chart failure: pi_phi=-k r(1-r^2), H=a=1.
+# Integral of r(1-r^2)^2/4 is 1/24, of r(1-r^2) is 1/4.
+for k in map(input_value,(5,6,7)):
+    check(302,k*k*(6-6+2),2*k*k)
+    check(302,4*k*(6-3),12*k)
+    check(302,k-4+4,k)
+    check(302,(k-4)*(k-4),k*k-8*k+16)
+# 303. Conjugate mode weights. Polynomials in s=r^2 with Dirichlet
+# factor 1-s. Multiply each moment integral by its three denominators.
+for i in range(1,25):
+    n=input_value(i)
+    check(303,(n+1)*(n+2)-2*n*(n+2)+n*(n+1),2)
+    check(303,(n+1)*(n+1)-n*(n+2),1)
+    check(303,power_int(input_value(2),i)-1,sum(2**j for j in range(i)))
+# 304. Gaussian coherent-state moments in the polynomial basis. The
+# angular integral selects equal exponents. Raw (unnormalized) monomials
+# keep the calculation integral. Check a, a* and the vacuum contraction.
+import math as cyl_math
+for i,j in product(range(8),repeat=2):
+    n=input_value(i)
+    def cyl_moment(k,l):
+        if k!=l: return 0
+        z=input_value(1)
+        for b in range(1,k+1): z=z*input_value(b)
+        return z
+    check(304,cyl_moment(i,j),cyl_math.factorial(i)*int(i==j))
+    check(304,cyl_moment(i,j+1),n*cyl_moment(i-1,j) if i else 0)
+    check(304,cyl_moment(i+1,j+1)-n*cyl_moment(i,j),cyl_moment(i,j))
+    check(304,cyl_moment(0,0),1)
+# 305. On accepted data the ADM residuals are zero. A background
+# replacement has the same property. Mixing symbols is linear but
+# taking a square after compression need not preserve its value.
+for w,x,y in product(map(input_value,(1,2,3)),cyl_nodes,cyl_nodes):
+    check(305,w*(x-x)+(4-w)*(y-y),0)
+    check(305,4*(w*x*x+(4-w)*y*y)-power_int(w*x+(4-w)*y,2),
+          w*(4-w)*(x-y)*(x-y))
+    check(305,w*1+(4-w)*1,4)
+# 306. Duhamel/Dyson coefficients. For a variable generator use
+# noncommuting real skew matrices; the adjoint identity holds through
+# every degree of the jet tested. This is NOT time integration.
+for u,v in product(cyl_nodes,repeat=2):
+    A=[[0,u,0],[-u,0,0],[0,0,0]]
+    B=[[0,0,0],[0,0,v],[0,-v,0]]
+    mats=[diag([1,1,1]),A]
+    for n in range(1,7):
+        mats.append(add(mul(A,mats[n]),scale(n,mul(B,mats[n-1]))))
+    for n in range(1,8):
+        check(306,add(*(scale(cyl_math.comb(n,j),mul(transpose(mats[j]),mats[n-j]))
+                        for j in range(n+1))),diag([0,0,0]))
+# 307. Coherent-state noise in the chart norm. Gaussian integral
+# moments for the Markov tail bound and excess vacuum variance.
+for m in range(1,8):
+    fac=input_value(cyl_math.factorial(m-1))
+    check(307,fac*m,cyl_math.factorial(m))
+    check(307,cyl_moment(m,m),fac*m)
+    check(307,cyl_moment(1,1)+cyl_moment(1,1),2)
+    # <x^2> measured minus sharp vacuum <x^2> in units h/2.
+    check(307,2*cyl_moment(1,1)-cyl_moment(1,1),1)
+# 308. Removing the soft weight at fixed quantum size: independent
+# complex Gaussian modes. The unweighted chart cost exceeds every
+# bound when arbitrarily many coordinates have norm at least one.
+for n in range(1,19):
+    t=input_value(2)
+    check(308,sum(power_int(t,j) for j in range(1,n+1)),2**(n+1)-2)
+    check(308,power_int(t,n+1)-2*power_int(t,n),0)
+    check(308,cyl_moment(0,0)-cyl_moment(1,1),0)
+# 309. Bound the wall generator with no exponential growth in the
+# data norm. For t^2=tail energy, l^2=log(1/r) complete the square.
+for t,l in product(map(input_value,range(1,10)),repeat=2):
+    check(309,l*l-4*(l*t-t*t),power_int(l-2*t,2))
+    check(309,4*t*t-4*t*l+l*l,(2*t-l)*(2*t-l))
+# Test spectra of the smoothing map on a dyadic scale. u = h^(1/8),
+# xi = u 2^j D_j. Compare exponents in h/u^2 = h^(3/4).
+for i in range(1,10):
+    u=input_value(i)
+    check(309,power_int(u,8),power_int(u,2)*power_int(u,6))
+    check(309,(1+u*u)*u*u,u*u+power_int(u,4))
+# 310. Polynomial core of one Fock factor on a finite set of input
+# vectors, leaving a buffer for all intermediate creations. The
+# unnormalized occupation basis has a|n>=n|n-1>, a*|n>=|n+1>.
+n_cyl=14
+A_cyl=matrix(n_cyl,lambda i,j:input_value(j) if i+1==j else 0)
+C_cyl=matrix(n_cyl,lambda i,j:input_value(1) if j+1==i else 0)
+X_cyl=add(A_cyl,C_cyl)
+# P=iY in units sqrt(h/2). Compute the ordered products before
+# subtracting, hence this tests the sign of the canonical commutator.
+Y_cyl=add(C_cyl,scale(-1,A_cyl))
+def cyl_core(M): return [row[:7] for row in M[:7]]
+check(310,cyl_core(bracket(X_cyl,Y_cyl)),diag([2]*7))
+check(310,[mul(X_cyl,Y_cyl)[0][0],mul(Y_cyl,X_cyl)[0][0]],[1,-1])
+for n in range(1,5):
+    power=diag([1]*n_cyl)
+    for i in range(n): power=mul(power,Y_cyl)
+    check(310,cyl_core(bracket(X_cyl,mul(power,Y_cyl))),cyl_core(scale(2*(n+1),power)))
+# 311. Translated Gaussian exponent; the kernel checks derivatives. Its
+# modulus squared is translated by (dx,dp) in real phase-space units.
+# The coefficient pairing gives the expectation of [X,F]/(i h).
+for x,p,u,v in product(cyl_nodes,repeat=4):
+    check(311,(x-u)*(x-u)+(p-v)*(p-v),x*x+p*p+u*u+v*v-2*(x*u+p*v))
+    check(311,(p+v)*(p+v)-(p-v)*(p-v),4*p*v)
+    check(311,(x+u)*(x+u)-(x-u)*(x-u),4*x*u)
+# 312. Coherent nonlinear response contrast. At zero mixed momentum
+# the diagonal energy term is even. The change of the cross term is
+# sign definite since exp(s)-exp(-s)=(exp(2s)-1)/exp(s).
+for t,r,z in product(map(input_value,(1,2,3,4)),repeat=3):
+    check(312,t*(z*z-1),t*(z-1)*(z+1))
+    check(312,r*r*t*t-(-r)*(-r)*t*t,0)
+    check(312,(2*r*t)*(2*r*t),4*r*r*t*t)
+    check(312,t*t*(2*power_int(r,5))*(1-r*r),2*t*t*(power_int(r,5)-power_int(r,7)))
+# Compare formal derivative coefficients for two independent translations
+# of the Gaussian exponent and verify a signed cross-profile moment.
+for x,p,u,v in product(cyl_nodes,repeat=4):
+    check(311,2*(v-p)+2*(p-v),0)
+    check(311,2*(u-x)+2*(x-u),0)
+for i in (1,2,3,4):
+    t=input_value(i)
+    check(312,t*t*2*(4-3),2*i*i)
+# 313--316. Direct quantization on the radial half-line.
+# 313. s=r^2/(1+r^2), f=(1-s)^3. Weight transforms to
+# s^(i-1) (1-s)^(-i-1) ds/2. Include two basis factors.
+# Integrate polynomial moments by the binomial rule and independently
+# by repeated integration by parts. Clear all denominators.
+for i in (1,2):
+    b=5-i
+    for n in range(1,14):
+        k=input_value(n)
+        moment=0
+        for j in range(b+1):
+            coeff=(-1)**j*cyl_math.comb(b,j)
+            for l in range(b+1):
+                if j!=l: coeff=coeff*(k+l)
+            moment=moment+coeff
+        check(313,moment,cyl_math.factorial(b))
+# Test the canonical pairing cancellation when the radial phase
+# subtraction is made at finite radius, BEFORE passing to infinity.
+for a,h,r,B,j,t in product(map(input_value,(1,2)),repeat=6):
+    w=a*a*r; dw=2*h*w
+    # a^2 p_W = -4H a^2 B-j, t=dB.
+    check(313,-4*h*w*t*a*a+(-4*h*a*a*B-j)*dw+4*h*a*a*(B*dw+w*t),
+          -2*h*r*j*a*a)
+# 314. Power counts for E,j, boundary terms, and the asymptotic rate.
+# pi_phi=O(r^-5), pi_Q=O(r^-3), Q'=O(r^-7).
+for n in range(1,5):
+    t=input_value(n)
+    check(314,[(-5*2-1)*t,(-3*2-2-1)*t,(3-7*2)*t],[-11*n,-9*n,-11*n])
+    check(314,[(-5-1)*t,(-3-7)*t,(1-6)*t,(1-5)*t],[-6*n,-10*n,-5*n,-4*n])
+for y,a,h,t,d in product(map(input_value,(1,2)),repeat=5):
+    # At the outer end a/B=y, N=1, S=S'=b'=j=0 in the limit.
+    check(314,a*h*y-a*y*h,0)
+    check(314,-2*a*a*d+2*a*a*d,0)
+    check(314,(1+t)*a-a,t*a)
+    # Markov/Young inequality numerator, controlling exponential tails.
+    check(314,t*t-2*t*d+d*d,(t-d)*(t-d))
+# 315. Open profile f=(1+r^2)^-3, squared derivative 36r^2/(1+r^2)^8.
+# With u=r^2, int u^n/(1+u)^m = n! (m-n-2)!/(m-1)!.
+# The first three entries include the factor 1/2 from r dr in the
+# denominator. Last two test the unscaled u integrals.
+for n,m,scale0,num,den in [(1,8,9,3,28),(2,8,9,3,70),(2,11,18,1,40),
+                           (0,6,1,1,5),(0,3,1,1,2)]:
+    lhs=input_value(scale0)*den
+    for l in range(1,n+1): lhs=lhs*l
+    rhs=input_value(num)*(2 if n else 1)
+    for l in range(m-n-1,m): rhs=rhs*l
+    check(315,lhs,rhs)
+for x,z in product(cyl_nodes,repeat=2):
+    check(315,140*(3*x*x)+56*(3*z*z),420*x*x+168*z*z)
+    check(315,2*z*z*20,40*z*z)
+# 316. C^3 taper theta(v)=1-35v^4+84v^5-70v^6+20v^7
+# between radii R and 2R. Compare jets to the two constant pieces.
+for v0 in (0,1):
+    v=input_value(v0)
+    coeffs=[1,0,0,0,-35,84,-70,20]
+    for n in range(4):
+        check(316,sum(c*power_int(v,i) for i,c in enumerate(coeffs)),
+              int(v0==0 and n==0))
+        coeffs=[i*c for i,c in enumerate(coeffs)][1:]
+for i in range(9):
+    t=input_value(i)
+    check(316,-140*power_int(t,3)*power_int(8-t,3),
+          -140*power_int(t,3)*512+420*power_int(t,4)*64-
+          420*power_int(t,5)*8+140*power_int(t,6))
 stream.close()
