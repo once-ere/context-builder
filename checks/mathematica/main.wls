@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,514];
+  counts=ConstantArray[0,536];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,514}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,536}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -3858,5 +3858,99 @@ Module[{a,b,c,f,x,t,s,p,q,h,l,n,r,k,z,d,expansion},
  require[FullSimplify[l<=Exp[n l],n>=1&&l>=0]];
  require[FullSimplify[l^2 2d h Exp[2 n l]<=1/n^2,
      n>=1&&l>=1&&h>0&&d>=1&&2d h n^2 l^2 Exp[2n l]<=1]]];
+(* 515--518. Annular phases, a trace bound, weighted integral,
+   Liouville volume and the superexponential estimate. *)
+Module[{r,x,y,z,j,m,n,d,h,a,b,c,p,k,v,u,s,t},
+ require[Expand[(r-x)^2+y^2-r^2+2r x-x^2]==y^2];
+ Do[require[Simplify[Integrate[Exp[2Pi I j x],{x,0,1}]==If[j==0,1,0]]],{j,-6,6}];
+ p={{x^2,x y},{x y,y^2}};
+ require[Simplify[p.p==(x^2+y^2)p]];
+ require[Integrate[r/(1+r^2)^3,{r,0,Infinity}]==1/4];
+ v[d_]:=Pi^d(2n)^(2d)/d!;
+ require[FullSimplify[v[d]/(2Pi h)^d==(2n^2/h)^d/d!,Element[d,Integers]&&d>=1&&h>0&&n>0]];
+ require[FullSimplify[Integrate[Log[x],{x,1,d}]==d Log[d]-d+1,d>1]];
+ require[Limit[z Log[1/z],z->Infinity]==-Infinity];
+ require[Simplify[D[Exp[-I a t/h]/Exp[-I b t/h],t]==-I(a-b)/h Exp[-I(a-b)t/h]]]];
+(* 519--521. End and drift decomposition. Direct oscillator and
+   virial tests in angular momenta zero and one. *)
+Module[{a,b,c,d,f,g,h,k,l,m,n,r,x,y,j,p,q,t,u,v,w,z},
+ require[Expand[2a(1-(x+h/a y))+2h z-(2a(1-x)+2h(z-y))]===0];
+ require[FullSimplify[ArcTan[-x]+ArcTan[x]==0,Element[x,Reals]]];
+ require[Limit[ArcTan[t x]/t,t->0]==x];
+ Do[
+    f=r^l Exp[-r^2/2] LaguerreL[n,l,r^2];
+    k=4n+2l+2;
+    require[Simplify[-D[f,{r,2}]-D[f,r]/r+l^2 f/r^2+r^2 f-k f]==0];
+    (* Set v=r^2. The squared L2 and potential integrals reduce
+       to polynomial moments int_0^infinity v^m exp(-v) dv=m!. *)
+    p=Expand[v^l LaguerreL[n,l,v]^2];
+    g=CoefficientList[p,v];
+    require[2 g.Factorial[Range[1,Length[g]]]==k g.Factorial[Range[0,Length[g]-1]]],
+    {n,0,6},{l,0,1}];
+ require[FullSimplify[Integrate[v^n Exp[-v],{v,0,Infinity}]==n!,Element[n,Integers]&&n>=0]];
+ require[Simplify[D[r^2 q[r]^2,r]==r(q[r]^2+(q[r]+r q'[r])^2-r^2 q'[r]^2)]]];
+(* 522--526. Empty and occupied slots and compression. Check a
+   noncommuting product derivative in the Duhamel comparison. *)
+Module[{a,b,c,d,e,f,g,j,k,h,r,s,p,q,t,w,x,y,z,u,v},
+ require[Simplify[DiagonalMatrix[{Sqrt[1-p],0}]^2+
+     DiagonalMatrix[{Sqrt[p],1}]^2==IdentityMatrix[2]]];
+ require[Expand[p+q-p q-(1-(1-p)(1-q))]===0];
+ require[Sum[1/(j(j+1)),{j,1,Infinity}]==1];
+ require[Expand[(a+b)(a x^2+b y^2)-(a x+b y)^2-a b(x-y)^2]===0];
+ u={{a[t],b[t]},{c[t],d[t]}};v={{e[t],f[t]},{g[t],j[t]}};
+ require[Simplify[D[u.v,t]==D[u,t].v+u.D[v,t]]];
+ require[FullSimplify[Re[I x]==0,Element[x,Reals]]];
+ require[FullSimplify[Sum[(x^k/k!),{k,0,Infinity}]==Exp[x]]]];
+(* 527--529. Coherent input, spare amplitude s, radial moments
+   and the odd part on the diagonals of the number basis. *)
+Module[{a,b,h,r,s,n,k,p,x,y,z,u,t,c},
+ require[Simplify[Sum[(n+1)x^n/n!,{n,0,Infinity}]==(1+x)Exp[x]]];
+ require[Simplify[Sum[x^n/n!,{n,1,Infinity}]+s==Exp[x]-1+s]];
+ require[Expand[(x+1)-(1-s^2)z+x-2x(1-(1-s)z)
+       -(1-z+s^2 z+2(1-s)z x)]===0];
+ (* The gap starts at zero with zero slope and positive curvature. *)
+ c=x-1+Exp[-x];
+ require[(c/.x->0)==0&&(D[c,x]/.x->0)==0];
+ require[FullSimplify[D[c,{x,2}]>0,Element[x,Reals]]];
+ require[FullSimplify[Min[x,y]<=Sqrt[x y],x>0&&y>0]];
+ require[Limit[h^(1/2)h^(-1/4),h->0,Direction->"FromAbove"]===0];
+ require[FullSimplify[ArcTan[x] (r^2+x^2)+ArcTan[-x](r^2+(-x)^2)==0,Element[{r,x},Reals]]]];
+(* 530--536. Large spatial derivatives, connected diagonal, entangling
+   matrix element, absent-channel law and the bad-event estimate. *)
+Module[{a,b,r,s,x,y,z,u,w,q,d,j,k,h,l,t,p,f,m,n},
+ require[Expand[2(x+y)^2+2y^2-x^2-(x+2y)^2]===0];
+ require[Limit[Exp[-x],x->Infinity]==0];
+ require[Expand[2a-2a-2a+2a(1-b)+2a b]===0];
+ Do[require[Sum[I^(k j),{j,0,3}]==If[k==0,4,0]],{k,-1,1}];
+ m=Table[f[j,k],{j,4},{k,4}];
+ q[u_,w_]:={1,w,u,u w};
+ require[Expand[Total[Flatten[Table[q[-I^(-x),-I^(-y)].m.q[I^x,I^y],
+     {x,0,3},{y,0,3}]]]-16(f[1,1]-f[2,2]-f[3,3]+f[4,4])]===0];
+ require[Simplify[D[a[t]b[t]-r[t]s[t],t]/.{a[0]->1,b[0]->0,r[0]->0,s[0]->0}/.t->0/.{a[0]->1,b[0]->0,r[0]->0,s[0]->0}]==b'[0]];
+ require[Expand[4(a^2+b^2+r^2+s^2)-(a+b+r+s)^2-
+    Total[((#[[1]]-#[[2]])^2&)/@Subsets[{a,b,r,s},{2}]]]===0];
+ require[Simplify[DiagonalMatrix[{p,1}].{{a,b},{r,s}}.DiagonalMatrix[{p,1}]=={{a p^2,b p},{r p,s}}]];
+ require[Simplify[DiagonalMatrix[{1,0}].DiagonalMatrix[{a,b}]==DiagonalMatrix[{a,b}].DiagonalMatrix[{1,0}]]];
+ require[Limit[Exp[-h x^2/4],h->0]==1];
+ require[FullSimplify[1<=x^2/d^2,x>=d&&d>0]]];
+(* Fixed quantum time tails, projected position number density,
+   and the energy comparison for a Schwartz input. *)
+Module[{x,y,h,t,r,s,z,u,l,b,n,m,d},
+ require[FullSimplify[Integrate[(x^2+y^2)Exp[-x^2-y^2]/Pi,{y,-Infinity,Infinity},
+     Assumptions->Element[x,Reals]]==Exp[-x^2](x^2+1/2)/Sqrt[Pi],Element[x,Reals]]];
+ require[FullSimplify[(2Sqrt[m]-x)/Sqrt[2n+1]-(-2Sqrt[m]-x)/Sqrt[2n+1]==
+    4Sqrt[m]/Sqrt[2n+1],n>=0&&m>0]];
+ require[Limit[4Sqrt[m]/Sqrt[2n+1],n->Infinity]===0];
+ require[Limit[(Exp[t]-1-t)/t^2,t->0]==1/2];
+ require[FullSimplify[D[x-ArcTan[x],x]==x^2/(1+x^2)]];
+ require[Simplify[D[Exp[-h x^2/4],x]/.x->0]==0];
+ require[FullSimplify[h^(1/2)h^(-1/4)==h^(1/4),h>0]];
+ require[FullSimplify[Integrate[r Exp[-r],{r,0,Infinity}]==1]]];
+(* 532. The two-mode partial transpose minor. a,b stand for the
+   quadratic probabilities, x+i y for the first-order coherence. *)
+Module[{t,a,b,x,y,p},
+ p=Det[{{a t^2,t(x+I y)},{t(x-I y),b t^2}}];
+ require[Simplify[Limit[p/t^2,t->0]==-x^2-y^2]];
+ require[FullSimplify[-x^2-y^2<0,Element[{x,y},Reals]&&x^2+y^2>0]]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

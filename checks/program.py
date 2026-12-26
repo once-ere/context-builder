@@ -6353,4 +6353,190 @@ for x,p,t,s in product(ts,repeat=4):
     # expansion represents H, distinct from quantum scale h.
     expansion=input_value(3)
     check(494,-2*expansion*p+2*expansion*p,0)
+# Fixed h, independent of the resolution. Each comparison uses
+# integer arithmetic. Probabilities and factorial identities are
+# cleared of denominators. Coordinates inside one sample may be linked.
+from math import factorial as fixed_fact
+for x,y,a,b in product(ts,ts,tp,tp):
+    # 515. Squared-distance identity for the radial convolution
+    # phase, and trace of the orthogonal projection onto (a,b).
+    r=x*x+y*y
+    check(515,(a-x)*(a-x)+y*y-a*a+2*a*x-x*x,y*y)
+    mat=[[a*a,a*b],[a*b,b*b]]; den=a*a+b*b
+    check(515,mul(mat,mat),scale(den,mat))
+    check(515,trace(mat),den)
+    # 516. Weighted open-end current bound by quadratic norms.
+    # Sum-of-squares certificate for each of the two product terms.
+    check(516,2*(x*x+a*a)*(y*y+b*b)-(x*y+a*b)*(x*y+a*b),
+          (x*y+a*b)*(x*y+a*b)+2*(x*b-y*a)*(x*b-y*a))
+    check(516,(1+r)*(1+r)-r,1+r+r*r)
+    # 517. The four-real-dimensional volume scales as radius^4.
+    # The dimension and h recurrence is tested separately below.
+    u=2*a*a
+    # Compare the four-real-dimensional ball formula from disk
+    # integration with the radius-squared variable u.
+    check(517,(2*a)*(2*a)*(2*a)*(2*a),4*u*u)
+    # 518. Geometric series remainder and an integral norm
+    # comparison with Planck factor cleared.
+    check(518,(a-b)*(a*a+a*b+b*b),a*a*a-b*b*b)
+    check(518,a*((x+y)*b-x*b),a*y*b)
+    # 519. End charge plus drift. x is the signed current, y
+    # an exterior coefficient. Momentum reversal changes only D.
+    surface=2*a*(1-b)
+    def end_charge(j): return 2*a*(1-b)-2*b*y*j+2*b*j
+    check(519,[end_charge(x),end_charge(x)+end_charge(-x)],
+          [surface+2*b*(1-y)*x,2*surface])
+    # 520. On x^k times the Gaussian the oscillator is triangular.
+    # For both angular sectors compare radial and Cartesian degrees.
+    for ell in [0,1]:
+        deg=2*a+ell
+        check(520,[2*deg+2,deg*deg-ell*ell],
+              [4*a+2*(ell+1),4*a*(a+ell)])
+    # 521. Virial from rescaling. For arrows the integrated
+    # difference between full gradient and strain is a boundary term.
+    check(521,2*(2*a+1),4*a+2)
+    check(521,x*x+(x+y)*(x+y)-y*y,2*x*(x+y))
+    # 522. At a single mode the empty outcome has weight 1-p.
+    # p=a^2/(a^2+b^2). An occupied mode is always included.
+    check(522,add(diag([a*a,den,den]),diag([b*b,0,0])),diag([den]*3))
+    check(522,den-b*b,a*a)
+    # 523. Two independent spare-mode events and the union bound.
+    check(523,den*den-b*b*b*b,2*den*a*a-a*a*a*a)
+    check(523,(den*den-b*b*b*b)+a*a*a*a,2*a*a*den)
+    # 524. Compression variance of the observable read by a packet.
+    check(524,(a+b)*(a*x*x+b*y*y)-(a*x+b*y)*(a*x+b*y),
+          a*b*(x-y)*(x-y))
+    # 525. Common self-adjoint part drops out of the real norm
+    # derivative. For v+i w with real v,w this tests the real
+    # part v.c.w-w.c.v arising from multiplication by -i c.
+    c=[[x,a],[a,y]]; v=[b,x]; w=[y,b]
+    check(525,local_dot(v,[local_dot(row,w) for row in c]),
+          local_dot(w,[local_dot(row,v) for row in c]))
+    # 526. Variation of constants via a telescoping product, with
+    # no interchange of the unequal factors.
+    P=[[1,x],[0,1]]; Q=[[1,0],[y,1]]
+    R=[[a,b],[y,x]]; S=[[a,x],[b,y]]
+    check(526,add(mul(P,Q),scale(-1,mul(R,S))),
+          add(mul(add(P,scale(-1,R)),Q),mul(R,add(Q,scale(-1,S)))))
+    # 527. Nontrivial vacuum amplitude s=a/b (formal variables).
+    # Vacuum weight z and occupation x here are formal variables.
+    z=y
+    check(527,b*b*(x+1)-(b*b-a*a)*z,
+          b*b*x+a*a*z+b*b*(1-z))
+    check(527,b*b*x-2*b*(b-(b-a)*z)*x+b*b*(x+1)-(b*b-a*a)*z,
+          b*b*(1-z)+a*a*z+2*b*(b-a)*z*x)
+    # 528. Interpolation bound for the smaller of two errors.
+    check(528,(a+b)*(a+b)-4*a*b,(a-b)*(a-b))
+    check(528,(a*b+x*y)*(a*b+x*y)+(a*y-b*x)*(a*y-b*x),
+          (a*a+x*x)*(b*b+y*y))
+    # 529. Product law of the number-state diagonal is even in
+    # momentum. Odd drift disappears on integration in pairs.
+    check(529,r*end_charge(x)+r*end_charge(-x),2*r*surface)
+    # 530. High stretch gradient forces the total exponent large.
+    check(530,2*(x+y)*(x+y)+2*y*y-x*x,(x+2*y)*(x+2*y))
+    # 531. Connected combination with possibly unequal errors.
+    vals=[2*a*(1-u0) for u0 in [b,x,y,r]]
+    check(531,vals[3]-vals[1]-vals[2]+vals[0],-2*a*(r-x-y+b))
+    # 532. Signed diagonal of any tensor sum, and Fourier
+    # isolation of that diagonal by four relative phases.
+    check(532,(x+a)-(x+b)-(y+a)+(y+b),0)
+    phases=[[1,0],[0,1],[-1,0],[0,-1]]
+    def fixed_rotate(g,k): return qmul(g,phases[k%4])
+    for k in (-1,0,1):
+        v=[fixed_rotate([x,y],k*l) for l in range(4)]
+        check(532,[sum(part) for part in zip(*v)], [4*x,4*y] if k==0 else [0,0])
+    # 533. A missing external mode has zero connected response.
+    # Four-term bound by the sum of the six squared differences.
+    check(533,(a+x)-(b+y)-(a+x)+(b+y),0)
+    z=[x,y,a,b]
+    check(533,4*local_square(z)-sum(z)*sum(z),
+          sum((r0-s0)*(r0-s0) for r0,s0 in combinations(z,2)))
+    # 534. Bringing a mode into a list, including vacuum coherence.
+    # On the empty/one-particle block, apply diag(a,b) on both sides.
+    check(534,mul(diag([a,b]),P,diag([a,b])),[[a*a,x*a*b],[0,b*b]])
+    # 535. In the no-spare law the vacuum of the absent channel is
+    # preserved. Check the vacuum compression and off-diagonal zero.
+    p0=diag([1,0]);p1=diag([0,1])
+    block=add(mul(p0,R,p0),mul(p1,Q,p1))
+    check(535,bracket(p0,block),[[0,0],[0,0]])
+    # Rotate to an unnormalized Hadamard basis as a second
+    # test in which no projector entry is structurally zero.
+    h2=[[1,1],[1,-1]]
+    check(535,bracket(mul(h2,p0,h2),mul(h2,block,h2)),[[0,0],[0,0]])
+    # 536. Bounded reading variance and tail event control.
+    check(536,(a+b)*(x-y)*(x-y)-b*(x-y)*(x-y),
+          a*(x*x-2*x*y+y*y))
+# Compare the dimension step h(d+1)V_(d+1) = 2n^2 V_d.
+# Build the left volume directly from radius 2n and cell factor
+# 2h, the right via the normalized complex-ball powers.
+def fixed_volume(index,n,h,raw):
+    radius=2*n if raw else n
+    numerator=input_value(1)
+    denominator=input_value(fixed_fact(index))
+    for _ in range(index):
+        numerator=numerator*radius*radius*(1 if raw else 2)
+        denominator=denominator*h*(2 if raw else 1)
+    return numerator,denominator
+for d in range(1,5):
+    for n,h in product(tp,repeat=2):
+        ln,ld=fixed_volume(d+1,n,h,True)
+        rn,rd=fixed_volume(d,n,h,False)
+        check(517,h*(d+1)*ln*rd,2*n*n*rn*ld)
+# Product weights for all subsets, including forced occupied modes.
+for length in range(1,8):
+    total=input_value(0)
+    for bits in product([0,1],repeat=length):
+        weight=input_value(1)
+        for i,bit in enumerate(bits):
+            weight=weight*input_value((i+1) if bit else 2)
+        total=total+weight
+    expected=input_value(1)
+    for i in range(length): expected=expected*input_value(i+3)
+    check(523,total,expected)
+    # Leave every other mode occupied. An omitted occupied slot
+    # gets zero weight. The first slot is always occupied.
+    forced=input_value(0)
+    for bits in product([0,1],repeat=length):
+        weight=input_value(1)
+        for i,bit in enumerate(bits):
+            weight=weight*input_value((i+1) if bit else (2 if i%2 else 0))
+        forced=forced+weight
+    expected=input_value(1)
+    for i in range(length): expected=expected*input_value(i+3 if i%2 else i+1)
+    check(523,forced,expected)
+# 530. A one-quantum reading has radial density |alpha|^2
+# times the vacuum density. Integrating the imaginary part gives
+# the factor x^2+1/2 for the unscaled real coordinate. Test both
+# translated interval endpoints after clearing the slope, whose
+# inverse scales the interval length. 531--533 use the difference
+# of four entries of a time integral and the determinant product rule.
+for x,y,a,b in product(ts,ts,tp,tp):
+    check(530,2*x*x+1,x*x+(x*x+1))
+    check(530,(2*b-x)-(-2*b-x),4*b)
+    check(531,(x+y)*a-(x+y)*b,x*(a-b)+y*(a-b))
+    # Polynomial trajectory for the matrix entries at the origin.
+    # The odd centered difference is exact for this quadratic.
+    def fixed_minor(s):
+        return (1+s*x)*s*y-s*a*s*b
+    check(532,fixed_minor(1)-fixed_minor(-1),2*y)
+    # Six times the cubic Taylor polynomial of exp(a) minus 6(1+a).
+    check(533,(6+6*a+3*a*a+a*a*a)-6*(1+a),a*a*(3+a))
+    # Odd current response leaves the even part, and a Gaussian
+    # centered on an absent slot has zero mean.
+    check(534,(a*x+b*y)+(a*x-b*y),2*a*x)
+    check(535,(a+b)*x+(a+b)*(-x),0)
+    # Uniform energy error, bounded part plus the bad event.
+    check(536,(x+y)*(x+y)+(x-y)*(x-y),2*(x*x+y*y))
+# 532. Partial transpose on the second of the selected modes.
+# In the basis ++,+-,-+,-- the 1,2 entry comes from 0,3
+# (zero-based). Test the minor on real coefficients and separately
+# the squared modulus of a complex amplitude. The Wolfram test
+# also extracts the leading time coefficient.
+for x,y,a,b in product(ts,ts,tp,tp):
+    coeff=[x,a,b,y]
+    rho=[[r*s0 for s0 in coeff] for r in coeff]
+    pt=[[rho[2*(i//2)+(j%2)][2*(j//2)+(i%2)] for j in range(4)] for i in range(4)]
+    check(532,pt[1][1]*pt[2][2]-pt[1][2]*pt[2][1],a*a*b*b-x*x*y*y)
+    amp=[a,x]
+    check(532,qmul(amp,[a,-x]),[a*a+x*x,0])
 stream.close()

@@ -26,7 +26,7 @@
 
 **Deduction / Checks 63, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105**  For cases 1–10 and 12, the Loom grating model supplies eleven outcomes in one nonlocal, driven probe theory, using invariant sectors and controlled limits. Compactification occurs on a defect. No local relativistic completion is asserted.
 
-**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Initial data” for convergence without encoding trajectories. “Zero Lambda” marks controls.
+**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Fixed Planck scale” for the two spatial limits. “Zero Lambda” marks controls.
 
 ### How to use the evidence
 
@@ -14129,3 +14129,580 @@ Indeed the fluctuation about $S_n\zeta_n$ has second moment at most $B_n^2(m+d_n
 **Source**  I corrected unequal sample weights for the two stretch directions and added the common speed test. I distinguished linked and independent variations and localized a symbol inherited by a Wolfram product test. I clarified the current cancellation in the first variation, distinguished expansion from quantum scale and replaced a precomputed zero in the covariance test with cancellation of nonzero products. All six runs were repeated. Review clarified the auxiliary plane, zero momenta versus coordinate rest, the end margin, the matrix being squared and the constant term in weighted composition. I specified bounded symbols, the inactive Gaussian covariance and an extension on failed readings. I separated definitions from deductions, checked the probe group and included the force Lipschitz constant in the energy error estimate. Assignments and replies are recorded for /root/terminology, /root/record_audit and /root/master_audit.
 
 **Source**  From the project root run `source my-venv/bin/activate` and `make verify`. The emitter `checks/program.py` supplies the six interpreters. The script uses Cargo build and run with `checks/rust/Cargo.toml`, CMake for C, C++, Python, Ruby and the local Wolfram kernel. Then run `python scripts/documents.py --write`, `make build` and `make check`. No time integrator is used.
+
+<a id="gravity-487"></a>
+
+**Fixed Planck scale / Positive Lambda**
+
+## 487  Remove spatial resolution at fixed Planck scale
+
+### For Advanced Placement students
+
+**Deduction / Checks 505, 509, 512, 515, 517, 518, 522, 526, 531**  Hold the quantum scale fixed as the radial detail increases. In the preceding rule every empty active oscillator adds noise to a common size test. Eventually almost nothing passes, and the evolution freezes. A second rule always includes every occupied oscillator and sometimes includes empty ones. It allows two arbitrarily fine waves to interact after we remove the spatial approximations.
+
+### For first-year graduate students
+
+**Deduction / Checks 505, 508, 509, 510, 512, 515, 516, 517, 518**  **First result.** For every fixed $h=\hbar/C_*>0$ on the open expanding cylinder with $\Lambda>0$, the preceding instantaneous anti-Wick Hamiltonians converge to zero in operator norm as $n\to\infty$. Their propagators converge to the identity in norm, uniformly for both clock readings on compact intervals. The joint limit with $h\downarrow0$ uses a different order of operations.
+
+**Deduction / Checks 491, 494, 519, 522, 523, 524, 525, 526, 529, 530, 531, 532, 533, 534**  **Second result.** I change the quantization on the same Fock space. With the law below fixed, the spatial mode restriction, convolution width and outer taper can be removed independently. Let $U_m$ denote the evolution at spatial approximation $m$, and $U$ the limit. For every vector $\psi$ and compact time interval $I$,
+
+$$
+\sup_{s,t\in I}\|(U_m(t,s)-U(t,s))\psi\|\longrightarrow0 .
+$$
+
+The limit is unitary. A connected two-mode energy difference stays bounded away from zero at arbitrarily large mode indices. It gives an entanglement test. No classical history enters either prescription. Omitting every empty mode changes the limiting connected energy difference, as proved below.
+
+**Assumption**  The second result removes external spatial approximations. It keeps a radial basis, a rule for the noise of empty modes and a bounded response to the signed drift. Each reading uses a finite random set with no common finite ceiling. Independence from the radial basis, removal of the drift bound, and convergence of the new dynamics to nonlinear Einstein trajectories are **NOT COMPUTED**. The initial-value theorem just proved applies to the preceding quantization.
+
+## 488  Separate the end charge and the current
+
+### For Advanced Placement students
+
+**Deduction / Checks 297, 313, 314, 493, 494, 519, 529**  A wave changes the geometry of a ring through its energy and through its direction of motion. Reversing every momentum separates these effects. The part unchanged by reversal gives a particularly useful test because the new current rule leaves it intact.
+
+### For first-year graduate students
+
+**Definition**  Keep $g_{\rm phys}=L_*^2 g,\ H=L_*\sqrt{\Lambda/3}>0,\ a=e^{Ht}$, clock time $L_*t$ at infinity and action unit $C_*=2\pi\ell L_*^2/(16\pi G)$, with axial period $\ell$ and Newton constant $G$. Use the two marked symmetries on $\mathbb R^2\times S^1$ with regular axis. Set $d\mu=d^2x/(2\pi),\ r=|x|$. The real canonical fields are $q=(\phi,xQ)$, $p=(p_1,xp_2)$, with $u=(q,p)$ and pairing integrated against $d\mu$. The one-slot space $\mathcal V$ consists of the radial scalar and orthogonally equivariant vector in $L^2(d\mu)$.
+
+**Deduction / Checks 296, 297, 313, 314, 491, 492, 493, 494, 519**  Write $I_r=\int_0^r s e(s)\,ds,\ J=I_\infty$ and
+
+$$
+\begin{aligned}
+ 4e&=(\phi')^2+r^2e^{2\phi}(Q')^2+a^{-4}(p_1^2+r^2e^{-2\phi}p_2^2),\\
+ j&=p_1(1+r\phi')+r^3p_2Q',\qquad N=e^{\phi/2+I_r-J}.
+ \end{aligned}
+$$
+
+The radial equation $y'=-re y+(H/a)r e^{\phi/2}j,\ y(0)=1$ gives
+$y_\infty=e^{-J}+(H/a)\int Nj\,d\mu$.
+Consequently the original open Hamiltonian has the exact decomposition
+
+$$
+\boxed{K_t=2a(1-e^{-J})+D_t,\qquad D_t=2H\int (1-N)j\,d\mu.}
+$$
+
+Here $D_t$ denotes only the signed remainder. The two terms are respectively even and odd under $p\mapsto-p$. The surface charge alone is $2a(1-y_\infty)$.
+
+**Assumption**  The integral expressions extend to all smooth rapidly decreasing readings. We interpret a reconstructed slice as a metric only for $\min_{[0,\infty]}y>0$, including the endpoint. We use the algebraic extension in both generators.
+
+## 489  Count the modes a blur must resolve
+
+### For Advanced Placement students
+
+**Deduction / Checks 500, 504, 505, 515, 517**  Drawing a longer radial interval while resolving shorter waves costs many oscillators. Even a very small transmitted part of a wave matters when the required approximation error tends to zero. We count independent waves in a large annulus to find how quickly the cost grows.
+
+### For first-year graduate students
+
+**Definition**  Recall $T_n=\chi(x/n)J_n$, where $\chi=1$ in the unit disk and vanishes beyond radius two. The convolution $J_n$ has density $n^2\rho(nx)$ for a fixed smooth nonnegative radial unit-mass kernel supported in the unit disk. The finite rank replacement $S_n=S_nP_n$ approximates $T_n$ with error below $n^{-3}$ from $L^2$ to weighted order eight, weight three. Put $d_n=\dim P_n\mathcal V$.
+
+**Deduction / Checks 491, 500, 504, 505, 515**  In the complexified scalar slot use the annulus $n/4\le r\le n/2$, length $b=n/4$, and the orthonormal functions
+
+$$
+f_l=(br)^{-1/2}{\bf1}_{[n/4,n/2]}(r)e^{\mathrm i k_l r},
+ \qquad k_l=2\pi l/b .
+$$
+
+Polar integration reduces orthogonality to the integral over a period. Define $m(\xi)=\int\rho(z)e^{-\mathrm i\xi z_1}d^2z$. For every fixed $M$, uniformly for $0\le k_l/n\le M$,
+
+$$
+\|T_n f_l-m(k_l/n)f_l\|_2\le C_M/n.
+$$
+
+Indeed outside the two edge strips of width $1/n$ on either side, the shifted radius is $r-\widehat x\cdot z/n+O(n^{-3})$ on the annulus, where $\widehat x=x/r$. The amplitude ratio is $1+O(n^{-2})$ and the phase error $O_M(n^{-2})$. Rotation invariance gives the multiplier. On the strips both functions are $O(1/n)$ and the strips have bounded area. The outer taper is one on the relevant support.
+
+**Deduction / Checks 504, 515**  Using complex vectors does not double the count. The complexification of a real rank $d$ map has complex rank $d$. Only the $L^2$ consequence of the prescribed error is used in the count.
+
+## 490  A rank bound with no fixed prefactor
+
+### For Advanced Placement students
+
+**Deduction / Checks 504, 515, 517**  Count the waves that remain visible through the blur. On any fixed band there are only isolated frequencies at which its response is exactly zero. We can exclude tiny neighborhoods of them and still count a large fraction of the waves.
+
+### For first-year graduate students
+
+**Deduction / Checks 500, 504, 505, 515**  The function $m$ is entire by integrating its power series on compact support, and $m(0)=1$. A nonzero analytic function has isolated zeros by its first nonzero Taylor coefficient. Thus on $[0,M]$ a finite union of closed intervals of total length at least $M/2$ has $|m|\ge c_M>0$. The spacing of $k_l/n$ is $8\pi/n^2$. There are at least $Mn^2/(16\pi)-O_M(1)$ retained vectors.
+
+**Deduction / Checks 504, 505, 515**  Let $P$ project onto the range of $S_n$. The preceding estimate gives
+
+$$
+\|(1-P)f_l\|\le (C_M/n+n^{-3})/c_M
+$$
+
+for each retained vector. Sum the squares of the projected lengths. Expanding in an orthonormal basis of the range and applying Bessel's inequality gives $\sum_l\|P f_l\|^2\le{\rm rank}\, S_n\le d_n$. Hence
+
+$$
+\liminf_n d_n/n^2\ge M/(16\pi)
+ \quad\hbox{for every fixed }M>0,\qquad
+ \boxed{d_n/n^2\longrightarrow\infty.}
+$$
+
+We never require the response bound $c_M$ to be uniform as the frequency band widens.
+
+**Deduction / Checks 505, 509, 515, 517**  This estimate uses the specified improving approximation to a compactly supported blur on a growing region. A count based only on a fixed numerical bandwidth would miss the unbounded ratio. A different phase-space radius or a different spatial approximation would need its own analysis.
+
+## 491  Why the original evolution freezes
+
+### For Advanced Placement students
+
+**Deduction / Checks 505, 515, 516, 517, 518**  The available volume per oscillator shrinks so quickly that even a rapidly growing energy cannot compensate. We bound the entire operator. Thus choosing an unusual initial state cannot revive this particular limit.
+
+### For first-year graduate students
+
+**Deduction / Checks 493, 498, 500, 504, 505, 516, 519**  The old symbol was $k_n=\eta(|\zeta|^2/n^2)K_t(S_n\zeta)$ with fixed smooth $\eta$ supported on $[0,4]$ in its nonnegative argument. On $|\zeta|\le2n$, convolution gives $\|\phi\|_\infty\le C n^2$ since its kernel has $L^2$ norm $O(n)$. The error $S_n-T_n$ contributes $O(n^{-2})$ by the weighted derivative bound and embedding. For $u=S_n\zeta$, the terms in $\int |j|d\mu$ cost only a polynomial in $n$. Indeed
+
+$$
+\int |j|d\mu\le\|p_1\|_1+
+   \|p\|_2(\|r\nabla q\|_2+\|q\|_2),
+$$
+
+using the plane expression. The tapered convolution has support within $2n$, $L^2$ size $O(n)$ and first derivative $O(n^2)$. The error uses the weight $(1+r^2)^{3/2}$ whose inverse is square integrable. As $N\le e^{\|\phi\|_\infty/2}$, this proves $\|k_n\|_\infty\le e^{C_I n^2}$ on any compact clock interval $I$, enlarging the constant.
+
+**Deduction / Checks 505, 508, 510, 515, 516, 517, 518**  Each normalized coherent projector has norm one. The active ball volume divided by $(2\pi h)^{d_n}$ bounds the norm of its integral. Tensoring with the inactive identity preserves the norm. Thus
+
+$$
+\|\widehat K_{n,h}\|\le e^{C_I n^2}\frac{(2n^2/h)^{d_n}}{d_n!}
+ \le \exp\!\left[n^2\{C_I+z_n\log(2{\rm e}/(hz_n))\}\right],
+ \qquad z_n=d_n/n^2 .
+$$
+
+The ball formula follows by polar integration of the Gaussian and $d!\ge(d/{\rm e})^d$ by integrating $\log x$. The exponent tends to minus infinity at fixed $h$. The integral equation gives $\|U_{n,h}(t,s)-1\|\le |t-s|\sup_I\|\widehat K_{n,h}\|/h$, also backwards. A scalar counterterm can change only the overall phase.
+
+## 492  Identify the obstruction before changing the rule
+
+### For Advanced Placement students
+
+**Deduction / Checks 509, 512, 515, 517, 518**  The size test was gentle on a fixed classical wave. The quantum measurement also reads the empty oscillators. At fixed quantum scale their accumulated spread eventually exceeds the test radius. Reducing the quantum scale at the same time can give a different answer.
+
+### For first-year graduate students
+
+**Deduction / Checks 505, 509, 512, 515, 517, 518**  For an empty active state the mean squared radius is $2d_n h$. The test ends at squared radius $4n^2$. The ratio $d_n h/(2n^2)$ diverges. A mean alone would be inconclusive. The norm proof used the much stronger volume estimate. In contrast the prior joint schedule enforced $2d_n h\le n^{-2}$ for the selected levels and sufficiently small $h$. These conclusions are compatible.
+
+![fixed volume](figures/fixed-volume.png)
+
+**Dimension cost.** The curve is $v(1-\log v)$ for $v=h d_n/(2n^2)$. Multiplying its value by $2n^2/h$ gives the logarithmic bound from the ball alone. The remaining symbol cost is at most $C_I n^2$. Checks 509 and 515 through 518.
+
+**Assumption**  No theorem here rules out other subtractions or other phase-space growth laws. The rest of this chapter specifies a replacement, including its quantum choices. It does not reinterpret a trivial limit as an interacting one.
+
+## 493  Keep the shape of every occupied mode
+
+### For Advanced Placement students
+
+**Deduction / Checks 491, 492, 520, 521, 522**  A single short wave should not force us to add the noise of every longer wave. Give each mode its own place in a list. A mode containing a quantum always gets a place. Empty modes may enter too. A list need not contain consecutive indices.
+
+### For first-year graduate students
+
+**Definition**  Use the same symmetric Fock space over the complexification of $\mathcal V$ with oscillator scale one. Choose the real spatial basis $e_j$, $j\ge1$, by alternating scalar and arrow at degrees $k=0,1,\ldots$. In angular sector $l=0,1$ use the normalized profile
+
+$$
+R_{kl}(r)=c_{kl}r^l e^{-r^2/2}P_{kl}(r^2)
+$$
+
+as scalar for $l=0$, or multiplied by $x/r$ for $l=1$. Here $P_{kl}$ is the monic polynomial of degree $k$ orthogonal to lower degrees in $s^l e^{-s}ds$ on $s\ge0$, and $c_{kl}>0$ fixes the norm. The length convention uses dimensionless radius. This choice is part of the law.
+
+**Deduction / Checks 491, 492, 520, 521**  Polar integration gives orthogonality. For completeness, if a weighted $L^2$ function is orthogonal to every polynomial, its integral against $e^{zs}$ in that weight is analytic for ${\rm Re}\,z<1/2$ by Cauchy–Schwarz. Every derivative at zero vanishes. Analytic continuation and Fourier uniqueness on the imaginary axis give the zero function. Substitution $s=r^2$ and the displayed factors transfer this result to each slot.
+
+**Deduction / Checks 492, 520, 521**  Let $A=-\Delta+r^2$ componentwise. After factoring out $r^l e^{-s/2}$, its polynomial action is
+
+$$
+-4s P''+4(s-l-1)P'+(2l+2)P .
+$$
+
+It preserves degree bounds and is symmetric by integration by parts. Orthogonality therefore gives $Ae_j=(4k+2l+2)e_j$. Rescale by $e_j(x)\mapsto b e_j(bx)$ for $b>0$. Its norm is constant, so the derivative of the expectation at one vanishes on the eigenvector. The two terms scale as $b^2,b^{-2}$, proving $\|\nabla e_j\|^2=2k+l+1$.
+
+**Source**  For the polynomial conventions see [DLMF 18.3](https://dlmf.nist.gov/18.3) and [18.8](https://dlmf.nist.gov/18.8). The normalization and eigenvalue argument above fix our conventions.
+
+## 494  Let empty slots contribute coherently
+
+### For Advanced Placement students
+
+**Deduction / Checks 522, 523, 534**  For an empty mode split an amplitude between two choices, include it or omit it. The squared magnitudes of the amplitudes give the probabilities. A mode with one or more quanta enters with its full amplitude. We combine amplitudes before taking a probability so the rule can preserve interference.
+
+### For first-year graduate students
+
+**Definition**  Write $\|u\|_*=\|u\|_{\mathcal Y_{5,3}}$, the norm of $(q,Dq,p)$ through five plane derivatives with weight $(1+r^2)^{3/2}$. The strain $Dq$ consists of $\nabla\phi$ and $(\partial_1w_1-\partial_2w_2,\partial_2w_1+\partial_1w_2)$ for $w=xQ$. Use
+
+$$
+b_j=1+\|(e_j,0)\|_*+\|(0,e_j)\|_*,
+ \qquad p_j^{\,0}=\frac{1}{(j+1)^4 b_j^2},\qquad s_j=\sqrt{p_j^{\,0}} .
+$$
+
+Here $p_j^{\,0}$ is an inclusion probability for an empty oscillator, unrelated to its canonical momentum. Let $Z_j$ project onto that oscillator's vacuum. The factors for inclusion and omission are
+
+$$
+B_j=1-(1-s_j)Z_j,\qquad C_j=\sqrt{1-s_j^2}\,Z_j .
+$$
+
+**Deduction / Checks 522, 523, 534**  The two squared factors sum to the identity since $Z_j^2=Z_j$. On a nonempty occupation $B_j=1,\ C_j=0$. For an included observable $O$, the vacuum-to-one entry of $B_j^* O B_j$ equals $s_j\langle 1|O|0\rangle$. The entry of $B_j$ itself is zero. Thus the law changes access from the vacuum, including at high frequencies. It never multiplies an occupied spatial shape by a small frequency weight.
+
+![fixed slots](figures/fixed-slots.png)
+
+**One list.** Filled circles are occupied. Open circles represent included empty modes. A dash denotes omission. The diagram shows possible outcomes, without assigning a state to an actual cylinder. Checks 522, 523 and 534.
+
+## 495  Build the full field reading
+
+### For Advanced Placement students
+
+**Deduction / Checks 508, 509, 522, 523, 524, 534**  Every list is finite, but no fixed list contains all possible readings. The construction adds all the alternatives and preserves the total probability. We use it as a mathematical way to make an operator. The state is never measured or restarted during evolution.
+
+### For first-year graduate students
+
+**Definition**  For each finite subset $F$ of positive integers define $R_F$ into the Fock space on $F$. On a number vector of occupation support $A$ it is zero unless $A\subset F$. Otherwise drop the empty complement and multiply by
+
+$$
+\prod_{j\in F\setminus A}s_j\ \prod_{j\notin F}\sqrt{1-s_j^2}.
+$$
+
+Occupation support means the indices with nonzero particle count. For $F=\varnothing$ the receiving space is $\mathbb C$.
+
+**Deduction / Checks 522, 523, 534**  The infinite product converges to a positive number since $\sum s_j^2<\infty$ and $s_j^2\le1/4$. For a fixed number vector the squared factors describe independent inclusion of empty modes. The probability of any extra mode above $m$ is at most $\sum_{j>m}s_j^2$, tending to zero. Expanding finite products and passing to the limit gives total mass one on finite sets. Distinct surviving number vectors remain orthogonal in each receiving space. Thus $\bigoplus_F R_F$ is isometric on the dense number span and extends to all vectors. This argument imposes no finite expected particle number assumption.
+
+**Deduction / Checks 421, 508, 509, 510, 522, 523, 524**  In the receiving space use the normalized coherent state transform $\mathcal T_F$ at scale $h$. For $j\in F$ put $\alpha_j=(q_{[j]}+\mathrm i p_{[j]})/\sqrt{2h}$ in real basis coordinates. Bracketed indices denote mode coefficients, distinct from the radial fields $p_1,p_2$. The number vector of counts $m_j$ maps to
+
+$$
+\prod_{j\in F}e^{-|\alpha_j|^2/2}
+             \bar\alpha_j^{m_j}/\sqrt{m_j!}
+ \quad\hbox{in}\quad \prod_{j\in F}d^2\alpha_j/\pi .
+$$
+
+Polar integration gives orthonormality by angular cancellation and the factorial integral. Hence $\mathcal T=\bigoplus_F\mathcal T_F R_F$ is an isometry. A reading $u_F$ uses the exact modes in $F$ with the indicated coordinates, all others zero. There is no highest-index prefix requirement.
+
+## 496  Keep the exact even part
+
+### For Advanced Placement students
+
+**Deduction / Checks 519, 524, 525, 529**  The part of the energy that is unchanged under reversal already fits between two finite bounds. Keep it exactly. The other part can have either sign and grow. I use a bounded odd function on that part. This is a new physical choice and changes the answer for large currents.
+
+### For first-year graduate students
+
+**Definition**  Set $\epsilon_h=h^{1/8}$, $g_h(d)=\arctan(\epsilon_h d)/\epsilon_h$ and
+
+$$
+k_{t,h}(u)=2a(1-e^{-J(u)})+g_h(D_t(u)),\qquad
+ \boxed{\mathbb K_h(t)=\mathcal T^* M_{k_{t,h}(u_F)}\mathcal T .}
+$$
+
+$M$ denotes multiplication on the direct sum, independently of the matrix previously called $M$. Neither a phase-space ball nor a rejection at large gradient appears. The bounded current response and the empty-mode probabilities are quantum inputs.
+
+**Deduction / Checks 493, 519, 523, 524, 525, 529**  On a compact clock interval $I$ the operator is self-adjoint with norm at most
+
+$$
+C_{I,h}=2\max_I a+\pi/(2\epsilon_h).
+$$
+
+This follows from $J\ge0$, the bound on arctangent and isometric compression. Each multiplier is continuous in time at each reading by the finite sums of rapidly decreasing profiles and the radial integral formula. Dominated convergence on $|\mathcal T\psi|^2$ gives strong continuity. Under momentum reversal the first term is even and the modified drift remains odd.
+
+**Deduction / Checks 524, 525, 526**  Solve $\mathrm ih\,\partial_t U(t,s)=\mathbb K_h(t)U(t,s)$, $U(s,s)=1$, by iterating the vector integral equation. Its terms are bounded on a unit vector by $(C_{I,h}|t-s|/h)^k/k!$. Strong continuity justifies differentiation of the solution. Self-adjointness cancels the real norm derivative. Uniqueness by the integral bound gives composition and the inverse by reversing time. Thus $U$ is exactly unitary, strongly continuous in both times, for every fixed $h>0$.
+
+## 497  Remove three spatial approximations
+
+### For Advanced Placement students
+
+**Deduction / Checks 500, 504, 522, 523, 524, 526**  A computer may keep only a finite collection of modes, blur the waves or stop at an outer ring. First compare the energies on any one reading. Then use the common energy bound to compare the operators on the whole state. The three numerical choices can be removed at different speeds.
+
+### For first-year graduate students
+
+**Definition**  Choose finite index sets $A_m$ eventually containing every fixed index, and project the readout onto them by $P_{A_m}$. One may use
+
+$$
+u_{F,m}=\chi(x/R_m) J_{\delta_m}P_{A_m}u_F,
+ \quad R_m\to\infty,\quad \delta_m\downarrow0 ,
+$$
+
+where $J_\delta$ now means convolution at width $\delta$ with the same rescaled kernel. One may omit either the convolution or the taper, or both. More generally the replacement after projection may be any radial linear maps tending to identity on each fixed basis vector in the starred norm, including the previous $S_n$ as $n\to\infty$. Recompute the entire multiplier on $u_{F,m}$, keeping $h$ fixed.
+
+**Deduction / Checks 498, 499, 500, 501, 504, 522, 523, 524, 526**  For fixed finite $F$, projection eventually changes nothing. The taper converges on rapidly decreasing profiles with all the weighted derivatives needed here. Translations over a small disk converge in those norms and are uniformly bounded there, so convolution converges too. For $S_n$ add the prescribed weighted approximation error. Thus $u_{F,m}\to u_F$ pointwise in the starred space. The radial bounds give convergence of $J,N,D_t$ uniformly on $I$ at each reading. Indeed the inputs are bounded there and differences of the energy and current densities tend to zero in $L^1$, with uniform convergence of the lapse.
+
+**Deduction / Checks 519, 523, 524, 526**  Denote the compressed operators by $\mathbb K_{h,m}$. For every fixed vector
+
+$$
+\sup_I\|(\mathbb K_{h,m}-\mathbb K_h)\psi\|^2
+ \le\int\sup_I|k_{t,h}(u_{F,m})-k_{t,h}(u_F)|^2
+                      |\mathcal T\psi|^2\longrightarrow0 .
+$$
+
+The integral sums all lists with their displayed measures. The supremum is measurable by continuity, and $4C_{I,h}^2$ dominates the squared difference. For a geometric reading at a chosen time, fix a bounded measurable extension to all inputs, assigning, for example, zero on chart failure. The same proof at that time applies if this extension is continuous at almost every limiting sample. At fixed $h$ we do not discard failed samples or assume their probability vanishes.
+
+## 498  Compare the exact unitaries
+
+### For Advanced Placement students
+
+**Deduction / Checks 522, 523, 524, 525, 526**  The finite model needs no information about the state of omitted oscillators. Their possible outcomes add to the identity. During the comparison an error that occurs early keeps its size under later unitary evolution. This lets us add errors over an entire experiment.
+
+### For first-year graduate students
+
+**Deduction / Checks 508, 509, 522, 523, 524, 526**  For a multiplier depending only on the retained raw coordinates and their inclusion flags, all other modes factor out as the identity. To verify this, take matrix elements between number vectors. On one omitted coordinate, summing exclusion and the integral of inclusion gives $C_j^*C_j+B_j^*B_j=1$. For the empty tail use the finite-set normalization. The equality extends by density. In particular $\mathbb K_{h,m}$ acts on a finite set of oscillators tensored with the inactive identity. Only $2^{|A_m|}$ inclusion patterns are needed in that calculation.
+
+**Deduction / Checks 524, 525, 526**  Let $U_m$ be the propagator generated by $\mathbb K_{h,m}$ with the same $h$. A uniformly bounded strongly converging family, uniform in time on each fixed vector, converges uniformly on any compact set of vectors by a finite net. Apply this to $\{U(r,s)\psi:r,s\in I\}$, compact by strong continuity. Differentiating $U_m(t,r)U(r,s)$ and integrating yields
+
+$$
+\sup_{s,t\in I}\|(U_m-U)(t,s)\psi\|
+ \le \frac{|I|}{h}\sup_{r,s\in I}
+   \|(\mathbb K_{h,m}(r)-\mathbb K_h(r))U(r,s)\psi\|
+ \longrightarrow0 .
+$$
+
+This covers both time directions. For bounded $O$, the Heisenberg readings $U_m(t,s)^*O U_m(t,s)$ converge strongly and uniformly on the same time square by splitting the product and using compactness again.
+
+**Deduction / Checks 512, 515, 518, 525, 526**  There is no diagonal prescription relating $m$ and $h$ here. The finite initial value argument used such a prescription. At fixed $h$ its Hamiltonian vanished in the limit. The present convergence uses a different compression and a bounded response to drift. A test for nontrivial dynamics is still necessary.
+
+## 499  Test the energy on number states
+
+### For Advanced Placement students
+
+**Deduction / Checks 519, 522, 523, 529, 531**  A number state specifies how many quanta occupy each oscillator. Its position and momentum readings have no preferred direction in their plane. This symmetry removes the current from the average energy. What remains tests the exponential of the full radial energy.
+
+### For first-year graduate students
+
+**Deduction / Checks 493, 519, 522, 523, 529**  For occupations $\mathbf m$ of finite support, let $E_{\mathbf m}$ denote the expectation of $\mathbb K_h(t)$. Conditional on the list, each included coordinate has density
+$e^{-|\alpha|^2}|\alpha|^{2m_j}/m_j!$
+against $d^2\alpha/\pi$, independently of the others. Reflecting every imaginary part preserves this measure and reverses all momenta. Omitted components stay zero. Thus
+
+$$
+E_{\mathbf m}=2a(1-c_{\mathbf m}),\qquad
+ c_{\mathbf m}=\mathbb E_{\mathbf m}e^{-J}\in(0,1].
+$$
+
+The strict lower bound follows because $J$ is finite on each reading. This cancellation concerns diagonal matrix elements. It makes no assertion that the drift operator is zero.
+
+![fixed reversal](figures/fixed-reversal.png)
+
+**Momentum reversal.** The two points have equal density in a number state. Simultaneous reflection of all included modes changes the sign of the drift. Checks 519, 522 and 529.
+
+**Deduction / Checks 522, 523, 529, 531**  In the vacuum, $c_0$ is at least the probability of the empty list, $\prod_j(1-s_j^2)>0$. The actual value may depend on $h,t$. It is continuous in time by dominated convergence.
+
+## 500  One quantum at high radial mode index
+
+### For Advanced Placement students
+
+**Deduction / Checks 491, 492, 520, 521, 522, 529, 530**  A high-index stretch oscillates enough to give a large integrated squared slope. A second occupied wave at a different index could in principle cancel part of it. We show that two adjacent stretch levels have a large combined slope with probability tending to one. The estimate uses exactly one quantum in each selected mode.
+
+### For first-year graduate students
+
+**Definition**  Write $f_k$ for the normalized scalar mode of polynomial degree $k$. In this section use $i,j$ for the stretch indices at degrees $k,k+1$. A subscript $i$, $j$ or $ij$ on an expectation means one quantum in each named mode and the vacuum elsewhere.
+
+**Deduction / Checks 491, 492, 520, 521, 530**  For any real $A,B$ consider $v=A f_k+B f_{k+1}$. A useful bound does not require evaluating the cross gradient. For each fixed $B$, the projection of $\nabla v$ on the unit direction $\nabla f_k/\|\nabla f_k\|$ is
+
+$$
+\sqrt{2k+1}\,(A+\gamma_k B),\qquad
+ \gamma_k=\frac{(\nabla f_k,\nabla f_{k+1})}{2k+1}.
+$$
+
+It suffices to exclude a narrow interval of $A$, regardless of its center. For a single occupied stretch drop the second term and use its own gradient direction.
+
+**Deduction / Checks 521, 522, 523, 529, 530**  Generate all empty-mode choices once, with their vacuum readings, giving an almost surely finite background. For an occupied index overwrite that coordinate by an independent one-quantum reading. This coupling has the required marginal law for every experiment. The real position $A=\sqrt{2h}\,{\rm Re}\,\alpha$ in a one-quantum reading has bounded continuous density for fixed $h>0$, by integration of a polynomial times a Gaussian. Condition only on the inclusion pattern and the other modes, leaving both coordinates of the chosen oscillator free. Its real and imaginary coordinates need not be independent. The other coordinates contribute an arbitrary shift to the projected gradient. Hence for any $M>0$,
+
+$$
+\Pr(J\le M)\le
+ \frac{4\sqrt M}{\sqrt{2k+1}}\|\mathrm{density}(A)\|_\infty .
+$$
+
+Indeed $4J\ge\|\nabla\phi\|^2$ for every reading. This bound holds for a single mode or the pair, also with the second mode alone by using $k+1$. It is uniform over clock time.
+
+**Deduction / Checks 519, 529, 530**  Split the expectation at $M$. Each $c_i,c_j,c_{ij}$ is at most the displayed bound plus $e^{-M}$. First send $k\to\infty$, then $M\to\infty$. Thus all three expectations of the exponential tend to zero. No averaging factor $s_i$ or $s_j$ enters the occupied readings.
+
+## 501  Find an interaction that survives removal
+
+### For Advanced Placement students
+
+**Deduction / Checks 519, 529, 530, 531, 532**  Measure four energies. Compare the cost of adding one wave when a second wave is present with the cost of adding it to the vacuum. Independent energies would give equal costs. Here the difference survives even when both waves are arbitrarily fine.
+
+### For first-year graduate students
+
+**Deduction / Checks 519, 522, 523, 529, 530, 531**  Use the connected difference
+
+$$
+\boxed{\Delta_{ij}=E_{ij}-E_i-E_j+E_0
+  =-2a(c_{ij}-c_i-c_j+c_0)\longrightarrow -2a c_0<0 .}
+$$
+
+On a compact clock interval $a$ is bounded above and bounded away from zero. The empty-list lower bound and the preceding estimate therefore give a uniform negative margin for sufficiently high adjacent stretch modes. The result concerns matrix elements of the Hamiltonian. It is not a claim about its eigenvalues.
+
+**Deduction / Checks 525, 529, 531, 532**  An operator of the form $A_i\otimes1+1\otimes B_{\rm rest}$ has zero connected difference for these four product inputs by cancellation. To exhibit actual entanglement, in each mode take $v_\pm(z)=(|0\rangle\pm z|1\rangle)/\sqrt2$, $|z|=1$. Use product input $v_+(z)v_+(w)$ with other modes empty. For the output test use $v_-(z)v_-(w)$ with the same remainder. Average the Hamiltonian matrix element over both $z,w\in\{1,\mathrm i,-1,-\mathrm i\}$. Each unequal bra and ket bit carries a power $1$ or $-1$ of its phase and averages to zero. The four diagonal signs give precisely $\Delta_{ij}/4$. Hence at least one of these inputs has nonzero double transition amplitude for the generator.
+
+**Deduction / Checks 525, 526, 531, 532**  At initial time $s$ project the evolved pure state onto the two selected two-dimensional spaces and the vacuum of the remaining modes. In the chosen plus and minus bases its coefficient matrix starts with only the upper left entry equal to one. The derivative of its determinant at $s$ is the double transition matrix element times $-\mathrm i/h$. It is nonzero for the selected phases. For all sufficiently short nonzero time increments the matrix has rank two. Projection is local across mode $i$ versus the rest, so the unprojected state is entangled across that split. The time neighborhood here may depend on the selected modes and the initial time.
+
+## 502  Why the convergence is strong
+
+### For Advanced Placement students
+
+**Deduction / Checks 526, 531, 532, 533**  Fix a quantum state and increase the resolution. Its evolution converges. But at any given resolution we can deliberately prepare a wave just beyond the retained list. This probes the difference between accuracy for each fixed state and one bound that would work for all states at once.
+
+### For first-year graduate students
+
+**Deduction / Checks 522, 525, 526, 531, 533**  For any finite retained set choose $i,j$ outside it. The approximate Hamiltonian acts as the identity factor on these modes, so its connected difference is zero. On the full space the difference of four diagonal entries of an operator of norm $b$ has absolute value at most $4b$. Sending the chosen indices to infinity at fixed truncation therefore gives
+
+$$
+\|\mathbb K_{h,m}(t)-\mathbb K_h(t)\|\ge a c_0/2 .
+$$
+
+Thus the spatial approximation does not converge in operator norm for generators. This is a direct high-mode test against a hidden finite ceiling.
+
+**Deduction / Checks 525, 526, 531, 533**  The unitaries also fail a common norm estimate at suitable short times. Hold a nonzero short interval $[s,s+\tau]$ fixed, $\tau>0$. In the time-ordered series for $U$ the constant term has zero connected difference. The first integral gives a difference tending to $(2\mathrm i/h)\int_s^{s+\tau}a c_0\,dt$. The rest contributes at most $4(e^b-1-b)$ with $b=\tau C_{I,h}/h$. The first term is bounded below in magnitude by a positive constant times $\tau$, the remainder is $O(\tau^2)$. For sufficiently small fixed $\tau$ their difference in magnitude is positive. Each finite evolution has zero connected difference outside its retained modes. Dividing the positive lower bound by four excludes norm convergence there.
+
+![fixed phases](figures/fixed-phases.png)
+
+**Signs after phase averaging.** The rows are the occupation of the first mode, the columns that of the second. The four signed entries sum to $\Delta_{ij}$. The normalized matrix element has the extra factor $1/4$. Checks 525 and 531 through 533.
+
+## 503  Trace out every other oscillator
+
+### For Advanced Placement students
+
+**Deduction / Checks 525, 531, 532**  There is a stronger question. If we look only at the two chosen oscillators and forget the others, can the two still be entangled? A small matrix answers it. Its off-diagonal entry begins changing at first order in time, while each competing probability is bounded by a constant times the squared time increment.
+
+### For first-year graduate students
+
+**Deduction / Checks 525, 531, 532**  Use the phases just selected and let $d\ne0$ be the double transition matrix element divided by $\mathrm i h$. For a small increment $\tau$, write the four components in the selected two-mode basis as vectors $v_{ab}$ in the remaining Fock space, $a,b\in\{+,-\}$. Other components are allowed. Strong differentiability gives
+
+$$
+v_{++}=\Omega+O(|\tau|),\qquad v_{+-},v_{-+},v_{--}=O(|\tau|),
+ \qquad \langle\Omega,v_{--}\rangle=\tau d+o(|\tau|),
+$$
+
+where $\Omega$ is the remaining vacuum and the inner product is linear on the right. Trace out the remainder and compress the resulting two-mode density to the chosen two-dimensional space in each mode. Its matrix entries are $\rho_{ab,cd}=\langle v_{cd},v_{ab}\rangle$. In particular $\rho_{--,++}=\tau d+o(|\tau|)$.
+
+**Deduction / Checks 525, 531, 532**  Transpose the second index pair, $\rho^\Gamma_{ab,cd}=\rho_{ad,cb}$. The principal minor on $+-,-+$ has determinant
+
+$$
+\rho_{+-,+-}\rho_{-+,-+}-|\rho_{--,++}|^2
+       =-|\tau|^2|d|^2+o(|\tau|^2)<0
+$$
+
+for sufficiently small nonzero $\tau$. Indeed both diagonal entries are $O(|\tau|^2)$. A product of positive matrices stays positive under this transpose because transposition preserves positivity of the second factor. So do positive sums and limits in finite dimension. Local compression sends any trace-norm limit of mixtures of product states to such a limit. The negative minor therefore proves entanglement of the reduced two modes themselves. This proof only transposes a finite matrix.
+
+**Assumption**  The phases and time neighborhood may depend on the chosen pair, time and $h$. A common lower bound on a measured entanglement rate for all times is **NOT COMPUTED**.
+
+## 504  Compare with the unsmoothed classical energy
+
+### For Advanced Placement students
+
+**Deduction / Checks 522, 523, 527, 528, 536**  The spatial limit is already taken. We can now ask a separate question about a packet aimed at a smooth classical wave. When the quantum scale decreases, does its energy approach the correct classical number? The empty slots affect both the mean and the width of each reading.
+
+### For first-year graduate students
+
+**Definition**  Take a real equivariant Schwartz pair $u$, meaning smooth with all derivatives decreasing faster than any inverse power. Write $u_j=q_{[j]}+\mathrm i p_{[j]}$ for its two coefficients combined. In this comparison use the exact coherent input with amplitude $\alpha_j=u_j/\sqrt{2h}$, $\lambda_j=|\alpha_j|^2,\ z_j=e^{-\lambda_j}$. For inclusion let $\beta_j$ be the dimensionless integration variable and $\xi_j=q_{[j]}^{\rm read}+\mathrm i p_{[j]}^{\rm read}=\sqrt{2h}\,\beta_j$. Put $\xi_j=0$ for omission. Probabilities and expectations below are in the isometric reading of this input.
+
+**Deduction / Checks 421, 508, 509, 522, 523, 527**  For one included mode, the unnormalized list amplitude is the usual coherent series with its vacuum coefficient multiplied by $s_j$. Orthogonality of the powers gives
+
+$$
+\begin{aligned}
+ \mathbb E\xi_j&=u_j[1-(1-s_j)z_j],\\
+ \mathbb E|\xi_j|^2&=2h[\lambda_j+1-(1-s_j^2)z_j].
+ \end{aligned}
+$$
+
+In detail the complex first moment lowers the embedded number by one, with the factor $\sqrt{2h\,m}$ on input $m$. Only the transition from one to zero changes. The squared radius multiplies the diagonal integral by $2h(m+1)$, so only the vacuum term changes. The omitted outcome contributes zero to both. Other slots sum to the identity.
+
+**Deduction / Checks 522, 527, 528**  Subtract the target and expand the square.
+
+$$
+\mathbb E|\xi_j-u_j|^2
+ =2h[1-z_j+s_j^2z_j]+2(1-s_j)z_j|u_j|^2
+ \le 2h s_j^2+3\min(2h,|u_j|^2).
+$$
+
+Use $1-e^{-x}\le\min(1,x)$ and $xe^{-x}\le1$ for $x\ge0$. These are statements about initial readings, without using a classical solution.
+
+## 505  Sum the errors over the whole plane
+
+### For Advanced Placement students
+
+**Deduction / Checks 520, 521, 527, 528, 536**  A smooth wave needs very little of the most rapidly varying shapes. We use this fact to add the errors of infinitely many oscillators. This is also where the probability rule for empty slots matters.
+
+### For first-year graduate students
+
+**Deduction / Checks 491, 492, 520, 521, 528**  The weights $b_j$ grow at most polynomially. For a normalized eigenfunction of $A$ of eigenvalue $\nu$, the norms of $x_i$ and $\partial_i$ applied to it are each at most $\sqrt\nu$ by integration by parts. The combinations $x_i\pm\partial_i$ send it to eigenvalue $\nu\mp2$ or zero, by commuting with $A$. Expand any fixed product of coordinates and derivatives in these combinations. Each word has polynomially bounded norm by iteration. This componentwise argument includes the weighted derivatives defining $b_j$, since the weight is bounded by a sum of absolute monomials. Meanwhile $|u_j|\le C_m(4k+2l+2)^{-m}$ for every $m$, by moving $A^m$ onto the Schwartz input.
+
+**Deduction / Checks 498, 522, 523, 527, 528, 536**  Consequently $\sum b_j|u_j|^{1/2}<\infty$ and $\sum b_js_j=\sum(j+1)^{-2}<\infty$. The triangle inequality in the mean-square norm, followed by $\min(x,y)\le\sqrt{xy}$, gives
+
+$$
+(\mathbb E\|u_F-u\|_*^2)^{1/2}
+ \le\sqrt{2h}\sum b_j s_j+\sqrt3(2h)^{1/4}\sum b_j |u_j|^{1/2}
+ =O_u(h^{1/4}).
+$$
+
+Apply the inequality to partial sums and pass to the limit by absolute summability of the bounds. The input series converges in the starred space and every outcome is finite.
+
+**Deduction / Checks 493, 499, 519, 524, 528, 536**  Near $u$ the radial formulas are uniformly Lipschitz on compact clock intervals. There $g_h(d)-d=O(h^{1/4})$ for bounded $d$ by integrating its derivative. Outside a fixed small ball the probability is $O(h^{1/2})$, while the squared energy error is at most $O_I(1+h^{-1/4})$ with constants also depending on $u$. Thus the total mean squared error tends to zero. Isometric compression yields
+
+$$
+\sup_{t\in I}\|(\mathbb K_h(t)-K_t(u))\psi_h(u)\|\longrightarrow0 .
+$$
+
+For a geometric reading use a bounded measurable extension including failed samples as above. The same split applies if the extension is continuous at the regular input for the chosen time, uniformly on $I$ if jointly continuous along $I\times\{u\}$. This comparison is static and does not divide the error by $h$.
+
+## 506  Which choices still matter?
+
+### For Advanced Placement students
+
+**Deduction / Checks 507, 522, 529, 531, 534, 535, 536**  An occupied mode always participates, however short its wavelength. The rule for an empty mode still matters. If we forbid every empty mode from entering, the vacuum stays empty even in a channel that the classical equations would start to excite.
+
+### For first-year graduate students
+
+**Deduction / Checks 522, 523, 524, 525, 526, 529, 530, 531, 534**  For the limiting law the high-index connected difference approaches $-2a c_0$. In the all-omitted vacuum variant $s_j=0$ for every $j$, the same spatial limit proof works and $c_0=1$. For the stated positive $s_j$, $c_0<1$ because the vacuum has positive probability to include a single scalar mode alone and its gradient is nonzero for almost every reading of that mode. Thus the vacuum rule changes a connected quantity, immune to addition of a scalar. Empty-mode coherence is attenuated by design. A universal basis-independent quantization is not inferred.
+
+**Deduction / Checks 507, 513, 522, 527, 528, 535, 536**  For $s_j=0$, each list is exactly an occupation support and the Hamiltonian is block diagonal in those supports. The preceding static estimate still holds. But an input with only shear and with all momenta zero has a vacuum stretch factor for all times. For a stretch momentum probe $f$ its phase expectation stays $e^{-h\|f\|^2/4}$. In contrast for a smooth compact nonconstant initial shear $Q$, the regular local Einstein solution obeys
+
+$$
+\dot p_1(0,r)=-a e^{-J}r^2(Q')^2 .
+$$
+
+A smooth momentum test supported where this is negative has nonzero derivative of its classical pairing if the test is nonnegative and overlaps the source. The classical phase therefore differs from one at sufficiently close nonzero times. This excludes the earlier trajectory theorem for the all-omitted variant. The argument does not apply to positive $s_j$.
+
+**Assumption**  For the positive law the static comparison, unitary spatial limit and short-time entanglement are separate results. A proof that its evolved packets recover Einstein trajectories, a continuum field at every point without a reading prescription, and a drift bound derived from the Einstein action are **NOT COMPUTED**.
+
+## 507  Tests at fixed nonzero Planck scale
+
+### For Advanced Placement students
+
+**Deduction / Checks 515, 516, 517, 518, 519, 520, 521, 522, 523, 524, 525, 526, 527, 528, 529, 530, 531, 532, 533, 534, 535, 536**  The tests check the formulas used in both limits. They include the size of a ball when one oscillator is added, the choices for an occupied mode, reversal of momenta and the signs of all four energies. The analytic estimates prove the limiting statements.
+
+### For first-year graduate students
+
+| Check | Algebra tested | Per language |
+|---|---|---|
+| 515 | Annular expansion and projection | 1,350 |
+| 516 | Current and weight bounds | 450 |
+| 517 | Volume and dimension recurrence | 261 |
+| 518 | Collapse and phase shift | 450 |
+| 519 | End decomposition | 450 |
+| 520 | Oscillator polynomial action | 900 |
+| 521 | Gradient and virial | 450 |
+| 522 | Inclusion and omission | 2,250 |
+| 523 | Finite list normalization | 464 |
+| 524 | Compression variance | 225 |
+| 525 | Norm derivative | 225 |
+| 526 | Products and evolution comparison | 900 |
+| 527 | Coherent moments | 450 |
+| 528 | Moment bounds | 450 |
+| 529 | Momentum reversal | 225 |
+| 530 | Large gradient interval | 675 |
+| 531 | Connected energy | 450 |
+| 532 | Phase sum and transpose minor | 2,475 |
+| 533 | Operator norm comparison | 675 |
+| 534 | Vacuum dependence | 1,125 |
+| 535 | Absent channel | 2,025 |
+| 536 | Reading error and tails | 450 |
+
+**Source**  Each implementation ran 17,375 new comparisons and 718,142 overall. They use one integer program. Independent Wolfram tests include polynomial oscillator identities, the virial integral, the one-quantum marginal density, the full phase table and the partially transposed minor. These symbolic tests are outside the counts. No time integrator was used.
+
+**Assumption**  A numerical simulation of the continuum evolution or comparison with observational data is **NOT COMPUTED**.
+
+## 508  Provenance of the fixed-scale limits
+
+### For Advanced Placement students
+
+**Deduction / Checks 317, 505, 512, 515, 517, 518, 522, 523, 526, 531, 532**  The previous trajectory proof made the quantum scale smaller as the spatial detail increased. I held it fixed and found that the unchanged size test freezes the wave. I changed the handling of empty slots and bounded the contribution of the signed current to the energy. The new Hamiltonian acts on the same quantum space and responds to arbitrarily fine occupied waves.
+
+### For first-year graduate students
+
+### Origin and notation
+
+**Source**  Parent `987f9792e84af73d167c11aaf84016ed8eae3938`.<br>Calculation object `e009f95af8b5a3ff87bbf08a0750376557ce1bba`. Checks 296 through 299 and 313 through 314 supply the open radial reduction. Check 317 used lists based on the highest occupied pair. Here inclusion is per mode, allowing holes, with the plane field coordinates of Checks 491 and 492. Checks 500 through 514 specify the earlier instantaneous approximation and its joint limit. The rank proof and the two-mode comparison address the different fixed-scale question.
+
+**Definition**  In this chapter $F$ is a finite set of indices, $A_m$ is an external retained set and $A$ denotes the oscillator when acting on basis functions. $J$ denotes total radial energy in the exponent, $J_n$ or $J_\delta$ spatial convolution, $D_t$ the signed current term and $Dq$ the spatial strain. $p_j^{\,0}$ is a probability, $p_{[j]}$ a momentum coefficient, $s_j$ a vacuum amplitude. $c_0$ is a vacuum average, distinct from the normalization $c_{kl}$.
+
+### Review and reproduction
+
+**Source**  I strengthened the annulus identity and ball recurrence, tested forced inclusion and clarified the norm test. I checked the exponential inequality by curvature and the phase sum by an explicit table. I corrected the conditioning to leave both coordinates of the selected mode free, specified the meaning of the mode index and distinguished input and reading coordinates. I distinguished current from response, clarified the time condition, corrected two test comments and extended the transpose sign check to every nonzero complex coherence. I aligned the volume caption and ledger, separated the integrator record from assumptions and clarified the dependence on the vacuum rule, the active modes, squared magnitudes and probability bounds. I specified the compressed matrix element, unified the propagator notation, separated field and mode indices and made extensions at chart failure explicit. The activity record contains assignments and replies for /root/terminology, /root/record_audit and /root/master_audit.
+
+**Source**  From the project root run `source my-venv/bin/activate` and `make verify`. The integer emitter `checks/program.py` supplies Rust via Cargo build and run with `checks/rust/Cargo.toml`, C via CMake, C++, Python, Ruby and the local Wolfram kernel. Then use `python scripts/documents.py --write`, `make build` and `make check`.
