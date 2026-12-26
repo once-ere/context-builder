@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,648];
+  counts=ConstantArray[0,666];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,648}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,666}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -4319,5 +4319,68 @@ Module[{q,p,j,k,r,f,v,b,z,h,n,x,t},
  require[Limit[2(n-1)/n,n->Infinity]===2];
  require[FullSimplify[(2 n^(-3)n^2 n^4)/n==2 n^2,n>0]];
  require[Limit[(1-1/n)+Exp[t]/n,n->Infinity]==1]];
+(* 649--651. Tail speed, number cutoff and scalar tilt.
+   The power checks use n=h^(-1/3), ignoring bounded floor ratios. *)
+Module[{n,h,m,r,x,y,t,a,b,d},
+ h=n^-3;m=h^(-9/4);
+ require[FullSimplify[{n^2 h^(-5/4),Sqrt[h m]/Sqrt[h],Sqrt[n]h^(-5/8)}==
+          {n^(23/4),n^(27/8),n^(19/8)},n>0]];
+ require[Limit[n^(27/8)Exp[-n^(27/8)/2+n^(19/8)],n->Infinity]===0];
+ require[FullSimplify[Sum[2^(-r),{r,d,Infinity}]==2^(1-d),d>0]];
+ require[Expand[a^2 x^2+b^2 y^2-2a b x y-(a x-b y)^2]===0];
+ require[Limit[h Sum[x,{x,1,n}],n->Infinity]===0]];
+(* 652--653. Time-dependent mass and local Taylor expansion of both
+   terms of k. The current includes the factor 2H. *)
+Module[{a,b,c,s,p,z,x,y,u,v,h,r,j,d,f,g},
+ require[Together[a^-3 (y-b a^3 x)^2+(c-b^2 a^3)x^2-(a^-3 y^2-2b x y+c x^2)]===0];
+ j=u^2 (s^2+Exp[2u x]z^2+a^-4(y^2+Exp[-2u x]p^2))/4;
+ d=2b (1-Exp[u x/2-u^2 v])(u y+u^2 r);
+ require[FullSimplify[D[2a(1-Exp[-j])+ArcTan[h^(1/8) d]/h^(1/8),{u,2}]/.u->0]==
+          FullSimplify[a(s^2+z^2)+a^-3(y^2+p^2)-2b x y]];
+ require[Expand[D[f[u]g[u],{u,2}]-f''[u]g[u]-2 f'[u]g'[u]-f[u]g''[u]]===0];
+ require[Limit[Sqrt[r]r^(-3/4),r->Infinity]===0]];
+(* 654--658. Local Gaussian kernels, tensor projection difference,
+   tensorization, positive defect and absorption. *)
+Module[{x,y,z,s,t,p,q,u,v,a,b,k,m,h,n},
+ require[Expand[2x y-x^2-y^2+(x-y)^2]===0];
+ Do[require[Integrate[x^(2k+1) Exp[-x^2/2],{x,0,Infinity}]==2^k k!],{k,0,6}];
+ require[Integrate[x^(-12),{x,1,Infinity}]==1/11];
+ require[Expand[((x y)^2-(u v)^2)-(x y-u v)(x y+u v)]===0];
+ require[Expand[x y-u v-(x-u)y-u(y-v)]===0];
+ require[And@@Flatten[Table[1-p q<=1-p+1-q,{p,0,1},{q,0,1}]]];
+ require[FullSimplify[(1-a)x>=x/2,0<a<1/2&&x>0]]];
+(* 659. Verify the coherent mass identity by the finite heat
+   expansion on monomials. The Weyl symbol of a compression is
+   exp(h Delta/4) f. A quadratic has exact first commutator. *)
+Module[{x,y,h,f,heat,r,s},
+ heat[f_]:=Sum[(h/4)^r/r! Nest[Function[z,D[z,{x,2}]+D[z,{y,2}]],f,r],{r,0,4}];
+ Do[f=x^r y^s;
+   require[Expand[2x D[heat[f],y]-heat[2x D[f,y]-h D[f,x,y]]]===0],{r,0,3},{s,0,3}]];
+(* 660--662. Lift the omitted state into the vacuum plus an atom.
+   Check both off-diagonal directions and the commutator expansion. *)
+Module[{a,b,c,d,u,v,w,p,q,r,x,y,z,m,i,j,k,l,mm,ord,pr,com,powers},
+ com[x_,y_]:=x.y-y.x;
+ pr={{a^2,0,a b},{0,1,0},{a b,0,b^2}};
+ ord={{x,y,0},{y,z,0},{0,0,0}};
+ mm=pr.ord.pr-ord;
+ require[Expand[mm-{{(a^4-1)x,(a^2-1)y,a^3 b x},{(a^2-1)y,0,a b y},{a^3 b x,a b y,a^2 b^2 x}}]===ConstantArray[0,{3,3}]];
+ require[Expand[com[mm,DiagonalMatrix[{u,v,w}]][[1,3]]-a^3 b x(w-u)]===0];
+ require[Expand[com[mm,DiagonalMatrix[{u,v,w}]][[3,1]]-a^3 b x(u-w)]===0];
+ require[Expand[(i+j)(x^2+y^2)-(Sqrt[i]x+Sqrt[j]y)^2-(Sqrt[i]y-Sqrt[j]x)^2]===0];
+ powers=NestList[Function[mat,Expand[mat.pr]],IdentityMatrix[3],4];
+ Do[require[Expand[com[ord,powers[[k+1]]]-Total[Table[powers[[i+1]].com[ord,pr].powers[[k-i]],{i,0,k-1}]]]===ConstantArray[0,{3,3}]],{k,1,4}]];
+(* 663--666. Vacuum moments, leakage, interpolation and static
+   exponential countertest at the first scalar mode. *)
+Module[{n,s,x,k,h,r,u,b},
+ Do[require[Integrate[x^k Exp[-x],{x,0,Infinity}]==k!],{k,0,8}];
+ h=n^-3;
+ require[FullSimplify[n^2 h n==1,n>0]];
+ require[FullSimplify[h^(-9/8)(Sqrt[h n] n^(3/4))^(4 k+14)==n^(-k-1/8),n>0&&k>0]];
+ require[Limit[(1+1/11)/x,x->Infinity]===0];
+ require[FullSimplify[(1-u)^2+2u==1+u^2]];
+ Do[require[Expand[(s x+b u)(s x^(2k-1)+b u^(2k-1))-(s x^k+b u^k)^2-
+              s b x u (x^(k-1)-u^(k-1))^2]===0],{k,1,6}];
+ require[Limit[Exp[-Sqrt[n]](h (n^5-1))^k,n->Infinity,Assumptions->k>0]===0];
+ require[Limit[Exp[n-Sqrt[n]],n->Infinity]===Infinity]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

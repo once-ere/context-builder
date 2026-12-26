@@ -140,7 +140,7 @@
 
 **Deduction / Checks 63, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105**  For cases 1–10 and 12, the Loom grating model supplies eleven outcomes in one nonlocal, driven probe theory, using invariant sectors and controlled limits. Compactification occurs on a defect. No local relativistic completion is asserted.
 
-**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Moment estimates” for the partial bounds under the unchanged law. “Zero Lambda” marks controls.
+**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Excess occupations” for the uniform tail and vacuum estimates. “Zero Lambda” marks controls.
 
 ### How to use the evidence
 
@@ -20923,5 +20923,712 @@ This excludes a bound $\partial_t\langle Y\rangle\le C(1+\langle Y\rangle)$ unif
 ### Review and reproduction
 
 **Source**  I split a symbolic exponential inequality that did not simplify into two rational bounds. I corrected the exponent label and distinguished angular factors, the radial second moment, the derivative of half the squared radius and the two number costs. I tested both rare costs separately and specified the unnormalized component and the unbounded number sums. I clarified the one-mode error about the center and the classical slope in the plot. I aligned the check lists and separated the proved reduction from the open uniform estimate. The activity record includes assignments and replies by /root/terminology, /root/record_audit and /root/master_audit.
+
+**Source**  Run `source my-venv/bin/activate` and `make verify` at the root. The integer program from `checks/program.py` feeds Rust via Cargo build and run with `checks/rust/Cargo.toml`, C via CMake, C++, Python, Ruby and the local Wolfram kernel. Then run `python scripts/documents.py --write`, `make build` and `make check`.
+
+<a id="gravity-731"></a>
+
+**Excess occupations / Positive Lambda**
+
+## 731  What can grow inside an occupied mode?
+
+### For Advanced Placement students
+
+**Deduction / Checks 607, 632, 633, 649, 650, 663, 664, 665**  Think of each mode as a box numbered $j$. Its first $j$ quanta fit below a line. We weigh every quantum above the line by $h j^2$. The sum is the excess. Starting with every box empty, the excess tends to zero even when we raise it to any fixed positive integer power before averaging. Starting with a wave, I can exclude a much more distant tail. A gap remains between these two results.
+
+### For first-year graduate students
+
+**Definition**  Keep $\Lambda>0,\ H=L_*\sqrt{\Lambda/3},\ a=e^{Ht},\ h=\hbar/C_*$, $n=\lfloor h^{-1/3}\rfloor$. Use the same compact regular interval $I$ containing zero, initial center $u_0=(q_0,p_0)$ and undisplaced coherent label $P_n(q_0+\mathrm i p_0)/\sqrt{2h}$. Write $\Phi$ for the exact prefix vector and $\langle\cdot\rangle_t$ for its expectations. The charge is
+
+$$
+L_2=h\sum_{j\le n}j^2(\mathcal N_j-j)_+,\qquad
+ A_2=h\sum_{j\le n}j^2\mathcal N_j .
+$$
+
+**Deduction / Checks 524, 607, 633, 634, 635, 640, 649, 650, 652, 653, 654, 655, 656, 657, 658, 659, 660, 661, 662, 663, 664, 665**  For each fixed positive integer $d$ the following hold uniformly on $I$.
+\begin{enumerate}
+\item For every fixed regular center, all polynomial moments of $L_2$ on $L_2>C_I n^2 h^{-5/4}$ are exponentially small, for a sufficiently large constant also depending on the center. The unnormalized reading there passes even the exponential shape test.
+\item For $u_0=0$, without any threshold,
+
+$$
+\sup_I\langle L_2^d\rangle_t\le \sup_I\langle A_2^d\rangle_t
+ \longrightarrow0 .
+$$
+
+The first moment is $O_I(n^{-1})$.
+\end{enumerate}
+
+**Assumption**  A fixed-threshold bound for every regular center and the full condition (T) on $I$ are **NOT COMPUTED**.
+
+## 732  Keep the original time evolution
+
+### For Advanced Placement students
+
+**Deduction / Checks 522, 523, 524, 607, 632, 633, 649, 650**  An empty box can be included in a reading or skipped. Skipping it contributes a separate outcome. We keep that choice in the calculation. A test may ask about just one part of a state without changing the equation that produced the state.
+
+### For first-year graduate students
+
+**Definition**  Use $T=T_n$, the product isometry of the preceding chapter, $d\gamma$ its measure, and $\mathsf Q(f)=T^*M_f T$, where $M_f$ multiplies readings by $f$. The real pair $w_j=(q_j,p_j)$ is zero on omission. Work with
+
+$$
+\mathrm i h\dot\Phi=K_n\Phi,\quad K_n=\mathsf Q(k),\quad
+ k=2a(1-e^{-J})+h^{-1/8}\arctan(h^{1/8}D_t).
+$$
+
+As before, $J=\int e\,d\mu,\ D_t=2H\int(1-N)j_{\rm cur}\,d\mu$ use both shape components and the signed current. The radial field measure is $d\mu=r\,dr$. With $X_b=\sum j^b|w_j|^2$, set
+
+$$
+S_\phi=\sup_l\|(P_l w)_\phi\|_\infty,\quad
+ \mathcal W=1+2\sqrt{X_2}+e^{S_\phi},\quad
+ \mathcal I_d(\xi)=\int\mathcal W^d |T\xi|^2d\gamma .
+$$
+
+The test (T) asks for bounded $\int_I\mathcal I_d(\Phi(t))dt$ as $h\downarrow0$ for every fixed positive integer $d$.
+
+**Deduction / Checks 607, 632, 633, 634, 639, 640, 649, 650**  For a number projection $P$ we use $\mathcal I_d(P\Phi)$ without division by its probability. The preceding chapter handles $L_2\le M$ for each fixed $M\ge0$. It also identifies polynomial control with bounds on every power of $L_2$ in the time integral. Here we first remove a far tail on all of $I$, then develop a different energy estimate for the zero center. Constants in the two arguments may depend on the fixed interval.
+
+## 733  Locate a uniform outer threshold
+
+### For Advanced Placement students
+
+**Deduction / Checks 634, 635, 649, 650**  The total number of quanta can be tested even when the boxes have very different weights. A sufficiently large excess forces that total to be very large. The following bound works at each time, including both ends of the interval.
+
+### For first-year graduate students
+
+**Definition**  On a number index $\mathbf k$, put $\mathcal N=\sum_j\mathcal N_j$ and $D=D_{\rm num}=\sqrt{2h(\mathcal N+\sum_j E_j)}$, where $E_j$ projects onto positive occupation in slot $j$. Put $v_h=h^{-9/8}$.
+
+**Deduction / Checks 508, 524, 607, 634, 635, 649, 650**  Take $\alpha=h^{-1/2}$ in the previous radius conjugation. The equation for $e^{\alpha D}\Phi$ has excess growth rate at most $C_I\alpha h^{-5/8}$, and the initial squared norm is at most $e^{C\alpha}$. Therefore
+
+$$
+\sup_I\|e^{D/\sqrt h}\Phi\|^2\le C e^{C_I v_h},\quad
+ L_2\le A_2\le n^2 h\mathcal N\le n^2D^2/2 .
+$$
+
+For $U$ sufficiently large, on $\mathcal N>U h^{-9/4}$ one has $D/\sqrt h\ge\sqrt{2U}v_h$. This event contains $L_2>U n^2 h^{-5/4}$. On either event $P$,
+
+$$
+\sup_I\langle P(1+A_2)^d\rangle_t\le C_{I,d}e^{-c_I v_h}.
+$$
+
+Indeed the polynomial is bounded by $C_d e^{D/\sqrt h}$ since $n^2h\le1$. Use the remaining exponential for the event. The same estimate split at this threshold gives $\sup_I\langle(1+A_2)^d\rangle_t=O_{I,d}(n^{23d/4})$ on the whole vector.
+
+**Deduction / Checks 635, 636, 644, 649, 650**  The rough reading estimate also applies after projection because $P$ commutes with $D$. It gives $\sup_I\mathcal I_{2d}(P\Phi)\le C_d n^{2d}\exp(C_{I,d}n^{19/8})$. Since $v_h\asymp n^{27/8}$, Cauchy–Schwarz gives $\sup_I\mathcal I_d(P\Phi)\le C_{I,d}e^{-c'_I v_h}$.
+
+## 734  Separate three occupation ranges
+
+### For Advanced Placement students
+
+**Deduction / Checks 632, 633, 640, 649, 650**  The point where the far-tail estimate starts moves to the right as the number of modes grows. The region to its left grows too. That explains why a very small tail at the moving point does not settle the fixed-threshold question.
+
+### For first-year graduate students
+
+**Deduction / Checks 607, 632, 633, 640, 649, 650**  Fix $M\ge0$ and choose $U$ as above. For any regular center the only remaining range for (T) is
+
+$$
+M<L_2\le U n^2 h^{-5/4},\qquad
+ \mathcal N\le \lceil U h^{-9/4}\rceil .
+$$
+
+In fact the total-number restriction already implies the displayed upper bound on $L_2$ up to the rounding allowance $n^2h$. Keep both restrictions. The omitted union has exponentially small reading integral outside the low component. Apply the triangle inequality to $\mathcal W^{d/2}T$ in space and time in both directions. Orthogonality of number sectors alone would not control interference in this test.
+
+![excess bands](figures/excess-bands.png)
+
+**The gap for general centers.** Schematic excess axis at two resolutions. The left endpoint $M$ is fixed. The right endpoint $B=U n^2 h^{-5/4}$ grows. Teal marks controlled parts of the test. Checks 632, 633, 640, 649 and 650.
+
+## 735  A finite calculation with a proved error
+
+### For Advanced Placement students
+
+**Deduction / Checks 524, 635, 643, 649, 650**  Keeping finitely many modes still allows infinitely many quanta. We can also limit their total for a comparison and prove how much this costs. The size of the needed finite calculation increases as $h$ gets smaller.
+
+### For first-year graduate students
+
+**Definition**  Put $P=1_{\{\mathcal N\le\lceil U h^{-9/4}\rceil\}}$. Let $\zeta$ solve $\mathrm i h\dot\zeta=P K_n P\zeta$, $\zeta(0)=P\Phi(0)$. Keep the projected norm.
+
+**Deduction / Checks 524, 525, 635, 643, 649, 650**  The difference $P\Phi-\zeta$ has zero initial data and forcing $P K_n(1-P)\Phi$ on the right of the Schrödinger equation. The compressed generator is self-adjoint. Division by $h$ costs at most $C_I h^{-9/8}$ including the generator norm, so variation of constants and the preceding tail give
+
+$$
+\sup_I\|\Phi-\zeta\|\le C_I e^{-c_I v_h}.
+$$
+
+The constants in exponential bounds may decrease after absorbing powers. On $P$, $D\le C_U h^{-5/8}$. For any number-diagonal orthogonal projection $P'$, the same radial tilt consequently bounds $\mathcal I_{2d}(P'\zeta)$ by $C_d n^{2d}\exp(C_{I,d} n^{19/8})$, just as for $P'\Phi$. Another application of Cauchy–Schwarz gives
+
+$$
+\sup_I\mathcal I_d(P'(\Phi-\zeta))\le C_{I,d}e^{-c'_I v_h}.
+$$
+
+This transfers (T) in both directions, also after the excess projection. The finite calculation is a comparison. The exact input and Hamiltonian are unchanged.
+
+**Assumption**  A uniform intermediate-range estimate for these growing finite matrices at all regular centers is **NOT COMPUTED**.
+
+## 736  Compare the powers in the tail estimate
+
+### For Advanced Placement students
+
+**Deduction / Checks 635, 644, 649, 650**  The cost of a large reading is exponential. Its exponent grows more slowly than the exponent in the probability bound. The difference between these powers lets us take the square roots needed when combining the two estimates.
+
+### For first-year graduate students
+
+**Deduction / Checks 635, 636, 644, 649, 650**  Write $n\asymp h^{-1/3}$. At the comparison boundary the number radius is $O(h^{-5/8})$. The logarithmic cost of an exponential shape weight is $O_d(\sqrt n\, h^{-5/8})$. The suppression in the squared norm uses a multiple of $h^{-9/8}$. Thus their ratio in this order is $O_d(n^{-1})$, for every fixed moment order. In particular $U$ can be chosen before $d$. The separate excess threshold is of order $n^{23/4}$.
+
+![excess orders](figures/excess-orders.png)
+
+**Powers of the mode count.** Pure powers with coefficients set to one. The vertical axis is the logarithm of each exponent scale. The plot shows the difference of slopes used in the proof. Checks 635, 644, 649 and 650.
+
+## 737  Build a positive energy at the vacuum
+
+### For Advanced Placement students
+
+**Deduction / Checks 493, 524, 625, 646, 652, 653**  An expanding cylinder with zero wave data still expands. We estimate how far the quantum state spreads from the empty configuration. To measure the spread, add a positive multiple of the squared shape to the energy we monitor. This extra term never drives the physical state.
+
+### For first-year graduate students
+
+**Definition**  From here through the transfer estimate take $u_0=0$. Use $q=(\phi,W),\ p=(P,Z),\ S=(\phi',W'-W/r)$, with the lifted arrow of radial amplitude $W$. Define the energy norm $E=E(w)$ and the vacuum quadratic $k_2$ by
+
+$$
+E^2=\|q\|_2^2+\|S\|_2^2+\|p\|_2^2,\qquad
+ 2k_2=a\|S\|_2^2+a^{-3}\|p\|_2^2-2H(\phi,P).
+$$
+
+All spatial pairings use $d\mu$.
+
+**Deduction / Checks 493, 494, 521, 524, 561, 625, 646, 652, 653**  The strain norm equals the plane gradient norm by integrating the cross term and using the endpoint conditions. In the symbol, $4e=S_0^2+e^{2\phi}S_1^2+a^{-4}(P^2+e^{-2\phi}Z^2)$, $N=\exp(\phi/2-\int_r^\infty v e(v)\,dv)$ and $j_{\rm cur}=P+r p\cdot S$. Scaling both slots by one parameter gives $k_2$ as the quadratic part since the linear part of $1-N$ is $-\phi/2$ and the response has derivative one at zero. The constant and linear parts of $k$ vanish. For $m>1+\max_I H^2a^3$ use
+
+$$
+a^{-3}\|P-Ha^3\phi\|_2^2+(m-H^2a^3)\|\phi\|_2^2
+$$
+
+for the scalar momentum and mass terms including mixing. Thus $2k_2+m\|q\|_2^2$ is between positive constant multiples of $E^2$ throughout $I$. Denote the lower constant by $c_0$.
+
+## 738  Bound the nonlinear symbol near zero
+
+### For Advanced Placement students
+
+**Deduction / Checks 519, 524, 617, 636, 637, 652, 653**  The number of modes affects how high a wave can become at a point. We need an estimate that records this dependence. In particular the factor of spatial radius in the current must be paired with the field that decays at large radius.
+
+### For first-year graduate students
+
+**Deduction / Checks 493, 519, 520, 561, 617, 636, 637, 652, 653**  Complexify the finite coefficients as before with bilinear products in the symbol and absolute squares in $E$. For $E\le c/\sqrt n$, the band and oscillator estimates give $\|\phi\|_\infty+\|P\|_1+\|rq\|_2+\|rp\|_2\le C\sqrt n E$. Hence $\|e\|_1\le C_I E^2$. Write $B(r)=\int_r^\infty v e(v)\,dv$. Also $\|r S\|_2\le C\sqrt n E$ since the lifted strains are first derivatives, in plane oscillator levels enlarged by at most one. Thus
+
+$$
+\|rB\|_\infty\le\int r|e|\,d\mu\le C_I\sqrt n E^2,\qquad
+ \|r\phi\|_\infty^2\le2\|r\phi\|_2\|\phi'\|_2 .
+$$
+
+For the last inequality integrate $(r^2|\phi|^2)'$ from $r$ to infinity and discard the nonpositive term in the resulting upper bound.
+
+**Deduction / Checks 493, 524, 560, 561, 637, 652, 653**  The error in $1-N+\phi/2$ is bounded by $C_I(|\phi|^2+E^2)$. Its integral against $P$ costs $C_I\sqrt n E^3$ using both the supremum and square norm of $\phi$. The product current costs at most $C_I(\|r\phi\|_\infty+\|rB\|_\infty)\|p\|_2\|S\|_2\le C_I\sqrt n E^3$. The factors $e^{\pm2\phi}$ cost the same order in the energy remainder. Consequently $D_t=O_I(E^2)$ and
+
+$$
+|k-k_2|+|\partial_t(k-k_2)|\le C_I\sqrt n E^3 .
+$$
+
+The response error is $O(h^{1/4}|D_t|^3)$. At fixed $w$ time differentiation changes bounded coefficients and differentiates the tail integral with the same estimates. The arctangent series is used inside $|h^{1/8}D_t|<1/2$.
+
+## 739  Use two radii in the comparison
+
+### For Advanced Placement students
+
+**Deduction / Checks 524, 652, 653, 663, 664**  The smaller radius measures the size we want to prove. The larger radius tells us where to simplify the equation for comparison. The gap lets a high enough moment pay for the error of that simplification.
+
+### For first-year graduate students
+
+**Definition**  Use $\sigma=\sqrt{hn},\ \rho=n^{-3/4}$ and a fixed smooth real cutoff $\chi$, equal to one on $[0,1]$, zero on $[2,\infty)$ and between zero and one elsewhere. Set $f=k_2+\chi(E/\rho)(k-k_2)$, $K^\circ=\mathsf Q(f)$. Let $\Psi$ solve $\mathrm ih\dot\Psi=K^\circ\Psi$ from the vacuum. The symbol $f$ will be removed from the conclusion.
+
+**Deduction / Checks 524, 560, 625, 652, 653, 664**  Cauchy's formula along complex directions of unit energy norm on a circle of radius $E$, followed by polarization, bounds derivative orders $l=1,2$ of the remainder by $C_I\sqrt n E^{3-l}$ on $0<E\le2\rho$ for large $n$. The cutoff derivatives cost $C_l\rho^{-l}$ on their annulus. Since $\sqrt n\rho=n^{-1/4}$, globally
+
+$$
+\begin{gathered}
+ c E^2\le 2f+m\|q\|^2\le C E^2,\qquad
+ |f|+|\partial_t f|\le C E^2,\\
+ |df[v]|\le C E\,E(v),\qquad |d^2f[v,z]|\le C E(v)E(z).
+ \end{gathered}
+$$
+
+At zero use the quadratic expansion. The constants are uniform on $I$.
+
+![excess energy](figures/excess-energy.png)
+
+**Separation of scales.** With $h=n^{-3}$ and $x=\log n$, the ratio $\sigma/\rho=e^{-x/4}$ shrinks. Its fourth power is $e^{-x}$. Checks 653, 663 and 664.
+
+## 740  Weigh the actual list of readings
+
+### For Advanced Placement students
+
+**Deduction / Checks 522, 523, 539, 654, 655, 656, 657**  Imagine including every empty mode, measuring it, and adding up the resulting noise. That would be too expensive. Instead we charge for the modes that occur on the particular list. The probability of including a high empty mode is very small.
+
+### For first-year graduate students
+
+**Definition**  Write $I_j$ for the indicator of an included plane, not the occupation projection $E_j$. Put $\omega=\sum_{j\le n}(j/n) I_j$. For a constant $A\ge1$ define
+
+$$
+R^2=1+E^2/\sigma^2+A\omega,\qquad
+ F=1+(2f+m\|q\|^2)/\sigma^2+A\omega,\qquad
+ V=\mathsf Q(F),\quad M_b(\xi)=\|R^b T\xi\| .
+$$
+
+These local symbols differ from the oscillator operator, spatial radius and earlier fluctuation norms. Use $b$ a nonnegative integer. Let $W_E$ denote the positive matrix square root of the energy form on the prefix. Form the column of real multiplier functions
+
+$$
+Y=(1,W_E w/\sigma,(\sqrt{Aj/n}\, I_j)_{j\le n}).
+$$
+
+The array $Y^{\otimes b}$ consists of every ordered product of $b$ entries. The empty product is one.
+
+**Deduction / Checks 519, 520, 539, 652, 653, 654, 655, 656**  Then $c R^2\le F\le C R^2$ independently of $A$, and $\|Y^{\otimes b}g\|=\|R^b g\|$ by summing squares on the reading space. The linear block is a bounded matrix times the column $(\sqrt{j/n}\,w_j/\sqrt h)_j$, because $E^2\le C\sum j |w_j|^2$ by the oscillator form. Only this direction of comparison is used. This permits summation in squares over slots when a derivative or a commutator removes one linear factor.
+
+## 741  Estimate a single projection kernel
+
+### For Advanced Placement students
+
+**Deduction / Checks 522, 523, 539, 654, 655**  Projecting readings back to possible quantum states mixes nearby readings. A move within one plane is usually short on the scale $\sqrt h$. A move between that plane and the skipped outcome brings a further small factor.
+
+### For first-year graduate students
+
+**Definition**  Denote the range projection $TT^*$ by $\Pi$, its one-slot factors by $\Pi_j$, and their product over a subset $S$ by $\Pi_S$. Unlisted factors are identities. On one slot use plane measure $d^2\alpha/\pi$, $\alpha=(q_j+\mathrm i p_j)/\sqrt{2h}$, and an atom of mass one. Set $z=|\alpha-\alpha'|$ with the atom represented by zero. A prime labels the other kernel argument.
+
+**Deduction / Checks 522, 523, 566, 634, 654, 655**  Summing the antiholomorphic number columns gives the plane kernel
+
+$$
+e^{-(|\alpha|^2+|\alpha'|^2)/2}
+       \big(e^{\bar\alpha\alpha'}-1+s_j^2\big).
+$$
+
+Its magnitude is at most $2e^{-z^2/4}$. The two mixed kernels are $s_j\sqrt{1-s_j^2}\,e^{-z^2/2}$, and the atom entry is $1-s_j^2$. Every fixed power of $1+z$ against these Gaussian bounds has uniformly bounded row and column integrals. For a kernel with both absolute integrals bounded by $C$, Cauchy–Schwarz in the input followed by integration in the output bounds its operator norm by $C$. This is the Schur estimate used below.
+
+**Deduction / Checks 539, 654, 655, 656**  A coordinate difference in the scaled slot costs $C\sqrt{j/n}\,z$. An indicator difference costs $\sqrt{Aj/n}$ only across a mixed kernel. Put $\delta_j=\sqrt{j/n}\,z+\sqrt{Aj/n}\,|I_j-I'_j|$. Then $|R-R'|\le C\delta_j$ for a one-slot move. In particular $R/R'\le 1+C\delta_j$ since $R'\ge1$. The extra power of $A$ will be allowed only on terms carrying the small $s_j$.
+
+## 742  Commute one factor and then a product
+
+### For Advanced Placement students
+
+**Deduction / Checks 539, 654, 655, 656, 657**  Moving a measuring factor past a projection produces the difference of that factor at two readings. Square these errors before adding them. The total then depends on which modes were included.
+
+### For first-year graduate students
+
+**Deduction / Checks 539, 654, 655, 656, 657**  Fix a maximum degree. In this proof write $\epsilon_b=C_b/\sqrt A+C_{A,b}/\sqrt n$, allowing the constants to increase. For all subsets $S$ we claim
+
+$$
+\|[Y^{\otimes b},\Pi_S]g\|\le\epsilon_b\|R^b g\|,\qquad
+ \|R^b\Pi_S g\|\le(1+\epsilon_b)\|R^b g\|.
+$$
+
+The projection on arrays acts componentwise. The second follows from the first. Both start at degree zero with zero error. Choose $A$ large, then $n$ large so the previously proved degrees have second constant at most two.
+
+**Deduction / Checks 522, 539, 654, 655, 656**  For the step from $b$ to $b+1$, first estimate $R^b[Y,\Pi_S]g$. Before the bounded linear matrix is applied, each slot uses its one-slot commutator on $g_j=\Pi_{S\setminus\{j\}}g$ for $j\in S$. Kernel differences, the ratio bound and the Schur estimate give the slot bound
+
+$$
+C_b\sqrt{j/n}\,\|R^b I_j g_j\|
+ +C_{A,b}\sqrt{j/n}\,s_j\|R^b g_j\|.
+$$
+
+The first term comes from two plane arguments. Since $I_j$ commutes with the spectator projection, induction replaces $g_j$ by $g$ at cost two in each term. Sum squares using $\omega\le R^2/A$ and $\sum j s_j^2<\infty$. This yields $\epsilon_{b+1}\|R^{b+1}g\|$ after adjustment of constants.
+
+**Deduction / Checks 655, 656, 657**  Expand the product commutator as $Y^{\otimes b}[Y,\Pi_S]+[Y^{\otimes b},\Pi_S]Y$ with the last tensor index kept free. The first bound was just proved, and the second follows by induction on the array $Yg$. The induction has only finitely many steps for each requested degree.
+
+## 743  Control the part outside the range
+
+### For Advanced Placement students
+
+**Deduction / Checks 654, 655, 656, 657, 658**  Multiplication by the energy can move a reading outside the range of the measurement map. The discarded part must be small compared with the whole product. Separate one mode at a time to see how much can be lost.
+
+### For first-year graduate students
+
+**Deduction / Checks 652, 653, 654, 655, 656, 657**  Let $g=T\xi$. For a one-slot move, the derivative bounds and the oscillator form give
+
+$$
+|F-F'|\le C(R+R')\delta_j,\quad
+ |Y^{\otimes b}F-(Y')^{\otimes b}F'|
+ \le C_b(R+R')^{b+1}\delta_j .
+$$
+
+Use the tensor norm and telescope one letter at a time. For the indicator part use the difference of two squares. Since $1-\Pi\le\sum_j(1-\Pi_j)$ for commuting orthogonal projections and $\Pi_j g=g$,
+
+$$
+\|(1-\Pi)Y^{\otimes b}F g\|^2
+ \le\sum_j\|[Y^{\otimes b}F,\Pi_j]g\|^2 .
+$$
+
+Use the one-slot Schur bound with the tensor norm of the kernel. Each summand before squaring is at most
+
+$$
+C_b\sqrt{j/n}\|R^{b+1}I_j g\|
+ +C_{A,b}\sqrt{j/n}\,s_j\|R^{b+1}g\|.
+$$
+
+This follows by transferring $R+R'$ to the input with the ratio estimate. No factor depending on the tensor dimension occurs.
+
+**Deduction / Checks 655, 656, 657, 658**  The square sum costs at most $\epsilon_b^2\|R^{b+2}g\|^2$. Commuting the product back across $1-\Pi$ by the previous page gives
+
+$$
+\boxed{\|R^b(1-\Pi)F T\xi\|\le\epsilon_b M_{b+2}(\xi).}
+$$
+
+Only the mixed kernel terms have constants that can grow with $A$. For each finite list of degrees choose $A$ first, then $n$ so the total error is less than half the lower comparison constant for $F$.
+
+## 744  Recover the energy from its compression
+
+### For Advanced Placement students
+
+**Deduction / Checks 653, 655, 656, 657, 658, 662**  The exact energy reading splits into the part retained by projection and a remainder. The last estimate makes the remainder small enough that we can recover a bound on the whole reading from the part we retained.
+
+### For first-year graduate students
+
+**Deduction / Checks 653, 655, 656, 657, 658**  Since $TV\xi=\Pi F T\xi$, the upper projection estimate and the lower bound after subtracting the defect give
+
+$$
+(c-\epsilon_b)M_{b+2}(\xi)\le M_b(V\xi)\le C_b M_{b+2}(\xi).
+$$
+
+Iterate at a fixed time to obtain $M_{2l}(\xi)\asymp\|V^l\xi\|$ for each fixed integer $l$ using one choice of $A$ for the needed degrees. All comparisons are uniform on $I$. Here and below one can first work on finite number sums and extend to vectors with every total number moment by truncation at fixed $n,h$.
+
+![excess defect](figures/excess-defect.png)
+
+**Projection before weighting.** Split $F T\xi$ in the reading space. The horizontal vector is $TV\xi$. The bound on the vertical vector is also proved with the weight $R^b$, which need not preserve the right angle. Checks 654 through 658.
+
+**Deduction / Checks 524, 655, 656, 658**  In particular, for a multiplier or reading operator $B$ satisfying $\|R^b B g\|\le C_b\|R^{b+2}g\|$, the operator $T^*BT$ sends $M_{b+2}$ to $M_b$ boundedly. Apply the projection estimate to $B T\xi$.
+
+## 745  Calculate the ordinary mass commutator
+
+### For Advanced Placement students
+
+**Deduction / Checks 508, 522, 551, 566, 567, 659, 660**  The extra squared shape in our measuring energy has a derivative along the motion. First calculate it in a single plane with no omitted outcome. Then restore the omitted outcome. Even the ordinary calculation has an ordering correction.
+
+### For first-year graduate students
+
+**Definition**  Fix one slot, writing $(x,y)=(q_j,p_j)$ and holding all other readings fixed. Let $\mathsf B$ be ordinary coherent compression on that plane, $\widehat x=\mathsf B(x)$. Use $[A,B]=AB-BA$.
+
+**Deduction / Checks 508, 551, 566, 567, 659**  For a smooth symbol $g$ of at most polynomial growth with the derivatives used below,
+
+$$
+[\widehat x,\mathsf B(g)]=\mathrm i h\,\mathsf B(g_y),\qquad
+ \{\widehat x,\mathsf B(g)\}=\mathsf B(2xg-hg_x),
+$$
+
+where braces mean $AB+BA$. Indeed the coherent projector has position kernel proportional to
+
+$$
+\exp\big(-((u-x)^2+(v-x)^2)/(2h)+\mathrm i y(u-v)/h\big).
+$$
+
+Its $y$ derivative gives $\mathrm i(u-v)/h$ times the kernel. Its $x$ derivative gives $(u+v-2x)/h$ times it. Integrate by parts against $g$, testing on finite oscillator sums so the plane matrix elements have Gaussian decay.
+
+**Deduction / Checks 551, 567, 659, 660, 661**  Since $\mathsf B(x^2)=\widehat x^2+h/2$, the two identities give
+
+$$
+\frac{[\mathsf B(x^2),\mathsf B(f)]}{\mathrm i h}
+      =\mathsf B(2x f_y-h f_{xy}) .
+$$
+
+After including all planes the corresponding multiplier on each list sums only over its included slots. Its absolute value is at most $C(E^2+h\sum j I_j)$. Indeed $\|\nabla_p f\|\le C E$ and $|\partial_{q_j}\partial_{p_j} f|\le C\sqrt j$. The atom correction still has to be added.
+
+## 746  Restore the omitted outcome exactly
+
+### For Advanced Placement students
+
+**Deduction / Checks 522, 523, 566, 567, 659, 660, 661**  The physical empty state has two linked pieces. One is a Gaussian on the plane. The other is the omitted outcome. The mass operator changes only on the empty level, level two and the skipped outcome. The contribution to its commutator can connect them to other levels. We keep both directions.
+
+### For first-year graduate students
+
+**Definition**  Lift one number space isometrically by $J_j$ into an ordinary number space plus one atom. Map the vacuum to $s_j|0\rangle+\sqrt{1-s_j^2}\,|*\rangle$ and each positive level to itself. Let $U_j$ apply the ordinary coherent transform on the plane and the identity on the atom. Thus $T_j=U_jJ_j$. Put $P^J=J_jJ_j^*$, $M^0=\mathsf B(x^2)\oplus0$. This $J_j$ is distinct from the energy integral $J$.
+
+**Deduction / Checks 522, 523, 566, 567, 659, 660**  The one-slot mass lifted with zero action on the orthogonal complement is $P^J M^0 P^J=M^0+\Delta_j$. Only the vacuum and atom are changed by $P^J$. The mass sends the vacuum to $h|0\rangle+h|2\rangle/\sqrt2$. Thus $\Delta_j/h$ has bounded entries on $0,2,*$ only, with an additional factor $s_j$ on the mixed entries. This includes $s_j$ arbitrarily close to zero.
+
+**Deduction / Checks 522, 523, 524, 659, 660, 661**  Write $L_j=U_j\Delta_j U_j^*/(\mathrm i h)$ on readings. Because the lifted mass preserves the physical subspace in both directions, the full identity is
+
+$$
+\frac{[\mathsf Q(\|q\|^2),K^\circ]}{\mathrm i h}
+ =T^*\left[M_{\sum I_j(2q_j f_{p_j}-h f_{q_jp_j})}
+       +\sum_j [L_j,M_f]\right]T .
+$$
+
+Indeed lift only the mass slot, take its commutator with $\mathsf B(f)\oplus f(0)$ with spectators fixed, then compress and integrate spectator readings. Here $f(0)$ means zero in that pair. The ordinary mass contributes the plane formula. The other commutator has kernel $L_j(w,w')(f(w')-f(w))$ with spectators identical.
+
+## 747  Sum the errors before taking norms
+
+### For Advanced Placement students
+
+**Deduction / Checks 539, 653, 654, 659, 660, 661**  Adding one worst-case bound for every box would lose a factor that grows with the number of boxes. Instead add the errors at the same reading. They then share one bound on the gradient of the energy.
+
+### For first-year graduate students
+
+**Deduction / Checks 519, 539, 653, 654, 660, 661**  The absolute kernel of $L_j$ for the moving slot is bounded by $C e^{-c z^2}$ with an extra $s_j$ for mixed arguments. The fixed degree polynomial from level two is absorbed into the Gaussian. The atom diagonal cancels in the difference. Taylor's formula at either endpoint gives, using that endpoint as $w$,
+
+$$
+|f(w')-f(w)|\le C\sqrt h\,z\,|\nabla_j f(w)|+Chj z^2 .
+$$
+
+Write $d_j=I_j+s_j$ at this endpoint. The coefficient bound on linear energy directions implies $\sum j^{-1}|\nabla_j f|^2\le C E^2$ by duality. Hence
+
+$$
+\sqrt h\sum d_j|\nabla_j f|
+ \le C\sqrt{h\sum j d_j}\ E,\qquad
+ h\sum j d_j\le \sigma^2\omega+C h .
+$$
+
+The sum uses the full gradient even at an omitted pair, evaluated at its zero coordinates.
+
+**Deduction / Checks 539, 654, 658, 660, 661, 665**  Set $B_q=\sum_j[L_j,M_f]$ and $G_0=E^2+\sigma^2\omega+h$. The absolute row integral at $w$ is at most $C G_0(w)$ and the column integral satisfies the same bound at its own endpoint. These estimates remain true with any fixed polynomial in $z$ in the integrands. They imply
+
+$$
+|\langle g,B_q g\rangle|\le C\int G_0 |g|^2d\gamma,\qquad
+ \|R^b B_q g\|\le C_{A,b}\sigma^2\|R^{b+2}g\|.
+$$
+
+Use $2|g g'|\le |g|^2+|g'|^2$ for the form. For the norm use Schur on $R^b B_q R^{-b-2}$, moving both weights to the endpoint being held fixed by the ratio bound. There $G_0/R^2\le C\sigma^2$. The argument applies to sums of one-slot integrals with spectator identities.
+
+## 748  Differentiate the inclusion cost
+
+### For Advanced Placement students
+
+**Deduction / Checks 522, 539, 631, 654, 660, 661, 662**  The extra price assigned to an included plane is also part of the measuring energy. Changing inclusion at a single slot costs its small amplitude. This pays for the factor $1/h$ in the evolution equation after we include the weight of that slot.
+
+### For first-year graduate students
+
+**Deduction / Checks 522, 523, 539, 631, 654, 660**  On the one-slot reading space let
+
+$$
+C_j=\Pi_j I_j\Pi_j+(1-\Pi_j)I_j(1-\Pi_j)-I_j .
+$$
+
+Here $I_j$ acts by multiplication. The sum $I_j+C_j$ preserves the range and its orthogonal complement and compresses to $T_j^*I_j T_j$. Thus
+
+$$
+[\mathsf Q(I_j),K^\circ]=T^*[C_j,M_f]T .
+$$
+
+The same argument works on the full range since the other projections commute with this one-slot operator. On the included vacuum and atom, $\Pi_j$ is the rank-one projection onto $(s_j,\sqrt{1-s_j^2})$. On their orthogonal complement in the plane $I_j$ is identity and commutes with the remaining block of $\Pi_j$. Hence $C_j$ has entries $O(s_j)$ only in that two-dimensional space.
+
+**Deduction / Checks 539, 653, 654, 660, 661, 662, 665**  The kernel entries therefore have the Gaussian bound with $s_j$ even for two plane arguments. At either fixed endpoint, $|f(w')-f(w)|\le C(E^2+hj z^2)$ by the global growth estimate. For
+
+$$
+B_\omega=\frac{1}{\mathrm i h}\sum(j/n)[C_j,M_f]
+$$
+
+the absolute row and column integrals, again with any fixed polynomial in $z$, are at most $C(E^2+h)/\sigma^2$. Indeed $\sum j^2 s_j<\infty$. Thus its form is bounded in absolute value by $C\int (G_0/\sigma^2)|g|^2d\gamma$, and $\|R^b B_\omega g\|\le C_{A,b}\|R^{b+2}g\|$. No positive lower bound on $s_j$ enters.
+
+## 749  Justify the comparison equation
+
+### For Advanced Placement students
+
+**Deduction / Checks 525, 574, 575, 634, 653, 662**  First fix the number of modes. An auxiliary ceiling on the number of quanta lets us solve finite equations. Remove this ceiling before using the uniform energy bounds. This order matters because the energy can itself move quanta across a ceiling.
+
+### For first-year graduate students
+
+**Deduction / Checks 522, 525, 566, 567, 574, 575, 634, 653, 662**  For fixed $n,h$, the quadratic $\mathsf Q(k_2)$ changes total number by at most two, with block norms bounded by $C_{n,h}(1+\mathcal N)$ in the sense of the earlier number-sector estimate. The remainder has bounded reading support since $E\ge\|w\|$. For a column of total number $l$, its squared mass on $E\le2\rho$ is at most $(2\rho^2/h)^l/l!$ for $l\ge1$. Indeed conditional on inclusions the gamma shape of $\|w\|^2/(2h)$ is at least $l$. Integrating the density for shape $l$ up to $2\rho^2/h$ gives this bound. Higher integer shapes add nonnegative independent variables.
+
+**Deduction / Checks 525, 574, 575, 634, 653, 662**  There are at most $(l+1)^n$ columns at level $l$. Thus the remainder and its time derivative map into every number graph norm and stay bounded there even with fixed polynomial number factors on the input, by summing the squared matrix estimates. The same applies to the compact part of $V$. Its extra inclusion term is diagonal. All coefficients are continuously differentiable on $I$.
+
+**Deduction / Checks 525, 574, 575, 662**  Compress the comparison to $\mathcal N\le L$. For every power of $1+\mathcal N$ the quadratic commutator loses one degree in the difference of weights and gains at most one in the block norm. The bounded remainder just estimated adds a bounded form. Integration gives all number moments uniformly in $L$. The difference of two truncations tends to zero on these solutions by the higher moments and the factorial remainder bound. The integral comparison and a head and tail split therefore give convergence in every fixed number norm. Passing to the equation gives differentiability there and norm one. All $V$ identities below act on this common domain after removing $L$.
+
+## 750  Propagate every fixed energy power
+
+### For Advanced Placement students
+
+**Deduction / Checks 525, 658, 659, 660, 661, 662, 663**  When we differentiate the measuring energy along the comparison motion, the driving energy commutes with itself. We need to pay only for the changing coefficients and the two extra measuring terms. The preceding bounds cover all three costs.
+
+### For first-year graduate students
+
+**Deduction / Checks 524, 525, 653, 658, 659, 660, 661, 662**  Use $\mathfrak D V=\partial_t V+(\mathrm i/h)[K^\circ,V]$. The generator part of $V$ is $2K^\circ/\sigma^2$. With the commutators in the order just calculated, the exact formula is
+
+$$
+\mathfrak D V=\frac{2\mathsf Q(\partial_t f)}{\sigma^2}
+ +\frac{m}{\sigma^2}\frac{[\mathsf Q(\|q\|^2),K^\circ]}{\mathrm i h}
+ + A T^*B_\omega T .
+$$
+
+Consequently
+
+$$
+M_b((\mathfrak D V)\xi)\le C_{A,b} M_{b+2}(\xi),\qquad
+ |\langle\xi,(\mathfrak D V)\xi\rangle|
+ \le C_A\int \frac{G_0}{\sigma^2}|T\xi|^2d\gamma .
+$$
+
+The form estimate retains the small constant $h/\sigma^2=1/n$.
+
+**Deduction / Checks 525, 575, 658, 662, 663**  Choose $l\ge1$ fixed, then $A$ and $n$ as in the projection estimates for degrees through $2l$. The differentiated vector satisfies
+
+$$
+(\partial_t+\mathrm i K^\circ/h)V^l\Psi
+ =\sum_{i=0}^{l-1} V^i(\mathfrak D V)V^{l-1-i}\Psi .
+$$
+
+Successive upper estimates bound the right side by $C_l M_{2l}(\Psi)$, at most $C'_l\|V^l\Psi\|$ by the lower estimate. Symmetry of $K^\circ$ cancels its contribution to squared norm growth. Integration in both time directions gives
+
+$$
+\sup_I M_{2l}(\Psi)\le C_{I,l} M_{2l}(\Psi(0)).
+$$
+
+These constants can grow with $l$. The proof does not sum a series over $l$.
+
+## 751  Start the estimate on the exact vacuum
+
+### For Advanced Placement students
+
+**Deduction / Checks 522, 634, 640, 663, 665**  Initially every mode is empty, yet a reading sometimes includes it. When included, it has a small random radius. The chance of including high empty modes falls fast enough to bound every fixed power and to make the mean tend to zero.
+
+### For first-year graduate students
+
+**Deduction / Checks 522, 539, 634, 640, 663, 665**  At the vacuum the indicators are independent with means $s_j^2$. Conditional on inclusion, $Y'_j=|w_j|^2/(2h)$ is exponential of mean one. We can sample independent copies for all slots before selecting them. Thus
+
+$$
+R^2-1\le C_A\sum_{j\le n}(j/n) I_j(1+Y'_j).
+$$
+
+For the first moment this costs $O_A(n^{-1})$. For any fixed integer power expand the sum, group repeated indices and use $\mathbb E(I_j(1+Y'_j)^b)\le C_b s_j^2$ for $b\ge1$ and $\sum s_j^2<\infty$. This gives a uniform bound at every needed order. In particular $\sup_I M_{2l}(\Psi)\le C_{I,l}$.
+
+**Deduction / Checks 629, 634, 640, 652, 653, 658, 661, 662, 663, 665**  Write $v(t)=\langle\Psi,(V-1)\Psi\rangle$. Positivity gives $v\asymp\int(R^2-1)|T\Psi|^2d\gamma$. The form estimate yields
+
+$$
+v(0)\le C_A/n,\qquad |v'|\le C_A(v+1/n),\qquad
+ \sup_I v\le C_{I,A}/n .
+$$
+
+Indeed add $1/n$ before integrating the scalar differential inequality. On each reading $X_2\le n^2 E^2$ and $n^2\sigma^2=hn^3\le1$. Hence $\int X_2|T\Psi|^2d\gamma=O_I(n^{-1})$ and its higher polynomial moments are uniformly bounded. Conditional Jensen from the number mixture gives $(2A_2(\mathbf k))^d\le\mathbb E_{\mathbf k} X_2^d$. This transfers both estimates to the number cost on $\Psi$.
+
+## 752  Return to the unchanged Hamiltonian
+
+### For Advanced Placement students
+
+**Deduction / Checks 524, 525, 643, 649, 653, 663, 664, 665**  The two energy functions agree on small readings. High powers show that the comparison spends very little probability outside that region. We now use this fact to estimate the actual motion, including its large occupations.
+
+### For first-year graduate students
+
+**Deduction / Checks 524, 525, 643, 649, 653, 658, 663, 664**  Since $k-f=0$ on $E\le\rho$ and elsewhere $|k-f|\le C_I(h^{-1/8}+E^2)$, contraction of $T^*$ and the comparison moments give for any fixed integer $r_0\ge1$
+
+$$
+h^{-1}\|(K_n-K^\circ)\Psi\|\le
+ C_{I,r_0}h^{-9/8}(\sigma/\rho)^{r_0}.
+$$
+
+Use $1_{\{E>\rho\}}\le(E/\rho)^{r_0}$ and moments through $r_0+2$ in norm. Now $\sigma/\rho\asymp n^{-1/4}$. For any integer $k_0\ge1$, $r_0=4k_0+14$ gives $O(n^{-k_0-1/8})$. The vectors start equal, so the unitary integral comparison gives $\sup_I\|\Phi-\Psi\|=O_{I,k_0}(n^{-k_0})$. Neither this estimate nor its constants require varying the physical law.
+
+**Deduction / Checks 633, 640, 649, 663, 664, 665**  For $\xi=\Phi,\Psi$, the costs $\|A_2^d\xi\|$ grow at most polynomially by the outer threshold and comparison bounds, respectively. The difference of the two expectations of $A_2^d$ is at most
+
+$$
+\|\Phi-\Psi\|\big(\|A_2^d\Phi\|+\|A_2^d\Psi\|\big).
+$$
+
+Choose $k_0$ after $d$. Thus $\sup_I\langle A_2\rangle_t=O_I(n^{-1})$ and every fixed power is uniformly bounded. Cauchy–Schwarz gives
+
+$$
+\boxed{\ \sup_I\langle L_2^d\rangle_t
+ \le\sup_I\sqrt{\langle A_2\rangle_t\langle A_2^{2d-1}\rangle_t}
+ =O_{I,d}(n^{-1/2}).\ }
+$$
+
+For $d=1$ use the sharper rate above. This proves the polynomial claim on the exact vacuum evolution.
+
+## 753  Which extra test suffices for the shape?
+
+### For Advanced Placement students
+
+**Deduction / Checks 607, 632, 633, 636, 639, 640, 651, 665**  Even knowing every power of a count may leave an exponential average uncontrolled. We can lower the weight in a separate exponential test. Only the scalar modes are needed for that part, since they build the shape that enters the exponential.
+
+### For first-year graduate students
+
+**Definition**  Let $X_b^\phi,A_b^\phi,L_b^\phi$ restrict the reading and number sums to the scalar indices. Use the same formulas also at $b=1$. Write $\xi(t)=P'\Phi(t)$ with any number-diagonal orthogonal projection $P'$, including identity. Expectations with subscript $\xi$ are unnormalized.
+
+**Deduction / Checks 607, 632, 633, 634, 636, 639, 640, 651**  To bound $\int_I\mathcal I_d(\xi(t))\,dt$ uniformly for every fixed $d$, it suffices to bound both
+
+$$
+\int_I\langle L_2^d\rangle_\xi\,dt\quad(d=1,2,\ldots),\qquad
+ \int_I\langle e^{\tau L_1^\phi}\rangle_\xi\,dt
+ \quad\text{for one }\tau>0 .
+$$
+
+To prove it, split the dyadic bands of the scalar field at a dyadic $J_0$ between $2+X_2$ and $2(2+X_2)$. For any partial projection the bands below it cost at most $C\sqrt{X_1^\phi\log(2+X_2)}$ by the disk bound and Cauchy–Schwarz. The bands starting there and above cost $C\sqrt{X_2/J_0}$ by summing inverse band sizes. Therefore for any $\eta>0$
+
+$$
+e^{d S_\phi}\le C_{d,\eta}\,e^{\eta X_1^\phi}(2+X_2)^{C_{d,\eta}} .
+$$
+
+**Deduction / Checks 632, 633, 634, 639, 640, 651**  Take Cauchy–Schwarz in readings and time. All polynomial factors are bounded in the required integrals by the number reduction and activation estimate. The conditional gamma tilt gives $\mathbb E_{\mathbf k}e^{2\eta X_1^\phi}\le C_\eta e^{8\eta A_1^\phi(\mathbf k)}$ for small $h$, since $h\sum j$ is bounded. Use $A_1^\phi\le L_1^\phi+B_h$ and Cauchy–Schwarz once more with $16\eta\le\tau$. The activation exponential on the projected vector is bounded by that on the full vector. This proves sufficiency.
+
+## 754  Why polynomial estimates have a limit
+
+### For Advanced Placement students
+
+**Deduction / Checks 522, 634, 640, 648, 651, 666**  Consider an artificial lottery. Usually every box is empty. Very rarely, the first box gets an enormous count. That probability decreases fast enough to control every fixed power. An exponential test can still grow. This example is a test of the inference only.
+
+### For first-year graduate students
+
+**Definition**  Set $h=n^{-3}$. Give the number vector with $n^5$ quanta only in scalar mode one probability $p_n=e^{-\sqrt n}$ and the vacuum probability $1-p_n$, taking positive square roots for amplitudes. Write $\xi_n$ for this unit vector.
+
+**Deduction / Checks 520, 521, 522, 539, 632, 633, 634, 640, 646, 648, 651, 666**  Then $B_h\le h$ on the support and $\langle L_2^d\rangle_{\xi_n}=p_n(n^2-h)^d\to0$. For each fixed $M\ge0$ the projection $1_{\{L_2>M\}}$ eventually leaves just the rare component. There, conditional on its number, $|w_1|^2/(2h)$ has gamma shape $n^5+1$. Its mean and variance both equal that shape, so $|w_1|\ge n$ with probability tending to one by Chebyshev. The angle is uniform. On a sector of fixed positive probability $|q_1|\ge |w_1|/\sqrt2$. The first scalar mode $\sqrt2 e^{-r^2/2}$ has supremum $\sqrt2$, and the test includes $P_1$. Hence
+
+$$
+\mathcal I_1(1_{\{L_2>M\}}\xi_n)\ge c\,e^{n-\sqrt n}\longrightarrow\infty .
+$$
+
+![excess rare](figures/excess-rare.png)
+
+**Logarithms of two scales.** With $x=\sqrt n$, the rare probability times $n^2$ has logarithm $4\log x-x$. The exponential comparison has logarithm $x^2-x$. Continuous guides, checks 634, 640, 651 and 666.
+
+## 755  What remains for a moving center?
+
+### For Advanced Placement students
+
+**Deduction / Checks 524, 607, 633, 646, 647, 649, 650, 652, 653, 662, 664, 665, 666**  An empty start makes the mean measuring energy small. A wave already carries energy, so this argument cannot give the same estimate for it. Subtracting a moving wave creates new forces. The calculation must handle what happens when a mode of that wave passes through zero.
+
+### For first-year graduate students
+
+**Deduction / Checks 524, 566, 567, 607, 625, 633, 646, 647, 649, 650, 652, 653, 658, 662, 664, 665**  The vacuum proof uses a stationary zero of the first variation. At a nonzero fixed center the raw energy divided by $hn$ need not have bounded initial moments. A moving expansion would introduce the commutator of the linear force with the compressed coordinates. In slot $j$ their commutator divided by $\mathrm i h$ is $R_j=1+(1-s_j^2)(Z_{j1}-Z_{j0})$, not generally identity. Subtracting the classical velocity then leaves a term proportional to $(R_j-1)\pi_j\dot u$. A bound for the inclusion charge does not estimate that term at the fluctuation scale. Nor can the earlier large initial slope at an $n$-dependent center refute a bound for a single fixed center.
+
+**Deduction / Checks 607, 632, 633, 640, 649, 650, 651, 664, 665, 666**  For every regular center, the outer tail and the low component are controlled on each compact regular interval. In the intervening range it would suffice to bound every integrated polynomial excess moment and one scalar exponential at the lower weight. For the vacuum the polynomial part has now been proved even in the time supremum. The static example explains why a norm estimate of arbitrary algebraic order is insufficient by itself to transfer the last exponential.
+
+**Assumption**  **Open estimates.** Uniform control of the intermediate excess for all regular centers is **NOT COMPUTED**. The scalar exponential criterion for the exact vacuum evolution, the full (T) at all regular centers and a dynamical counterexample are **NOT COMPUTED**.
+
+## 756  Verification of the excess estimates
+
+### For Advanced Placement students
+
+**Deduction / Checks 649, 650, 651, 652, 653, 654, 655, 656, 657, 658, 659, 660, 661, 662, 663, 664, 665, 666**  The tests check powers of the resolution, matrix entries, signs and moment identities. The proofs explain why the bounds work for a whole interval and for arbitrarily many modes. The table identifies what each group of calculations actually tests.
+
+### For first-year graduate students
+
+| Check | Algebra tested | Per language |
+|---|---|---|
+| 649 | Number and outer powers | 234 |
+| 650 | Projection forcing | 906 |
+| 651 | Tilt and square margin | 453 |
+| 652 | Scalar mass square | 225 |
+| 653 | Taylor and cutoff orders | 231 |
+| 654 | Gaussian kernel | 225 |
+| 655 | Double commutator | 903 |
+| 656 | Tensor squares | 225 |
+| 657 | Projection defects | 225 |
+| 658 | Projection splitting | 1,800 |
+| 659 | Plane mass bracket | 225 |
+| 660 | Atom and vacuum block | 900 |
+| 661 | Gradient square margin | 228 |
+| 662 | Commutator of powers | 1,803 |
+| 663 | Vacuum mixture | 228 |
+| 664 | Leakage orders | 228 |
+| 665 | Moment interpolation | 453 |
+| 666 | Rare first mode | 453 |
+
+**Source**  The integer program gave 9,945 new comparisons and 786,995 total per language. The six implementations execute the same instructions. Additional Wolfram checks include the vacuum Taylor coefficient, Gaussian integrals, ordinary mass identity on monomials, lifted matrix and commutator products, asymptotic powers and interpolation. Two complete local runs gave identical evidence. The uniform bounds are analytical deductions from the identities and inequalities proved here. No time integrator was used.
+
+**Assumption**  Numerical time evolution is **NOT COMPUTED**.
+
+## 757  Provenance of the excess estimates
+
+### For Advanced Placement students
+
+**Deduction / Checks 524, 607, 633, 649, 650, 652, 653, 658, 660, 662, 664, 665**  I kept the original measurement rule at every occupation level. I used the list of included modes to bound the energy lost in projection. The comparison is accurate enough for every fixed power at an empty start. For a general wave I bounded only the far tail above the earlier low range.
+
+### For first-year graduate students
+
+### Inputs and notation
+
+**Source**  Parent `8ac087f0eb850ceb04a80603a6f6e163965326cb`.<br>Calculation object `267e2ce8d5e7dda8bda912e84fb57c002d1886e1`. Checks 491 through 514 supply the fields and states, 519 through 543 the list law and spatial bounds, 559 through 584 the ordering and domains, 606 through 630 the prefix and recovery test and 631 through 648 the activation, radial and short-time estimates. The finite comparison, weighted projection proof, vacuum moment decay and scalar test are deductions here.
+
+**Definition**  The function $f$ drives the auxiliary vector $\Psi$. Only $k$ drives $\Phi$. The indicator $I_j$ concerns a reading, $E_j$ an occupation, $E$ a field norm and $I$ the time interval. $A$ weights inclusion, $A_2$ counts all quanta with weights, $L_2$ counts excess. $R$ is a reading weight and $R_j$ the commutator divided by $\mathrm i h$. $P$ denotes a number projection or, in field formulas, scalar momentum.
+
+### Review and reproduction
+
+**Source**  I replaced a symbolic power calculation on a singular matrix by successive products from the identity. I distinguished the cleared tilt numerator, cubed scale and saturation parameter, checked both mixed directions, aligned the leakage orders and added direct interpolation checks. I clarified the strain identity, low-level mass correction, comparison symbols, projection threshold and scope of the scalar test. I added number and basis references and separated the execution record from uncomputed evolution. The activity record includes assignments and replies by /root/terminology, /root/record_audit and /root/master_audit.
 
 **Source**  Run `source my-venv/bin/activate` and `make verify` at the root. The integer program from `checks/program.py` feeds Rust via Cargo build and run with `checks/rust/Cargo.toml`, C via CMake, C++, Python, Ruby and the local Wolfram kernel. Then run `python scripts/documents.py --write`, `make build` and `make check`.

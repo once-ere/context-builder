@@ -7224,4 +7224,82 @@ for x in tp:
     check(645,(16-2*8)*x,0)
     # Divide the rare radial expectation by n^2 in this exponent.
     check(648,(-48+32+64-48)*x,0)
+# 649--666. Uniform excess estimates for the original prefix law.
+# Positive a,b and signed x,y generate integer certificates.
+# The Wolfram supplement checks symbolic normalization and limits.
+for x,y,a,b in product(ts,ts,tp,tp):
+    t=a+b
+    # 649. For k=a+b>j=a, bound j^2(k-j) by n^2 k (n=t).
+    check(649,t*t*t-a*a*b,a*a*a+b*(t+a)*t)
+    # 650. Number projection: the off-block is the forcing term.
+    M0=[[x,b],[b,y]];P0=diag([1,0]);P1=diag([0,1])
+    check(650,add(mul(P0,M0),scale(-1,mul(P0,M0,P0))),mul(P0,M0,P1))
+    # 651. Cleared numerator of gamma shape-two tilt excess at a/t. Shape
+    # estimate uses 2uv <= u^2+v^2 with freely scaled arguments.
+    check(651,t*t-b*b,2*a*b+a*a)
+    check(651,(a*x)*(a*x)+(b*y)*(b*y)-2*a*b*x*y,(a*x-b*y)*(a*x-b*y))
+    # 652. Coercivity: complete scalar momentum square at vacuum,
+    # a is the cubed scale factor, momentum coefficient 1/a and mixing -2b. Clear a.
+    check(652,y*y-2*a*b*x*y+a*(a*b*b+1)*x*x,(y-a*b*x)*(y-a*b*x)+a*x*x)
+    # 653. Cubic remainder multiplied by a smooth cutoff. Formal jets
+    # (x,y,b) for cutoff, (z^3,3z^2,6z) for model remainder at z=a.
+    check(653,b*a*a*a+2*y*3*a*a+x*6*a,a*(b*a*a+6*y*a+6*x))
+    # 654. Reading projection kernel: squared overlap and differences
+    # of two linear coordinates, including the omitted point y=0.
+    check(654,-x*x-y*y+2*x*y,-(x-y)*(x-y))
+    # 655. Nested differences in an operator commutator.
+    X0=diag([x,y]);X1=diag([a,b])
+    check(655,bracket(X0,bracket(X1,M0)),[[0,(x-y)*(a-b)*b],[(y-x)*(b-a)*b,0]])
+    # 656. Sum squares of words of length two. For each touched
+    # index use the weight on that index once per factor.
+    check(656,(a*x*x+b*y*y)*(a*x*x+b*y*y),
+          a*a*x*x*x*x+2*a*b*x*x*y*y+b*b*y*y*y*y)
+    # 657. For two commuting projection defects (a,b Boolean in
+    # application), their sum minus the union is the intersection.
+    check(657,a+b-(1-(1-a)*(1-b)),a*b)
+    # 658. Projection splitting with two unequal diagonal weights.
+    check(658,add(mul(P0,X0,M0),mul(bracket(X0,P0),M0),mul(X0,P1,M0)),mul(X0,M0))
+    check(658,add(mul(P0,M0,X1),mul(bracket(M0,P0),X1),mul(M0,P1,X1)),mul(M0,X1))
+    # 659. Ordinary anti-Wick mass commutator. Probe f=q p^2,
+    # q=x, p=y. At h=a its symbol divided by i h is 4 q^2 p-2 h p.
+    check(659,2*x*(2*x*y)-a*(2*y),2*y*(2*x*x-a))
+    # 660. Included vacuum / omission lift. Omit the common divisor
+    # of the rank-one matrix, which need not be normalized here.
+    B0=[[a*a,a*b],[a*b,b*b]]
+    check(660,bracket(B0,X0),[[0,a*b*(y-x)],[a*b*(x-y),0]])
+    # 661. Schur bounds: local linear term plus second derivative.
+    check(661,2*a*b*x*y+(a*y-b*x)*(a*y-b*x),a*a*y*y+b*b*x*x)
+    # 662. Derivative of a power and exact cancellation of the energy.
+    check(662,bracket(M0,M0),[[0,0],[0,0]])
+    check(662,bracket(M0,mul(X0,X0)),add(mul(bracket(M0,X0),X0),mul(X0,bracket(M0,X0))))
+    # 663. Independent inclusions with means a/t and b/t and radial gamma
+    # moment 2. Check the second moment of the two-slot cost.
+    check(663,2*a*t*x*x+2*b*t*y*y+2*a*b*x*y,
+          (a*x+b*y)*(a*x+b*y)+a*(2*t-a)*x*x+b*(2*t-b)*y*y)
+    # 664. Tail leakage and arbitrary-order residual.
+    check(664,(a+b)*(a+b)-2*(a*a+b*b),-(a-b)*(a-b))
+    # 665. Small first moment via the local weighted form estimate.
+    check(665,a*(x+y)*(x+y)+a*(x-y)*(x-y),2*a*(x*x+y*y))
+    # Two-point Cauchy margin for moments 1,2,3 at nonnegative
+    # values a,b, with unnormalized masses x^2,y^2.
+    U=x*x;V=y*y
+    check(665,(U*a+V*b)*(U*a*a*a+V*b*b*b)-(U*a*a+V*b*b)*(U*a*a+V*b*b),
+          U*V*a*b*(a-b)*(a-b))
+    # 666. Static countertest: h=n^-3, k=n^5, j=1. Verify
+    # n^3 L_2=k-1 and n^3 times the mean squared radius=2(k+1).
+    k=a*a*a*a*a
+    check(666,[k-1,2*(k+1)],[(a-1)*(a*a*a*a+a*a*a+a*a+a+1),2*a*a*(a*a*a)+2])
+# Power bookkeeping, h comparable to n^-3, units of 1/8.
+for x in tp:
+    check(649,[(16+30)*x,(12+15)*x,(4+15)*x],[46*x,27*x,19*x])
+    check(650,[(-24+54)*x,(24+3)*x],[30*x,27*x])
+    check(651,(-24+16)*x,-8*x)
+    check(653,[(4-6)*x,(-8+6)*x],[-2*x,-2*x])
+    check(655,(-8+8)*x,0)
+    check(661,(-24+8)*x,-16*x)
+    check(662,(-24+24)*x,0)
+    check(663,(16-24+8)*x,0)
+    check(664,(27-2*(4*x+14)),-1-8*x)
+    check(665,(-24+16)*x,-8*x)
+    check(666,(-24+40)*x,16*x)
 stream.close()
