@@ -96,7 +96,11 @@ ARCHIVE = 'archive/2026-12-24-stop'
 ROOT_FILES = {'.gitignore', 'LICENSE', 'Makefile', 'README.md', 'AGENTS.md', 'CLAUDE.md'}
 DIRECTORIES = {'docs', 'checks', 'scripts', 'archive'}
 WORKFLOW = '.github/workflows/hard-rules.yml'
+HANDOFF = ('claude-handoff','claude-instructions','project-actions')
 FILES = CALCULATIONS | ROOT_FILES | {
+    *(f'docs/guide/{name}.{ext}' for name in HANDOFF for ext in ('md','tex','pdf')),
+    'scripts/handoff.py', 'scripts/handoff_text.py', 'scripts/handoff_history.py',
+    'scripts/handoff_package.py', 'checks/evidence/handoff-history.json',
     WORKFLOW, 'scripts/validate-commit.sh', 'scripts/Publish-and-Verify.command', SNAPSHOT,
     'scripts/policy.py', 'scripts/hooks/pre-push', 'scripts/install-hooks.sh',
     'docs/guide/HARD-RULES.md', 'docs/guide/HARD-RULES.tex', 'docs/guide/HARD-RULES.pdf',

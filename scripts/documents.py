@@ -1200,6 +1200,9 @@ def finish(versions):
               master_pages=[309,pages],claims=ledger['documents']['full-metric'],
               provenance=ledger['documents']['cell-provenance'])
     outputs[CELL_DIR+'/checks.json']=json.dumps(cell,indent=2,ensure_ascii=False)+'\n'
+    # Preserve the owner transfer in the same mandatory gate as the research.
+    from handoff import render as render_handoff
+    render_handoff(ledger,outputs,preamble)
     serialized=json.dumps(ledger,indent=2,ensure_ascii=False)+'\n'
     if sys.argv[1:]==['--write']:
         for path,s in outputs.items(): Path(path).write_text(s)

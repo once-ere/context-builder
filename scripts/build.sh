@@ -7,7 +7,7 @@ tmp=$(mktemp -d)
 trap 'rm -rf -- "$tmp"' EXIT
 # Eliminate time-dependent changes when rebuilding the same source.
 export SOURCE_DATE_EPOCH=1798070400 FORCE_SOURCE_DATE=1
-for file in docs/context-proposed docs/MASTER-provenance docs/quantum-gravity docs/kernel-handoff docs/all-energy-gravity docs/constraint-repair docs/einstein-evolution docs/locality-and-collapse/locality-and-collapse docs/trapped-surfaces/trapped-surfaces docs/trapped-surfaces/trapping-provenance docs/elastic-collapse/elastic-collapse docs/elastic-collapse/elastic-provenance docs/neutral-collapse/neutral-collapse docs/neutral-collapse/neutral-provenance docs/tensor-stability/tensor-stability docs/tensor-stability/tensor-provenance docs/correlated-gravity/correlated-gravity docs/correlated-gravity/correlation-provenance docs/quantum-metric/quantum-metric docs/quantum-metric/metric-provenance docs/wave-locality/wave-locality docs/wave-locality/wave-provenance docs/full-metric/full-metric docs/full-metric/cell-provenance docs/guide/README docs/guide/HARD-RULES docs/guide/agent-instructions; do
+for file in docs/context-proposed docs/MASTER-provenance docs/quantum-gravity docs/kernel-handoff docs/all-energy-gravity docs/constraint-repair docs/einstein-evolution docs/locality-and-collapse/locality-and-collapse docs/trapped-surfaces/trapped-surfaces docs/trapped-surfaces/trapping-provenance docs/elastic-collapse/elastic-collapse docs/elastic-collapse/elastic-provenance docs/neutral-collapse/neutral-collapse docs/neutral-collapse/neutral-provenance docs/tensor-stability/tensor-stability docs/tensor-stability/tensor-provenance docs/correlated-gravity/correlated-gravity docs/correlated-gravity/correlation-provenance docs/quantum-metric/quantum-metric docs/quantum-metric/metric-provenance docs/wave-locality/wave-locality docs/wave-locality/wave-provenance docs/full-metric/full-metric docs/full-metric/cell-provenance docs/guide/README docs/guide/HARD-RULES docs/guide/agent-instructions docs/guide/claude-handoff docs/guide/claude-instructions docs/guide/project-actions; do
     name=$(basename "$file")
     # The rules need one extra pass to stabilize pages in the table of contents.
     passes=(1 2)
@@ -40,6 +40,9 @@ cp "$tmp/quantum-metric.pdf" "$tmp/metric-provenance.pdf" docs/quantum-metric/
 cp "$tmp/wave-locality.pdf" "$tmp/wave-provenance.pdf" docs/wave-locality/
 cp "$tmp/full-metric.pdf" "$tmp/cell-provenance.pdf" docs/full-metric/
 cp "$tmp/README.pdf" "$tmp/HARD-RULES.pdf" "$tmp/agent-instructions.pdf" docs/guide/
+for transfer in claude-handoff claude-instructions project-actions; do
+    cp "$tmp/$transfer.pdf" docs/guide/
+done
 # Bind the exact printed versions to the inputs after a successful build.
 shasum -a 256 docs/guide/{HARD-RULES,agent-instructions}.{tex,pdf} > checks/evidence/rules.sha256
 # Place the new illustrations with their portable edition.

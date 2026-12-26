@@ -8,6 +8,7 @@ sections = [
     ('Context Builder', 'Repository organization', [
         'A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the cylinder models on pages 268–673. The eight studies below preserve zero-Lambda controls.',
         '[Read the proposal](docs/context-proposed.md)  ·  [Open the PDF](docs/context-proposed.pdf)  ·  [LaTeX source](docs/context-proposed.tex)',
+        '[Claude Fable handoff](docs/guide/claude-handoff.md)  ·  [Owner instructions](docs/guide/claude-instructions.pdf)  ·  [Project actions](docs/guide/project-actions.pdf)',
     ]),
     ('A local quantum metric and its limits', 'All components and constraint tests', [
         '[Study](docs/full-metric/full-metric.md)  ·  [PDF](docs/full-metric/full-metric.pdf)  ·  [LaTeX](docs/full-metric/full-metric.tex)  ·  [Provenance](docs/full-metric/cell-provenance.md)  ·  [Record PDF](docs/full-metric/cell-provenance.pdf)  ·  [Record LaTeX](docs/full-metric/cell-provenance.tex)',
