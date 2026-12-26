@@ -6194,4 +6194,163 @@ for r in range(3,30):
     check(481,j*(j-1)*(j-2)-(j+1),(j-3)*(j*j+1)+2)
     check(485,j*j*j*(j*j-1),j*j*j*j*j-j*j*j)
     check(484,j*(j+1)-(j-1)*j,2*j)
+# 491--514. Instantaneous Hamiltonian on the plane. Use the real
+# derivative symbol, so D* has the negative transpose symbol.
+# Values x,y are independent Cartesian coordinates or independent
+# test quadratures, and a,b positive samples. No history is an input.
+def local_dot(v,w):
+    return sum(r*s for r,s in zip(v,w))
+def local_square(v):
+    return local_dot(v,v)
+for x,y,a,b in product(ts,ts,tp,tp):
+    r2=x*x+y*y
+    u=[x*a,y*a]; v=[x*b,y*b]
+    check(491,[local_dot(u,v),local_square(v)],[r2*a*b,r2*b*b])
+    # Q=a, (dQ/dr)/r=b at the point. The constant cancels.
+    dw=[a+x*x*b,y*x*b,x*y*b,a+y*y*b]
+    shape=[dw[0]-dw[3],dw[1]+dw[2]]
+    check(492,[local_square(shape),x*dw[0]+y*dw[1]-u[0],
+               x*dw[2]+y*dw[3]-u[1]],[r2*r2*b*b,x*r2*b,y*r2*b])
+    sig=[[x,-y],[y,x]]
+    check(492,mul(transpose(sig),sig),diag([r2,r2]))
+    # Signed current and radial constraint. L'=r e L, y'= -r e y + r c.
+    j=a*(1+x)+local_dot(v,[x*r2*b,y*r2*b])
+    check(493,j,a+a*x+r2*r2*b*b)
+    check(493,(a*b)*y+b*(-a*y+x),b*x)
+    # Variation of the surface and drift with factors L=b, y=a,
+    # N=a*b, H=b, cosmological scale fixed at one, linked local jets.
+    dj=x; dphi=y; de=x-y; N=a*b
+    check(494,-2*b*(-a*de+b*a*dj)-b*N*j*dphi+2*b*dj,
+          2*a*b*de+2*b*(1-N)*dj-b*N*j*dphi)
+    # Product rule and adjoint of transport, in two dimensions.
+    beta=x-y; div=2*beta+a
+    check(495,(beta*a)*b+a*(div*b+beta*b),
+          (2*a*b)*beta+div*(a*b))
+    check(495,[a*(x+b)-a*b,(x+y)*b-y*b],[a*x,x*b])
+    # Derivative of a transported shear, D=x derivative here.
+    check(496,a*x+y*(b+a)-y*a,a*x+y*b)
+    check(496,[x*(a+b)-x*b,x*(a+b)-x*a],[x*a,x*b])
+    # Wave principal blocks. Strip the same scalar speed from
+    # both off-diagonal blocks. Test the full weighted symmetry.
+    d0=[[x,0,0],[y,0,0],[0,x,-y],[0,y,x]]
+    mass=[a,a,b,b]; kin=[b,a,a]
+    blocks=[[0]*7 for _ in range(7)]
+    for i in range(7): blocks[i][i]=x+y
+    for i in range(4):
+        for k in range(3):
+            blocks[i][4+k]=d0[i][k]*kin[k]
+            blocks[4+k][i]=d0[i][k]*mass[i]
+    sym=mul(diag(mass+kin),blocks)
+    check(497,sym,transpose(sym))
+    # The common characteristic speed squared must also agree for
+    # both stretch directions and both components of shear.
+    check(497,mul(diag(kin),transpose(d0),diag(mass),d0),
+          diag([a*b*r2]*3))
+    # Powers in the weighted algebra, including the quadratic
+    # energy tail. The companion integral uses (1+r^2)^(-3).
+    w=1+r2
+    check(498,[w*w-r2*w,(w*w*w)*(w*w*w)],[w,w*w*w*w*w*w])
+    check(498,(1+x*x)*(1+y*y)*2-(1+(x+y)*(x+y)),
+          1+(x-y)*(x-y)+2*x*x*y*y)
+    # Coefficient gradients of L,y and N, with x the
+    # first coordinate and y a profile derivative.
+    check(499,[2*a*b*x+a*y, x*(-a*b+y)+a*b*x],
+          [a*(2*b*x+y),x*y])
+    # Chain rule for equal configuration and momentum smoothing.
+    S=[[x,a],[y,b]]; T=transpose(S); eye2=diag([1,1])
+    Hs=mul(T,diag([a,b]),S)
+    check(500,Hs,transpose(Hs))
+    check(500,local_dot([x,y],[a*x+b*y,x-y]),
+          x*a*x+(b+1)*x*y-y*y)
+    # Input and output derivatives when a cutoff multiplies
+    # a smoothed field. Commutator signs in both directions.
+    check(501,[(x*a+y*b)*a+x*b*a-x*a*a,(x-y)*a+y*a],
+          [(x+y)*a*b,x*a])
+    check(501,x*(a+b)-a*x,b*x)
+    # Skew integration by parts for the highest derivatives and
+    # the [multiplier, smoothing] kernel. No cutoff derivative loss.
+    f=[[0,x],[-x,0]]; m=diag([a,b])
+    check(502,add(mul(m,f),transpose(mul(m,f))),bracket(m,f))
+    check(502,bracket(m,S),[[0,(a-b)*a],[(b-a)*y,0]])
+    # Difference equation, product residual and stability factor.
+    check(503,a*x-b*y,a*(x-y)+(a-b)*y)
+    check(503,(a+x)*(b+y)-a*b,a*y+b*x+x*y)
+    # Smooth kernel approximation on both sides and the two
+    # errors obtained on replacing its transpose and input.
+    R=[[a,y],[b,x]]
+    check(504,add(mul(T,S),scale(-1,mul(transpose(R),R))),
+          add(mul(transpose(add(S,scale(-1,R))),S),
+              mul(transpose(R),add(S,scale(-1,R)))))
+    # Active projection and the derivative of a radial cutoff.
+    P=diag([1,0]); f0=mul(S,P)
+    check(505,mul(add(eye2,scale(-1,P)),transpose(f0)),scale(0,P))
+    check(505,(x+a)*(x+a)-(x-a)*(x-a),4*a*x)
+    # Two different regularizations compared through the
+    # unsmoothed vector field. Reconstructed shear at the axis.
+    check(506,(x+a)-(y+b),(x-y)+a-b)
+    check(506,dw[0]+dw[3]-r2*b,2*a)
+    # With shear only, qdot_1=2H(1-L), pdot_1=-a L y |Dw|^2.
+    check(507,-a*b*local_square(shape),-a*b*b*b*r2*r2)
+    check(507,2*a-2*a*b,2*a*(1-b))
+    # Coordinate commutators from the coherent kernel with phase
+    # p*(x-y). The second row tests the average and difference.
+    check(508,[x-y,(x-a)+(y-a)],[x-y,x+y-2*a])
+    check(508,(x+a)*(y+a)-(x-a)*(y-a),2*a*(x+y))
+    # Gaussian convolution adds h/2 for each of 2d coordinates.
+    check(509,[(x+a)*(x+a)+(x-a)*(x-a),2*a*b+2*a*b],
+          [2*x*x+2*a*a,4*a*b])
+    # Isometric compression, the discarded component is a square.
+    check(510,(a+b)*(a*x*x+b*y*y)-(a*x+b*y)*(a*x+b*y),
+          a*b*(x-y)*(x-y))
+    check(510,2*a*b+(a-b)*(a-b),a*a+b*b)
+    # Paired evolution cancels the common self-adjoint part.
+    check(511,local_dot([x,y],[-a*y,a*x]),0)
+    check(511,(a*x+b*y)*(a*x+b*y)+(a*y-b*x)*(a*y-b*x),
+          (a*a+b*b)*(x*x+y*y))
+    # Resolution schedule, second moments, inactive modes and probes.
+    check(512,2*a*(1+b*b)*a*a,2*a*a*a+2*a*a*a*b*b)
+    check(512,(a+b)*(a+b)-a*a,2*a*b+b*b)
+    check(513,[local_square([x,y]),(x-a)+a-(y-b)-b],[x*x+y*y,x-y])
+    check(513,(a*x+b*y)*(a*x+b*y)+(a*y-b*x)*(a*y-b*x),
+          local_square([a,b])*local_square([x,y]))
+    # Spatial mean square, two-limit combination and the probability
+    # of a bad event weighted by its threshold squared.
+    check(514,2*local_square([x,y])-(x+y)*(x+y),(x-y)*(x-y))
+    check(514,(a+b)*x*x-a*x*x,b*x*x)
+
+# Differentiate the plane kernel: stripping its Gaussian and
+# multiplying by h leaves these real and imaginary components.
+# h plays no role in the stripped identity.
+for x,y,q,p in product(ts,repeat=4):
+    dx=[q-x,p];dy=[q-y,-p]
+    dq=[x+y-2*q,0];dp=[0,x-y]
+    check(508,ttimes(-1,qmul([0,1],dp)),[x-y,0])
+    check(508,ttimes(-1,qmul([0,1],qplus(dx,dy))),qmul([0,1],dq))
+# Independent variations at fixed H and unit scale. Compare the
+# derivative of the integrating-factor formula to the full density.
+for de,dj,dphi in product(ts,repeat=3):
+    for L,Y in product(tp,repeat=2):
+        H=input_value(2); J=input_value(-3); N=L*3
+        twice_dy=L*(-2*Y*de+H*3*(2*dj+J*dphi))
+        check(494,-twice_dy+2*H*dj,2*L*Y*de+2*H*(1-N)*dj-H*N*J*dphi)
+# The translation group in the inactive or active coordinates.
+# Compare twice the phases at two successive times to the single
+# combined translation. Check also the real part of the centered
+# Gaussian position/momentum covariance, with the mean subtracted.
+for x,p,t,s in product(ts,repeat=4):
+    q=input_value(3);h=input_value(2)
+    check(513,[t*q*(2*x+h*t*p)+s*q*(2*(x+h*t*p)+h*s*p),h*t*p+h*s*p],
+          [(t+s)*q*(2*x+h*(t+s)*p),h*(t+s)*p])
+    # At a sample, retain a common complex amplitude 1+i v.
+    # Conjugate the position factor. Odd v and nonzero r ensure
+    # the two real products are both nonzero before cancellation.
+    r=x-q; v=2*t+1
+    check(513,qmul([r,-v*r],[-v*r,r])[0],0)
+    # Energy variation about a bounded center for a quadratic test.
+    check(512,(x+t)*(x+t)-x*x,2*x*t+t*t)
+    # At the empty slice the surface and drift contributions to
+    # the first variation of K proportional to delta j cancel.
+    # expansion represents H, distinct from quantum scale h.
+    expansion=input_value(3)
+    check(494,-2*expansion*p+2*expansion*p,0)
 stream.close()

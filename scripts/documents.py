@@ -2,7 +2,7 @@
 Only --write creates a ledger. The build uses --gate, which cannot bless edited text.
 """
 from pathlib import Path
-from layout import CALCULATIONS, EDITIONS, FIGURES, PATH_FIGURES, FIBER_FIGURES, QUANT_FIGURES, FRAME_FIGURES, GROUND_FIGURES, FLOOR_FIGURES, FINITE_FIGURES, FIELD_FIGURES, SHARP_FIGURES, CYLINDER_FIGURES, LAMBDA_FIGURES, GRAVITY_FIGURES, ENERGY_FIGURES, CONSTRAINT_FIGURES, FLOW_FIGURES, COLLAPSE_FIGURES, COLLAPSE_DIR, TRAPPING_FIGURES, TRAPPING_DIR, ELASTIC_FIGURES, ELASTIC_DIR, NEUTRAL_FIGURES, NEUTRAL_DIR, TENSOR_DIR, TENSOR_FIGURES, CORRELATION_DIR, CORRELATION_FIGURES, METRIC_DIR, METRIC_FIGURES, WAVE_DIR, WAVE_FIGURES, CELL_DIR, CELL_FIGURES, edition_path
+from layout import CALCULATIONS, EDITIONS, FIGURES, SLICE_FIGURES, PATH_FIGURES, FIBER_FIGURES, QUANT_FIGURES, FRAME_FIGURES, GROUND_FIGURES, FLOOR_FIGURES, FINITE_FIGURES, FIELD_FIGURES, SHARP_FIGURES, CYLINDER_FIGURES, LAMBDA_FIGURES, GRAVITY_FIGURES, ENERGY_FIGURES, CONSTRAINT_FIGURES, FLOW_FIGURES, COLLAPSE_FIGURES, COLLAPSE_DIR, TRAPPING_FIGURES, TRAPPING_DIR, ELASTIC_FIGURES, ELASTIC_DIR, NEUTRAL_FIGURES, NEUTRAL_DIR, TENSOR_DIR, TENSOR_FIGURES, CORRELATION_DIR, CORRELATION_FIGURES, METRIC_DIR, METRIC_FIGURES, WAVE_DIR, WAVE_FIGURES, CELL_DIR, CELL_FIGURES, edition_path
 from guide import render_guide
 from policy import render_policy, RULEBOOK
 import re, sys, json, hashlib
@@ -32,6 +32,7 @@ frame_commit='245643574453c566c7641897171caf1e0d131923'
 quant_commit='2469bbd5c58450cd134f2fca537ca6d5e8c110d8'
 fiber_commit='4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0'
 path_commit='351588717c7cde8a480df99d4463b9282c854027'
+slice_commit='81f09be1c297a7a952a10a0a2dd1ce9bbc76e9c9'
 names=EDITIONS
 evidence=Path('checks/evidence/run.txt').read_text().splitlines()
 counts={}
@@ -41,7 +42,7 @@ for line in evidence:
         number,count=map(int,line.split())
         counts[engine][number]=count
 assert set(counts)=={'rust','c','cpp','python','ruby','mathematica'}
-assert all(r==counts['rust'] and set(r)==set(range(1,491)) and min(r.values())>0 for r in counts.values())
+assert all(r==counts['rust'] and set(r)==set(range(1,515)) and min(r.values())>0 for r in counts.values())
 # Only a short fixed set of markup commands is needed in the shared prose.
 def markdown(s):
     s=re.sub(r'\\hyperlink\{page\.(\d+)\}\{([^{}]+)\}',r'[\2](#gravity-\1)',s)
@@ -177,6 +178,7 @@ def render(name,blocks):
     return '\n'.join(tex)+'\n','\n\n'.join(md)+'\n',records
 
 def checked_revision(numbers):
+    if max(numbers)>=491: return slice_commit
     if max(numbers)>=467: return path_commit
     if max(numbers)>=447: return fiber_commit
     if max(numbers)>=427: return quant_commit
@@ -360,7 +362,7 @@ def validate_definitions(records):
         question=questions[row['case']-1]
         assert all(row[k]==question[k] for k in ('reference','source_page'))
         assert 98 in row['checks']
-    assert {r['figure'] for r in records if 'figure' in r}==set(FIGURES)-set(PATH_FIGURES)-set(FIBER_FIGURES)-set(QUANT_FIGURES)-set(FRAME_FIGURES)-set(GROUND_FIGURES)-set(FLOOR_FIGURES)-set(FINITE_FIGURES)-set(FIELD_FIGURES)-set(SHARP_FIGURES)-set(CYLINDER_FIGURES)-set(LAMBDA_FIGURES)-set(GRAVITY_FIGURES)-set(ENERGY_FIGURES)-set(CONSTRAINT_FIGURES)-set(FLOW_FIGURES)-set(COLLAPSE_FIGURES)-set(TRAPPING_FIGURES)-set(ELASTIC_FIGURES)-set(NEUTRAL_FIGURES)-set(TENSOR_FIGURES)-set(CORRELATION_FIGURES)-set(METRIC_FIGURES)-set(WAVE_FIGURES)-set(CELL_FIGURES)
+    assert {r['figure'] for r in records if 'figure' in r}==set(FIGURES)-set(SLICE_FIGURES)-set(PATH_FIGURES)-set(FIBER_FIGURES)-set(QUANT_FIGURES)-set(FRAME_FIGURES)-set(GROUND_FIGURES)-set(FLOOR_FIGURES)-set(FINITE_FIGURES)-set(FIELD_FIGURES)-set(SHARP_FIGURES)-set(CYLINDER_FIGURES)-set(LAMBDA_FIGURES)-set(GRAVITY_FIGURES)-set(ENERGY_FIGURES)-set(CONSTRAINT_FIGURES)-set(FLOW_FIGURES)-set(COLLAPSE_FIGURES)-set(TRAPPING_FIGURES)-set(ELASTIC_FIGURES)-set(NEUTRAL_FIGURES)-set(TENSOR_FIGURES)-set(CORRELATION_FIGURES)-set(METRIC_FIGURES)-set(WAVE_FIGURES)-set(CELL_FIGURES)
     assert set(range(1,106))=={k for r in records for k in r.get('checks',[])}
 
 def calculation_revision(paths):
@@ -392,17 +394,17 @@ def calculation_revision(paths):
         parent[path.name]=path
     identity='Context Builder <evidence@localhost> 1798070400 +0000'
     payload=(f'tree {tree(root).hex()}\nauthor {identity}\ncommitter {identity}\n\n'
-             'Exact calculation inputs and results for checks 1-490\n')
+             'Exact calculation inputs and results for checks 1-514\n')
     return object_id('commit',payload.encode()).hex()
 
 def finish(versions):
     paths=CALCULATIONS
-    if calculation_revision(paths)!=path_commit:
+    if calculation_revision(paths)!=slice_commit:
         raise SystemExit("Calculation snapshot mismatch. Verify and review the calculation revision.")
     for path,record in inputs.items():
         if Path(path).exists() and digest(path)!=record['sha256']:
             raise SystemExit('Input version changed. Review the comparison with '+path)
-    ledger=dict(inputs=inputs,calculation_commit=path_commit,fiber_calculation_commit=fiber_commit,quant_calculation_commit=quant_commit,frame_calculation_commit=frame_commit,ground_calculation_commit=ground_commit,floor_calculation_commit=floor_commit,finite_calculation_commit=finite_commit,field_calculation_commit=field_commit,sharp_calculation_commit=sharp_commit,cylinder_calculation_commit=cylinder_commit,lambda_calculation_commit=lambda_commit,cell_calculation_commit=cell_commit,wave_calculation_commit=wave_commit,metric_calculation_commit=metric_commit,correlation_calculation_commit=correlation_commit,tensor_calculation_commit=tensor_commit,neutral_calculation_commit=neutral_commit,elastic_calculation_commit=elastic_commit,trapping_calculation_commit=trapping_commit,collapse_calculation_commit=collapse_commit,flow_calculation_commit=flow_commit,constraint_calculation_commit=constraint_commit,energy_calculation_commit=energy_commit,gravity_calculation_commit=gravity_commit,prior_calculation_commit=commit,sources={p:digest(p) for p in sorted(paths)},results=counts['rust'],documents={})
+    ledger=dict(inputs=inputs,calculation_commit=slice_commit,path_calculation_commit=path_commit,fiber_calculation_commit=fiber_commit,quant_calculation_commit=quant_commit,frame_calculation_commit=frame_commit,ground_calculation_commit=ground_commit,floor_calculation_commit=floor_commit,finite_calculation_commit=finite_commit,field_calculation_commit=field_commit,sharp_calculation_commit=sharp_commit,cylinder_calculation_commit=cylinder_commit,lambda_calculation_commit=lambda_commit,cell_calculation_commit=cell_commit,wave_calculation_commit=wave_commit,metric_calculation_commit=metric_commit,correlation_calculation_commit=correlation_commit,tensor_calculation_commit=tensor_commit,neutral_calculation_commit=neutral_commit,elastic_calculation_commit=elastic_commit,trapping_calculation_commit=trapping_commit,collapse_calculation_commit=collapse_commit,flow_calculation_commit=flow_commit,constraint_calculation_commit=constraint_commit,energy_calculation_commit=energy_commit,gravity_calculation_commit=gravity_commit,prior_calculation_commit=commit,sources={p:digest(p) for p in sorted(paths)},results=counts['rust'],documents={})
     outputs={}
     for name,blocks in zip(names,versions,strict=True):
         tex,md,records=render(name,blocks)
@@ -576,7 +578,7 @@ def finish(versions):
             raise SystemExit('Incomplete study in master: '+extra)
         cursor=last
     pages=cursor  # Original final study, before the additional review pages.
-    assert pages==328 and master_rows[-1]['page']==333+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages+quant_pages+fiber_pages+path_pages and proposal_rows[-1]['page']==249+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages+quant_pages+fiber_pages+path_pages
+    assert pages==328 and master_rows[-1]['page']==333+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages+quant_pages+fiber_pages+path_pages+slice_pages and proposal_rows[-1]['page']==249+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages+quant_pages+fiber_pages+path_pages+slice_pages
     assert {r['figure'] for r in master_rows if 'figure' in r}==set(FIGURES)
     assert {k for r in master_rows for k in r.get('checks',[])}==set(counts['rust'])
     def sections(tex):
@@ -617,7 +619,7 @@ def finish(versions):
                           (r'-\Box_h W/W',287),(r'6d\epsilon(1-\epsilon)-24\epsilon',292)]:
         if not any(phrase in r['text'] and number in r.get('checks',[]) for r in updated):
             raise SystemExit('Missing positive Lambda result: '+phrase)
-    ledger['positive_lambda']=dict(controls_at=gravity_source,calculation_commit=lambda_commit,reverified_in=path_commit,
+    ledger['positive_lambda']=dict(controls_at=gravity_source,calculation_commit=lambda_commit,reverified_in=slice_commit,
         proposal_pages=[85,84+n],master_pages=[334,333+n],
         checks={str(i):counts['rust'][i] for i in range(277,293)})
     # Preserve the fixed-resolution chapter in both volumes.
@@ -640,7 +642,7 @@ def finish(versions):
         (r'\frac{a z_0^2}{20}e^{-3z_0^2/70}',315),('strongly by the same domination',316)]:
         if not any(term in row['text'] and number in row.get('checks',[]) for row in new):
             raise SystemExit('Missing nonlinear cylinder result: '+term)
-    ledger['nonlinear_cylinder']=dict(parent=cylinder_parent,calculation_commit=cylinder_commit,reverified_in=path_commit,
+    ledger['nonlinear_cylinder']=dict(parent=cylinder_parent,calculation_commit=cylinder_commit,reverified_in=slice_commit,
          proposal_pages=[first,first+cylinder_pages-1],master_pages=[record,record+cylinder_pages-1],
          checks={str(i):counts['rust'][i] for i in range(293,317)})
     # Check the additional proof, limits, transition and scope in both books.
@@ -660,7 +662,7 @@ def finish(versions):
         ('independence of the explicit approximation family',335)]:
         if not any(term in row['text'] and number in row.get('checks',[]) for row in new):
             raise SystemExit('Missing sharp-limit result: '+term)
-    ledger['sharp_limit']=dict(parent=sharp_parent,calculation_commit=sharp_commit,reverified_in=path_commit,
+    ledger['sharp_limit']=dict(parent=sharp_parent,calculation_commit=sharp_commit,reverified_in=slice_commit,
          proposal_pages=[first,first+sharp_pages-1],master_pages=[record,record+sharp_pages-1],
          checks={str(i):counts['rust'][i] for i in range(317,336)})
     # The direct field Hamiltonian must keep the new assumptions,
@@ -684,7 +686,7 @@ def finish(versions):
        ('broader independence is not established',355)]:
         if not any(term in row['text'] and number in row.get('checks',[]) for row in new):
             raise SystemExit('Missing field result: '+term)
-    ledger['field_model']=dict(parent=field_parent,calculation_commit=field_commit,reverified_in=path_commit,
+    ledger['field_model']=dict(parent=field_parent,calculation_commit=field_commit,reverified_in=slice_commit,
          proposal_pages=[first,first+field_pages-1],master_pages=[record,record+field_pages-1],
          checks={str(i):counts['rust'][i] for i in range(336,356)})
     # Require identical finite-time derivations, scope and evidence.
@@ -707,7 +709,7 @@ def finish(versions):
         (r'= K_t^\infty(q^0,p)',372),(r'=-i b(t)/h',375)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing finite-time result: '+term)
-    ledger['finite_model']=dict(parent=finite_parent,calculation_commit=finite_commit,reverified_in=path_commit,
+    ledger['finite_model']=dict(parent=finite_parent,calculation_commit=finite_commit,reverified_in=slice_commit,
          proposal_pages=[first,first+finite_pages-1],master_pages=[record,record+finite_pages-1],
          checks={str(i):counts['rust'][i] for i in range(356,376)})
     first,record=first+finite_pages,record+finite_pages
@@ -735,7 +737,7 @@ def finish(versions):
         (r'U_{\rm low}(T+hs/A,T)\to e^{-isD}',391)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing energy floor result: '+term)
-    ledger['floor_model']=dict(parent=floor_parent,calculation_commit=floor_commit,reverified_in=path_commit,
+    ledger['floor_model']=dict(parent=floor_parent,calculation_commit=floor_commit,reverified_in=slice_commit,
          proposal_pages=[first,first+floor_pages-1],master_pages=[record,record+floor_pages-1],
          checks={str(i):counts['rust'][i] for i in range(376,392)})
     first,record=first+floor_pages,record+floor_pages
@@ -763,7 +765,7 @@ def finish(versions):
         (r'u_*=(1+\sqrt5)/2',406),(r'x\langle\Omega,C_t(C_t+x)^{-1}\Omega\rangle',407)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing ground state result: '+term)
-    ledger['ground_model']=dict(parent=ground_parent,calculation_commit=ground_commit,reverified_in=path_commit,
+    ledger['ground_model']=dict(parent=ground_parent,calculation_commit=ground_commit,reverified_in=slice_commit,
          proposal_pages=[first,first+ground_pages-1],master_pages=[record,record+ground_pages-1],
          checks={str(i):counts['rust'][i] for i in range(392,408)})
     first,record=first+ground_pages,record+ground_pages
@@ -790,7 +792,7 @@ def finish(versions):
         ('quantization inputs',None),('numerical fit',None)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing Einstein frame result: '+term)
-    ledger['frame_model']=dict(parent=frame_parent,calculation_commit=frame_commit,reverified_in=path_commit,
+    ledger['frame_model']=dict(parent=frame_parent,calculation_commit=frame_commit,reverified_in=slice_commit,
          proposal_pages=[first,first+frame_pages-1],master_pages=[record,record+frame_pages-1],
          checks={str(i):counts['rust'][i] for i in range(408,427)})
     first,record=first+frame_pages,record+frame_pages
@@ -818,7 +820,7 @@ def finish(versions):
         ('experimental selection',None)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing quantization result: '+term)
-    ledger['quant_model']=dict(parent=quant_parent,calculation_commit=quant_commit,reverified_in=path_commit,
+    ledger['quant_model']=dict(parent=quant_parent,calculation_commit=quant_commit,reverified_in=slice_commit,
          proposal_pages=[first,first+quant_pages-1],master_pages=[record,record+quant_pages-1],
          checks={str(i):counts['rust'][i] for i in range(427,447)})
     first,record=first+quant_pages,record+quant_pages
@@ -845,14 +847,14 @@ def finish(versions):
         ('nonlinear trajectories',None),('anchor',None),('Experimental preparation',None)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing fiber result: '+term)
-    ledger['fiber_model']=dict(parent=fiber_parent,calculation_commit=fiber_commit,reverified_in=path_commit,
+    ledger['fiber_model']=dict(parent=fiber_parent,calculation_commit=fiber_commit,reverified_in=slice_commit,
          proposal_pages=[first,first+fiber_pages-1],master_pages=[record,record+fiber_pages-1],
          checks={str(i):counts['rust'][i] for i in range(447,467)})
     first,record=first+fiber_pages,record+fiber_pages
     new=at(proposal_rows,first,first+path_pages)
     if shifted(new,record-first)!=at(master_rows,record,record+path_pages):
         raise SystemExit('Trajectory records differ across volumes')
-    if [s for _,s in printed[names[0]][first-1:]]!=[s for _,s in printed[names[1]][record-1:]]:
+    if [s for _,s in printed[names[0]][first-1:first-1+path_pages]]!=[s for _,s in printed[names[1]][record-1:record-1+path_pages]]:
         raise SystemExit('Trajectory chapter differs across volumes')
     assert {r['figure'] for r in new if 'figure' in r}==set(PATH_FIGURES)
     assert {i for r in new for i in r.get('checks',[]) if i>=467}==set(range(467,491))
@@ -877,9 +879,42 @@ def finish(versions):
         ('cannot amplify an error',484),('a recovery sequence',None)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing trajectory result: '+term)
-    ledger['path_model']=dict(parent=path_parent,calculation_commit=path_commit,
+    ledger['path_model']=dict(parent=path_parent,calculation_commit=path_commit,reverified_in=slice_commit,
          proposal_pages=[first,first+path_pages-1],master_pages=[record,record+path_pages-1],
          checks={str(i):counts['rust'][i] for i in range(467,491)})
+    first,record=first+path_pages,record+path_pages
+    new=at(proposal_rows,first,first+slice_pages)
+    if shifted(new,record-first)!=at(master_rows,record,record+slice_pages):
+        raise SystemExit('Initial value records differ across volumes')
+    if [s for _,s in printed[names[0]][first-1:]]!=[s for _,s in printed[names[1]][record-1:]]:
+        raise SystemExit('Initial value chapter differs across volumes')
+    assert {r['figure'] for r in new if 'figure' in r}==set(SLICE_FIGURES)
+    assert {i for r in new for i in r.get('checks',[]) if i>=491}==set(range(491,515))
+    # Slice anchors. Keep the initial-value quantifiers, the source
+    # of the force and the distinction between the two limits.
+    for term,number in [(r'(p,\delta q)=',491),(r'D^*D=-\Delta',492),
+        (r'j&=p\cdot',493),(r'-HNj\,\delta\phi',494),(r'{\rm div}(v p)',495),
+        (r'(\partial_j v)\cdot\nabla q',496),(r'WC(\xi)',497),
+        (r'\|\nabla q\|_{m,\ell}',498),(r'\nabla y=x(c-e y)',499),
+        (r'T_n^*=J_n\chi_n',500),(r'\partial_j\bar Y-T_n\partial_jY',501),
+        (r'2(V,WC_j\partial_j V)',502),(r'\sqrt{\mathcal E+\delta}',503),
+        (r'O(n^{-3})O(n)',504),(r'k_n(t,\zeta)=\eta',505),
+        ('a Cauchy sequence',506),(r'\dot p_1(0,r)',507),
+        (r'\mathcal A_h(J_{\rm can}\nabla k_n)',508),(r'm+d h',509),
+        ('Bounded real symbols',510),(r'2L_n\sqrt{m(m+d_n h)}',511),
+        (r'e^{-2jL_j}',512),(r'1/n+\sqrt{h/2}',513),
+        (r'\sup_I\mathbb E',514),('centered exactly',513),
+        ('independent of the initial data',512),('new quantization',505),
+        ('regular existence',506),('No duration or bound from the target',512),
+        ('removal of the spatial regulator',None),('unbounded metric moments',None),
+        ('unchanged inactive coherent packet',513),('failed samples',514),
+        (r'L_n(|\zeta_n|\sqrt{D_n}',512),(r'D(\nabla\chi_n)J_nq',501),
+        ('self-adjoint generator',513)]:
+        if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
+            raise SystemExit('Missing initial value result: '+term)
+    ledger['slice_model']=dict(parent=slice_parent,calculation_commit=slice_commit,
+         proposal_pages=[first,first+slice_pages-1],master_pages=[record,record+slice_pages-1],
+         checks={str(i):counts['rust'][i] for i in range(491,515)})
     if at(master_rows,331,334)!=shifted(at(proposal_rows,247+n,250+n),84-n):
         raise SystemExit('Gravity comparison record differs across volumes')
     for vol,rows in [(names[0],proposal_rows),(names[1],master_rows)]:
@@ -897,7 +932,7 @@ def finish(versions):
     paired=at(proposal_rows,87+n,247+n)
     assert {n for row in paired for n in row.get('checks',[])}==set(range(167,277))
     assert len([row for row in paired if 'figure' in row])==26
-    ledger['gravity_integration']=dict(source_commit=gravity_source,verified_in=path_commit,
+    ledger['gravity_integration']=dict(source_commit=gravity_source,verified_in=slice_commit,
                 comparisons_per_language=sum(counts['rust'][i] for i in range(167,277)),
                 editions=manifest)
     guide, ledger['documents']['README'] = render_guide(preamble)
@@ -909,55 +944,55 @@ def finish(versions):
     ledger['documents']['agent-instructions'] = [row for row in rules if row['rule'].startswith('K')]
     # Keep the local study reproducible without duplicating the full project ledger.
     portable = dict(edition='locality-and-collapse',
-                    calculation_commit=collapse_commit, reverified_in=path_commit, programs=sorted(paths),
+                    calculation_commit=collapse_commit, reverified_in=slice_commit, programs=sorted(paths),
                     checks={str(i):counts['rust'][i] for i in range(153,167)},
                     sha256={name:ledger['sources'][name] for name in sorted(paths)},
                     pages_in_master=[152,151+ledger['documents']['locality-and-collapse'][-1]['page']],
                     claims=ledger['documents']['locality-and-collapse'])
     outputs[COLLAPSE_DIR+'/provenance.json']=json.dumps(portable,indent=2,ensure_ascii=False)+'\n'
-    detailed=dict(edition='trapped-surfaces',calculation_commit=trapping_commit,reverified_in=path_commit,
+    detailed=dict(edition='trapped-surfaces',calculation_commit=trapping_commit,reverified_in=slice_commit,
                   checks={str(i):counts['rust'][i] for i in range(167,182)},
                   sha256={n:ledger['sources'][n] for n in sorted(paths)},
                   master_pages=[169,187],claims=ledger['documents']['trapped-surfaces'],
                   provenance=ledger['documents']['trapping-provenance'])
     outputs[TRAPPING_DIR+'/checks.json']=json.dumps(detailed,indent=2,ensure_ascii=False)+'\n'
-    elastic=dict(edition='elastic-collapse',calculation_commit=elastic_commit,reverified_in=path_commit,
+    elastic=dict(edition='elastic-collapse',calculation_commit=elastic_commit,reverified_in=slice_commit,
                  checks={str(i):counts['rust'][i] for i in [167,168,*range(182,192)]},
                  sha256={n:ledger['sources'][n] for n in sorted(paths)},
                  master_pages=[188,204],claims=ledger['documents']['elastic-collapse'],
                  provenance=ledger['documents']['elastic-provenance'])
     outputs[ELASTIC_DIR+'/checks.json']=json.dumps(elastic,indent=2,ensure_ascii=False)+'\n'
-    neutral=dict(edition='neutral-collapse',calculation_commit=neutral_commit,reverified_in=path_commit,
+    neutral=dict(edition='neutral-collapse',calculation_commit=neutral_commit,reverified_in=slice_commit,
                  checks={str(i):counts['rust'][i] for i in range(192,207)},
                  sha256={n:ledger['sources'][n] for n in sorted(paths)},
                  master_pages=[205,224],claims=ledger['documents']['neutral-collapse'],
                  provenance=ledger['documents']['neutral-provenance'])
     outputs[NEUTRAL_DIR+'/checks.json']=json.dumps(neutral,indent=2,ensure_ascii=False)+'\n'
-    tensor=dict(edition='tensor-stability',calculation_commit=tensor_commit,reverified_in=path_commit,
+    tensor=dict(edition='tensor-stability',calculation_commit=tensor_commit,reverified_in=slice_commit,
                 checks={str(i):counts['rust'][i] for i in range(207,220)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[225,245],claims=ledger['documents']['tensor-stability'],
                 provenance=ledger['documents']['tensor-provenance'])
     outputs[TENSOR_DIR+'/checks.json']=json.dumps(tensor,indent=2,ensure_ascii=False)+'\n'
-    correlation=dict(edition='correlated-gravity',calculation_commit=correlation_commit,reverified_in=path_commit,
+    correlation=dict(edition='correlated-gravity',calculation_commit=correlation_commit,reverified_in=slice_commit,
                 checks={str(i):counts['rust'][i] for i in range(220,235)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[246,268],claims=ledger['documents']['correlated-gravity'],
                 provenance=ledger['documents']['correlation-provenance'])
     outputs[CORRELATION_DIR+'/checks.json']=json.dumps(correlation,indent=2,ensure_ascii=False)+'\n'
-    metric=dict(edition='quantum-metric',calculation_commit=metric_commit,reverified_in=path_commit,
+    metric=dict(edition='quantum-metric',calculation_commit=metric_commit,reverified_in=slice_commit,
                 checks={str(i):counts['rust'][i] for i in range(235,249)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[269,288],claims=ledger['documents']['quantum-metric'],
                 provenance=ledger['documents']['metric-provenance'])
     outputs[METRIC_DIR+'/checks.json']=json.dumps(metric,indent=2,ensure_ascii=False)+'\n'
-    wave=dict(edition='wave-locality',calculation_commit=wave_commit,reverified_in=path_commit,
+    wave=dict(edition='wave-locality',calculation_commit=wave_commit,reverified_in=slice_commit,
               checks={str(i):counts['rust'][i] for i in range(249,263)},
               sha256={n:ledger['sources'][n] for n in sorted(paths)},
               master_pages=[289,308],claims=ledger['documents']['wave-locality'],
               provenance=ledger['documents']['wave-provenance'])
     outputs[WAVE_DIR+'/checks.json']=json.dumps(wave,indent=2,ensure_ascii=False)+'\n'
-    cell=dict(edition='full-metric',calculation_commit=cell_commit,reverified_in=path_commit,
+    cell=dict(edition='full-metric',calculation_commit=cell_commit,reverified_in=slice_commit,
               checks={str(i):counts['rust'][i] for i in range(263,277)},
               sha256={n:ledger['sources'][n] for n in sorted(paths)},
               master_pages=[309,pages],claims=ledger['documents']['full-metric'],
@@ -1007,7 +1042,7 @@ level('A spacetime built from the associator')
 consequence('75 76 77 78 79 81 91',r'''Loom spacetime has three spatial directions, one time direction and complete geodesics. A square of area one quarter shifts a circle coordinate by one half. A transport model on this geometry gives a detector that stays dark and then fires. Its energy is unbounded below. A separate driven model below has nonnegative instantaneous energy.''')
 consequence('63 65 88 89 91 92 95',r'''The Loom detector array combines a delayed internal response with sharp site projections in one system. A joint realization of all twelve outcomes is impossible with positive physical norms. The eleventh test explicitly asks for a negative physical squared norm. ''')
 consequence('63 96 97 98 99 100 101 102 103 104 105',r'''For cases 1--10 and 12, the Loom grating model supplies eleven outcomes in one nonlocal, driven probe theory, using invariant sectors and controlled limits. Compactification occurs on a defect. No local relativistic completion is asserted.''')
-source('Integration of the gravity studies','Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–463 and master 352–547. Trajectory limit begins on 439 and 523',r"""\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Trajectory limit” for the convergence theorem and counterexample. “Zero Lambda” marks controls.""")
+source('Integration of the gravity studies','Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–486 and master 352–570. Initial data begins on 464 and 548',r"""\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Initial data” for convergence without encoding trajectories. “Zero Lambda” marks controls.""")
 level('How to use the evidence')
 assume(r"""Specify the field, dimension, metric signs, index order, transformations and varied quantities. Distinguish definitions from equations of motion. The loop name confers no supersymmetry.""")
 original('12--18',r"""\textbf{The original loop alone establishes no physical evasion.} The abstract overstates the result. A physical exception from the original loop alone is \textbf{NOT COMPUTED}.""")
@@ -12047,7 +12082,7 @@ path_topics=['Hamilton equation and normalization','State and probe pairing',
  'Ordered products','Residual comparison',
  'Stationary counterexample','Free control and deviations']
 table([('Check','Test','Per language')]+[(str(i),path_topics[i-467],format(counts['rust'][i],',')) for i in range(467,491)],[computed([i]) for i in range(467,491)])
-source('Local comparison '+path_commit,'Checks 467 through 490 and rerun of 1 through 466',r"""Each of six implementations ran """+format(sum(counts['rust'][i] for i in range(467,491)),',')+r""" new comparisons and """+format(sum(counts['rust'].values()),',')+r""" overall using the same exact integer program. Separate Wolfram tests include symbolic derivatives, the radial variation, factorial sums, clock factors and the initial slope. The counts exclude the symbolic work.""")
+source('Local comparison '+path_commit,'Checks 467 through 490 and rerun of 1 through 466',r"""Each of six implementations ran """+format(sum(counts['rust'][i] for i in range(467,491)),',')+r""" new comparisons and """+format(sum(counts['rust'][i] for i in range(1,491)),',')+r""" overall using the same exact integer program. Separate Wolfram tests include symbolic derivatives, the radial variation, factorial sums, clock factors and the initial slope. The counts exclude the symbolic work.""")
 assume(r"""Numerical construction of all trial lists, simulation of a complete nonzero spacetime and a practical rate in \(h\) are \textbf{NOT COMPUTED}.""")
 
 section('Provenance of the trajectory result')
@@ -12063,6 +12098,473 @@ source('Local execution','Project root, scripts/verify.sh and scripts/documents.
 path_part=body[:]
 path_pages=page_count(path_part)
 assert path_pages==25
+
+# Initial data and the open-end Einstein Hamiltonian. The regularization
+# is fixed on the whole phase space before the initial condition is given.
+slice_parent='180b2e88911112515340a32faef1adcedf90c9b1'
+body=[]
+section('Can initial data alone suffice?')
+school()
+consequence('412 469 489 491 503 507 511 512 513 514',r"""Yes, for the reduced equations while the cylinder stays regular. Give the shapes and momenta of its rings once. A single quantum rule then works for many different starting waves. It uses the energy of a whole spatial slice at the current time. It receives no movie of the wave. In particular, a shear wave with zero initial momenta can start changing the stretch momentum.""")
+graduate()
+consequence('296 313 314 491 497 503 504 505 506 511 512 513 514',r"""\textbf{Initial value theorem.} Fix \(\Lambda>0\). For the open expanding cylinder with both polarizations there is a family of unitary propagators \(U_h\) independent of the initial data. Start with the canonical coherent state \(\psi_h(u_0)\) centered exactly at the initial fields \(u_0\). Write \(u(t)\) for the regular solution of the reduced Einstein equations. On each compact interval \(I\) of regular existence containing zero, for every finite \(R\),
+\[
+ \boxed{\sup_{t\in I,\ \|f\|\le R}
+ \|(\exp(\mathrm i\widehat X_h(f))-e^{\mathrm i(f,u(t))})
+      U_h(t,0)\psi_h(u_0)\|\ \longrightarrow\ 0
+      \quad(h\downarrow0).}
+\]
+Here \(f\) probes the two canonical pairs in the real plane norm below. We also prove concentration in a weighted derivative norm for spatially resolved readings, and local existence for nonzero data. The same rule works on every such interval.""")
+consequence('419 454 469 472 489 500 505 508 512',r"""\textbf{Which quantum theory?} This is a new quantization of the same reduced gravity. It uses the original radial labels, the end clock, a fixed field representation and coherent state quantization of a regularized Hamiltonian. The preceding positive ordering used moving rings and a different representation. No equivalence at fixed \(h\) is assumed. No selection among approximate spacetime paths enters this construction.""")
+assume(r"""The theorem concerns a joint refinement and semiclassical limit. A unique quantization, removal of the spatial regulator at fixed \(h\), a ground state for the unregularized end generator, global existence for all initial data and an estimate uniform over the whole real time axis are \textbf{NOT COMPUTED}.""")
+
+section('Write both waves on one plane')
+school()
+consequence('293 296 313 491 492',r"""The radial coordinate is awkward at the middle of a circle. Draw a point \(x\) on a plane and give it an arrow equal to its position multiplied by the shear. The arrow becomes zero at the center even for nonzero shear. The slope there still tells us the shear. The plane is an auxiliary drawing using radius and angle labels. Physical angles are read from the metric.""")
+graduate()
+define(r"""Use the open \(\mathbb R^2\times S^1\) sector with marked orthogonally transitive symmetries, regular axis and clock at infinity. As above \(g_{\rm phys}=L_*^2g,\ {\rm Ric}(g)=3H^2g,\ H=L_*\sqrt{\Lambda/3}>0,\ a=e^{Ht},\ h=\hbar/C_*\), with \(C_*=2\pi\ell L_*^2/(16\pi G)\), axial period \(\ell\), Newton constant \(G\) and physical time \(L_*t\) at the end. The area density is \(a^2r\), with normal derivative twice \(H\) times that density.""")
+define(r"""Take \(r=|x|\), \(d\mu=d^2x/(2\pi)\). Let \(\mathcal V\) be the real \(L^2(d\mu)\) space of a radial scalar and a radial vector, equivariant under all orthogonal maps of the plane. Use
+\[
+ q=(\phi,w),\quad w=xQ,\qquad p=(p_1,z),\quad z=xp_2,\qquad
+ u=(q,p)\in\mathcal V\oplus\mathcal V.
+\]
+The dot denotes Euclidean contraction and \((\cdot,\cdot)\) its integrated pairing, including both slots when needed. The original densities are \(\pi_\phi=r p_1,\ \pi_Q=r^3p_2\).""")
+consequence('296 313 491 506',r"""Polar integration gives
+\[
+ (p,\delta q)=\int_0^\infty(r p_1\delta\phi+r^3p_2\delta Q)\,dr .
+\]
+Thus taking a plane pair preserves the canonical form. Reflection symmetry excludes a second, tangential vector. For smooth equivariant fields \(Q(r)=w_1(r,0)/r=\int_0^1\partial_1 w_1(\theta r,0)\,d\theta\), also at zero. The same formula recovers \(p_2\). This division costs at most one derivative near the axis.""")
+
+section('Measure the shear without a pole')
+school()
+consequence('296 491 492 493',r"""A uniform shear value makes neighboring arrows longer in exact proportion to radius. Subtract the horizontal and vertical rates of stretching and add the two cross rates. These combinations remove that uniform part. Squaring and adding gives exactly the wave energy factor we need.""")
+graduate()
+define(r"""On scalars let \(D_0=\nabla\). On arrows use
+\[
+ D_1 w=(\partial_1 w_1-\partial_2 w_2,\ \partial_2 w_1+\partial_1 w_2),
+ \qquad D=D_0\oplus D_1,\qquad s=Dq=(s_0,s_1).
+\]
+Write \(D=\sum_{j=1}^2 D_j^{\rm mat}\partial_j\) for the constant rectangular matrices and \(D^*\) for the formal adjoint. Denote the real symbol without the imaginary unit by \(D(\xi)\). Set \(P={\rm diag}(0,1,1)\), \(b=(1,0,0)\).""")
+consequence('491 492 493 497',r"""For \(w=xQ\),
+\[
+ D_1w=(x_1^2-x_2^2,2x_1x_2)Q'/r,\qquad |D_1w|^2=r^2(Q')^2 .
+\]
+The plane formula on the left is regular at the axis by evenness. The symbol satisfies \(D(\xi)^{\mathsf T}D(\xi)=|\xi|^2{\bf1}_3\), so \(D^*D=-\Delta{\bf1}_3\). In particular \(\|\nabla q\|_2=\|s\|_2\) by integration by parts.""")
+consequence('296 313 491 492 493',r"""With \(E\) the radial energy per unit \(dr\), put \(E=r e\). The energy and current are
+\[
+ \begin{aligned}
+ 4e&=|s_0|^2+e^{2\phi}|s_1|^2+
+        a^{-4}(p_1^2+e^{-2\phi}|z|^2),\\
+ j&=p\cdot(b+x\cdot\nabla q-Pq)
+   =p_1(1+r\phi')+r^3p_2Q'.
+ \end{aligned}
+\]
+In particular the subtraction of \(Pq\) is required because the arrow \(xQ\) already contains the radius.""")
+
+section('Use the energy of just one slice')
+school()
+consequence('297 298 313 314 493 494',r"""Two integrals run in opposite directions. From the axis outwards, reconstruct radial distances. From infinity inwards, compare clocks. Every quantity uses data on the current slice, even though a change at one ring can affect many others.""")
+graduate()
+define(r"""Write \(I_r=\int_0^r \rho e(\rho)\,d\rho\), \(L=\exp(I_r-I_\infty)\), \(N=e^{\phi/2}L\). Reconstruct the inverse radial factor \(y\), radial length coefficient \(B_{\rm rad}\), shift \(v\), and open-end Hamiltonian by
+\[
+ \begin{aligned}
+ y'&=r(-e y+c),\quad c=(H/a)e^{\phi/2}j,\quad y(0)=1,\quad
+ B_{\rm rad}=a e^{\phi/2}/y,\\
+ \beta&=2H(1-N),\quad v=x\beta,\qquad
+ K_t(u)=2a(1-y_\infty)+2H\int j\,d\mu .
+ \end{aligned}
+\]
+Require \(\min_{[0,\infty]} y>0\), including the end, for this chart. """)
+consequence('297 313 493 494',r"""The Hamiltonian itself extends smoothly through zero \(y\) on finite spaces of smooth compactly supported modes since it contains no reciprocal of \(y\).""")
+consequence('296 297 298 313 314 493 494',r"""Multiply the radial equation by \(e^{I_r}\). This gives
+\(y=e^{-I_r}(1+\int_0^r e^{I_\rho}\rho c(\rho)\,d\rho)\).
+The equation for its variation has source \(r(-y\delta e+\delta c)\) and zero initial value. Propagating that source to the end gives
+\[
+ \delta K_t=\int\left(2aLy\,\delta e+\beta\,\delta j
+                              -HNj\,\delta\phi\right)d\mu .
+\]
+This differentiates the entire constraint solution. Treat \(Ly,\beta,Nj\) here as coefficients of a first variation.""")
+figure('slice-rings','297 313 493 494',r"""\textbf{One clock reading.} The arrows indicate the integration directions for \(y\) and \(L\). Both enter the force. Checks 297, 313, 493 and 494.""",r"""
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\draw[slate] (0,0)--(10,0);
+\foreach \x in {0,2,4,6,8}{\draw[slate](\x,.12)--(\x,-.12);}
+\draw[sea,very thick,-{Stealth}](0,.45)--(6,.45)node[midway,above]{radial factor \(y\)};
+\draw[rust,very thick,-{Stealth}](10,-.42)--(6,-.42)node[midway,below]{exterior factor \(L\)};
+\draw[ink,dashed](6,-.6)--(6,.68);
+\node[below]at(0,-.06){axis};\node[above]at(10,.02){open end};
+\end{tikzpicture}""")
+
+section('Find the force on both waves')
+school()
+consequence('494 495 496 507',r"""Energy stored in shear changes the force on stretch. The common speed of the two waves also changes as the cylinder responds. Both effects would be lost if we kept only the equations for very small ripples.""")
+graduate()
+define(r"""Use the positive matrices
+\[
+ M={\rm diag}(1,1,e^{2\phi},e^{2\phi}),\qquad
+ A=a^{-4}{\rm diag}(1,e^{-2\phi},e^{-2\phi}),\qquad \lambda=aLy .
+\]
+Here \(\lambda\) is a local scalar, distinct from \(\Lambda\). Set
+\(g=HNj-\lambda(e^{2\phi}|s_1|^2-a^{-4}e^{-2\phi}|z|^2)\).""")
+consequence('296 299 313 314 492 493 494 495 496',r"""Let \(\mathcal B_t(u)\) denote the right side for \((q,p)\). The exact equations are
+\[
+ \boxed{\begin{aligned}
+ \dot q&=\lambda A p+\beta(b-Pq)+v\cdot\nabla q,\\
+ \dot p&=-D^*(\lambda Ms)+{\rm div}(v p)+\beta Pp+bg .
+ \end{aligned}}
+\]
+Divergence acts componentwise. Indeed the \(p\) variation of \(j\) supplies \(b+x\cdot\nabla q-Pq\). The \(q\) variation of that same term gives the adjoint of transport with reversed sign and the positive projection term. Differentiating the two exponentials in \(e\) produces the two opposite signs in \(g\). Regularity and decay remove the boundary terms. The right sides preserve equivariance, since the shear strain is the traceless symmetric derivative written in two components and its squared norm is invariant.""")
+consequence('491 492 494 507',r"""\textbf{A nonzero test.} Take \(\phi=p_1=p_2=0\) and any nonconstant smooth even compactly supported \(Q\) initially. Then \(j=0,\ y=e^{-I_r},\ Ly=e^{-I_\infty}\) and
+\[
+ \dot p_1(0,r)=-a e^{-I_\infty}r^2(Q')^2,\qquad
+ \dot\phi(0,r)=2H(1-L).
+\]
+The first is strictly negative wherever \(rQ'\ne0\). Local existence below makes this a test on an actual nonlinear solution.""")
+
+section('Make the highest derivatives cancel')
+school()
+consequence('492 495 496 497 502',r"""A narrow ripple can have a small height and a very steep slope. We track slopes and momenta together. Giving them the correct weights makes the fastest exchange between them cancel in the derivative of their combined squared size.""")
+graduate()
+define(r"""Put \(Y=(q,s,p)\), with \(s=Dq\) throughout. Write \(\mathcal F(Y)=(\mathcal B_q,D\mathcal B_q,\mathcal B_p)\), suppressing \(t\). In formulas with slots \((s,p)\), use
+\[
+ C(\xi)=
+ (v\cdot\xi){\bf1}_7+
+ \lambda\begin{pmatrix}0&D(\xi)A\\D(\xi)^{\mathsf T}M&0\end{pmatrix},
+ \qquad W={\rm diag}({\bf1}_3,M,A).
+\]
+Extend \(C\) by zero in the \(q\) row and column. Put \(C_j=C(e_j)\) for coordinate vectors in the plane.""")
+consequence('492 494 495 496 497',r"""We have \(\mathcal F(Y)=\sum_j C_j\partial_jY+G(Y)\). Keep the entire \(q\) equation in \(G\). In the \(s\) equation the remaining terms are
+\[
+ \sum_j D_j^{\rm mat}\big[(\partial_j(\lambda A))p+
+       (\partial_j v)\cdot\nabla q+\partial_j(\beta(b-Pq))\big].
+\]
+In the momentum equation they are
+\(\sum_j(D_j^{\rm mat})^{\mathsf T}\partial_j(\lambda M)s+
+ ({\rm div}\,v)p+\beta Pp+bg\).
+Each uses at most first derivatives of \(q\) and coefficients, without differentiating \(s,p\).""")
+consequence('492 497 502',r"""The two off-diagonal blocks of \(WC(\xi)\) are transposes. On the \((s,p)\) block the momentum diagonal of \((C(\xi)-(v\cdot\xi){\bf1}_7)^2\) is \(\lambda^2 A D(\xi)^{\mathsf T}M D(\xi)=\lambda^2 a^{-4}|\xi|^2{\bf1}_3\). Both polarizations therefore have the same wave speed relative to the shift. The symmetrizer \(W\) stays positive even when checking the extended equations outside the chart.""")
+section('Specify regularity at the open end')
+school()
+consequence('313 491 492 498 499',r"""Small values at large radius can still add up to a large error because there is so much space. We multiply errors by an increasing weight before measuring their size. This controls a whole radial integral as well as a reading at an individual ring.""")
+graduate()
+define(r"""Let \(w_\ell=(1+|x|^2)^{\ell/2}\) here denote a weight, distinct from the arrow \(w\) and with a local weight index unrelated to the axial period. Set
+\[
+ \|f\|_{m,\ell}^2=\sum_{|\alpha|\le m}\|w_\ell\partial^\alpha f\|_2^2,
+ \qquad \|u\|_{\mathcal Y_{m,\ell}}=\|(q,Dq,p)\|_{m,\ell}.
+\]
+Use integer \(m\ge5,\ \ell\ge3\). The convergence norm will be \(\mathcal Y_{5,3}\). A regular interval here means a compact interval containing zero with a classical solution continuous in \(\mathcal Y_{6,3}\), differentiable in \(\mathcal Y_{5,3}\) with continuous derivative, obeying the axis and end conditions and with \(\inf y>0\). Time may run either way.""")
+consequence('313 492 498',r"""The norm is equivalent to the ordinary \(H^m\) norm of \(w_\ell f\) by the product rule since every derivative of the weight is bounded by a constant times the weight, with the analogous inverse bounds. Moreover
+\(\|\nabla q\|_{m,\ell}\le C(\|s\|_{m,\ell}+\|q\|_{m,\ell})\).
+Apply the unweighted identity for \(D\) to \(w_\ell\partial^\alpha q\) and move first derivatives of the weight to the right.""")
+consequence('492 498 499',r"""For \(j\le m-2\) derivatives of order \(j\) are bounded pointwise after weighting. Indeed Fourier inversion and Cauchy--Schwarz give the bound since \((1+|\xi|^2)^{-2}\) is integrable in two dimensions. Products through order \(m\) are bounded by putting a lower derivative in the supremum norm, the other in \(L^2\). Weights may be distributed between the factors. For a smooth function \(F\) of bounded arguments use the chain rule on \(F(f)-F(0)\). The constant is a bounded multiplier. Integrate along a segment for differences.""")
+
+section('Control the two radial integrals')
+school()
+consequence('297 493 498 499',r"""A distant wave moves the clock of an inner ring. The extra weight controls how much distant waves can contribute. Differentiating the integrals then recovers their local sources, so no extra derivative of the wave is needed.""")
+graduate()
+consequence('297 313 491 492 493 498 499',r"""On bounded sets of \(\mathcal Y_{m,\ell}\) and bounded time intervals all bounds below hold also for differences with a factor \(\|u-\widetilde u\|_{\mathcal Y_{m,\ell}}\). The energy \(e\) has bounded \(\|\cdot\|_{m,2\ell}\) and \(\int w_\ell^2 e\,d\mu\) is bounded by the weighted squares. The current \(j\) has bounded \(\|\cdot\|_{m,\ell}\) because the factor \(x\) multiplies a product. Thus \(j,c\) are integrable by \(w_\ell^{-1}\in L^2\). These estimates and the explicit integrals bound \(y,L,N\) in supremum norm. In particular
+\[
+ |1-L|\le I_\infty-I_r\le C w_\ell^{-2}.
+\]
+For the difference use the tail of \(e-\widetilde e\) and the Lipschitz bound of the exponential on the negative half-line.""")
+consequence('297 493 498 499',r"""The exact gradients are
+\[
+ \nabla L=x e L,\qquad \nabla y=x(c-e y),\qquad
+ \nabla N=N(\nabla\phi/2+x e).
+\]
+Thus \(1-L,\beta\) are bounded in the weighted norm of order \(m+1\) with weight \(w_\ell\), and \(\nabla y\) in \(H^m\) without a weight. To see this, first differentiate \(L\) successively, using the preceding tail for order zero. Then use the explicit \(e^{\phi/2}\) in \(N\). For \(y\), \(xc,xe\) are bounded in \(H^m\). Start with bounded \(y\) and differentiate the gradient identity inductively. Terms with undifferentiated \(y\) use its supremum bound. At order \(k\) the remaining terms use the product of \(xe\) with \(\nabla y\) through order \(k-1\), already controlled. Subtract the same identities for differences.""")
+consequence('495 496 497 498 499',r"""In particular \(v=x\beta\) is bounded in \(H^{m+1}\). Each \(C_j\) is bounded and has gradient bounded in \(H^m\). The displayed lower terms \(G\) are bounded in \(\|\cdot\|_{m,\ell}\). All these maps are locally Lipschitz there with the indicated input norm. Retaining \(x\) in the current and in the shift is essential to these estimates.""")
+
+section('Smooth the Hamiltonian on both sides')
+school()
+consequence('500 501 504 505',r"""First blur the shapes and momenta over a small disk. Fade them out far away. Compute the exact energy of that slice. When differentiating this energy the operations appear again in reverse order. Omitting the reverse pass would change the force.""")
+graduate()
+define(r"""Choose a nonnegative smooth radial convolution kernel of unit mass supported in the unit disk. Let \(J_n\) use its rescaling to radius \(1/n\) with ordinary plane measure. Let \(\chi_n(x)=\chi(x/n)\) for a fixed smooth radial function equal to one on the unit disk, zero beyond radius two, between zero and one. Put \(T_n=\chi_n J_n\), acting identically on \(q,p\). """)
+consequence('491 500 501',r"""These operations preserve the radial spaces. They are independent of initial data.""")
+consequence('491 494 500 501',r"""Since the same operator acts on both slots it commutes with their canonical interchange. Differentiating the instantaneous function \(K_t(T_n u)\) therefore yields
+\[
+ \dot u=T_n^*\mathcal B_t(T_n u),\qquad T_n^*=J_n\chi_n .
+\]
+Here and below we extend the functional by its integral formula wherever needed. Both maps are uniformly bounded on each fixed weighted space, because the weights are comparable at distance at most one and derivatives of \(\chi_n\) are uniformly bounded. Each converges strongly to the identity by approximation with smooth compact fields, obtained by cutting off and mollifying. On one more derivative and one more weight the error is \(O(1/n)\) by the translation integral and the tail estimate \(w_\ell/w_{\ell+1}\le1/n\) outside radius \(n\).""")
+figure('slice-adjoint','491 494 500 501 504',r"""\textbf{Chain rule.} The upper row evaluates fields, the lower row returns their Hamiltonian velocity. Only spatial kernels appear. Checks 491, 494, 500, 501 and 504.""",r"""
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\txt/\bot in {0/{slice \(u\)}/{velocity},3.5/{\(J_n u\)}/{multiply by \(\chi_n\)},7.5/{\(T_n u\)}/{force at \(T_n u\)}}{
+\node[draw=sea,fill=mist,rounded corners,minimum width=2.8cm,minimum height=.77cm]at(\x,1.7){\txt};
+\node[draw=rust,fill=sand,rounded corners,minimum width=2.8cm,minimum height=.77cm]at(\x,0){\bot};}
+\foreach \a/\b in {1.42/2.05,4.92/6.04}{
+\draw[sea,thick,-{Stealth}](\a,1.7)--(\b,1.7);
+\draw[rust,thick,-{Stealth}](\b,0)--(\a,0);}
+\draw[ink,thick,-{Stealth}](7.5,1.27)--(7.5,.42);
+\node[ink,anchor=east]at(7.28,.86){Hamilton equations};
+\node[below]at(1.77,-.39){final convolution \(J_n\)};
+\end{tikzpicture}""")
+
+section('Keep the derivative estimate uniform')
+school()
+consequence('496 497 500 501 502',r"""Finer resolution makes a derivative of the blur kernel larger. A coefficient changes less across the smaller disk. These two effects compensate exactly in the estimate. This prevents the stability bound from exploding just because we use a finer grid.""")
+graduate()
+consequence('492 500 501',r"""Write \(\bar u=T_nu\), \(\bar Y=(\bar q,D\bar q,\bar p)\). Let \(\mathcal F_n(Y)\) be the lifted velocity including the derivative of the \(q\) slot. With \(D\chi_n\) acting by the matrix \(D(\nabla\chi_n)\),
+\[
+ \begin{aligned}
+ \bar Y&=T_nY+(0,D(\nabla\chi_n)J_nq,0),\\
+ \mathcal F_n(Y)&=T_n^*\mathcal F(\bar Y)+
+       (0,J_n[D(\nabla\chi_n)\mathcal B_q(\bar u)],0).
+ \end{aligned}
+\]""")
+consequence('492 496 497 498 499 500 501 502',r"""Substitution gives
+\[
+ \mathcal F_n(Y)=\sum_j T_n^* C_j(\bar Y)T_n\partial_jY+G_n(Y).
+\]
+All other terms are uniformly bounded and Lipschitz on bounded sets in the weighted order \(m\) norm. Indeed \(\partial_j\bar Y-T_n\partial_jY\) consists of cutoff derivatives times \(J_nY,J_nq,J_n\nabla q\). The output correction involves \(\mathcal B_q\), controlled at order \(m\). These observations avoid any derivative loss from localization.""")
+consequence('498 501 502',r"""For \(Z_\alpha=w_\ell\partial^\alpha Y,\ |\alpha|\le m\), applying \(w_\ell\partial^\alpha\) to the principal term gives \(\sum_j T_n^* C_j T_n\partial_jZ_\alpha\) plus a bounded \(L^2\) error. Derivatives on a cutoff cost at most order \(m\) on the field. If \(k\ge1\) derivatives hit \(C_j\), use a supremum bound on that factor for \(k\le m-1\), and on the weighted first derivative of the field for \(k=m\). Commuting the weight across the two kernels uses the estimate proved next.""")
+
+section('Prove the commutator bound')
+school()
+consequence('497 498 501 502 503',r"""Compare multiplying by a changing number before and after averaging. The difference uses only how much that number varies within one small disk. We use this observation both for the radial weight and for the energy weights of the waves.""")
+graduate()
+consequence('498 500 501 502',r"""For a bounded Lipschitz matrix \(B\), the kernel of \([J_n,B]\) is \(J_n(x-y)(B(y)-B(x))\), writing \(J_n\) also for the convolution density. Its \(L^2\) operator norm is at most \(C\|\nabla B\|_\infty/n\) by the mean value inequality and the convolution bound. The same holds for \(w_\ell J_n w_\ell^{-1}-J_n\) since the ratio differs from one by \(O(1/n)\) there. Also \(\|J_n\partial_j\|_{2\to2}\le Cn\) by the integral of the absolute kernel derivative. For the inner weighted difference acting on \(\partial_jZ_\alpha\), integrate by parts in \(y\). The differentiated kernel costs \(O(n)\) times \(O(1/n)\), and the derivative of the ratio is bounded. The outer weighted difference acts on a term already bounded by \(Cn\|Z_\alpha\|_2\). Derivatives of the weight itself have bounded ratios. This proves the preceding error bound.""")
+consequence('497 499 501 502',r"""In the energy pairing use \(W=W(\bar q,t)\). Commute \(T_n\) past \(W\) on the left at cost \(O(1/n)\) times the inner derivative bound \(O(n)\). Put \(V=T_n Z_\alpha\). Replacing \(T_n\partial_j Z_\alpha\) by \(\partial_jV\) costs only a cutoff derivative. Symmetry now gives
+\[
+ 2(V,WC_j\partial_j V)=-(V,\partial_j(WC_j)V).
+\]
+The right side is bounded by \(C\|Z_\alpha\|_2^2\). Also \(\dot W\) is bounded when the solution stays in a bounded ball, because it uses only \(a,\bar\phi\) and their time derivatives, and \(\dot q\) has the full order \(m\) estimate. This proof permits a uniformly bounded extra forcing in the lifted norm.""")
+consequence('497 502 503',r"""On each such ball \(W\) is uniformly positive and bounded. The sum of \((Z_\alpha,W Z_\alpha)\) is therefore equivalent to the squared weighted norm, with constants independent of \(n\). The argument includes the unsmoothed system by taking the identity in place of both spatial maps.""")
+
+section('Compare two solutions')
+school()
+consequence('499 501 502 503 506',r"""One wave can be an approximate solution. Count its error per unit time as an extra force. Adding those errors with a finite growth factor bounds the difference throughout the comparison. The bound works in both directions from the starting time.""")
+graduate()
+consequence('497 499 501 502 503',r"""Compare a solution with lifted forcing \(r_1\) to a reference with forcing \(r_2\) for the same smoothed equation. Put \(E=Y_1-Y_2\). Use the principal operator of the first solution on \(E\). The other principal contribution is
+\[
+ \sum_j T_n^*\big[C_j(\bar Y_1)-C_j(\bar Y_2)\big]T_n\partial_jY_2 .
+\]
+It is bounded in \(\|\cdot\|_{m,\ell}\) by \(C\|E\|_{m,\ell}\) if the reference is bounded at order \(m+1\). This follows by the product rule with the coefficient difference bounded in supremum norm and its gradient in \(H^m\). The lower terms need only order \(m\) on both solutions.""")
+consequence('497 502 503 506',r"""Let \(\mathcal E\) denote the weighted energy of \(E\) with the first symmetrizer. The same commutators are linear in \(E\), so on bounded balls
+\[
+ |\dot{\mathcal E}|\le C\mathcal E+C\sqrt{\mathcal E}\|r_1-r_2\|_{m,\ell}.
+\]
+For the coefficient time derivative we require a bounded \(q\) forcing in the first equation. Integrate the inequality for \(\sqrt{\mathcal E+\delta}\) with an exponential factor, then send \(\delta\downarrow0\). With \(I_t\) the segment joining zero and \(t\),
+\[
+ \|E(t)\|_{m,\ell}\le C_I
+ \left(\|E(0)\|_{m,\ell}+\int_{I_t}\|r_1-r_2\|_{m,\ell}\,d\tau\right).
+\]
+In particular two regular unsmoothed solutions with the same initial data coincide, taking \(m=5,\ell=3\). For differentiating the energy the regularity specified above suffices. Smooth spatial approximants justify integration by parts on the plane.""")
+consequence('498 499 500 501 503',r"""For a fixed regular solution, \(r_2=\mathcal F(Y)-\mathcal F_n(Y)\) tends uniformly to zero at order five and weight three. Both spatial maps converge strongly, uniformly on compact images of the time interval by finite nets. Use order six on the input, order five on the output and continuity of \(\mathcal F\) between them.""")
+
+section('Obtain solutions from genuine data')
+school()
+consequence('497 502 503 506 507',r"""We must know that some nonzero initial waves actually evolve. Start with a smooth pulse. The smoothed equations stay under control for a common short time. Their differences shrink, so they define one solution of the original equations on that interval.""")
+graduate()
+consequence('492 497 498 499 500 501 502 503 506',r"""Take smooth compactly supported equivariant data with \(\inf y>0\). For fixed \(n\) the smoothed equation is a locally Lipschitz ordinary differential equation in \(\mathcal Y_{10,10}\), since convolution absorbs the extra derivative. The integral equation is a contraction for sufficiently short time on a closed ball by the velocity and Lipschitz bounds. A bounded solution continues since those bounds are finite on the ball for fixed \(n\).""")
+consequence('497 499 502 503 506',r"""Here are details making the time common. While \(\|\bar\phi\|_\infty\le 2+\|\phi(0)\|_\infty\) and \(|t|\le1\), fix equivalence constants \(c_0,C_0\) for the energy using just that bound and \(H\). Choose a norm radius \(R_0\) so that \(c_0 R_0^2>2C_0(1+\|u_0\|_{\mathcal Y_{10,10}}^2)\). On this ball the single-solution energy derivative is bounded by a constant depending on \(R_0\) by the preceding pairing with the bounded lower terms. Also \(\partial_t\bar\phi\) is bounded in supremum norm. Initially \(\|\bar\phi(0)\|_\infty\le\|\phi(0)\|_\infty\). Integration excludes first exit from either bound on a common short interval.""")
+consequence('313 498 499 500 501 503 506 507',r"""View each solution as solving the unsmoothed equation with residual \(O(1/n)\) in order eight, weight nine. Indeed use the one-step spatial error from order ten, weight ten to order nine, weight nine on input, and from order nine, weight ten to order eight, weight nine on output, including the cutoff derivatives. The difference bound gives a Cauchy sequence in continuous \(\mathcal Y_{8,9}\) paths. Passing through the integral equation yields a solution with continuous derivative in \(\mathcal Y_{7,9}\). Shorten the interval for \(y>0\) by continuity. The embedding and axis formula supply even \(C^3\) profiles with the required \(O((1+r)^{-6-j})\) decay through derivative \(j=3\). This proves local existence including the shear example.""")
+section('Replace the blur by finite matrices')
+school()
+consequence('500 501 503 504 505',r"""The blur is still a calculation with infinitely many entries. Approximate its spatial kernel by a finite sum of separated functions of the two points. We control the reversed kernel just as carefully. The functions can be chosen before seeing any wave.""")
+graduate()
+define(r"""Choose real finite rank \(S_n\) on \(\mathcal V\) with smooth compactly supported input and output functions. Require both \(S_n-T_n\) and \(S_n^*-T_n^*\) to have norm below \(n^{-3}\) from \(L^2\) to weighted order eight, weight three. Use the same map on both canonical slots. All further comparisons use \(m=5,\ell=3\) unless specified.""")
+consequence('491 498 500 504',r"""Such choices exist. The kernel of \(T_n\) is smooth and compactly supported in both variables. Periodize inside a larger product cube, truncate its Fourier series and multiply by separate smooth cutoffs equal to one on the two support projections and zero near the cube boundaries. Integration by parts gives arbitrary inverse powers of frequency, hence uniform approximation through eight derivatives. Combine conjugate terms for reality. Weighted square integrals of the kernel errors with derivatives in either variable control both required norms by Cauchy--Schwarz. Restrict by orthogonal projection onto \(\mathcal V\) on both sides. This projection averages simultaneous orthogonal changes of coordinates and vector components. Radial weights are invariant, and derivative tensors rotate isometrically in the equivalent norm summing all ordered derivatives. Thus approximation to any tolerance persists. Take the first adequate truncation in a fixed construction.""")
+consequence('491 494 500 504 505',r"""Let \(P_n\) project onto the span of input modes, enlarged if necessary to have dimension \(d_n\ge1\), and act on both slots. Then \(S_n=S_nP_n\). For a smooth function \(\eta\) equal to one on \([0,1]\) and zero on \([4,\infty)\) set
+\[
+ k_n(t,\zeta)=\eta(|\zeta|^2/n^2)K_t(S_n\zeta),
+ \qquad \zeta=P_nu\in\mathbb R^{2d_n}.
+\]
+Use orthonormal real mode coordinates. """)
+consequence('493 500 505',r"""This makes a smooth compactly supported symbol in \(\zeta\). The cutoff is inactive on any fixed bounded ball for large \(n\). Its application to both momenta and shapes is part of the quantization choice.""")
+
+section('Prove convergence of the classical centers')
+school()
+consequence('500 503 504 505 506',r"""Choose the starting point precisely. At any finite resolution the modes outside the matrix simply keep their initial values. The next estimate shows that this rule converges even though we have no advance information about how the pulse will travel.""")
+graduate()
+define(r"""Let \(J_{\rm can}(q,p)=(p,-q)\). Solve the finite Hamilton equations
+\[
+ \dot\zeta_n=J_{\rm can}\nabla k_n(t,\zeta_n),\quad \zeta_n(0)=P_nu_0,
+ \qquad u_n(t)=\zeta_n(t)+(1-P_n)u_0 .
+\]
+""")
+consequence('503 504 505',r"""Smooth compact support in the active variables gives a global solution on every finite time interval by bounded speed and a bounded derivative there. This definition is for the proof. The quantum generator uses \(k_n\) directly.""")
+consequence('492 499 500 501 503 504 505',r"""On a fixed bounded ball of \(\mathcal Y_{5,3}\), for large \(n\), the full velocity is \(S_n^*\mathcal B_t(S_nu)\). Its difference from the convolution velocity is
+\[
+ (S_n^*-T_n^*)\mathcal B_t(S_nu)
+ +T_n^*[\mathcal B_t(S_nu)-\mathcal B_t(T_nu)] .
+\]
+This is \(O(1/n)\) in \(\mathcal Y_{5,3}\). The first term uses the uniform \(L^2\) bound on the force at bounded inputs. In the second term the \(q\) velocity needs six weighted derivatives and the \(p\) velocity five. Here one additional point matters. A high derivative can fall on the common smoothed input, whose next norm grows with \(n\).""")
+consequence('497 499 501 503 504',r"""Indeed \(\|T_nu\|_{\mathcal Y_{6,3}}\le Cn\) by one convolution derivative. In the lifted difference, the principal term on the input difference costs \(O(n^{-3})\) by the eight-derivative tolerance. The coefficient difference times the differentiated \(T_nu\) costs \(O(n^{-3})O(n)\) by the product estimate. All lower terms are \(O(n^{-3})\). Applying \(T_n^*\) is uniformly bounded in \(\mathcal Y_{5,3}\), proving the asserted bound.""")
+consequence('503 504 505 506',r"""Compare with a regular solution on \(I\), stopping at the first unit error in \(\mathcal Y_{5,3}\) in each direction. The resulting ball is fixed. Both residuals in the comparison with the convolution equation tend uniformly to zero. The starting error is zero. Thus first exit is impossible for large \(n\), and
+\(\sup_I\|u_n-u\|_{\mathcal Y_{5,3}}\to0\).
+This argument does not choose \(S_n\) using \(u\).""")
+
+section('Quantize the instantaneous energy')
+school()
+consequence('491 505 508 509 510',r"""A quantum packet cannot give perfectly sharp positions and momenta at once. Use the same family of narrow packets to turn a classical energy function into an operator. Each packet contributes with weight equal to the energy at its own point. We need no orbit through that point.""")
+graduate()
+define(r"""Use the symmetric Fock space over the complexification of \(\mathcal V\), with oscillator scale one for every real unit mode. This is an additional representation choice. The normalized coherent vector at \(u=(q,p)\) is the exponential vector of \(\alpha=(q+\mathrm i p)/\sqrt{2h}\),
+\[
+ \psi_h(u)=e^{-\|\alpha\|^2/2}
+   \bigoplus_{k\ge0}\alpha^{\otimes k}/\sqrt{k!}.
+\]
+""")
+consequence('421 479 505 508 509',r"""Exponential vectors factor across orthogonal sums by the binomial formula. On \(d=d_n\) active modes use the equivalent Schrödinger realization, with \(\widehat q=x,\ \widehat p=-\mathrm i h\partial_x\). The active packet at \(\zeta=(Q,P')\) is
+\[
+ g_\zeta(x)=(\pi h)^{-d/4}
+ \exp\!\left[-|x-Q|^2/(2h)+\mathrm i P'\cdot(x-Q/2)/h\right].
+\]
+Here \(x\) is an oscillator coordinate and \(Q,P'\) are finite vectors, unrelated to the radial shear and projections.""")
+consequence('421 479 505 508 509 510',r"""The Gaussian integral gives the same overlap as the series, \(\exp(-\|\alpha\|^2/2-\|\alpha'\|^2/2+\langle\alpha,\alpha'\rangle)\) with the inner product linear on the right. The series vectors span densely by differentiation in their labels and polarization. For \(\mathcal T\psi(\zeta)=\langle g_\zeta,\psi\rangle\) and \(d\nu=dQ\,dP'/(2\pi h)^d\), integration over \(P'\) by Plancherel leaves the normalized Gaussian in \(Q\). Thus \(\mathcal T\) is an isometry into \(L^2(d\nu)\). This proves density on the Schrödinger side and the claimed equivalence.""")
+source('F. Benatti and L. Gouba, arXiv:1302.4284v2','pp. 2–3, coherent vectors and anti-Wick maps',r"""For background see \href{https://arxiv.org/pdf/1302.4284}{Benatti and Gouba, pp.\ 2--3}. We fix our normalization by the integral above and derive the dynamical estimate below.""")
+
+section('Compute the exact quantum velocity')
+school()
+consequence('505 508 509 510 511',r"""Differentiating a packet in its center is closely related to applying a quantum position or momentum. This gives an exact formula for the velocity operator. There is no small-time step in the construction.""")
+graduate()
+define(r"""Write \(\mathcal A_h(f)=\mathcal T^* f\mathcal T\) for multiplication by the symbol between the two maps, the anti-Wick prescription. Put
+\[
+ \widehat K_{n,h}(t)=\mathcal A_h(k_n(t,\cdot))\otimes{\bf1}_{\rm inactive},
+ \qquad \mathrm i h\,\partial_t U_{n,h}=\widehat K_{n,h}(t) U_{n,h}.
+\]
+The initial operator is the identity. We suppress inactive factors in the finite calculations.""")
+consequence('505 508 510 511',r"""Bounded real symbols give bounded self-adjoint operators of norm at most \(\|f\|_\infty\). The generator is norm continuous at fixed \(n,h\). Iterating its integral equation on a compact interval gives terms bounded by \((|t|\sup\|\widehat K_{n,h}\|/h)^j/j!\). Differentiating inner products and evolving backwards prove exact unitarity. The extension to all slices used to define \(k_n\) does not assert that singular readings represent metrics.""")
+consequence('494 505 508 511',r"""Let \(R_\zeta(x,y)=g_\zeta(x)\overline{g_\zeta(y)}\). Direct differentiation gives
+\[
+ (x_j-y_j)R_\zeta=-\mathrm i h\,\partial_{P'_j}R_\zeta,\qquad
+ -\mathrm i h(\partial_{x_j}+\partial_{y_j})R_\zeta
+      =\mathrm i h\,\partial_{Q_j}R_\zeta .
+\]
+Integrating by parts in the compact symbol yields, for the active coordinate column \(\widehat X=(\widehat q,\widehat p)\),
+\[
+ \frac{[\widehat X,\widehat K_{n,h}]}{\mathrm i h}
+       =\mathcal A_h(J_{\rm can}\nabla k_n).
+\]
+These identities first hold on rapidly decreasing smooth vectors. At fixed \(n,h\) the compact symbol integral has a rapidly decreasing smooth kernel, with all such bounds locally uniform in time. Thus it maps \(L^2\) into the coordinate domains continuously. The integral equation preserves those domains and permits differentiation there from the initial packet.""")
+
+section('Count the noise twice')
+school()
+consequence('508 509 510 511',r"""There are two contributions to the spread. The initial packet has a width. The packets used to read the state have a width too. For a single mode each contributes the same amount to the sum of the position and momentum errors. Omitting one would underestimate the error.""")
+graduate()
+define(r"""For any normalized active state \(\psi\) in the coordinate domains and center \(\zeta_*\), put
+\[
+ m=\sum_{j=1}^{2d}\|(\widehat X_j-\zeta_{*,j})\psi\|^2,\qquad
+ d\mathbb P_\psi=|\mathcal T\psi|^2d\nu .
+\]
+Here \(m\) denotes a quantum moment, independent of the derivative index in the classical estimates.""")
+consequence('508 509 510',r"""The position marginal convolves \(|\psi|^2\) with a centered Gaussian of covariance \(h{\bf1}/2\). This follows by the same \(P'\) integral, keeping \(Q\) fixed. The unitary Fourier transform at scale \(h\) interchanges \(Q,P'\) up to a sign, as follows by completing the square in \(g_\zeta\). Thus the momentum marginal has the same added variance. Summing over \(2d\) coordinates yields
+\[
+ \int|\zeta-\zeta_*|^2d\mathbb P_\psi=m+d h .
+\]
+For the coherent state centered at \(\zeta_*\), each intrinsic coordinate variance is \(h/2\), so \(m=d h\). For any bounded vector symbol \(F\),
+\[
+ \sum_j\|\mathcal A_h(F_j)\psi\|^2
+ \le\int |F|^2d\mathbb P_\psi
+\]
+since \(\mathcal T^*\) is a contraction. This bound needs no commutation of the different velocity components.""")
+figure('slice-noise','508 509 510 511',r"""\textbf{Mean squared distance for the starting packet.} Each bar segment represents \(d h\). The second segment is added only when forming the joint reading. Checks 508 through 511.""",r"""
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \y/\txt in {0/{joint reading},1/{state}}{
+\node[anchor=east]at(0,\y+.3){\txt};
+\draw[sea,fill=mist](0,\y)rectangle(3,\y+.6);
+\node at(1.5,\y+.3){intrinsic \(dh\)};}
+\draw[rust,fill=sand](3,0)rectangle(6,.6);
+\node at(4.5,.3){added \(dh\)};
+\node[anchor=west]at(6.15,.3){\(2dh\)};
+\end{tikzpicture}""")
+
+section('Choose the resolution before the experiment')
+school()
+consequence('505 509 510 511 512 514',r"""Finer spatial detail adds more quantum noise and can make the force change faster. We bound these costs for all allowed inputs at a given resolution. Only then do we pick a quantum scale. The rule can be very conservative. It never measures the error against a future solution to decide whether to refine.""")
+graduate()
+define(r"""Put \(F_n=J_{\rm can}\nabla k_n\). Compute bounds from the symbol and kernels alone,
+\[
+ L_n=1+\sup_{|t|\le n,\zeta}\|\nabla^2 k_n(t,\zeta)\|_{\rm op},
+ \quad B_n=\|S_n\|_{L^2\oplus L^2\to\mathcal Y_{5,3}}.
+\]
+""")
+consequence('504 505 512',r"""The first is finite by compact symbol support, the second by smooth finite rank. Any upper bounds may replace them.""")
+consequence('505 508 509 510 511 512',r"""Use the evolving active state and \(\zeta_*=\zeta_n(t)\). Differentiate each difference vector. The term with the common self-adjoint generator contributes zero to the real norm derivative. By the commutator formula its remaining velocity is \(\mathcal A_h(F_n-F_n(t,\zeta_n))\psi\). Cauchy--Schwarz and the compression bound give
+\[
+ |\dot m|\le 2L_n\sqrt{m(m+d_n h)}\le 2L_n(m+d_n h).
+\]
+Thus \(m(t)+d_n h\le 2d_n h\, e^{2n L_n}\) throughout \([-n,n]\). The proof uses the actual finite Hamilton equations solely for comparison.""")
+consequence('505 509 511 512 514',r"""Fix the following decreasing thresholds and choose the largest \(n=n(h)\) with \(h\le h_n\), using one if the set is empty. Explicitly,
+\[
+ h_n=\min_{1\le j\le n}
+ \frac{e^{-2jL_j}}{2j^2d_j(1+B_j^2+L_j^2)},\qquad
+ \boxed{(1+B_n^2+L_n^2)(m(t)+d_n h)\le n^{-2}.}
+\]
+The estimate holds at the selected level for sufficiently small \(h\) and \(|t|\le n\). Each threshold is positive and \(h_n\le1/(2n^2)\), so the level is finite and tends to infinity. Set \(U_h=U_{n(h),h}\). No duration or bound from the target enters this rule.""")
+consequence('494 495 499 503 504 505 509 510 511 512',r"""\textbf{Energy check.} The derivative of \(K_t\) at the empty slice vanishes by the force formula, hence \(\nabla k_n(t,0)=0\). Write \(D_n=m(t)+d_n h\). Taylor's formula and Cauchy--Schwarz bound the absolute difference between the evolving expectation of \(\widehat K_{n,h}\) and \(k_n(t,\zeta_n)\) by
+\(L_n(|\zeta_n|\sqrt{D_n}+D_n/2)\).
+On a regular interval the centers are bounded and the extra \(L_n^2\) in the schedule makes this vanish uniformly. Also \(k_n(t,\zeta_n)\to K_t(u(t))\) uniformly by classical convergence, strong spatial approximation and continuity of the radial formula.""")
+
+section('Follow all bounded sets of probes')
+school()
+consequence('503 505 511 512 513',r"""Read a weighted sum of the field values and momenta. Even if the chosen sum involves a mode that the current resolution leaves untouched, its contribution to the error is controlled. The estimate compares the same initial packet at every later time, with no reset.""")
+graduate()
+define(r"""For \(f=(f_q,f_p)\in\mathcal V\oplus\mathcal V\) use the Schrödinger realization on the span of those two real modes and the identity on its complement. Define
+\[
+ (V_f(\tau)\psi)(x)
+ =e^{\mathrm i\tau f_q\cdot(x+h\tau f_p/2)}\psi(x+h\tau f_p).
+\]
+Use its self-adjoint generator \(\widehat X_h(f)\) with the positive exponential convention.""")
+consequence('421 479 508 513',r"""Adding the two successive phases gives the phase at the sum of the parameters, including the cross term \(h\tau\sigma f_q\cdot f_p\). Translation and multiplication are strongly continuous by density of smooth compact functions. Hence the unitary group has a self-adjoint generator. Differentiation at zero on the common coordinate domains gives the action \(\widehat q(f_q)+\widehat p(f_p)\) there. Factorization of coherent vectors gives consistency under orthogonal enlargement.""")
+consequence('421 479 505 508 509 511 512 513',r"""The evolving state \(\Psi_h(t)=U_h(t,0)\psi_h(u_0)\) factors into the active solution and the unchanged inactive packet. In the active modes Cauchy--Schwarz bounds the deviation from \((P_n f,\zeta_n(t))\) by \(\|P_n f\|\sqrt{m(t)}\). Inactive modes contribute at most \(\sqrt{h/2}\|(1-P_n)f\|\) by the coherent variance. For this unchanged inactive coherent packet, the position and momentum cross term has zero real part by differentiating the real centered Gaussian after translation and modulation. Since \(|e^{\mathrm i x}-e^{\mathrm i y}|\le|x-y|\), spectral calculus gives
+\[
+ \|(e^{\mathrm i\widehat X_h(f)}-e^{\mathrm i(f,u(t))})\Psi_h(t)\|
+ \le\|f\|\big(1/n+\sqrt{h/2}+\|u_n(t)-u(t)\|_2\big).
+\]
+The last norm uses both canonical slots. The classical comparison proves the theorem, uniformly on \(I\).""")
+consequence('487 503 512 513',r"""Conjugate each phase to time zero by its exact unitary evolution. In any fixed finite product replace the rightmost remaining operator first by its classical scalar. All other factors have norm or modulus one. Thus the errors add even for distinct times. This makes no assertion about intermediate state changes from actual measurements.""")
+
+section('Recover the changing geometry')
+school()
+consequence('297 313 491 499 503 512 514',r"""The quantum reading gives a blurred spatial profile. At finer resolutions its average squared error tends to zero, including the errors in several derivatives. We can then reconstruct distances and clock rates. Readings for which the radial chart fails become rare on a regular interval.""")
+graduate()
+consequence('491 499 503 504 505 509 512 514',r"""For the active probability law at time \(t\), reconstruct \(\widetilde u=S_n\zeta\). Write \(\|\cdot\|_*=\|\cdot\|_{\mathcal Y_{5,3}}\). Since \(S_nP_n=S_n\),
+\[
+ \boxed{\sup_I\mathbb E\|\widetilde u-u(t)\|_*^2
+ \le 2/n^2+2\sup_I\|S_n u_n(t)-u(t)\|_*^2\ \longrightarrow0.}
+\]
+Indeed the fluctuation about \(S_n\zeta_n\) has second moment at most \(B_n^2(m+d_nh)\). The deterministic term tends to zero by uniform boundedness of \(S_n\) on this space, strong approximation on the compact image of \(u\), and classical convergence. The displayed expectation is taken separately at each time.""")
+consequence('297 313 491 498 499 506 510 514',r"""Within a fixed small norm distance of the compact solution image, the formulas for \(y,N,v,\phi\) are uniformly continuous in supremum norm. The axis formula controls \(Q\) on compact radial intervals. Since \(\inf_I\min y>0\), a sufficiently small distance preserves a positive margin and controls \(B_{\rm rad}\). The probability of exceeding any fixed distance \(\delta>0\) is at most the mean square divided by \(\delta^2\). Consequently chart failure has probability tending uniformly to zero. Assign a bounded measurable value such as zero on failed samples. Any bounded measurable metric reading continuous in time and fields at every point of the compact graph \(\{(t,u(t)):t\in I\}\) converges in mean square by splitting into near and far events. Compactness makes the near estimate uniform. Compressing the reading by \(\mathcal T\) gives the same convergence in vector norm by the contraction inequality.""")
+figure('slice-decay','509 512 514',r"""\textbf{Fluctuation bound.} The curve shows \(1/n^2\), the upper envelope for the resolved mean square about the finite center. It excludes classical discretization error. Checks 509, 512 and 514.""",r"""
+\begin{tikzpicture}[x=1.16cm,y=1.8cm,font=\sffamily\small]
+\draw[slate,->](1,0)--(8.65,0)node[right]{level \(n\)};
+\draw[slate,->](1,0)--(1,1.18);
+\foreach \x in {1,2,3,4,5,6,7,8}{\draw[slate](\x,0)--(\x,-.04)node[below]{\x};}
+\foreach \y/\lab in {1/1,.25/{1/4}}{\draw[slate](1,\y)--(.94,\y)node[left]{\(\lab\)};}
+\draw[sea,thick,domain=1:8,samples=100]plot(\x,{1/(\x*\x)});
+\foreach \x in {1,2,3,4,5,6,7,8}{\fill[rust](\x,{1/(\x*\x)})circle(1.3pt);}
+\node[sea]at(4.7,.55){\(1/n^2\)};
+\end{tikzpicture}""")
+
+section('Tests of the initial value theorem')
+school()
+consequence('491 492 493 494 495 496 497 498 499 500 501 502 503 504 505 506 507 508 509 510 511 512 513 514',r"""We tested the algebra behind the proof, including the behavior at the axis, the speed in both directions of the plane and the quantum noise. These are finite tests. It takes the estimates in the proof to pass to arbitrary spatial resolution and all the times in an interval.""")
+graduate()
+slice_topics=['Canonical weights','Strain and elliptic symbol','Current and integrating factor',
+'Variation at the open end','Transport adjoint and force','Differentiated velocity',
+'Symmetry and common speed','Weight algebra and integrability','Gradients of radial coefficients',
+'Adjoint smoothing','Cutoff product rules','Energy and commutator terms',
+'Difference and growth factors','Two kernel errors','Active projection and cutoff',
+'Residual and axis recovery','Nonlinear shear source','Kernel commutators',
+'Gaussian second moments','Compression inequality','Norm cancellation and spread',
+'Threshold and energy error','Quadrature and phase estimates','Mean square and probability']
+table([('Check','Algebra tested','Per language')]+[(str(i),slice_topics[i-491],format(counts['rust'][i],',')) for i in range(491,515)],[computed([i]) for i in range(491,515)])
+source('Calculation object '+slice_commit,'Checks 491 through 514 and all previous checks',r"""Each implementation ran """+format(sum(counts['rust'][i] for i in range(491,515)),',')+r""" new comparisons and """+format(sum(counts['rust'].values()),',')+r""" overall on a common integer program. The additional Wolfram work includes symbolic differentiation of the coherent projector, Gaussian integrals and the nonlinear variation. It is excluded from the counts.""")
+assume(r"""A numerical solution of the field equations, an optimized relation between \(n\) and \(h\), convergence of unbounded metric moments and a probability for a continuously monitored path are \textbf{NOT COMPUTED}.""")
+
+section('Provenance of the initial value result')
+school()
+consequence('469 472 489 491 494 500 505 512 514',r"""The earlier proof could put a clue about future motion into tiny changes of the initial wave. Here the starting center is exactly the specified data. The energy rule applies to every possible current slice, and the resolution is fixed independently of the data. The classical solution enters only in proving how accurate the prediction is.""")
+graduate()
+level('Origin and scope')
+source('Previous revision and calculation object','Parent '+slice_parent+' and twelve-path calculation object '+slice_commit,r"""Parent \texttt{"""+slice_parent+r"""}.\newline Calculation object \texttt{"""+slice_commit+r"""}. Checks 293 through 300 and 313 through 314 supply the reduction and open end. Checks 469, 472 and 489 explain the sensitivity to prescribing derivatives and initial labels. I returned to the original end generator and derived its plane system, simultaneous spatial regularization, uniform comparison and joint quantum limit. The earlier counterexample remains valid for its own coefficient class.""")
+define(r"""In this chapter \(u\) denotes the two plane pairs, \(Y\) includes their strain, \(y\) is the inverse radial factor, and \(W\) is the energy weight matrix, distinct from the area density. \(S_n\) is spatial smoothing, \(P_n\) is an active mode projection, \(P\) selects arrow components, \(J_n\) averages in space, and \(J_{\rm can}\) gives Hamiltonian velocities. \(L\) is an exterior factor, \(L_n\) a Lipschitz bound for the finite force on \(|t|\le n\) and \(L_*\) the physical length unit. \(B_n\) bounds spatial reconstruction and \(B_{\rm rad}\) measures length.""")
+level('Review and reproduction')
+source('Calculation and manuscript review','Checks 491 through 514, local reruns and activity record',r"""I corrected unequal sample weights for the two stretch directions and added the common speed test. I distinguished linked and independent variations and localized a symbol inherited by a Wolfram product test. I clarified the current cancellation in the first variation, distinguished expansion from quantum scale and replaced a precomputed zero in the covariance test with cancellation of nonzero products. All six runs were repeated. Review clarified the auxiliary plane, zero momenta versus coordinate rest, the end margin, the matrix being squared and the constant term in weighted composition. I specified bounded symbols, the inactive Gaussian covariance and an extension on failed readings. I separated definitions from deductions, checked the probe group and included the force Lipschitz constant in the energy error estimate. Assignments and replies are recorded for /root/terminology, /root/record\_audit and /root/master\_audit.""")
+source('Local workflow','Makefile, scripts/verify.sh and scripts/documents.py',r"""From the project root run \texttt{source my-venv/bin/activate} and \texttt{make verify}. The emitter \texttt{checks/program.py} supplies the six interpreters. The script uses Cargo build and run with \texttt{checks/rust/Cargo.toml}, CMake for C, C++, Python, Ruby and the local Wolfram kernel. Then run \texttt{python scripts/documents.py --write}, \texttt{make build} and \texttt{make check}. No time integrator is used.""")
+slice_part=body[:]
+slice_pages=page_count(slice_part)
+assert slice_pages==23
+
 
 volume_pages={names[0]:gravity_ranges(87+extra_pages),names[1]:gravity_ranges(169)}
 def volume_headings(name):
@@ -12088,6 +12590,7 @@ def volume_headings(name):
     starts[(250 if name==names[0] else 334)+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages]='Quantum selection / Positive Lambda'
     starts[(250 if name==names[0] else 334)+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages+quant_pages]='Hilbert spaces / Positive Lambda'
     starts[(250 if name==names[0] else 334)+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages+quant_pages+fiber_pages]='Trajectory limit / Positive Lambda'
+    starts[(250 if name==names[0] else 334)+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages+quant_pages+fiber_pages+path_pages]='Initial data / Positive Lambda'
     return starts
 
 def gravity_guide(name):
@@ -12206,6 +12709,6 @@ master_guide=gravity_guide(names[1])
 assert page_count(proposal)==page_count(master)==84
 assert page_count(proposal_guide)==page_count(master_guide)==2
 assert page_count(gravity_comparison)==3 and page_count(gravity_chapters)==160
-finish([proposal+lambda_part+proposal_guide+gravity_chapters+gravity_comparison+cylinder_part+sharp_part+field_part+finite_part+floor_part+ground_part+frame_part+quant_part+fiber_part+path_part,
-        master+sum(prior_studies,[])+gravity_chapters+master_guide+gravity_comparison+lambda_part+cylinder_part+sharp_part+field_part+finite_part+floor_part+ground_part+frame_part+quant_part+fiber_part+path_part,
+finish([proposal+lambda_part+proposal_guide+gravity_chapters+gravity_comparison+cylinder_part+sharp_part+field_part+finite_part+floor_part+ground_part+frame_part+quant_part+fiber_part+path_part+slice_part,
+        master+sum(prior_studies,[])+gravity_chapters+master_guide+gravity_comparison+lambda_part+cylinder_part+sharp_part+field_part+finite_part+floor_part+ground_part+frame_part+quant_part+fiber_part+path_part+slice_part,
         *prior_studies,*gravity_parts])

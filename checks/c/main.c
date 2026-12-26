@@ -1,7 +1,7 @@
 // Run the integer program with checked register indices and signed arithmetic.
 #include <stdio.h>
 #include <stdlib.h>
-enum { capacity = 1000000, limit = 491 };
+enum { capacity = 1000000, limit = 515 };
 static long long values[capacity];
 static int verify(const char *path) {
     FILE *file = fopen(path,"r");

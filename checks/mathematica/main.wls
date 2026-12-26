@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,490];
+  counts=ConstantArray[0,514];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,490}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,514}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -3780,5 +3780,83 @@ Module[{p,m,n,t,h,g,j,f,x,y,b,z,k,u,v,d,r,a,c,s},
  require[Simplify[(d(v+u^2)+2k x u)/.{u->-k x/d,v->k^2 x^2/d^2}]==0];
  require[Simplify[I D[Exp[-I k t]z,t]==k Exp[-I k t]z]];
  require[FullSimplify[Exp[I k t]Exp[-I k t]==1]]];
+(* 491--497. Differentiate actual plane profiles and the local
+   variation density. The regular spin-two strain has no Q/r term. *)
+Module[{x,y,r,s,u,v,z,f,g,p,q,b,c,l,a,h,e,j,t,w,d,m,k,o,n,i},
+ r=x^2+y^2; w={x,y}q[r]; p={x,y}g[r];
+ d={{D[w[[1]],x]-D[w[[2]],y],D[w[[2]],x]+D[w[[1]],y]}};
+ require[Simplify[w.p==r q[r]g[r]]];
+ require[Simplify[First[d].First[d]==4r^2 q'[r]^2]];
+ require[Simplify[x D[w,x]+y D[w,y]-w==2r {x,y}q'[r]]];
+ require[Simplify[p.(x D[w,x]+y D[w,y]-w)==2r^2 g[r]q'[r]]];
+ require[Simplify[D[l[t]u[t],t]/.{l'[t]->e l[t],u'[t]->-e u[t]+c}]==l[t]c];
+ (* N=L exp(phi/2). Differentiate the entire current, including the
+    explicit stretch in N. s,v are stretch and shear strains. *)
+ e=(s^2+Exp[2f]v^2+a^(-4)(u^2+Exp[-2f]z^2))/4;
+ j=u(1+x s)+z x v; n=l Exp[f/2];
+ k=2a l b e+2h (1-n)j;
+ require[Simplify[D[k,f]==a l b(Exp[2f]v^2-a^(-4)Exp[-2f]z^2)-h n j]];
+ require[Simplify[D[k,z]==a^(-3)l b Exp[-2f]z+2h (1-n)x v]];
+ require[Simplify[D[k,s]==a l b s+2h (1-n)x u]];
+ require[Simplify[D[k,u]==a^(-3)l b u+2h (1-n)(1+x s)]];
+ require[Simplify[D[x f[x]g[x],x]==g[x](f[x]+x f'[x])+x f[x]g'[x]]];
+ require[Simplify[D[f[x](x g'[x]-g[x]),x]==f'[x](x g'[x]-g[x])+x f[x]g''[x]]];
+ d={{x,0,0},{y,0,0},{0,x,-y},{0,y,x}};
+ require[Simplify[Transpose[d].d==r IdentityMatrix[3]]];
+ m=DiagonalMatrix[{1,1,Exp[2f],Exp[2f]}];
+ o=DiagonalMatrix[{1,Exp[-2f],Exp[-2f]}]/a^4;
+ require[Simplify[m.d.o==Transpose[o.Transpose[d].m]]]];
+(* 498--507. Tail weights, spatial differentiation, commutator
+   gain, energy cancellation, two smoothings and the shear source. *)
+Module[{a,b,c,d,s,t,v,w,u,p,q,n,l,x,r,j,m,z},
+ require[FullSimplify[Integrate[r/(1+r^2)^3,{r,0,Infinity}]==1/4]];
+ require[Simplify[D[Exp[p[x]/2]l[x],x]/.l'[x]->x a l[x]]==
+    Exp[p[x]/2]l[x](x a+p'[x]/2) // Simplify];
+ require[Simplify[D[v[x]w[x],x]-v[x]w'[x]==v'[x]w[x]]];
+ require[Simplify[D[q[a x+b],x]==a q'[a x+b]]];
+ require[Simplify[D[w[x]v[x]^2,x]-2 w[x]v[x]v'[x]==w'[x]v[x]^2]];
+ require[Simplify[D[Exp[-a t]u[t],t]==Exp[-a t](u'[t]-a u[t])]];
+ require[FullSimplify[Integrate[(x/n)n^2,{x,0,1/n}]==1/(2n),n>0]];
+ require[FullSimplify[Integrate[x n^2,{x,0,1/n}]==1/2,n>0]];
+ require[Expand[(a b-c d)-((a-c)b+c(b-d))]===0];
+ require[Simplify[D[q[(x^2+t^2)/n^2],x]==2x q'[(x^2+t^2)/n^2]/n^2]];
+ require[Limit[(a+b)/n,n->Infinity]===0];
+ require[FullSimplify[-a Exp[-s]v^2<0,a>0&&v>0&&Element[s,Reals]]];
+ require[Simplify[D[a l Exp[2x]v^2/2,x]/.x->0]==a l v^2]];
+(* 508--514. Differentiate the coherent projector kernel twice (one test per commutator)
+   explicitly, evaluate both Gaussian moments and propagate noise. *)
+Module[{x,y,q,p,h,k,s,d,r,l,n,b,c,t,a,m,u,v,j,w,z},
+ k=Exp[-((x-q)^2+(y-q)^2)/(2h)+I p(x-y)/h];
+ require[Simplify[(x-y)k==-I h D[k,p]]];
+ require[Simplify[-I h(D[k,x]+D[k,y])==I h D[k,q]]];
+ require[FullSimplify[Integrate[Exp[-(q-x)^2/h]/Sqrt[Pi h],{q,-Infinity,Infinity},
+     Assumptions->h>0&&Element[x,Reals]]==1]];
+ require[FullSimplify[Integrate[q^2 Exp[-(q-x)^2/h]/Sqrt[Pi h],{q,-Infinity,Infinity},
+     Assumptions->h>0&&Element[x,Reals]]==x^2+h/2]];
+ require[FullSimplify[Integrate[x^2 Exp[-x^2/(2h)]/Sqrt[2 Pi h],{x,-Infinity,Infinity},
+     Assumptions->h>0]==h]];
+ require[Expand[(a+b)(a x^2+b y^2)-(a x+b y)^2-a b(x-y)^2]===0];
+ require[FullSimplify[Sqrt[m(m+d h)]<=m+d h,m>=0&&d>0&&h>0]];
+ require[Simplify[D[Exp[-2l t](u[t]+d h),t]/.u'[t]->2l(u[t]+d h)]===0];
+ require[FullSimplify[2d h Exp[2n l](1+b^2)<=1/n^2,
+      n>=1&&d>0&&l>=0&&b>=0&&h>0&&2d h n^2(1+b^2)Exp[2n l]<=1]];
+ require[Limit[1/n^2,n->Infinity]===0];
+ require[FullSimplify[Abs[I Exp[I t]]==1,Element[t,Reals]]];
+ require[Expand[(x-a)y z+a (y-b)z+a b(z-c)-x y z+a b c]===0];
+ require[FullSimplify[2(x^2+y^2)>=(x+y)^2,Element[{x,y},Reals]]]];
+(* 494 and 512--514. At vacuum the terms proportional to delta j in
+   the first variation of K cancel. expansion is H, distinct from h.
+   Derive the phase group law and the generator on a test function,
+   the vanishing real covariance and the energy error bound. *)
+Module[{a,b,c,f,x,t,s,p,q,h,l,n,r,k,z,d,expansion},
+ require[Simplify[D[2a(1-(1+t expansion p/a))+2 expansion t p,t]==0]];
+ require[Expand[t q(x+h t p/2)+s q(x+h t p+h s p/2)-(t+s)q(x+h(t+s)p/2)]===0];
+ require[Simplify[(D[Exp[I t q(x+h t p/2)] f[x+h t p],t]/.t->0)==
+      I(q x f[x]-I h p f'[x])]];
+ require[FullSimplify[Re[Conjugate[(x-q)(1+I t)]I(x-q)(1+I t)]==0,Element[{x,q,t},Reals]]];
+ require[Simplify[Integrate[l(r+t d)d,{t,0,1}]==l(r d+d^2/2)]];
+ require[FullSimplify[l<=Exp[n l],n>=1&&l>=0]];
+ require[FullSimplify[l^2 2d h Exp[2 n l]<=1/n^2,
+     n>=1&&l>=1&&h>0&&d>=1&&2d h n^2 l^2 Exp[2n l]<=1]]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

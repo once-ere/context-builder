@@ -26,7 +26,7 @@
 
 **Deduction / Checks 63, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105**  For cases 1–10 and 12, the Loom grating model supplies eleven outcomes in one nonlocal, driven probe theory, using invariant sectors and controlled limits. Compactification occurs on a defect. No local relativistic completion is asserted.
 
-**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Trajectory limit” for the convergence theorem and counterexample. “Zero Lambda” marks controls.
+**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Initial data” for convergence without encoding trajectories. “Zero Lambda” marks controls.
 
 ### How to use the evidence
 
@@ -13453,3 +13453,679 @@ A center error tending to zero controls bounded phase probes initially. It does 
 **Source**  Review distinguished barred derivatives from unbarred ones, mean squared deviation from variance, and linked finite samples from independent variables. I expanded the real Taylor polynomial to specify which conjugate term contributes, restricted initial selection to the common box of bounds, clarified the graph domain and repeated all six runs. I specified odd derivative approximants at the axis and a single factorial weight for each word length. I narrowed the counterexample to the exact-center packet tested. An earlier wording could have excluded all nearby preparations without proof. The activity record contains assignments and replies for /root/terminology, /root/record_audit and /root/master_audit.
 
 **Source**  Run `source my-venv/bin/activate` and `make verify`. The emitter `checks/program.py` supplies Rust via Cargo, C via CMake, C++, Python, Ruby and the installed Wolfram kernel. Use `python scripts/documents.py --write`, `make build` and `make check`. No time stepping was used.
+
+<a id="gravity-464"></a>
+
+**Initial data / Positive Lambda**
+
+## 464  Can initial data alone suffice?
+
+### For Advanced Placement students
+
+**Deduction / Checks 412, 469, 489, 491, 503, 507, 511, 512, 513, 514**  Yes, for the reduced equations while the cylinder stays regular. Give the shapes and momenta of its rings once. A single quantum rule then works for many different starting waves. It uses the energy of a whole spatial slice at the current time. It receives no movie of the wave. In particular, a shear wave with zero initial momenta can start changing the stretch momentum.
+
+### For first-year graduate students
+
+**Deduction / Checks 296, 313, 314, 491, 497, 503, 504, 505, 506, 511, 512, 513, 514**  **Initial value theorem.** Fix $\Lambda>0$. For the open expanding cylinder with both polarizations there is a family of unitary propagators $U_h$ independent of the initial data. Start with the canonical coherent state $\psi_h(u_0)$ centered exactly at the initial fields $u_0$. Write $u(t)$ for the regular solution of the reduced Einstein equations. On each compact interval $I$ of regular existence containing zero, for every finite $R$,
+
+$$
+\boxed{\sup_{t\in I,\ \|f\|\le R}
+ \|(\exp(\mathrm i\widehat X_h(f))-e^{\mathrm i(f,u(t))})
+      U_h(t,0)\psi_h(u_0)\|\ \longrightarrow\ 0
+      \quad(h\downarrow0).}
+$$
+
+Here $f$ probes the two canonical pairs in the real plane norm below. We also prove concentration in a weighted derivative norm for spatially resolved readings, and local existence for nonzero data. The same rule works on every such interval.
+
+**Deduction / Checks 419, 454, 469, 472, 489, 500, 505, 508, 512**  **Which quantum theory?** This is a new quantization of the same reduced gravity. It uses the original radial labels, the end clock, a fixed field representation and coherent state quantization of a regularized Hamiltonian. The preceding positive ordering used moving rings and a different representation. No equivalence at fixed $h$ is assumed. No selection among approximate spacetime paths enters this construction.
+
+**Assumption**  The theorem concerns a joint refinement and semiclassical limit. A unique quantization, removal of the spatial regulator at fixed $h$, a ground state for the unregularized end generator, global existence for all initial data and an estimate uniform over the whole real time axis are **NOT COMPUTED**.
+
+## 465  Write both waves on one plane
+
+### For Advanced Placement students
+
+**Deduction / Checks 293, 296, 313, 491, 492**  The radial coordinate is awkward at the middle of a circle. Draw a point $x$ on a plane and give it an arrow equal to its position multiplied by the shear. The arrow becomes zero at the center even for nonzero shear. The slope there still tells us the shear. The plane is an auxiliary drawing using radius and angle labels. Physical angles are read from the metric.
+
+### For first-year graduate students
+
+**Definition**  Use the open $\mathbb R^2\times S^1$ sector with marked orthogonally transitive symmetries, regular axis and clock at infinity. As above $g_{\rm phys}=L_*^2g,\ {\rm Ric}(g)=3H^2g,\ H=L_*\sqrt{\Lambda/3}>0,\ a=e^{Ht},\ h=\hbar/C_*$, with $C_*=2\pi\ell L_*^2/(16\pi G)$, axial period $\ell$, Newton constant $G$ and physical time $L_*t$ at the end. The area density is $a^2r$, with normal derivative twice $H$ times that density.
+
+**Definition**  Take $r=|x|$, $d\mu=d^2x/(2\pi)$. Let $\mathcal V$ be the real $L^2(d\mu)$ space of a radial scalar and a radial vector, equivariant under all orthogonal maps of the plane. Use
+
+$$
+q=(\phi,w),\quad w=xQ,\qquad p=(p_1,z),\quad z=xp_2,\qquad
+ u=(q,p)\in\mathcal V\oplus\mathcal V.
+$$
+
+The dot denotes Euclidean contraction and $(\cdot,\cdot)$ its integrated pairing, including both slots when needed. The original densities are $\pi_\phi=r p_1,\ \pi_Q=r^3p_2$.
+
+**Deduction / Checks 296, 313, 491, 506**  Polar integration gives
+
+$$
+(p,\delta q)=\int_0^\infty(r p_1\delta\phi+r^3p_2\delta Q)\,dr .
+$$
+
+Thus taking a plane pair preserves the canonical form. Reflection symmetry excludes a second, tangential vector. For smooth equivariant fields $Q(r)=w_1(r,0)/r=\int_0^1\partial_1 w_1(\theta r,0)\,d\theta$, also at zero. The same formula recovers $p_2$. This division costs at most one derivative near the axis.
+
+## 466  Measure the shear without a pole
+
+### For Advanced Placement students
+
+**Deduction / Checks 296, 491, 492, 493**  A uniform shear value makes neighboring arrows longer in exact proportion to radius. Subtract the horizontal and vertical rates of stretching and add the two cross rates. These combinations remove that uniform part. Squaring and adding gives exactly the wave energy factor we need.
+
+### For first-year graduate students
+
+**Definition**  On scalars let $D_0=\nabla$. On arrows use
+
+$$
+D_1 w=(\partial_1 w_1-\partial_2 w_2,\ \partial_2 w_1+\partial_1 w_2),
+ \qquad D=D_0\oplus D_1,\qquad s=Dq=(s_0,s_1).
+$$
+
+Write $D=\sum_{j=1}^2 D_j^{\rm mat}\partial_j$ for the constant rectangular matrices and $D^*$ for the formal adjoint. Denote the real symbol without the imaginary unit by $D(\xi)$. Set $P={\rm diag}(0,1,1)$, $b=(1,0,0)$.
+
+**Deduction / Checks 491, 492, 493, 497**  For $w=xQ$,
+
+$$
+D_1w=(x_1^2-x_2^2,2x_1x_2)Q'/r,\qquad |D_1w|^2=r^2(Q')^2 .
+$$
+
+The plane formula on the left is regular at the axis by evenness. The symbol satisfies $D(\xi)^{\mathsf T}D(\xi)=|\xi|^2{\bf1}_3$, so $D^*D=-\Delta{\bf1}_3$. In particular $\|\nabla q\|_2=\|s\|_2$ by integration by parts.
+
+**Deduction / Checks 296, 313, 491, 492, 493**  With $E$ the radial energy per unit $dr$, put $E=r e$. The energy and current are
+
+$$
+\begin{aligned}
+ 4e&=|s_0|^2+e^{2\phi}|s_1|^2+
+        a^{-4}(p_1^2+e^{-2\phi}|z|^2),\\
+ j&=p\cdot(b+x\cdot\nabla q-Pq)
+   =p_1(1+r\phi')+r^3p_2Q'.
+ \end{aligned}
+$$
+
+In particular the subtraction of $Pq$ is required because the arrow $xQ$ already contains the radius.
+
+## 467  Use the energy of just one slice
+
+### For Advanced Placement students
+
+**Deduction / Checks 297, 298, 313, 314, 493, 494**  Two integrals run in opposite directions. From the axis outwards, reconstruct radial distances. From infinity inwards, compare clocks. Every quantity uses data on the current slice, even though a change at one ring can affect many others.
+
+### For first-year graduate students
+
+**Definition**  Write $I_r=\int_0^r \rho e(\rho)\,d\rho$, $L=\exp(I_r-I_\infty)$, $N=e^{\phi/2}L$. Reconstruct the inverse radial factor $y$, radial length coefficient $B_{\rm rad}$, shift $v$, and open-end Hamiltonian by
+
+$$
+\begin{aligned}
+ y'&=r(-e y+c),\quad c=(H/a)e^{\phi/2}j,\quad y(0)=1,\quad
+ B_{\rm rad}=a e^{\phi/2}/y,\\
+ \beta&=2H(1-N),\quad v=x\beta,\qquad
+ K_t(u)=2a(1-y_\infty)+2H\int j\,d\mu .
+ \end{aligned}
+$$
+
+Require $\min_{[0,\infty]} y>0$, including the end, for this chart.
+
+**Deduction / Checks 297, 313, 493, 494**  The Hamiltonian itself extends smoothly through zero $y$ on finite spaces of smooth compactly supported modes since it contains no reciprocal of $y$.
+
+**Deduction / Checks 296, 297, 298, 313, 314, 493, 494**  Multiply the radial equation by $e^{I_r}$. This gives
+$y=e^{-I_r}(1+\int_0^r e^{I_\rho}\rho c(\rho)\,d\rho)$.
+The equation for its variation has source $r(-y\delta e+\delta c)$ and zero initial value. Propagating that source to the end gives
+
+$$
+\delta K_t=\int\left(2aLy\,\delta e+\beta\,\delta j
+                              -HNj\,\delta\phi\right)d\mu .
+$$
+
+This differentiates the entire constraint solution. Treat $Ly,\beta,Nj$ here as coefficients of a first variation.
+
+![slice rings](figures/slice-rings.png)
+
+**One clock reading.** The arrows indicate the integration directions for $y$ and $L$. Both enter the force. Checks 297, 313, 493 and 494.
+
+## 468  Find the force on both waves
+
+### For Advanced Placement students
+
+**Deduction / Checks 494, 495, 496, 507**  Energy stored in shear changes the force on stretch. The common speed of the two waves also changes as the cylinder responds. Both effects would be lost if we kept only the equations for very small ripples.
+
+### For first-year graduate students
+
+**Definition**  Use the positive matrices
+
+$$
+M={\rm diag}(1,1,e^{2\phi},e^{2\phi}),\qquad
+ A=a^{-4}{\rm diag}(1,e^{-2\phi},e^{-2\phi}),\qquad \lambda=aLy .
+$$
+
+Here $\lambda$ is a local scalar, distinct from $\Lambda$. Set
+$g=HNj-\lambda(e^{2\phi}|s_1|^2-a^{-4}e^{-2\phi}|z|^2)$.
+
+**Deduction / Checks 296, 299, 313, 314, 492, 493, 494, 495, 496**  Let $\mathcal B_t(u)$ denote the right side for $(q,p)$. The exact equations are
+
+$$
+\boxed{\begin{aligned}
+ \dot q&=\lambda A p+\beta(b-Pq)+v\cdot\nabla q,\\
+ \dot p&=-D^*(\lambda Ms)+{\rm div}(v p)+\beta Pp+bg .
+ \end{aligned}}
+$$
+
+Divergence acts componentwise. Indeed the $p$ variation of $j$ supplies $b+x\cdot\nabla q-Pq$. The $q$ variation of that same term gives the adjoint of transport with reversed sign and the positive projection term. Differentiating the two exponentials in $e$ produces the two opposite signs in $g$. Regularity and decay remove the boundary terms. The right sides preserve equivariance, since the shear strain is the traceless symmetric derivative written in two components and its squared norm is invariant.
+
+**Deduction / Checks 491, 492, 494, 507**  **A nonzero test.** Take $\phi=p_1=p_2=0$ and any nonconstant smooth even compactly supported $Q$ initially. Then $j=0,\ y=e^{-I_r},\ Ly=e^{-I_\infty}$ and
+
+$$
+\dot p_1(0,r)=-a e^{-I_\infty}r^2(Q')^2,\qquad
+ \dot\phi(0,r)=2H(1-L).
+$$
+
+The first is strictly negative wherever $rQ'\ne0$. Local existence below makes this a test on an actual nonlinear solution.
+
+## 469  Make the highest derivatives cancel
+
+### For Advanced Placement students
+
+**Deduction / Checks 492, 495, 496, 497, 502**  A narrow ripple can have a small height and a very steep slope. We track slopes and momenta together. Giving them the correct weights makes the fastest exchange between them cancel in the derivative of their combined squared size.
+
+### For first-year graduate students
+
+**Definition**  Put $Y=(q,s,p)$, with $s=Dq$ throughout. Write $\mathcal F(Y)=(\mathcal B_q,D\mathcal B_q,\mathcal B_p)$, suppressing $t$. In formulas with slots $(s,p)$, use
+
+$$
+C(\xi)=
+ (v\cdot\xi){\bf1}_7+
+ \lambda\begin{pmatrix}0&D(\xi)A\\D(\xi)^{\mathsf T}M&0\end{pmatrix},
+ \qquad W={\rm diag}({\bf1}_3,M,A).
+$$
+
+Extend $C$ by zero in the $q$ row and column. Put $C_j=C(e_j)$ for coordinate vectors in the plane.
+
+**Deduction / Checks 492, 494, 495, 496, 497**  We have $\mathcal F(Y)=\sum_j C_j\partial_jY+G(Y)$. Keep the entire $q$ equation in $G$. In the $s$ equation the remaining terms are
+
+$$
+\sum_j D_j^{\rm mat}\big[(\partial_j(\lambda A))p+
+       (\partial_j v)\cdot\nabla q+\partial_j(\beta(b-Pq))\big].
+$$
+
+In the momentum equation they are
+$\sum_j(D_j^{\rm mat})^{\mathsf T}\partial_j(\lambda M)s+
+ ({\rm div}\,v)p+\beta Pp+bg$.
+Each uses at most first derivatives of $q$ and coefficients, without differentiating $s,p$.
+
+**Deduction / Checks 492, 497, 502**  The two off-diagonal blocks of $WC(\xi)$ are transposes. On the $(s,p)$ block the momentum diagonal of $(C(\xi)-(v\cdot\xi){\bf1}_7)^2$ is $\lambda^2 A D(\xi)^{\mathsf T}M D(\xi)=\lambda^2 a^{-4}|\xi|^2{\bf1}_3$. Both polarizations therefore have the same wave speed relative to the shift. The symmetrizer $W$ stays positive even when checking the extended equations outside the chart.
+
+## 470  Specify regularity at the open end
+
+### For Advanced Placement students
+
+**Deduction / Checks 313, 491, 492, 498, 499**  Small values at large radius can still add up to a large error because there is so much space. We multiply errors by an increasing weight before measuring their size. This controls a whole radial integral as well as a reading at an individual ring.
+
+### For first-year graduate students
+
+**Definition**  Let $w_\ell=(1+|x|^2)^{\ell/2}$ here denote a weight, distinct from the arrow $w$ and with a local weight index unrelated to the axial period. Set
+
+$$
+\|f\|_{m,\ell}^2=\sum_{|\alpha|\le m}\|w_\ell\partial^\alpha f\|_2^2,
+ \qquad \|u\|_{\mathcal Y_{m,\ell}}=\|(q,Dq,p)\|_{m,\ell}.
+$$
+
+Use integer $m\ge5,\ \ell\ge3$. The convergence norm will be $\mathcal Y_{5,3}$. A regular interval here means a compact interval containing zero with a classical solution continuous in $\mathcal Y_{6,3}$, differentiable in $\mathcal Y_{5,3}$ with continuous derivative, obeying the axis and end conditions and with $\inf y>0$. Time may run either way.
+
+**Deduction / Checks 313, 492, 498**  The norm is equivalent to the ordinary $H^m$ norm of $w_\ell f$ by the product rule since every derivative of the weight is bounded by a constant times the weight, with the analogous inverse bounds. Moreover
+$\|\nabla q\|_{m,\ell}\le C(\|s\|_{m,\ell}+\|q\|_{m,\ell})$.
+Apply the unweighted identity for $D$ to $w_\ell\partial^\alpha q$ and move first derivatives of the weight to the right.
+
+**Deduction / Checks 492, 498, 499**  For $j\le m-2$ derivatives of order $j$ are bounded pointwise after weighting. Indeed Fourier inversion and Cauchy–Schwarz give the bound since $(1+|\xi|^2)^{-2}$ is integrable in two dimensions. Products through order $m$ are bounded by putting a lower derivative in the supremum norm, the other in $L^2$. Weights may be distributed between the factors. For a smooth function $F$ of bounded arguments use the chain rule on $F(f)-F(0)$. The constant is a bounded multiplier. Integrate along a segment for differences.
+
+## 471  Control the two radial integrals
+
+### For Advanced Placement students
+
+**Deduction / Checks 297, 493, 498, 499**  A distant wave moves the clock of an inner ring. The extra weight controls how much distant waves can contribute. Differentiating the integrals then recovers their local sources, so no extra derivative of the wave is needed.
+
+### For first-year graduate students
+
+**Deduction / Checks 297, 313, 491, 492, 493, 498, 499**  On bounded sets of $\mathcal Y_{m,\ell}$ and bounded time intervals all bounds below hold also for differences with a factor $\|u-\widetilde u\|_{\mathcal Y_{m,\ell}}$. The energy $e$ has bounded $\|\cdot\|_{m,2\ell}$ and $\int w_\ell^2 e\,d\mu$ is bounded by the weighted squares. The current $j$ has bounded $\|\cdot\|_{m,\ell}$ because the factor $x$ multiplies a product. Thus $j,c$ are integrable by $w_\ell^{-1}\in L^2$. These estimates and the explicit integrals bound $y,L,N$ in supremum norm. In particular
+
+$$
+|1-L|\le I_\infty-I_r\le C w_\ell^{-2}.
+$$
+
+For the difference use the tail of $e-\widetilde e$ and the Lipschitz bound of the exponential on the negative half-line.
+
+**Deduction / Checks 297, 493, 498, 499**  The exact gradients are
+
+$$
+\nabla L=x e L,\qquad \nabla y=x(c-e y),\qquad
+ \nabla N=N(\nabla\phi/2+x e).
+$$
+
+Thus $1-L,\beta$ are bounded in the weighted norm of order $m+1$ with weight $w_\ell$, and $\nabla y$ in $H^m$ without a weight. To see this, first differentiate $L$ successively, using the preceding tail for order zero. Then use the explicit $e^{\phi/2}$ in $N$. For $y$, $xc,xe$ are bounded in $H^m$. Start with bounded $y$ and differentiate the gradient identity inductively. Terms with undifferentiated $y$ use its supremum bound. At order $k$ the remaining terms use the product of $xe$ with $\nabla y$ through order $k-1$, already controlled. Subtract the same identities for differences.
+
+**Deduction / Checks 495, 496, 497, 498, 499**  In particular $v=x\beta$ is bounded in $H^{m+1}$. Each $C_j$ is bounded and has gradient bounded in $H^m$. The displayed lower terms $G$ are bounded in $\|\cdot\|_{m,\ell}$. All these maps are locally Lipschitz there with the indicated input norm. Retaining $x$ in the current and in the shift is essential to these estimates.
+
+## 472  Smooth the Hamiltonian on both sides
+
+### For Advanced Placement students
+
+**Deduction / Checks 500, 501, 504, 505**  First blur the shapes and momenta over a small disk. Fade them out far away. Compute the exact energy of that slice. When differentiating this energy the operations appear again in reverse order. Omitting the reverse pass would change the force.
+
+### For first-year graduate students
+
+**Definition**  Choose a nonnegative smooth radial convolution kernel of unit mass supported in the unit disk. Let $J_n$ use its rescaling to radius $1/n$ with ordinary plane measure. Let $\chi_n(x)=\chi(x/n)$ for a fixed smooth radial function equal to one on the unit disk, zero beyond radius two, between zero and one. Put $T_n=\chi_n J_n$, acting identically on $q,p$.
+
+**Deduction / Checks 491, 500, 501**  These operations preserve the radial spaces. They are independent of initial data.
+
+**Deduction / Checks 491, 494, 500, 501**  Since the same operator acts on both slots it commutes with their canonical interchange. Differentiating the instantaneous function $K_t(T_n u)$ therefore yields
+
+$$
+\dot u=T_n^*\mathcal B_t(T_n u),\qquad T_n^*=J_n\chi_n .
+$$
+
+Here and below we extend the functional by its integral formula wherever needed. Both maps are uniformly bounded on each fixed weighted space, because the weights are comparable at distance at most one and derivatives of $\chi_n$ are uniformly bounded. Each converges strongly to the identity by approximation with smooth compact fields, obtained by cutting off and mollifying. On one more derivative and one more weight the error is $O(1/n)$ by the translation integral and the tail estimate $w_\ell/w_{\ell+1}\le1/n$ outside radius $n$.
+
+![slice adjoint](figures/slice-adjoint.png)
+
+**Chain rule.** The upper row evaluates fields, the lower row returns their Hamiltonian velocity. Only spatial kernels appear. Checks 491, 494, 500, 501 and 504.
+
+## 473  Keep the derivative estimate uniform
+
+### For Advanced Placement students
+
+**Deduction / Checks 496, 497, 500, 501, 502**  Finer resolution makes a derivative of the blur kernel larger. A coefficient changes less across the smaller disk. These two effects compensate exactly in the estimate. This prevents the stability bound from exploding just because we use a finer grid.
+
+### For first-year graduate students
+
+**Deduction / Checks 492, 500, 501**  Write $\bar u=T_nu$, $\bar Y=(\bar q,D\bar q,\bar p)$. Let $\mathcal F_n(Y)$ be the lifted velocity including the derivative of the $q$ slot. With $D\chi_n$ acting by the matrix $D(\nabla\chi_n)$,
+
+$$
+\begin{aligned}
+ \bar Y&=T_nY+(0,D(\nabla\chi_n)J_nq,0),\\
+ \mathcal F_n(Y)&=T_n^*\mathcal F(\bar Y)+
+       (0,J_n[D(\nabla\chi_n)\mathcal B_q(\bar u)],0).
+ \end{aligned}
+$$
+
+**Deduction / Checks 492, 496, 497, 498, 499, 500, 501, 502**  Substitution gives
+
+$$
+\mathcal F_n(Y)=\sum_j T_n^* C_j(\bar Y)T_n\partial_jY+G_n(Y).
+$$
+
+All other terms are uniformly bounded and Lipschitz on bounded sets in the weighted order $m$ norm. Indeed $\partial_j\bar Y-T_n\partial_jY$ consists of cutoff derivatives times $J_nY,J_nq,J_n\nabla q$. The output correction involves $\mathcal B_q$, controlled at order $m$. These observations avoid any derivative loss from localization.
+
+**Deduction / Checks 498, 501, 502**  For $Z_\alpha=w_\ell\partial^\alpha Y,\ |\alpha|\le m$, applying $w_\ell\partial^\alpha$ to the principal term gives $\sum_j T_n^* C_j T_n\partial_jZ_\alpha$ plus a bounded $L^2$ error. Derivatives on a cutoff cost at most order $m$ on the field. If $k\ge1$ derivatives hit $C_j$, use a supremum bound on that factor for $k\le m-1$, and on the weighted first derivative of the field for $k=m$. Commuting the weight across the two kernels uses the estimate proved next.
+
+## 474  Prove the commutator bound
+
+### For Advanced Placement students
+
+**Deduction / Checks 497, 498, 501, 502, 503**  Compare multiplying by a changing number before and after averaging. The difference uses only how much that number varies within one small disk. We use this observation both for the radial weight and for the energy weights of the waves.
+
+### For first-year graduate students
+
+**Deduction / Checks 498, 500, 501, 502**  For a bounded Lipschitz matrix $B$, the kernel of $[J_n,B]$ is $J_n(x-y)(B(y)-B(x))$, writing $J_n$ also for the convolution density. Its $L^2$ operator norm is at most $C\|\nabla B\|_\infty/n$ by the mean value inequality and the convolution bound. The same holds for $w_\ell J_n w_\ell^{-1}-J_n$ since the ratio differs from one by $O(1/n)$ there. Also $\|J_n\partial_j\|_{2\to2}\le Cn$ by the integral of the absolute kernel derivative. For the inner weighted difference acting on $\partial_jZ_\alpha$, integrate by parts in $y$. The differentiated kernel costs $O(n)$ times $O(1/n)$, and the derivative of the ratio is bounded. The outer weighted difference acts on a term already bounded by $Cn\|Z_\alpha\|_2$. Derivatives of the weight itself have bounded ratios. This proves the preceding error bound.
+
+**Deduction / Checks 497, 499, 501, 502**  In the energy pairing use $W=W(\bar q,t)$. Commute $T_n$ past $W$ on the left at cost $O(1/n)$ times the inner derivative bound $O(n)$. Put $V=T_n Z_\alpha$. Replacing $T_n\partial_j Z_\alpha$ by $\partial_jV$ costs only a cutoff derivative. Symmetry now gives
+
+$$
+2(V,WC_j\partial_j V)=-(V,\partial_j(WC_j)V).
+$$
+
+The right side is bounded by $C\|Z_\alpha\|_2^2$. Also $\dot W$ is bounded when the solution stays in a bounded ball, because it uses only $a,\bar\phi$ and their time derivatives, and $\dot q$ has the full order $m$ estimate. This proof permits a uniformly bounded extra forcing in the lifted norm.
+
+**Deduction / Checks 497, 502, 503**  On each such ball $W$ is uniformly positive and bounded. The sum of $(Z_\alpha,W Z_\alpha)$ is therefore equivalent to the squared weighted norm, with constants independent of $n$. The argument includes the unsmoothed system by taking the identity in place of both spatial maps.
+
+## 475  Compare two solutions
+
+### For Advanced Placement students
+
+**Deduction / Checks 499, 501, 502, 503, 506**  One wave can be an approximate solution. Count its error per unit time as an extra force. Adding those errors with a finite growth factor bounds the difference throughout the comparison. The bound works in both directions from the starting time.
+
+### For first-year graduate students
+
+**Deduction / Checks 497, 499, 501, 502, 503**  Compare a solution with lifted forcing $r_1$ to a reference with forcing $r_2$ for the same smoothed equation. Put $E=Y_1-Y_2$. Use the principal operator of the first solution on $E$. The other principal contribution is
+
+$$
+\sum_j T_n^*\big[C_j(\bar Y_1)-C_j(\bar Y_2)\big]T_n\partial_jY_2 .
+$$
+
+It is bounded in $\|\cdot\|_{m,\ell}$ by $C\|E\|_{m,\ell}$ if the reference is bounded at order $m+1$. This follows by the product rule with the coefficient difference bounded in supremum norm and its gradient in $H^m$. The lower terms need only order $m$ on both solutions.
+
+**Deduction / Checks 497, 502, 503, 506**  Let $\mathcal E$ denote the weighted energy of $E$ with the first symmetrizer. The same commutators are linear in $E$, so on bounded balls
+
+$$
+|\dot{\mathcal E}|\le C\mathcal E+C\sqrt{\mathcal E}\|r_1-r_2\|_{m,\ell}.
+$$
+
+For the coefficient time derivative we require a bounded $q$ forcing in the first equation. Integrate the inequality for $\sqrt{\mathcal E+\delta}$ with an exponential factor, then send $\delta\downarrow0$. With $I_t$ the segment joining zero and $t$,
+
+$$
+\|E(t)\|_{m,\ell}\le C_I
+ \left(\|E(0)\|_{m,\ell}+\int_{I_t}\|r_1-r_2\|_{m,\ell}\,d\tau\right).
+$$
+
+In particular two regular unsmoothed solutions with the same initial data coincide, taking $m=5,\ell=3$. For differentiating the energy the regularity specified above suffices. Smooth spatial approximants justify integration by parts on the plane.
+
+**Deduction / Checks 498, 499, 500, 501, 503**  For a fixed regular solution, $r_2=\mathcal F(Y)-\mathcal F_n(Y)$ tends uniformly to zero at order five and weight three. Both spatial maps converge strongly, uniformly on compact images of the time interval by finite nets. Use order six on the input, order five on the output and continuity of $\mathcal F$ between them.
+
+## 476  Obtain solutions from genuine data
+
+### For Advanced Placement students
+
+**Deduction / Checks 497, 502, 503, 506, 507**  We must know that some nonzero initial waves actually evolve. Start with a smooth pulse. The smoothed equations stay under control for a common short time. Their differences shrink, so they define one solution of the original equations on that interval.
+
+### For first-year graduate students
+
+**Deduction / Checks 492, 497, 498, 499, 500, 501, 502, 503, 506**  Take smooth compactly supported equivariant data with $\inf y>0$. For fixed $n$ the smoothed equation is a locally Lipschitz ordinary differential equation in $\mathcal Y_{10,10}$, since convolution absorbs the extra derivative. The integral equation is a contraction for sufficiently short time on a closed ball by the velocity and Lipschitz bounds. A bounded solution continues since those bounds are finite on the ball for fixed $n$.
+
+**Deduction / Checks 497, 499, 502, 503, 506**  Here are details making the time common. While $\|\bar\phi\|_\infty\le 2+\|\phi(0)\|_\infty$ and $|t|\le1$, fix equivalence constants $c_0,C_0$ for the energy using just that bound and $H$. Choose a norm radius $R_0$ so that $c_0 R_0^2>2C_0(1+\|u_0\|_{\mathcal Y_{10,10}}^2)$. On this ball the single-solution energy derivative is bounded by a constant depending on $R_0$ by the preceding pairing with the bounded lower terms. Also $\partial_t\bar\phi$ is bounded in supremum norm. Initially $\|\bar\phi(0)\|_\infty\le\|\phi(0)\|_\infty$. Integration excludes first exit from either bound on a common short interval.
+
+**Deduction / Checks 313, 498, 499, 500, 501, 503, 506, 507**  View each solution as solving the unsmoothed equation with residual $O(1/n)$ in order eight, weight nine. Indeed use the one-step spatial error from order ten, weight ten to order nine, weight nine on input, and from order nine, weight ten to order eight, weight nine on output, including the cutoff derivatives. The difference bound gives a Cauchy sequence in continuous $\mathcal Y_{8,9}$ paths. Passing through the integral equation yields a solution with continuous derivative in $\mathcal Y_{7,9}$. Shorten the interval for $y>0$ by continuity. The embedding and axis formula supply even $C^3$ profiles with the required $O((1+r)^{-6-j})$ decay through derivative $j=3$. This proves local existence including the shear example.
+
+## 477  Replace the blur by finite matrices
+
+### For Advanced Placement students
+
+**Deduction / Checks 500, 501, 503, 504, 505**  The blur is still a calculation with infinitely many entries. Approximate its spatial kernel by a finite sum of separated functions of the two points. We control the reversed kernel just as carefully. The functions can be chosen before seeing any wave.
+
+### For first-year graduate students
+
+**Definition**  Choose real finite rank $S_n$ on $\mathcal V$ with smooth compactly supported input and output functions. Require both $S_n-T_n$ and $S_n^*-T_n^*$ to have norm below $n^{-3}$ from $L^2$ to weighted order eight, weight three. Use the same map on both canonical slots. All further comparisons use $m=5,\ell=3$ unless specified.
+
+**Deduction / Checks 491, 498, 500, 504**  Such choices exist. The kernel of $T_n$ is smooth and compactly supported in both variables. Periodize inside a larger product cube, truncate its Fourier series and multiply by separate smooth cutoffs equal to one on the two support projections and zero near the cube boundaries. Integration by parts gives arbitrary inverse powers of frequency, hence uniform approximation through eight derivatives. Combine conjugate terms for reality. Weighted square integrals of the kernel errors with derivatives in either variable control both required norms by Cauchy–Schwarz. Restrict by orthogonal projection onto $\mathcal V$ on both sides. This projection averages simultaneous orthogonal changes of coordinates and vector components. Radial weights are invariant, and derivative tensors rotate isometrically in the equivalent norm summing all ordered derivatives. Thus approximation to any tolerance persists. Take the first adequate truncation in a fixed construction.
+
+**Deduction / Checks 491, 494, 500, 504, 505**  Let $P_n$ project onto the span of input modes, enlarged if necessary to have dimension $d_n\ge1$, and act on both slots. Then $S_n=S_nP_n$. For a smooth function $\eta$ equal to one on $[0,1]$ and zero on $[4,\infty)$ set
+
+$$
+k_n(t,\zeta)=\eta(|\zeta|^2/n^2)K_t(S_n\zeta),
+ \qquad \zeta=P_nu\in\mathbb R^{2d_n}.
+$$
+
+Use orthonormal real mode coordinates.
+
+**Deduction / Checks 493, 500, 505**  This makes a smooth compactly supported symbol in $\zeta$. The cutoff is inactive on any fixed bounded ball for large $n$. Its application to both momenta and shapes is part of the quantization choice.
+
+## 478  Prove convergence of the classical centers
+
+### For Advanced Placement students
+
+**Deduction / Checks 500, 503, 504, 505, 506**  Choose the starting point precisely. At any finite resolution the modes outside the matrix simply keep their initial values. The next estimate shows that this rule converges even though we have no advance information about how the pulse will travel.
+
+### For first-year graduate students
+
+**Definition**  Let $J_{\rm can}(q,p)=(p,-q)$. Solve the finite Hamilton equations
+
+$$
+\dot\zeta_n=J_{\rm can}\nabla k_n(t,\zeta_n),\quad \zeta_n(0)=P_nu_0,
+ \qquad u_n(t)=\zeta_n(t)+(1-P_n)u_0 .
+$$
+
+**Deduction / Checks 503, 504, 505**  Smooth compact support in the active variables gives a global solution on every finite time interval by bounded speed and a bounded derivative there. This definition is for the proof. The quantum generator uses $k_n$ directly.
+
+**Deduction / Checks 492, 499, 500, 501, 503, 504, 505**  On a fixed bounded ball of $\mathcal Y_{5,3}$, for large $n$, the full velocity is $S_n^*\mathcal B_t(S_nu)$. Its difference from the convolution velocity is
+
+$$
+(S_n^*-T_n^*)\mathcal B_t(S_nu)
+ +T_n^*[\mathcal B_t(S_nu)-\mathcal B_t(T_nu)] .
+$$
+
+This is $O(1/n)$ in $\mathcal Y_{5,3}$. The first term uses the uniform $L^2$ bound on the force at bounded inputs. In the second term the $q$ velocity needs six weighted derivatives and the $p$ velocity five. Here one additional point matters. A high derivative can fall on the common smoothed input, whose next norm grows with $n$.
+
+**Deduction / Checks 497, 499, 501, 503, 504**  Indeed $\|T_nu\|_{\mathcal Y_{6,3}}\le Cn$ by one convolution derivative. In the lifted difference, the principal term on the input difference costs $O(n^{-3})$ by the eight-derivative tolerance. The coefficient difference times the differentiated $T_nu$ costs $O(n^{-3})O(n)$ by the product estimate. All lower terms are $O(n^{-3})$. Applying $T_n^*$ is uniformly bounded in $\mathcal Y_{5,3}$, proving the asserted bound.
+
+**Deduction / Checks 503, 504, 505, 506**  Compare with a regular solution on $I$, stopping at the first unit error in $\mathcal Y_{5,3}$ in each direction. The resulting ball is fixed. Both residuals in the comparison with the convolution equation tend uniformly to zero. The starting error is zero. Thus first exit is impossible for large $n$, and
+$\sup_I\|u_n-u\|_{\mathcal Y_{5,3}}\to0$.
+This argument does not choose $S_n$ using $u$.
+
+## 479  Quantize the instantaneous energy
+
+### For Advanced Placement students
+
+**Deduction / Checks 491, 505, 508, 509, 510**  A quantum packet cannot give perfectly sharp positions and momenta at once. Use the same family of narrow packets to turn a classical energy function into an operator. Each packet contributes with weight equal to the energy at its own point. We need no orbit through that point.
+
+### For first-year graduate students
+
+**Definition**  Use the symmetric Fock space over the complexification of $\mathcal V$, with oscillator scale one for every real unit mode. This is an additional representation choice. The normalized coherent vector at $u=(q,p)$ is the exponential vector of $\alpha=(q+\mathrm i p)/\sqrt{2h}$,
+
+$$
+\psi_h(u)=e^{-\|\alpha\|^2/2}
+   \bigoplus_{k\ge0}\alpha^{\otimes k}/\sqrt{k!}.
+$$
+
+**Deduction / Checks 421, 479, 505, 508, 509**  Exponential vectors factor across orthogonal sums by the binomial formula. On $d=d_n$ active modes use the equivalent Schrödinger realization, with $\widehat q=x,\ \widehat p=-\mathrm i h\partial_x$. The active packet at $\zeta=(Q,P')$ is
+
+$$
+g_\zeta(x)=(\pi h)^{-d/4}
+ \exp\!\left[-|x-Q|^2/(2h)+\mathrm i P'\cdot(x-Q/2)/h\right].
+$$
+
+Here $x$ is an oscillator coordinate and $Q,P'$ are finite vectors, unrelated to the radial shear and projections.
+
+**Deduction / Checks 421, 479, 505, 508, 509, 510**  The Gaussian integral gives the same overlap as the series, $\exp(-\|\alpha\|^2/2-\|\alpha'\|^2/2+\langle\alpha,\alpha'\rangle)$ with the inner product linear on the right. The series vectors span densely by differentiation in their labels and polarization. For $\mathcal T\psi(\zeta)=\langle g_\zeta,\psi\rangle$ and $d\nu=dQ\,dP'/(2\pi h)^d$, integration over $P'$ by Plancherel leaves the normalized Gaussian in $Q$. Thus $\mathcal T$ is an isometry into $L^2(d\nu)$. This proves density on the Schrödinger side and the claimed equivalence.
+
+**Source**  For background see [Benatti and Gouba, pp.\ 2–3](https://arxiv.org/pdf/1302.4284). We fix our normalization by the integral above and derive the dynamical estimate below.
+
+## 480  Compute the exact quantum velocity
+
+### For Advanced Placement students
+
+**Deduction / Checks 505, 508, 509, 510, 511**  Differentiating a packet in its center is closely related to applying a quantum position or momentum. This gives an exact formula for the velocity operator. There is no small-time step in the construction.
+
+### For first-year graduate students
+
+**Definition**  Write $\mathcal A_h(f)=\mathcal T^* f\mathcal T$ for multiplication by the symbol between the two maps, the anti-Wick prescription. Put
+
+$$
+\widehat K_{n,h}(t)=\mathcal A_h(k_n(t,\cdot))\otimes{\bf1}_{\rm inactive},
+ \qquad \mathrm i h\,\partial_t U_{n,h}=\widehat K_{n,h}(t) U_{n,h}.
+$$
+
+The initial operator is the identity. We suppress inactive factors in the finite calculations.
+
+**Deduction / Checks 505, 508, 510, 511**  Bounded real symbols give bounded self-adjoint operators of norm at most $\|f\|_\infty$. The generator is norm continuous at fixed $n,h$. Iterating its integral equation on a compact interval gives terms bounded by $(|t|\sup\|\widehat K_{n,h}\|/h)^j/j!$. Differentiating inner products and evolving backwards prove exact unitarity. The extension to all slices used to define $k_n$ does not assert that singular readings represent metrics.
+
+**Deduction / Checks 494, 505, 508, 511**  Let $R_\zeta(x,y)=g_\zeta(x)\overline{g_\zeta(y)}$. Direct differentiation gives
+
+$$
+(x_j-y_j)R_\zeta=-\mathrm i h\,\partial_{P'_j}R_\zeta,\qquad
+ -\mathrm i h(\partial_{x_j}+\partial_{y_j})R_\zeta
+      =\mathrm i h\,\partial_{Q_j}R_\zeta .
+$$
+
+Integrating by parts in the compact symbol yields, for the active coordinate column $\widehat X=(\widehat q,\widehat p)$,
+
+$$
+\frac{[\widehat X,\widehat K_{n,h}]}{\mathrm i h}
+       =\mathcal A_h(J_{\rm can}\nabla k_n).
+$$
+
+These identities first hold on rapidly decreasing smooth vectors. At fixed $n,h$ the compact symbol integral has a rapidly decreasing smooth kernel, with all such bounds locally uniform in time. Thus it maps $L^2$ into the coordinate domains continuously. The integral equation preserves those domains and permits differentiation there from the initial packet.
+
+## 481  Count the noise twice
+
+### For Advanced Placement students
+
+**Deduction / Checks 508, 509, 510, 511**  There are two contributions to the spread. The initial packet has a width. The packets used to read the state have a width too. For a single mode each contributes the same amount to the sum of the position and momentum errors. Omitting one would underestimate the error.
+
+### For first-year graduate students
+
+**Definition**  For any normalized active state $\psi$ in the coordinate domains and center $\zeta_*$, put
+
+$$
+m=\sum_{j=1}^{2d}\|(\widehat X_j-\zeta_{*,j})\psi\|^2,\qquad
+ d\mathbb P_\psi=|\mathcal T\psi|^2d\nu .
+$$
+
+Here $m$ denotes a quantum moment, independent of the derivative index in the classical estimates.
+
+**Deduction / Checks 508, 509, 510**  The position marginal convolves $|\psi|^2$ with a centered Gaussian of covariance $h{\bf1}/2$. This follows by the same $P'$ integral, keeping $Q$ fixed. The unitary Fourier transform at scale $h$ interchanges $Q,P'$ up to a sign, as follows by completing the square in $g_\zeta$. Thus the momentum marginal has the same added variance. Summing over $2d$ coordinates yields
+
+$$
+\int|\zeta-\zeta_*|^2d\mathbb P_\psi=m+d h .
+$$
+
+For the coherent state centered at $\zeta_*$, each intrinsic coordinate variance is $h/2$, so $m=d h$. For any bounded vector symbol $F$,
+
+$$
+\sum_j\|\mathcal A_h(F_j)\psi\|^2
+ \le\int |F|^2d\mathbb P_\psi
+$$
+
+since $\mathcal T^*$ is a contraction. This bound needs no commutation of the different velocity components.
+
+![slice noise](figures/slice-noise.png)
+
+**Mean squared distance for the starting packet.** Each bar segment represents $d h$. The second segment is added only when forming the joint reading. Checks 508 through 511.
+
+## 482  Choose the resolution before the experiment
+
+### For Advanced Placement students
+
+**Deduction / Checks 505, 509, 510, 511, 512, 514**  Finer spatial detail adds more quantum noise and can make the force change faster. We bound these costs for all allowed inputs at a given resolution. Only then do we pick a quantum scale. The rule can be very conservative. It never measures the error against a future solution to decide whether to refine.
+
+### For first-year graduate students
+
+**Definition**  Put $F_n=J_{\rm can}\nabla k_n$. Compute bounds from the symbol and kernels alone,
+
+$$
+L_n=1+\sup_{|t|\le n,\zeta}\|\nabla^2 k_n(t,\zeta)\|_{\rm op},
+ \quad B_n=\|S_n\|_{L^2\oplus L^2\to\mathcal Y_{5,3}}.
+$$
+
+**Deduction / Checks 504, 505, 512**  The first is finite by compact symbol support, the second by smooth finite rank. Any upper bounds may replace them.
+
+**Deduction / Checks 505, 508, 509, 510, 511, 512**  Use the evolving active state and $\zeta_*=\zeta_n(t)$. Differentiate each difference vector. The term with the common self-adjoint generator contributes zero to the real norm derivative. By the commutator formula its remaining velocity is $\mathcal A_h(F_n-F_n(t,\zeta_n))\psi$. Cauchy–Schwarz and the compression bound give
+
+$$
+|\dot m|\le 2L_n\sqrt{m(m+d_n h)}\le 2L_n(m+d_n h).
+$$
+
+Thus $m(t)+d_n h\le 2d_n h\, e^{2n L_n}$ throughout $[-n,n]$. The proof uses the actual finite Hamilton equations solely for comparison.
+
+**Deduction / Checks 505, 509, 511, 512, 514**  Fix the following decreasing thresholds and choose the largest $n=n(h)$ with $h\le h_n$, using one if the set is empty. Explicitly,
+
+$$
+h_n=\min_{1\le j\le n}
+ \frac{e^{-2jL_j}}{2j^2d_j(1+B_j^2+L_j^2)},\qquad
+ \boxed{(1+B_n^2+L_n^2)(m(t)+d_n h)\le n^{-2}.}
+$$
+
+The estimate holds at the selected level for sufficiently small $h$ and $|t|\le n$. Each threshold is positive and $h_n\le1/(2n^2)$, so the level is finite and tends to infinity. Set $U_h=U_{n(h),h}$. No duration or bound from the target enters this rule.
+
+**Deduction / Checks 494, 495, 499, 503, 504, 505, 509, 510, 511, 512**  **Energy check.** The derivative of $K_t$ at the empty slice vanishes by the force formula, hence $\nabla k_n(t,0)=0$. Write $D_n=m(t)+d_n h$. Taylor's formula and Cauchy–Schwarz bound the absolute difference between the evolving expectation of $\widehat K_{n,h}$ and $k_n(t,\zeta_n)$ by
+$L_n(|\zeta_n|\sqrt{D_n}+D_n/2)$.
+On a regular interval the centers are bounded and the extra $L_n^2$ in the schedule makes this vanish uniformly. Also $k_n(t,\zeta_n)\to K_t(u(t))$ uniformly by classical convergence, strong spatial approximation and continuity of the radial formula.
+
+## 483  Follow all bounded sets of probes
+
+### For Advanced Placement students
+
+**Deduction / Checks 503, 505, 511, 512, 513**  Read a weighted sum of the field values and momenta. Even if the chosen sum involves a mode that the current resolution leaves untouched, its contribution to the error is controlled. The estimate compares the same initial packet at every later time, with no reset.
+
+### For first-year graduate students
+
+**Definition**  For $f=(f_q,f_p)\in\mathcal V\oplus\mathcal V$ use the Schrödinger realization on the span of those two real modes and the identity on its complement. Define
+
+$$
+(V_f(\tau)\psi)(x)
+ =e^{\mathrm i\tau f_q\cdot(x+h\tau f_p/2)}\psi(x+h\tau f_p).
+$$
+
+Use its self-adjoint generator $\widehat X_h(f)$ with the positive exponential convention.
+
+**Deduction / Checks 421, 479, 508, 513**  Adding the two successive phases gives the phase at the sum of the parameters, including the cross term $h\tau\sigma f_q\cdot f_p$. Translation and multiplication are strongly continuous by density of smooth compact functions. Hence the unitary group has a self-adjoint generator. Differentiation at zero on the common coordinate domains gives the action $\widehat q(f_q)+\widehat p(f_p)$ there. Factorization of coherent vectors gives consistency under orthogonal enlargement.
+
+**Deduction / Checks 421, 479, 505, 508, 509, 511, 512, 513**  The evolving state $\Psi_h(t)=U_h(t,0)\psi_h(u_0)$ factors into the active solution and the unchanged inactive packet. In the active modes Cauchy–Schwarz bounds the deviation from $(P_n f,\zeta_n(t))$ by $\|P_n f\|\sqrt{m(t)}$. Inactive modes contribute at most $\sqrt{h/2}\|(1-P_n)f\|$ by the coherent variance. For this unchanged inactive coherent packet, the position and momentum cross term has zero real part by differentiating the real centered Gaussian after translation and modulation. Since $|e^{\mathrm i x}-e^{\mathrm i y}|\le|x-y|$, spectral calculus gives
+
+$$
+\|(e^{\mathrm i\widehat X_h(f)}-e^{\mathrm i(f,u(t))})\Psi_h(t)\|
+ \le\|f\|\big(1/n+\sqrt{h/2}+\|u_n(t)-u(t)\|_2\big).
+$$
+
+The last norm uses both canonical slots. The classical comparison proves the theorem, uniformly on $I$.
+
+**Deduction / Checks 487, 503, 512, 513**  Conjugate each phase to time zero by its exact unitary evolution. In any fixed finite product replace the rightmost remaining operator first by its classical scalar. All other factors have norm or modulus one. Thus the errors add even for distinct times. This makes no assertion about intermediate state changes from actual measurements.
+
+## 484  Recover the changing geometry
+
+### For Advanced Placement students
+
+**Deduction / Checks 297, 313, 491, 499, 503, 512, 514**  The quantum reading gives a blurred spatial profile. At finer resolutions its average squared error tends to zero, including the errors in several derivatives. We can then reconstruct distances and clock rates. Readings for which the radial chart fails become rare on a regular interval.
+
+### For first-year graduate students
+
+**Deduction / Checks 491, 499, 503, 504, 505, 509, 512, 514**  For the active probability law at time $t$, reconstruct $\widetilde u=S_n\zeta$. Write $\|\cdot\|_*=\|\cdot\|_{\mathcal Y_{5,3}}$. Since $S_nP_n=S_n$,
+
+$$
+\boxed{\sup_I\mathbb E\|\widetilde u-u(t)\|_*^2
+ \le 2/n^2+2\sup_I\|S_n u_n(t)-u(t)\|_*^2\ \longrightarrow0.}
+$$
+
+Indeed the fluctuation about $S_n\zeta_n$ has second moment at most $B_n^2(m+d_nh)$. The deterministic term tends to zero by uniform boundedness of $S_n$ on this space, strong approximation on the compact image of $u$, and classical convergence. The displayed expectation is taken separately at each time.
+
+**Deduction / Checks 297, 313, 491, 498, 499, 506, 510, 514**  Within a fixed small norm distance of the compact solution image, the formulas for $y,N,v,\phi$ are uniformly continuous in supremum norm. The axis formula controls $Q$ on compact radial intervals. Since $\inf_I\min y>0$, a sufficiently small distance preserves a positive margin and controls $B_{\rm rad}$. The probability of exceeding any fixed distance $\delta>0$ is at most the mean square divided by $\delta^2$. Consequently chart failure has probability tending uniformly to zero. Assign a bounded measurable value such as zero on failed samples. Any bounded measurable metric reading continuous in time and fields at every point of the compact graph $\{(t,u(t)):t\in I\}$ converges in mean square by splitting into near and far events. Compactness makes the near estimate uniform. Compressing the reading by $\mathcal T$ gives the same convergence in vector norm by the contraction inequality.
+
+![slice decay](figures/slice-decay.png)
+
+**Fluctuation bound.** The curve shows $1/n^2$, the upper envelope for the resolved mean square about the finite center. It excludes classical discretization error. Checks 509, 512 and 514.
+
+## 485  Tests of the initial value theorem
+
+### For Advanced Placement students
+
+**Deduction / Checks 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514**  We tested the algebra behind the proof, including the behavior at the axis, the speed in both directions of the plane and the quantum noise. These are finite tests. It takes the estimates in the proof to pass to arbitrary spatial resolution and all the times in an interval.
+
+### For first-year graduate students
+
+| Check | Algebra tested | Per language |
+|---|---|---|
+| 491 | Canonical weights | 450 |
+| 492 | Strain and elliptic symbol | 1,575 |
+| 493 | Current and integrating factor | 450 |
+| 494 | Variation at the open end | 1,975 |
+| 495 | Transport adjoint and force | 675 |
+| 496 | Differentiated velocity | 675 |
+| 497 | Symmetry and common speed | 13,050 |
+| 498 | Weight algebra and integrability | 675 |
+| 499 | Gradients of radial coefficients | 450 |
+| 500 | Adjoint smoothing | 1,125 |
+| 501 | Cutoff product rules | 675 |
+| 502 | Energy and commutator terms | 1,800 |
+| 503 | Difference and growth factors | 450 |
+| 504 | Two kernel errors | 900 |
+| 505 | Active projection and cutoff | 1,125 |
+| 506 | Residual and axis recovery | 450 |
+| 507 | Nonlinear shear source | 450 |
+| 508 | Kernel commutators | 3,175 |
+| 509 | Gaussian second moments | 450 |
+| 510 | Compression inequality | 450 |
+| 511 | Norm cancellation and spread | 450 |
+| 512 | Threshold and energy error | 1,075 |
+| 513 | Quadrature and phase estimates | 2,550 |
+| 514 | Mean square and probability | 450 |
+
+**Source**  Each implementation ran 35,550 new comparisons and 700,767 overall on a common integer program. The additional Wolfram work includes symbolic differentiation of the coherent projector, Gaussian integrals and the nonlinear variation. It is excluded from the counts.
+
+**Assumption**  A numerical solution of the field equations, an optimized relation between $n$ and $h$, convergence of unbounded metric moments and a probability for a continuously monitored path are **NOT COMPUTED**.
+
+## 486  Provenance of the initial value result
+
+### For Advanced Placement students
+
+**Deduction / Checks 469, 472, 489, 491, 494, 500, 505, 512, 514**  The earlier proof could put a clue about future motion into tiny changes of the initial wave. Here the starting center is exactly the specified data. The energy rule applies to every possible current slice, and the resolution is fixed independently of the data. The classical solution enters only in proving how accurate the prediction is.
+
+### For first-year graduate students
+
+### Origin and scope
+
+**Source**  Parent `180b2e88911112515340a32faef1adcedf90c9b1`.<br>Calculation object `81f09be1c297a7a952a10a0a2dd1ce9bbc76e9c9`. Checks 293 through 300 and 313 through 314 supply the reduction and open end. Checks 469, 472 and 489 explain the sensitivity to prescribing derivatives and initial labels. I returned to the original end generator and derived its plane system, simultaneous spatial regularization, uniform comparison and joint quantum limit. The earlier counterexample remains valid for its own coefficient class.
+
+**Definition**  In this chapter $u$ denotes the two plane pairs, $Y$ includes their strain, $y$ is the inverse radial factor, and $W$ is the energy weight matrix, distinct from the area density. $S_n$ is spatial smoothing, $P_n$ is an active mode projection, $P$ selects arrow components, $J_n$ averages in space, and $J_{\rm can}$ gives Hamiltonian velocities. $L$ is an exterior factor, $L_n$ a Lipschitz bound for the finite force on $|t|\le n$ and $L_*$ the physical length unit. $B_n$ bounds spatial reconstruction and $B_{\rm rad}$ measures length.
+
+### Review and reproduction
+
+**Source**  I corrected unequal sample weights for the two stretch directions and added the common speed test. I distinguished linked and independent variations and localized a symbol inherited by a Wolfram product test. I clarified the current cancellation in the first variation, distinguished expansion from quantum scale and replaced a precomputed zero in the covariance test with cancellation of nonzero products. All six runs were repeated. Review clarified the auxiliary plane, zero momenta versus coordinate rest, the end margin, the matrix being squared and the constant term in weighted composition. I specified bounded symbols, the inactive Gaussian covariance and an extension on failed readings. I separated definitions from deductions, checked the probe group and included the force Lipschitz constant in the energy error estimate. Assignments and replies are recorded for /root/terminology, /root/record_audit and /root/master_audit.
+
+**Source**  From the project root run `source my-venv/bin/activate` and `make verify`. The emitter `checks/program.py` supplies the six interpreters. The script uses Cargo build and run with `checks/rust/Cargo.toml`, CMake for C, C++, Python, Ruby and the local Wolfram kernel. Then run `python scripts/documents.py --write`, `make build` and `make check`. No time integrator is used.
