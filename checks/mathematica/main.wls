@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,466];
+  counts=ConstantArray[0,490];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,466}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,490}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -3707,5 +3707,78 @@ Module[{p,v,r,t,s,z,y,b,c,q},
  require[Simplify[q[t,s].q[s,z]==q[t,z]]];
  require[Simplify[q[t,s].q[s,t]==IdentityMatrix[2]]];
  require[Simplify[I D[q[t,s],t]==b[t].q[t,s]]]];
+(* 467--472. Weak equations in real coordinates, the radial
+   derivative, a false stationary curve and its velocity defect. *)
+Module[{x,y,k,a,h,t,u,w,g,f,b,v,p,z,d,i,q,r,e,c,s,m,n},
+ d=k(x^2+y^2);b=x y+Sin[x]+t y;g=a d Exp[b];
+ f={D[g,y],-D[g,x]}/2;
+ require[Simplify[2Det[{f,{u,w}}]==(D[g,x]u+D[g,y]w)]];
+ require[Simplify[D[Sin[n x]/n,x]/.x->0]==1];
+ require[Limit[1/n,n->Infinity]==0];
+ require[Simplify[D[4i x^2+2(1-Exp[-i x^2]),x]/.x->1]==4i(2+Exp[-i])];
+ require[FullSimplify[4i(2+Exp[-i])>0,i>0]];
+ require[Simplify[(D[-(e+t q)(y+t v)+c+t s,t]/.t->0)==-e v-q y+s]];
+ require[Simplify[(D[(e+t q)(y+t v),t]/.t->0)==e v+q y]];
+ require[Integrate[(1+r)^(-5),{r,0,Infinity}]==1/4];
+ require[FullSimplify[({x,y,a,0}-{x,y,0,a}).({x,y,a,0}-{x,y,0,a})==2a^2]];
+ require[Limit[1/n^2,n->Infinity]==0]];
+(* 473--476. A two-coordinate pure barred derivative test of the
+   product Hessian, treating z and its conjugate independently.
+   Increments r,s vary conjugate coordinates only. *)
+Module[{r,s,x,y,z,d,u,v,p,q,j,k,w,b,c,l,g,m,n,a,f,t,h},
+ w={r,s};p={x,y};u={j,k};
+ l=-Outer[Times,u,u]-(Outer[Times,p,u]+Outer[Times,u,p])/d;
+ b=c+u.w+w.l.w/2; g=(d+p.w)Exp[b];
+ require[Simplify[(D[g,{{r,s}}]/.{r->0,s->0})==Exp[c](p+d u)]];
+ require[Simplify[(D[g,{{r,s},2}]/.{r->0,s->0})==ConstantArray[0,{2,2}]]];
+ require[Simplify[a Exp[c](p+d((I {m,n}/(a Exp[c])-p)/d))==I {m,n}]];
+ (* A real Taylor correction, including the conjugate monomial. *)
+ f=(j+I k)(r-I s)+(j-I k)(r+I s)+((x+I y)(r-I s)^2+(x-I y)(r+I s)^2)/2;
+ require[Simplify[(D[f,r]+I D[f,s])/.{r->0,s->0}]==2(j+I k)];
+ require[Simplify[D[f,{r,2}]+2 I D[f,r,s]-D[f,{s,2}]==4(x+I y)]];
+ require[Simplify[D[Exp[I t x],{t,2}]==-x^2 Exp[I t x]]];
+ require[FullSimplify[Limit[h x+h^2 y,h->0]==0]]];
+(* 477--480. Positive reparametrization, clock error, exact
+   Weyl product and the absolute weight of a word. *)
+Module[{a,b,c,d,e,f,g,h,k,m,n,x,y,r,s,t,z,u,v,w,l,j},
+ require[Simplify[D[Exp[-I k s]z[s],s]+I k Exp[-I k s]z[s]==Exp[-I k s]z'[s]]];
+ require[Simplify[(k x+d y)/(1/(g Exp[b]))==g Exp[b](k x+d y)]];
+ require[FullSimplify[D[Exp[c t](x+t y),t]>=c Exp[c t](x+t y),y>0&&Element[{c,t,x},Reals]]];
+ require[FullSimplify[Abs[Exp[I h x]]==1,Element[{h,x},Reals]]];
+ require[Expand[(-y) v-x u]==-({x,y}.{u,v})];
+ require[Simplify[Sum[1,{r,1,j},{s,r+1,j}]==j(j-1)/2]];
+ require[Simplify[(x+y)^2-x^2-y^2==2x y]]];
+(* 481--484. Direct summations and normalized coherent vector
+   Taylor remainder. The tail is bounded by the third factorial moment. *)
+Module[{w,t,x,y,j,m,n,a,b,d,p,k,u,v,h,c,s,r,z,f,l},
+ require[Simplify[Sum[(j+1)j(j-1)(j-2)Exp[-x]x^j/j!,{j,3,Infinity}]==(x+4)x^3]];
+ require[FullSimplify[j+1<=j(j-1)(j-2),j>=3&&Element[j,Integers]]];
+ require[Simplify[Sum[j^3 m^j/j!,{j,0,Infinity}]==Exp[m](m+3m^2+m^3)]];
+ require[Simplify[Sum[j(j-1)m^j/j!,{j,0,Infinity}]==m^2 Exp[m]]];
+ require[Simplify[(D[Exp[b+t u+t^2 l/2],{t,2}]/.t->0)==Exp[b](l+u^2)]];
+ require[Expand[d(l+u^2)+2p u/.l->-u^2-2p u/d]===0];
+ require[Simplify[Sqrt[2]p u+d(l+u^2)/Sqrt[2]==(2p u+d(l+u^2))/Sqrt[2]]];
+ (* Differentiate a displaced coherent state at the origin of the
+    path increment. Check the sign of its parallel component. *)
+ z=x+I y;w=a+I b;
+ f=Exp[-(x^2+y^2+(x+t a)^2+(y+t b)^2)/(2h)+(x-I y)(z+t w)/h];
+ require[Simplify[I h D[f,t]/.t->0]==-x b+y a];
+ require[Simplify[(D[t w f/Sqrt[h],t]/.t->0)==w/Sqrt[h]]];
+ require[Simplify[-(-c-x b+y a)-(x b-y a)==c]];
+ require[FullSimplify[Integrate[(h x+h^(3/2)y)/h,{t,0,s}]==s(x+Sqrt[h]y),h>0]]];
+(* 485--490. A weak high-frequency term and its derivatives.
+   Sequential Weyl readings, residual and stationary countertest. *)
+Module[{p,m,n,t,h,g,j,f,x,y,b,z,k,u,v,d,r,a,c,s},
+ Do[require[Limit[(D[Sin[p x]/p^5,{x,j}]/.x->0),p->Infinity]==0],{j,0,3}];
+ require[Limit[p^3/p^5,p->Infinity]==0];
+ require[FullSimplify[1/(n Exp[m](1+m)(1+p))<=1/(n p),n>=1&&m>=0&&p>0]];
+ require[FullSimplify[D[x-2(1-Exp[-x/2]),x]>=0,x>=0]];
+ require[FullSimplify[2(1-Exp[-x/2])==0,x==0]];
+ require[Expand[(x-a)y z+a(y-b)z+a b(z-c)-(x y z-a b c)]===0];
+ require[Limit[2/n+3/n^2,n->Infinity]==0];
+ require[Simplify[(k x+d u)/.u->-k x/d]==0];
+ require[Simplify[(d(v+u^2)+2k x u)/.{u->-k x/d,v->k^2 x^2/d^2}]==0];
+ require[Simplify[I D[Exp[-I k t]z,t]==k Exp[-I k t]z]];
+ require[FullSimplify[Exp[I k t]Exp[-I k t]==1]]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

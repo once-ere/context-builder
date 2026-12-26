@@ -2,7 +2,7 @@
 Only --write creates a ledger. The build uses --gate, which cannot bless edited text.
 """
 from pathlib import Path
-from layout import CALCULATIONS, EDITIONS, FIGURES, FIBER_FIGURES, QUANT_FIGURES, FRAME_FIGURES, GROUND_FIGURES, FLOOR_FIGURES, FINITE_FIGURES, FIELD_FIGURES, SHARP_FIGURES, CYLINDER_FIGURES, LAMBDA_FIGURES, GRAVITY_FIGURES, ENERGY_FIGURES, CONSTRAINT_FIGURES, FLOW_FIGURES, COLLAPSE_FIGURES, COLLAPSE_DIR, TRAPPING_FIGURES, TRAPPING_DIR, ELASTIC_FIGURES, ELASTIC_DIR, NEUTRAL_FIGURES, NEUTRAL_DIR, TENSOR_DIR, TENSOR_FIGURES, CORRELATION_DIR, CORRELATION_FIGURES, METRIC_DIR, METRIC_FIGURES, WAVE_DIR, WAVE_FIGURES, CELL_DIR, CELL_FIGURES, edition_path
+from layout import CALCULATIONS, EDITIONS, FIGURES, PATH_FIGURES, FIBER_FIGURES, QUANT_FIGURES, FRAME_FIGURES, GROUND_FIGURES, FLOOR_FIGURES, FINITE_FIGURES, FIELD_FIGURES, SHARP_FIGURES, CYLINDER_FIGURES, LAMBDA_FIGURES, GRAVITY_FIGURES, ENERGY_FIGURES, CONSTRAINT_FIGURES, FLOW_FIGURES, COLLAPSE_FIGURES, COLLAPSE_DIR, TRAPPING_FIGURES, TRAPPING_DIR, ELASTIC_FIGURES, ELASTIC_DIR, NEUTRAL_FIGURES, NEUTRAL_DIR, TENSOR_DIR, TENSOR_FIGURES, CORRELATION_DIR, CORRELATION_FIGURES, METRIC_DIR, METRIC_FIGURES, WAVE_DIR, WAVE_FIGURES, CELL_DIR, CELL_FIGURES, edition_path
 from guide import render_guide
 from policy import render_policy, RULEBOOK
 import re, sys, json, hashlib
@@ -31,6 +31,7 @@ ground_commit='7ad66690307fc311619657c3f33a03b9d3499bf4'
 frame_commit='245643574453c566c7641897171caf1e0d131923'
 quant_commit='2469bbd5c58450cd134f2fca537ca6d5e8c110d8'
 fiber_commit='4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0'
+path_commit='351588717c7cde8a480df99d4463b9282c854027'
 names=EDITIONS
 evidence=Path('checks/evidence/run.txt').read_text().splitlines()
 counts={}
@@ -40,7 +41,7 @@ for line in evidence:
         number,count=map(int,line.split())
         counts[engine][number]=count
 assert set(counts)=={'rust','c','cpp','python','ruby','mathematica'}
-assert all(r==counts['rust'] and set(r)==set(range(1,467)) and min(r.values())>0 for r in counts.values())
+assert all(r==counts['rust'] and set(r)==set(range(1,491)) and min(r.values())>0 for r in counts.values())
 # Only a short fixed set of markup commands is needed in the shared prose.
 def markdown(s):
     s=re.sub(r'\\hyperlink\{page\.(\d+)\}\{([^{}]+)\}',r'[\2](#gravity-\1)',s)
@@ -176,6 +177,7 @@ def render(name,blocks):
     return '\n'.join(tex)+'\n','\n\n'.join(md)+'\n',records
 
 def checked_revision(numbers):
+    if max(numbers)>=467: return path_commit
     if max(numbers)>=447: return fiber_commit
     if max(numbers)>=427: return quant_commit
     if max(numbers)>=408: return frame_commit
@@ -358,7 +360,7 @@ def validate_definitions(records):
         question=questions[row['case']-1]
         assert all(row[k]==question[k] for k in ('reference','source_page'))
         assert 98 in row['checks']
-    assert {r['figure'] for r in records if 'figure' in r}==set(FIGURES)-set(FIBER_FIGURES)-set(QUANT_FIGURES)-set(FRAME_FIGURES)-set(GROUND_FIGURES)-set(FLOOR_FIGURES)-set(FINITE_FIGURES)-set(FIELD_FIGURES)-set(SHARP_FIGURES)-set(CYLINDER_FIGURES)-set(LAMBDA_FIGURES)-set(GRAVITY_FIGURES)-set(ENERGY_FIGURES)-set(CONSTRAINT_FIGURES)-set(FLOW_FIGURES)-set(COLLAPSE_FIGURES)-set(TRAPPING_FIGURES)-set(ELASTIC_FIGURES)-set(NEUTRAL_FIGURES)-set(TENSOR_FIGURES)-set(CORRELATION_FIGURES)-set(METRIC_FIGURES)-set(WAVE_FIGURES)-set(CELL_FIGURES)
+    assert {r['figure'] for r in records if 'figure' in r}==set(FIGURES)-set(PATH_FIGURES)-set(FIBER_FIGURES)-set(QUANT_FIGURES)-set(FRAME_FIGURES)-set(GROUND_FIGURES)-set(FLOOR_FIGURES)-set(FINITE_FIGURES)-set(FIELD_FIGURES)-set(SHARP_FIGURES)-set(CYLINDER_FIGURES)-set(LAMBDA_FIGURES)-set(GRAVITY_FIGURES)-set(ENERGY_FIGURES)-set(CONSTRAINT_FIGURES)-set(FLOW_FIGURES)-set(COLLAPSE_FIGURES)-set(TRAPPING_FIGURES)-set(ELASTIC_FIGURES)-set(NEUTRAL_FIGURES)-set(TENSOR_FIGURES)-set(CORRELATION_FIGURES)-set(METRIC_FIGURES)-set(WAVE_FIGURES)-set(CELL_FIGURES)
     assert set(range(1,106))=={k for r in records for k in r.get('checks',[])}
 
 def calculation_revision(paths):
@@ -390,17 +392,17 @@ def calculation_revision(paths):
         parent[path.name]=path
     identity='Context Builder <evidence@localhost> 1798070400 +0000'
     payload=(f'tree {tree(root).hex()}\nauthor {identity}\ncommitter {identity}\n\n'
-             'Exact calculation inputs and results for checks 1-466\n')
+             'Exact calculation inputs and results for checks 1-490\n')
     return object_id('commit',payload.encode()).hex()
 
 def finish(versions):
     paths=CALCULATIONS
-    if calculation_revision(paths)!=fiber_commit:
+    if calculation_revision(paths)!=path_commit:
         raise SystemExit("Calculation snapshot mismatch. Verify and review the calculation revision.")
     for path,record in inputs.items():
         if Path(path).exists() and digest(path)!=record['sha256']:
             raise SystemExit('Input version changed. Review the comparison with '+path)
-    ledger=dict(inputs=inputs,calculation_commit=fiber_commit,quant_calculation_commit=quant_commit,frame_calculation_commit=frame_commit,ground_calculation_commit=ground_commit,floor_calculation_commit=floor_commit,finite_calculation_commit=finite_commit,field_calculation_commit=field_commit,sharp_calculation_commit=sharp_commit,cylinder_calculation_commit=cylinder_commit,lambda_calculation_commit=lambda_commit,cell_calculation_commit=cell_commit,wave_calculation_commit=wave_commit,metric_calculation_commit=metric_commit,correlation_calculation_commit=correlation_commit,tensor_calculation_commit=tensor_commit,neutral_calculation_commit=neutral_commit,elastic_calculation_commit=elastic_commit,trapping_calculation_commit=trapping_commit,collapse_calculation_commit=collapse_commit,flow_calculation_commit=flow_commit,constraint_calculation_commit=constraint_commit,energy_calculation_commit=energy_commit,gravity_calculation_commit=gravity_commit,prior_calculation_commit=commit,sources={p:digest(p) for p in sorted(paths)},results=counts['rust'],documents={})
+    ledger=dict(inputs=inputs,calculation_commit=path_commit,fiber_calculation_commit=fiber_commit,quant_calculation_commit=quant_commit,frame_calculation_commit=frame_commit,ground_calculation_commit=ground_commit,floor_calculation_commit=floor_commit,finite_calculation_commit=finite_commit,field_calculation_commit=field_commit,sharp_calculation_commit=sharp_commit,cylinder_calculation_commit=cylinder_commit,lambda_calculation_commit=lambda_commit,cell_calculation_commit=cell_commit,wave_calculation_commit=wave_commit,metric_calculation_commit=metric_commit,correlation_calculation_commit=correlation_commit,tensor_calculation_commit=tensor_commit,neutral_calculation_commit=neutral_commit,elastic_calculation_commit=elastic_commit,trapping_calculation_commit=trapping_commit,collapse_calculation_commit=collapse_commit,flow_calculation_commit=flow_commit,constraint_calculation_commit=constraint_commit,energy_calculation_commit=energy_commit,gravity_calculation_commit=gravity_commit,prior_calculation_commit=commit,sources={p:digest(p) for p in sorted(paths)},results=counts['rust'],documents={})
     outputs={}
     for name,blocks in zip(names,versions,strict=True):
         tex,md,records=render(name,blocks)
@@ -574,7 +576,7 @@ def finish(versions):
             raise SystemExit('Incomplete study in master: '+extra)
         cursor=last
     pages=cursor  # Original final study, before the additional review pages.
-    assert pages==328 and master_rows[-1]['page']==333+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages+quant_pages+fiber_pages and proposal_rows[-1]['page']==249+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages+quant_pages+fiber_pages
+    assert pages==328 and master_rows[-1]['page']==333+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages+quant_pages+fiber_pages+path_pages and proposal_rows[-1]['page']==249+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages+quant_pages+fiber_pages+path_pages
     assert {r['figure'] for r in master_rows if 'figure' in r}==set(FIGURES)
     assert {k for r in master_rows for k in r.get('checks',[])}==set(counts['rust'])
     def sections(tex):
@@ -615,7 +617,7 @@ def finish(versions):
                           (r'-\Box_h W/W',287),(r'6d\epsilon(1-\epsilon)-24\epsilon',292)]:
         if not any(phrase in r['text'] and number in r.get('checks',[]) for r in updated):
             raise SystemExit('Missing positive Lambda result: '+phrase)
-    ledger['positive_lambda']=dict(controls_at=gravity_source,calculation_commit=lambda_commit,reverified_in=fiber_commit,
+    ledger['positive_lambda']=dict(controls_at=gravity_source,calculation_commit=lambda_commit,reverified_in=path_commit,
         proposal_pages=[85,84+n],master_pages=[334,333+n],
         checks={str(i):counts['rust'][i] for i in range(277,293)})
     # Preserve the fixed-resolution chapter in both volumes.
@@ -638,7 +640,7 @@ def finish(versions):
         (r'\frac{a z_0^2}{20}e^{-3z_0^2/70}',315),('strongly by the same domination',316)]:
         if not any(term in row['text'] and number in row.get('checks',[]) for row in new):
             raise SystemExit('Missing nonlinear cylinder result: '+term)
-    ledger['nonlinear_cylinder']=dict(parent=cylinder_parent,calculation_commit=cylinder_commit,reverified_in=fiber_commit,
+    ledger['nonlinear_cylinder']=dict(parent=cylinder_parent,calculation_commit=cylinder_commit,reverified_in=path_commit,
          proposal_pages=[first,first+cylinder_pages-1],master_pages=[record,record+cylinder_pages-1],
          checks={str(i):counts['rust'][i] for i in range(293,317)})
     # Check the additional proof, limits, transition and scope in both books.
@@ -658,7 +660,7 @@ def finish(versions):
         ('independence of the explicit approximation family',335)]:
         if not any(term in row['text'] and number in row.get('checks',[]) for row in new):
             raise SystemExit('Missing sharp-limit result: '+term)
-    ledger['sharp_limit']=dict(parent=sharp_parent,calculation_commit=sharp_commit,reverified_in=fiber_commit,
+    ledger['sharp_limit']=dict(parent=sharp_parent,calculation_commit=sharp_commit,reverified_in=path_commit,
          proposal_pages=[first,first+sharp_pages-1],master_pages=[record,record+sharp_pages-1],
          checks={str(i):counts['rust'][i] for i in range(317,336)})
     # The direct field Hamiltonian must keep the new assumptions,
@@ -682,7 +684,7 @@ def finish(versions):
        ('broader independence is not established',355)]:
         if not any(term in row['text'] and number in row.get('checks',[]) for row in new):
             raise SystemExit('Missing field result: '+term)
-    ledger['field_model']=dict(parent=field_parent,calculation_commit=field_commit,reverified_in=fiber_commit,
+    ledger['field_model']=dict(parent=field_parent,calculation_commit=field_commit,reverified_in=path_commit,
          proposal_pages=[first,first+field_pages-1],master_pages=[record,record+field_pages-1],
          checks={str(i):counts['rust'][i] for i in range(336,356)})
     # Require identical finite-time derivations, scope and evidence.
@@ -705,7 +707,7 @@ def finish(versions):
         (r'= K_t^\infty(q^0,p)',372),(r'=-i b(t)/h',375)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing finite-time result: '+term)
-    ledger['finite_model']=dict(parent=finite_parent,calculation_commit=finite_commit,reverified_in=fiber_commit,
+    ledger['finite_model']=dict(parent=finite_parent,calculation_commit=finite_commit,reverified_in=path_commit,
          proposal_pages=[first,first+finite_pages-1],master_pages=[record,record+finite_pages-1],
          checks={str(i):counts['rust'][i] for i in range(356,376)})
     first,record=first+finite_pages,record+finite_pages
@@ -733,7 +735,7 @@ def finish(versions):
         (r'U_{\rm low}(T+hs/A,T)\to e^{-isD}',391)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing energy floor result: '+term)
-    ledger['floor_model']=dict(parent=floor_parent,calculation_commit=floor_commit,reverified_in=fiber_commit,
+    ledger['floor_model']=dict(parent=floor_parent,calculation_commit=floor_commit,reverified_in=path_commit,
          proposal_pages=[first,first+floor_pages-1],master_pages=[record,record+floor_pages-1],
          checks={str(i):counts['rust'][i] for i in range(376,392)})
     first,record=first+floor_pages,record+floor_pages
@@ -761,7 +763,7 @@ def finish(versions):
         (r'u_*=(1+\sqrt5)/2',406),(r'x\langle\Omega,C_t(C_t+x)^{-1}\Omega\rangle',407)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing ground state result: '+term)
-    ledger['ground_model']=dict(parent=ground_parent,calculation_commit=ground_commit,reverified_in=fiber_commit,
+    ledger['ground_model']=dict(parent=ground_parent,calculation_commit=ground_commit,reverified_in=path_commit,
          proposal_pages=[first,first+ground_pages-1],master_pages=[record,record+ground_pages-1],
          checks={str(i):counts['rust'][i] for i in range(392,408)})
     first,record=first+ground_pages,record+ground_pages
@@ -788,7 +790,7 @@ def finish(versions):
         ('quantization inputs',None),('numerical fit',None)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing Einstein frame result: '+term)
-    ledger['frame_model']=dict(parent=frame_parent,calculation_commit=frame_commit,reverified_in=fiber_commit,
+    ledger['frame_model']=dict(parent=frame_parent,calculation_commit=frame_commit,reverified_in=path_commit,
          proposal_pages=[first,first+frame_pages-1],master_pages=[record,record+frame_pages-1],
          checks={str(i):counts['rust'][i] for i in range(408,427)})
     first,record=first+frame_pages,record+frame_pages
@@ -816,14 +818,14 @@ def finish(versions):
         ('experimental selection',None)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing quantization result: '+term)
-    ledger['quant_model']=dict(parent=quant_parent,calculation_commit=quant_commit,reverified_in=fiber_commit,
+    ledger['quant_model']=dict(parent=quant_parent,calculation_commit=quant_commit,reverified_in=path_commit,
          proposal_pages=[first,first+quant_pages-1],master_pages=[record,record+quant_pages-1],
          checks={str(i):counts['rust'][i] for i in range(427,447)})
     first,record=first+quant_pages,record+quant_pages
     new=at(proposal_rows,first,first+fiber_pages)
     if shifted(new,record-first)!=at(master_rows,record,record+fiber_pages):
         raise SystemExit('Hilbert space records differ across volumes')
-    if [s for _,s in printed[names[0]][first-1:]]!=[s for _,s in printed[names[1]][record-1:]]:
+    if [s for _,s in printed[names[0]][first-1:first-1+fiber_pages]]!=[s for _,s in printed[names[1]][record-1:record-1+fiber_pages]]:
         raise SystemExit('Hilbert space chapter differs across volumes')
     assert {r['figure'] for r in new if 'figure' in r}==set(FIBER_FIGURES)
     assert {i for r in new for i in r.get('checks',[]) if i>=447}==set(range(447,467))
@@ -843,9 +845,41 @@ def finish(versions):
         ('nonlinear trajectories',None),('anchor',None),('Experimental preparation',None)]:
         if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
             raise SystemExit('Missing fiber result: '+term)
-    ledger['fiber_model']=dict(parent=fiber_parent,calculation_commit=fiber_commit,
+    ledger['fiber_model']=dict(parent=fiber_parent,calculation_commit=fiber_commit,reverified_in=path_commit,
          proposal_pages=[first,first+fiber_pages-1],master_pages=[record,record+fiber_pages-1],
          checks={str(i):counts['rust'][i] for i in range(447,467)})
+    first,record=first+fiber_pages,record+fiber_pages
+    new=at(proposal_rows,first,first+path_pages)
+    if shifted(new,record-first)!=at(master_rows,record,record+path_pages):
+        raise SystemExit('Trajectory records differ across volumes')
+    if [s for _,s in printed[names[0]][first-1:]]!=[s for _,s in printed[names[1]][record-1:]]:
+        raise SystemExit('Trajectory chapter differs across volumes')
+    assert {r['figure'] for r in new if 'figure' in r}==set(PATH_FIGURES)
+    assert {i for r in new for i in r.get('checks',[]) if i>=467}==set(range(467,491))
+    # Trajectory anchors. Protect both the positive selection theorem
+    # and the exact-center counterexample under the static tests.
+    for term,number in [(r'2{\rm Im}\langle\dot Z,\delta Z\rangle',467),
+        (r'\mathsf F_t f=C_t^{-\mathsf T}f',468),(r'4I(2+e^{-I})>0',469),
+        (r"(\delta y)'=-e\,\delta y-y\,\delta e+\delta c",470),
+        (r'compact in \(C^2\)',471),('constant-in-time nonzero step vector',472),
+        (r'\mathrm i\dot v=\alpha(p+d u_b)',473),
+        (r'p\otimes u_b+u_b\otimes p',474),(r'r_\ell\bar w_\ell',475),
+        ('Fourier sums converge uniformly',476),(r'\frac{dt}{d\tau}',477),
+        (r'\sup_t\|\alpha\mathcal P_b',478),(r'T_z=\exp',479),
+        (r'e^{\mathrm i h\theta-h\|F\|^2/2}',480),(r'j(j-1)b^{j-2}',481),
+        (r'\frac{h\alpha}{\sqrt2}\mathcal P_b',482),
+        (r'\dot S=-{\rm Im}',483),(r'C_n\sqrt h\right)',484),
+        (r'P^{-5}\sin',485),(r'4/n+\|g\|',486),
+        ('starting at the right',487),('this same box of bounds',488),
+        ('starting exactly',489),('mean squared deviation',490),
+        ('within the bounds for that list',488),('other nearby preparations for these same sums',489),
+        ('Without uniqueness',None),('spacetime geodesic completeness',None),
+        ('cannot amplify an error',484),('a recovery sequence',None)]:
+        if not any(term in row['text'] and (number is None or number in row.get('checks',[])) for row in new):
+            raise SystemExit('Missing trajectory result: '+term)
+    ledger['path_model']=dict(parent=path_parent,calculation_commit=path_commit,
+         proposal_pages=[first,first+path_pages-1],master_pages=[record,record+path_pages-1],
+         checks={str(i):counts['rust'][i] for i in range(467,491)})
     if at(master_rows,331,334)!=shifted(at(proposal_rows,247+n,250+n),84-n):
         raise SystemExit('Gravity comparison record differs across volumes')
     for vol,rows in [(names[0],proposal_rows),(names[1],master_rows)]:
@@ -863,7 +897,7 @@ def finish(versions):
     paired=at(proposal_rows,87+n,247+n)
     assert {n for row in paired for n in row.get('checks',[])}==set(range(167,277))
     assert len([row for row in paired if 'figure' in row])==26
-    ledger['gravity_integration']=dict(source_commit=gravity_source,verified_in=fiber_commit,
+    ledger['gravity_integration']=dict(source_commit=gravity_source,verified_in=path_commit,
                 comparisons_per_language=sum(counts['rust'][i] for i in range(167,277)),
                 editions=manifest)
     guide, ledger['documents']['README'] = render_guide(preamble)
@@ -875,55 +909,55 @@ def finish(versions):
     ledger['documents']['agent-instructions'] = [row for row in rules if row['rule'].startswith('K')]
     # Keep the local study reproducible without duplicating the full project ledger.
     portable = dict(edition='locality-and-collapse',
-                    calculation_commit=collapse_commit, reverified_in=fiber_commit, programs=sorted(paths),
+                    calculation_commit=collapse_commit, reverified_in=path_commit, programs=sorted(paths),
                     checks={str(i):counts['rust'][i] for i in range(153,167)},
                     sha256={name:ledger['sources'][name] for name in sorted(paths)},
                     pages_in_master=[152,151+ledger['documents']['locality-and-collapse'][-1]['page']],
                     claims=ledger['documents']['locality-and-collapse'])
     outputs[COLLAPSE_DIR+'/provenance.json']=json.dumps(portable,indent=2,ensure_ascii=False)+'\n'
-    detailed=dict(edition='trapped-surfaces',calculation_commit=trapping_commit,reverified_in=fiber_commit,
+    detailed=dict(edition='trapped-surfaces',calculation_commit=trapping_commit,reverified_in=path_commit,
                   checks={str(i):counts['rust'][i] for i in range(167,182)},
                   sha256={n:ledger['sources'][n] for n in sorted(paths)},
                   master_pages=[169,187],claims=ledger['documents']['trapped-surfaces'],
                   provenance=ledger['documents']['trapping-provenance'])
     outputs[TRAPPING_DIR+'/checks.json']=json.dumps(detailed,indent=2,ensure_ascii=False)+'\n'
-    elastic=dict(edition='elastic-collapse',calculation_commit=elastic_commit,reverified_in=fiber_commit,
+    elastic=dict(edition='elastic-collapse',calculation_commit=elastic_commit,reverified_in=path_commit,
                  checks={str(i):counts['rust'][i] for i in [167,168,*range(182,192)]},
                  sha256={n:ledger['sources'][n] for n in sorted(paths)},
                  master_pages=[188,204],claims=ledger['documents']['elastic-collapse'],
                  provenance=ledger['documents']['elastic-provenance'])
     outputs[ELASTIC_DIR+'/checks.json']=json.dumps(elastic,indent=2,ensure_ascii=False)+'\n'
-    neutral=dict(edition='neutral-collapse',calculation_commit=neutral_commit,reverified_in=fiber_commit,
+    neutral=dict(edition='neutral-collapse',calculation_commit=neutral_commit,reverified_in=path_commit,
                  checks={str(i):counts['rust'][i] for i in range(192,207)},
                  sha256={n:ledger['sources'][n] for n in sorted(paths)},
                  master_pages=[205,224],claims=ledger['documents']['neutral-collapse'],
                  provenance=ledger['documents']['neutral-provenance'])
     outputs[NEUTRAL_DIR+'/checks.json']=json.dumps(neutral,indent=2,ensure_ascii=False)+'\n'
-    tensor=dict(edition='tensor-stability',calculation_commit=tensor_commit,reverified_in=fiber_commit,
+    tensor=dict(edition='tensor-stability',calculation_commit=tensor_commit,reverified_in=path_commit,
                 checks={str(i):counts['rust'][i] for i in range(207,220)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[225,245],claims=ledger['documents']['tensor-stability'],
                 provenance=ledger['documents']['tensor-provenance'])
     outputs[TENSOR_DIR+'/checks.json']=json.dumps(tensor,indent=2,ensure_ascii=False)+'\n'
-    correlation=dict(edition='correlated-gravity',calculation_commit=correlation_commit,reverified_in=fiber_commit,
+    correlation=dict(edition='correlated-gravity',calculation_commit=correlation_commit,reverified_in=path_commit,
                 checks={str(i):counts['rust'][i] for i in range(220,235)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[246,268],claims=ledger['documents']['correlated-gravity'],
                 provenance=ledger['documents']['correlation-provenance'])
     outputs[CORRELATION_DIR+'/checks.json']=json.dumps(correlation,indent=2,ensure_ascii=False)+'\n'
-    metric=dict(edition='quantum-metric',calculation_commit=metric_commit,reverified_in=fiber_commit,
+    metric=dict(edition='quantum-metric',calculation_commit=metric_commit,reverified_in=path_commit,
                 checks={str(i):counts['rust'][i] for i in range(235,249)},
                 sha256={n:ledger['sources'][n] for n in sorted(paths)},
                 master_pages=[269,288],claims=ledger['documents']['quantum-metric'],
                 provenance=ledger['documents']['metric-provenance'])
     outputs[METRIC_DIR+'/checks.json']=json.dumps(metric,indent=2,ensure_ascii=False)+'\n'
-    wave=dict(edition='wave-locality',calculation_commit=wave_commit,reverified_in=fiber_commit,
+    wave=dict(edition='wave-locality',calculation_commit=wave_commit,reverified_in=path_commit,
               checks={str(i):counts['rust'][i] for i in range(249,263)},
               sha256={n:ledger['sources'][n] for n in sorted(paths)},
               master_pages=[289,308],claims=ledger['documents']['wave-locality'],
               provenance=ledger['documents']['wave-provenance'])
     outputs[WAVE_DIR+'/checks.json']=json.dumps(wave,indent=2,ensure_ascii=False)+'\n'
-    cell=dict(edition='full-metric',calculation_commit=cell_commit,reverified_in=fiber_commit,
+    cell=dict(edition='full-metric',calculation_commit=cell_commit,reverified_in=path_commit,
               checks={str(i):counts['rust'][i] for i in range(263,277)},
               sha256={n:ledger['sources'][n] for n in sorted(paths)},
               master_pages=[309,pages],claims=ledger['documents']['full-metric'],
@@ -973,7 +1007,7 @@ level('A spacetime built from the associator')
 consequence('75 76 77 78 79 81 91',r'''Loom spacetime has three spatial directions, one time direction and complete geodesics. A square of area one quarter shifts a circle coordinate by one half. A transport model on this geometry gives a detector that stays dark and then fires. Its energy is unbounded below. A separate driven model below has nonnegative instantaneous energy.''')
 consequence('63 65 88 89 91 92 95',r'''The Loom detector array combines a delayed internal response with sharp site projections in one system. A joint realization of all twelve outcomes is impossible with positive physical norms. The eleventh test explicitly asks for a negative physical squared norm. ''')
 consequence('63 96 97 98 99 100 101 102 103 104 105',r'''For cases 1--10 and 12, the Loom grating model supplies eleven outcomes in one nonlocal, driven probe theory, using invariant sectors and controlled limits. Compactification occurs on a defect. No local relativistic completion is asserted.''')
-source('Integration of the gravity studies','Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–438 and master 352–522. Hilbert spaces begin on 419 and 503',r"""\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Hilbert spaces” for the latest evolution results. “Zero Lambda” marks controls.""")
+source('Integration of the gravity studies','Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–463 and master 352–547. Trajectory limit begins on 439 and 523',r"""\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Trajectory limit” for the convergence theorem and counterexample. “Zero Lambda” marks controls.""")
 level('How to use the evidence')
 assume(r"""Specify the field, dimension, metric signs, index order, transformations and varied quantities. Distinguish definitions from equations of motion. The loop name confers no supersymmetry.""")
 original('12--18',r"""\textbf{The original loop alone establishes no physical evasion.} The abstract overstates the result. A physical exception from the original loop alone is \textbf{NOT COMPUTED}.""")
@@ -11560,7 +11594,7 @@ fiber_topics=['Generators of stretch and shear','Length growth and both bounds',
  'Transition with an extra wave','Coherent error bounds',
  'Return to the Einstein energy']
 table([('Check','Test','Per language')]+[(str(i),fiber_topics[i-447],format(counts['rust'][i],',')) for i in range(447,467)],[computed([i]) for i in range(447,467)])
-source('Local comparison '+fiber_commit,'Checks 447 through 466 and repeat of 1 through 446',r"""Each implementation ran """+format(sum(counts['rust'][i] for i in range(447,467)),',')+r""" new comparisons and """+format(sum(counts['rust'].values()),',')+r""" overall. The six use a common exact integer program. Separate symbolic Wolfram tests cover the zero-frequency limit and high-frequency estimate of the transfer, the transpose, resonances, the sign of the changing coordinates, a time-dependent two-state propagator and the energy comparison. The counts exclude those symbolic tests. No numerical time stepping was used.""")
+source('Local comparison '+fiber_commit,'Checks 447 through 466 and repeat of 1 through 446',r"""Each implementation ran """+format(sum(counts['rust'][i] for i in range(447,467)),',')+r""" new comparisons and """+format(sum(counts['rust'][i] for i in range(1,467)),',')+r""" overall. The six use a common exact integer program. Separate symbolic Wolfram tests cover the zero-frequency limit and high-frequency estimate of the transfer, the transpose, resonances, the sign of the changing coordinates, a time-dependent two-state propagator and the energy comparison. The counts exclude those symbolic tests. No numerical time stepping was used.""")
 assume(r"""Numerical fitting of the entire sequence of compact sets and experimental tests are \textbf{NOT COMPUTED}.""")
 
 section('Provenance of the Hilbert family')
@@ -11576,6 +11610,459 @@ source('Local execution','Project root, scripts/verify.sh and scripts/documents.
 fiber_part=body[:]
 fiber_pages=page_count(fiber_part)
 assert fiber_pages==20
+
+# Limit of histories. This is an existence theorem for selected
+# coefficients and preparations, with a separate counterexample.
+path_parent='4b25cb478cc5a4af861a14468fa94e395909215b'
+body=[]
+section('When does a quantum wave follow Einstein?')
+school()
+consequence('421 465 466 469 482 484 486 489',r"""Getting the height of a hill right need not give the right slope. A small ripple can change which way a ball starts rolling. Our earlier energy test has precisely this limitation. Here we control motion as well. We prepare one quantum wave, let it evolve, and compare its readings with the whole classical history. We never replace the state during the experiment.""")
+graduate()
+consequence('412 454 459 461 462 467 468 470 471 472 474 477 478 482 484 485 486 487 488',r"""\textbf{Existence theorem.} Within the positive ordered family on the open expanding cylinder with \(\Lambda>0\), there is one choice of coefficients, common to all the histories below, with the following property. For every regular complete reduced Einstein history \(Z(t)\) in the stated chart there are coherent preparations \(\psi_h\) at time zero with centers tending to \(Z(0)\). For every finite \(T,R>0\),
+\[
+ \boxed{\sup_{\substack{|t|\le T\\\|f\|\le R}}
+ \|(\pi_t(W(f))-e^{2\mathrm i{\rm Re}\langle f,Z(t)\rangle})
+                      U_h(t,0)\psi_h\|\ \longrightarrow\ 0 .}
+\]
+The same sequence works on all bounded time intervals. We also prove a norm estimate up to phase at nearby moving centers and a result for ordered products at different times.""")
+consequence('470 471 472 478 484 485 486 488 490',r"""\textbf{Preparation matters.} We use finite lists of trial histories screened by the nonlinear Hamilton equations. For a unique regular history, the initial data and a priori bounds suffice to select a packet. Without uniqueness the existence assertion permits selection by the target history. The small differences in initial centers can carry information even when their classical limits agree.""")
+consequence('415 459 465 466 469 474 482 484 485 489',r"""\textbf{Counterexample.} Another allowed choice makes a packet with a fixed nonzero center remain at that center in rotating coordinates in the limit, in violation of an Einstein equation. Static energy agreement alone therefore cannot guarantee Einstein motion for a packet prepared exactly at its specified initial center. Other nearby preparations for those coefficients remain open.""")
+assume(r"""Complete means defined for all finite clock readings in the regular chart. Existence of such a continuation for arbitrary data, convergence uniformly on the entire real line and spacetime geodesic completeness are \textbf{NOT COMPUTED}.""")
+
+section('The physical clock and the variables')
+school()
+consequence('412 416 447 450 452 454 459 467 468',r"""A moving grid follows the rings of the cylinder. A second coordinate change rotates wave amplitudes. A motionless point on the rotating display can represent a moving physical wave. We must transform both the energy and the measuring instruments when we use this display.""")
+graduate()
+define(r"""Use the regular axis, open end and two marked orthogonally transitive symmetries on \(\mathbb R^2\times S^1\). The end clock reads proper time \(L_*t\). Let \(H=L_*\sqrt{\Lambda/3}>0\), \(a_t=e^{Ht}\), \(h=\hbar/C_*>0\), with action unit \(C_*>0\). For the two moving profile pairs \(X_i,U_i\) of stretch and shear use
+\[
+ Z_i=(k\widehat X_i+\mathrm i\widehat U_i)/\sqrt{2k},\quad
+ \mathfrak h=\bigoplus_{i=1,2}L^2((0,\infty),k^{2i-1}dk;\mathbb C).
+\]
+Hats are radial Fourier transforms in \(2i\) auxiliary dimensions. Write \(\mathcal X={\rm Dom}(k)\) with norm \(\|v\|+\|kv\|\), and \(d(v)=\|\sqrt k v\|^2\). Inner products are linear in the second slot.""")
+consequence('427 448 449 450 451 452 454 458 459 468',r"""Let \(E_t=M_{t,0}\) be the full linearized transfer, \(C_t=e^{-\mathrm i k\sigma_t}E_t^{-1}\), \(\sigma_0=0,\ \dot\sigma_t=\gamma_t=a_t+a_t^{-1}+a_t^{-3}\). Thus \(V=C_t Z\). These maps and inverses are strongly continuous and locally uniformly bounded on \(\mathfrak h,\mathcal X\). In the common Fock coordinates \(I_t=\Gamma(C_t)\) an original probe \(f\) becomes \(\mathsf F_t f=C_t^{-\mathsf T}f\), using the real transpose.""")
+consequence('412 414 427 458 459 466 467',r"""With \(S_{a_t}\) identity on stretch and \({\rm diag}(a_t,a_t^{-1})\) on shear, the Hamiltonian in these coordinates is
+\[
+ \mathcal G_t(V)=\gamma_t d(V)+\mathcal F_t(Z)-\mathcal D_t(Z),\qquad
+ \mathcal D_t(Z)=a_t^{-1}d(S_{a_t}Z).
+\]
+Here \(\mathcal F_t\) is the full nonlinear energy of the moving rings. The subtraction accounts for the two coordinate changes without counting free motion twice. The symplectic form is \(2{\rm Im}\langle\cdot,\cdot\rangle\).""")
+
+section('Test the nonlinear Einstein equation')
+school()
+consequence('296 410 412 416 467 470 471',r"""To test a proposed history, vary one profile over a narrow range of radii. Recompute how that change affects the geometry of all the rings outside it. The energy change must match the observed rate of change of the conjugate reading. Varying the momentum tests the rate of change of the profile.""")
+graduate()
+define(r"""Write \(D_0=(X_1,U_1,X_2,U_2)\) for the profile tuple on this page, independent of the quadratic energy notation. Test against \(\delta=(\xi_i,\zeta_i)_{i=1,2}\), smooth even compactly supported variations in radius \(\rho\). Define
+\[
+ \mathcal R_\delta(t)=
+ \sum_i\int_0^\infty(\dot X_i\zeta_i-\dot U_i\xi_i)\rho^{2i-1}d\rho
+       -D\mathcal F_t(D_0)[\delta] .
+\]""")
+consequence('296 297 410 411 412 416 459 467 470',r"""The cotangent lift and Fourier pairing give precisely Hamilton's equations when these residuals vanish for every test. The first term is \(2{\rm Im}\langle\dot Z,\delta Z\rangle\). Momentum and configuration tests are independent. For regular classical profiles the weak identities give the reduced equations by integration by parts. The Hamiltonian uses the radial Einstein constraints at each time.""")
+consequence('296 297 408 410 412 413 470 471',r"""In detail pull the radial equation back to \(\rho\). Denote by \(J=\partial_\rho r\) the current radial Jacobian and put \(e=J E(r)\), \(c=J(H/a_t)e^{\phi/2}rj\). Here \(E\) is radial wave density and \(rj\) is the signed current of the lifted data. Use
+\[
+ y'=-e y+c,\quad y(0)=1,\qquad
+ (\delta y)'=-e\,\delta y-y\,\delta e+\delta c,\quad\delta y(0)=0,
+\]
+\[
+ D\mathcal F_t[\delta]=2a_t\int_0^\infty(e\,\delta y+y\,\delta e)\,d\rho .
+\]
+Primes here are radial. The variation includes \(J\) and the changing radius. Dropping the first term of the integral would lose the response outside the perturbed ring. These identities follow by differentiating the integrating factor solution and the energy \(2a_t\int y e\,d\rho\).""")
+
+section('Regular histories and compact tests')
+school()
+consequence('413 416 448 470 471 488',r"""We limit how rapidly the profiles and their derivatives change and how close the radial grid comes to folding. On a finite stretch of time these bounds let us compare all allowed histories using a finite list to any prescribed accuracy. Longer stretches can have larger bounds.""")
+graduate()
+define(r"""Write each profile as \((1-u)^3 w(t,u)\), \(u=\rho^2/(1+\rho^2)\). For each positive integer \(j\), on \([-j,j]\times[0,1]\) require each \(w\) to have \(C^2\) norm plus Lipschitz seminorm of the second derivatives at most an integer \(m_j\). Require the radius scale \(b_0+(1-b_0)e^{X_1/2}\), \(b_0=e^{-Ht}\), the Jacobian \(J\) and \(y\) to be at least \(1/m_j\). These are bounds on trial histories. Zero profiles are allowed.""")
+assume(r"""Our targets are classical histories satisfying the reduced Einstein equations, regularity and boundary conditions of the open chart, with some such bounds on each interval. For the initial-data-only selection statement require uniqueness among the bounded paths satisfying all the test equations. We do not assume convergence of any discretized classical dynamics.""")
+consequence('408 410 412 413 416 422 448 449 470 471',r"""On \([-J_*,J_*]\) impose all bounds through \(j=J_*\). This set is compact in \(C^2\). Equicontinuity of the second derivatives and integration give convergent subsequences, preserving the Lipschitz bounds. The scale and Jacobian tests are closed. The lift gives \(e,c\) continuous with uniform integrable tails bounded by a constant times \((1+\rho)^{-5}\) for large radius. In fact the profiles are \(O(\rho^{-6})\), their first derivatives \(O(\rho^{-7})\), \(e=O(\rho^{-9})\) and \(rj=O(\rho^{-5})\). The same estimates hold for variations in bounded profile sets. Near the axis evenness and the radial powers give bounded integrands. The integrating factor gives uniform continuity of \(y\) and each fixed test variation on these compact sets. Thus its margin is closed and each residual depends continuously on the path in uniform time norm.""")
+consequence('416 422 448 449 452 468 471',r"""The map to \(V(t)\) is continuous into \(C([-J_*,J_*],\mathcal X)\). At low frequency use the uniform spatial \(L^1\) bounds in the Fourier formula. At high frequency use two spatial derivatives for \(X_i\) and one for \(U_i\) in \(L^2\). The compactification supplies both. Then apply the weighted bounds on \(C_t\).""")
+
+section('Build a finite list before choosing the state')
+school()
+consequence('467 470 471 472 488',r"""At each accuracy make a list of possible histories. Reject entries that fail any of the first tests. Every true history within the bounds for that list still has a nearby entry. A surviving entry may be inaccurate, so at the next accuracy we require more tests and smaller errors. The list is shared by all initial data.""")
+graduate()
+define(r"""Choose countably many radial tests dense on each bounded support in the \(C^1\) norm, allowing a slightly larger support. Approximate the odd derivative on a larger symmetric interval by odd rational polynomials using antisymmetrization. Integrate with a rational approximation to the central value and apply a fixed smooth even cutoff supported in that larger interval and equal to one on the original support. This gives even smooth tests including at the axis. At level \(n\) take every integer \(1\le J_*\le n\) and every list \(1\le m_j\le n\) through \(J_*\). Use the preceding compact trial set for each such box of bounds.""")
+consequence('467 468 470 471 488',r"""Take a finite net from the set itself, with distance below \(1/n\) simultaneously in \(C^2\), in the uniform \(\mathcal X\) norm of \(V\), and in each of the first \(n\) residuals in uniform time norm. A finite product of continuous images of this compact domain gives the net. Retain entries with
+\[
+ \max_{\ell\le n}\sup_{|t|\le J_*}|\mathcal R_{\delta_\ell}(t)|\le 1/n .
+\]
+Every genuine solution in that set has a retained neighbor. The finite list is defined by compactness and the equations. It does not require a list of exact Einstein solutions. Evaluating the suprema is an existence prescription.""")
+consequence('470 471 472 488',r"""We may choose the nets by a fixed rule. For example cover the compact image, including the original profiles, by the first finite subcover from enumerated balls with centers in a countable dense ambient set and radii below \(1/(3n)\). From each closed ball meeting the image select one point by successively minimizing a countable separating family of continuous real coordinates. Compact nested intersections and separation give a unique point. Empty trial sets need no entries.""")
+assume(r"""This construction uses whole trial paths in designing and selecting the quantum packets. It is a mathematical approximation of the boundary and evolution equations, with no claim of a practical initial value algorithm. No numerical integrator is used.""")
+
+section('Select once at the initial time')
+school()
+consequence('471 472 478 486 488',r"""A single entry must work for the whole run. If a regular solution is unique within our bounds, choose an entry using the starting data and those bounds. If two solutions start at the same place, specifying the desired history may be necessary. The choice is made before the state evolves.""")
+graduate()
+consequence('468 470 471 472 488',r"""Fix a complete target with bounds \(m_j\). For level \(n\) use the largest \(J_*\le n\) such that all bounds through \(J_*\) are at most \(n\). This tends to infinity, even when the bounds grow rapidly. Ignore finitely many empty initial levels. For the existence statement choose a retained neighbor of the target restricted to this interval. Its \(V\) path differs by less than \(1/n\) in the uniform graph norm.""")
+consequence('467 470 471 488',r"""For selection using only bounds and initial data, among retained entries in this same box of bounds take one minimizing the initial \(C^2\) distance of the spatial profiles \(w(0,\cdot)\), with fixed tie breaking. The distance tends to zero by comparison with the retained neighbor. From any subsequence extract a further subsequence converging in \(C^2\) on each fixed interval by the local bounds and diagonal extraction. Every fixed residual tends to zero there. Continuity in the path and in the test on bounded support yields all the equations in the limit. The initial data and margins pass to the limit. With uniqueness in this class every subsequential limit equals the target. Compactness now gives convergence of the whole selected sequence on every fixed interval, including in the uniform \(\mathcal X\) norm of \(V\).""")
+consequence('468 471 472 478 488',r"""For a single window \([-J_*,J_*]\) with integer \(J_*\), keep its bounds fixed and use uniqueness on that window for selection from the initial data. For either rule denote the retained rotating path by \(v_n\). The next steps construct the same quantum Hamiltonian for all entries, including entries in different boxes. Their initial packet centers will be within \(1/n\) of their respective \(v_n(0)\).""")
+figure('path-windows','471 472 488',r"""\textbf{One sequence of intervals.} The inner window stays fixed while longer tests become available. Each horizontal segment represents one initialization. Checks 471, 472 and 488.""",r"""
+\begin{tikzpicture}[x=1.33cm,y=.63cm,font=\sffamily\small]
+\fill[mist](-1,-.48) rectangle (1,3.9);
+\foreach \i in {1,2,3,4}{
+\draw[sea,very thick](-\i,\i-.8)--(\i,\i-.8);
+\foreach \x in {-\i,\i}{\fill[sea](\x,\i-.8)circle(1.75pt);}
+\fill[rust](0,\i-.8)circle(2pt);}
+\node[above]at(0,3.85){fixed window};
+\node[below]at(0,-.46){time zero};
+\node[right]at(4.15,3.2){longer run};
+\end{tikzpicture}""")
+
+section('Keep the positive quantum evolution')
+school()
+consequence('419 420 459 460 461 462 465 469 473',r"""We keep the same energy rule and change how its free coefficients are chosen. First approximate the energy closely. Then use the remaining tolerance to control its slope and curvature along finitely many curves. They determine, respectively, the speed of the wave and one way a quantum packet can change shape.""")
+graduate()
+define(r"""Use the same compact energy tests at level \(n\) as in the Hilbert family, including the zero labels and the pure stretch tests. On the nonzero part put \(L=\log(\mathcal G_t/(\gamma_t d))\) and assign zero on the separately adjoined zero labels. Use the same real sums
+\[
+ b(t,v)=\sum_f c_f(t)e^{2\mathrm i{\rm Re}\langle f,v\rangle},
+ \quad c_{-f}=\overline{c_f},\quad b(t,0)=0,\quad
+ \sup|b-L|<1/(96n)
+\]
+on those tests. Coefficients are polynomials in time. Probes are complex step functions of bounded frequency support separated from zero.""")
+consequence('418 419 420 438 439 461 462 463 465 473',r"""In the common symmetric Fock space \(\mathscr F\) write
+\[
+ W_h(f)=e^{\mathrm i\sqrt h(a^\dagger(f)+a(f))},\quad
+ B=\sum_f c_f(t)W_h(f),\quad T_b=e^B,\quad K_b=\gamma_t A_h^*(1\otimes T_b)A_h .
+\]
+Here \(a(f)\) is antilinear and the weighted removal map extracts one variable of frequency \(k\) with factor \(\sqrt{h k(m+1)}\) from sector \(m+1\). The last expression denotes the operator of the positive closed form on \({\rm Dom}(\sqrt{h\,d\Gamma(k)})\). Smoothness and common form bounds hold on every compact time interval for each fixed sum. The exact propagator \(Y_h\) solves \(\mathrm i h\dot\psi=K_b\psi\) and \(U_h(t,s)=I_t^*Y_h(t,s)I_s\).""")
+source('A. Balmaseda, D. Lonigro and J. M. Pérez-Pardo, arXiv:2112.11063','pp. 12–13, Assumption 3.8 and Theorem 3.10(v)',r"""We use the \href{https://arxiv.org/pdf/2112.11063}{strong solution statement} for the shifted form and remove the scalar phase. In particular operator-domain data may be compared by differentiating their evolution in norm.""")
+assume(r"""The sums constructed below are a selection within this family. No conclusion about a particular earlier enumeration is assumed.""")
+
+section('Which derivatives matter?')
+school()
+consequence('467 473 474 482 483',r"""The first derivative determines the velocity. For a quantum packet an additional term can create two waves at once. We can cancel it without changing the velocity. This uses only part of the second derivative. The ordinary oscillator still rotates.""")
+graduate()
+define(r"""For a real smooth function of \(v\), write \(u_b=\partial_{\bar v} b\) so that \(Db[w]=2{\rm Re}\langle u_b,w\rangle\). In orthonormal complex coordinates \(\partial_{\bar v_j}=(\partial_{x_j}+\mathrm i\partial_{y_j})/2\), \(v_j=x_j+\mathrm i y_j\). Write \(L_b=\partial_{\bar v}^2 b\) for the symmetric tensor of two such derivatives. We use functions of finitely many linear readings, so this tensor has finite rank. Set \(p=kv\), \(d=d(v)\), \(\alpha=\gamma_t e^{b(t,v)}\).""")
+consequence('467 473 474 476 482',r"""For a phase with coefficient \(\lambda_f=c_f(t)e^{2\mathrm i{\rm Re}\langle f,v\rangle}\), its contributions are \(\lambda_f\mathrm i f\) and \(\lambda_f(\mathrm i f)^{\otimes2}\). The real energy \(g_b=\alpha d\) has Hamilton equation and pure second derivative
+\[
+ \mathrm i\dot v=\alpha(p+d u_b),\qquad
+ \partial_{\bar v}^2 g_b=\alpha\,\mathcal P_b,
+\]
+\[
+ \boxed{\mathcal P_b=d(L_b+u_b^{\otimes2})+
+                   p\otimes u_b+u_b\otimes p.}
+\]
+Indeed \(\partial_{\bar v}d=p\) while its derivative in another barred direction is zero. Differentiate first on bounded frequency directions and extend the displayed expressions for \(v\in\mathcal X\). The tensor products are complex bilinear.""")
+consequence('467 473 474 475 482',r"""Along a smooth nonzero curve \(q\) prescribe the value of \(b\) first. Evaluate \(p,d,\alpha\) there. The choices
+\[
+ u_*=(\mathrm i\dot q/\alpha-p)/d,\qquad
+ L_*^{\rm pair}=-u_*^{\otimes2}-(p\otimes u_*+u_*\otimes p)/d
+\]
+then give exactly the desired velocity and \(\mathcal P_b=0\). The superscript distinguishes a tensor from the physical length unit. No mixed second derivative is prescribed.""")
+
+section('Separate finitely many curves')
+school()
+consequence('471 472 474 475 488',r"""Two curves can cross and ask the energy for different slopes at the same point. We give each approximate curve a tiny component in its own unused frequency interval. These components keep the curves apart and disappear in the classical limit. They can still distinguish quantum preparations.""")
+graduate()
+consequence('448 471 472 478 488',r"""At level \(n\), approximate each retained \(V\) path on its own interval by a polynomial in \(t\) with values in a finite span of step vectors supported on compact frequency bands away from zero. Use error below \(1/(3n)\) in \(\mathcal X\). Indeed cut time into small pieces by uniform continuity, interpolate approximated values linearly, then approximate the scalar weights by polynomials. Step vectors are dense in the weighted \(L^2\) graph norm by truncation and simple function approximation. Continue the polynomial over \([-n,n]\).""")
+consequence('471 472 474 475',r"""There are finitely many such polynomials for that level. Give each its own disjoint bounded frequency band outside the union of their supports. Add there a constant-in-time nonzero step vector of graph norm less than \(1/(3n)\). Denote the curves by \(q_j(t)\) with a local list index \(j\). Orthogonality of the additional components gives a positive minimum distance from zero and from one another at equal times in \(\mathfrak h\). No lower bound uniform in \(n\) is required. Each approximation remains within \(1/n\) on its own interval.""")
+figure('path-separate','471 472 474 475',r"""\textbf{Separating two trial paths.} The left projection hides the extra component. The right projection shows two different values of a separating reading. The separation can be arbitrarily small at any fixed level. Checks 471, 472, 474 and 475.""",r"""
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \x/\s in {0/{original reading},6.35/{extra reading}}{
+\draw[slate,-{Stealth}](\x,0)--(\x,2.65)node[right]{\s};
+\draw[slate,-{Stealth}](\x,0)--(\x+4.65,0)node[right]{\(t\)};}
+\draw[very thick,sea](.22,.48)--(4.25,2.13);
+\draw[very thick,rust](.22,2.13)--(4.25,.48);
+\fill[ink](2.235,1.305)circle(2.1pt);
+\draw[very thick,sea](6.57,1.8)--(10.6,1.8);
+\draw[very thick,rust](6.57,.68)--(10.6,.68);
+\draw[ink,{Stealth}-{Stealth}](8.55,.74)--node[right]{separation}(8.55,1.74);
+\end{tikzpicture}""")
+assume(r"""The extra components are ordinary wave modes. Their size relative to \(\sqrt h\) need not tend to zero. This deliberate encoding restricts the convergence claim to prepared states.""")
+
+section('Interpolate the local derivatives')
+school()
+consequence('460 469 472 473 474 475 476',r"""A narrow change to a graph can adjust its slope by a prescribed amount while changing its height very little. We perform such changes in disjoint neighborhoods. The result is a single energy function for the entire list.""")
+graduate()
+consequence('422 460 471 472 474 475',r"""First choose a baseline sum \(b_0\) with \(b_0(t,0)=0\) and error below \(1/(384n)\) on the energy tests by the same separating algebra argument. Here \(b_0\) denotes a function, independent of the radial scale notation. Use its values on all the \(q_j\), even outside those tests. The prescribed \(u_*,L_*^{\rm pair}\) vary smoothly in time because every \(d(q_j)\) is positive.""")
+consequence('472 473 474 475',r"""Work in a finite complex subspace \(P\) containing the baseline probes, the polynomial coefficients of the curves and those coefficients multiplied by \(k\). It contains all the required directions. Denote orthogonal projection by \(\Pi\). At \(q_j\) let \(r=u_*-u_{b_0}\) and \(S=L_*^{\rm pair}-L_{b_0}\). In orthonormal coordinates put \(w=\Pi v-q_j(t)\). Add to the baseline
+\[
+ \chi(\|w\|^2/\delta^2)
+ \left(2{\rm Re}\langle r,w\rangle+
+        {\rm Re}\sum_{\ell,m} S_{\ell m}\bar w_\ell\bar w_m\right).
+\]
+Use a smooth cutoff \(\chi\) between zero and one, equal to one near zero and zero for arguments at least one. The added value is zero at the center. Its first and second barred derivatives there are \(r,S\). Indeed the linear part is \(\sum_\ell(r_\ell\bar w_\ell+\bar r_\ell w_\ell)\). Only the monomials in barred variables contribute. Symmetry cancels the factor \(1/2\) in the quadratic.""")
+consequence('460 469 472 474 475 476',r"""Take \(\delta\) below a third of the separation, including from zero. The corrections have disjoint supports in the projected variables. Their size is at most \(2\delta\|r\|+\delta^2\|S\|\), uniformly small by compact time and finiteness of the list. Make this below \(1/(384n)\). Denote the resulting smooth cylindrical function by \(b_*\). Each \(q_j\) solves its center equation exactly and has zero pair tensor. The zero label is unchanged.""")
+source('J. Schenker, Functional Analysis Lecture Notes','p. 127, Theorem 19.2',r"""Use the \href{https://apps.math.msu.edu/PageSpace/pb/jeffrey-schenker/Teaching/920Notes.pdf}{real Stone--Weierstrass theorem} on compact sets for the baseline approximation.""")
+
+section('Return to admissible phase sums')
+school()
+consequence('451 460 475 476 477 478',r"""The smooth local corrections are convenient for the proof. The quantum rule uses sums of phases. To return to that rule we approximate the corrections, their slopes and their relevant curvatures together. The accuracy can depend on the entire finite list.""")
+graduate()
+consequence('451 460 472 475 476 478',r"""At fixed \(n\) take a ball in \(\mathcal X\) containing the energy tests and a neighborhood of all the curves. In the finite real coordinates of \(P\) choose a cube strictly containing the projected ball. Multiply the local corrections by a smooth cutoff equal to one there and supported inside a larger cube, then extend periodically from the larger cube. Their Fourier sums converge uniformly with at least two space derivatives and one time derivative, including mixed derivatives, for \(|t|\le n\). Indeed repeated spatial integration by parts bounds each coefficient and its time derivative by \(C_N(1+|m|)^{-N}\) for arbitrary \(N\). Take \(N\) larger than the real dimension plus four. The absolutely convergent series represents the function by density of trigonometric polynomials applied to their difference.""")
+consequence('451 460 473 475 476 478',r"""The Fourier phases are \(e^{2\mathrm i{\rm Re}\langle f,v\rangle}\) with \(f\in P\). For a finite partial sum approximate the time coefficients in \(C^1\) by polynomials, approximating derivatives then integrating. Approximate each probe in \(\mathcal X\) by step functions of bounded support away from zero. For the polynomial curves all directions in \(P\) belong to \(\mathcal X\). The value, gradient and pure second tensor formulas contain only scalar phases and products of at most two probes. Thus the substitutions give uniform convergence on the graph ball, also for gradients in \(\mathcal X\) and their first derivatives as maps on it. Preserve conjugate pairing and subtract the sum's value at zero to enforce the exact normalization.""")
+consequence('460 474 475 476 478',r"""This gives admissible sums approaching \(b_*\) to arbitrary accuracy in those norms. The subtracted correction tends to zero with its time derivative. Rational perturbations can be included before pairing. Leave the total static error below \(1/(192n)\) with strict slack. It remains to show that approximate matching of the derivatives actually controls the centers. Errors in velocity cannot simply be divided by \(\sqrt h\).""")
+
+section('Control the unbounded frequency term')
+school()
+consequence('467 473 477 478',r"""A very high frequency can amplify a small clock error. We give the equation a temporary clock that turns the free part at a known rate. Undoing this free rotation leaves an equation with ordinary bounds on differences. At the end we return to the original time.""")
+graduate()
+consequence('467 473 477 478',r"""Use \(\mathrm i\dot z=\alpha(kz+d(z)u_b)\) with \(\alpha=\gamma_t e^{b(t,z)}>0\). Along a solution put \(d\tau/dt=\alpha\), \(\tau(0)=0\), \(w=e^{\mathrm i k\tau}z\). Solve the following system instead, with \(z=e^{-\mathrm i k\tau}w\),
+\[
+ \boxed{\frac{dt}{d\tau}=\frac1{\gamma_t e^{b(t,z)}},\qquad
+ \frac{dw}{d\tau}=-\mathrm i e^{\mathrm i k\tau} d(z)u_b(t,z).}
+\]
+The equation is on \(\mathbb R\times\mathcal X\). The multipliers are strongly continuous isometries for the graph norm. For \(z,v\in\mathcal X\), \(|Dd(z)[v]|\le2\|kz\|\|v\|\), giving a bounded functional of \(v\) on \(\mathfrak h\) by extension. The coefficient and gradient estimates just proved give local Lipschitz bounds in \(t,w\) uniform over sufficiently accurate approximants. Continuity in \(\tau\) suffices.""")
+consequence('473 476 477 478',r"""On a small closed ball the integral equation maps continuous paths into the ball when the time length times the speed bound is smaller than its radius, and is a contraction when the length times the Lipschitz bound is below one. Iteration gives a unique solution there. Returning to \(z\) gives a continuous graph path differentiable in \(\mathfrak h\), by the strong derivative of the rotation on \({\rm Dom}(k)\). This reasoning requires no derivative of a rotation in operator norm.""")
+consequence('472 474 477 478',r"""For \(b_*\) these solutions from \(q_j(0)\) are precisely the reparametrized curves. Extend a short distance past the required endpoints by local existence. In constructing \(b_*\) and its approximants one may start on \([-n-1,n+1]\) instead. Polynomial curves with the constant separating components remain separated there.""")
+
+section('Keep errors small for an entire run')
+school()
+consequence('472 474 476 477 478 484',r"""For each finite list, first choose how accurately the new wave centers must follow their trial curves. Only after this comparison succeeds do we choose how small the quantum scale must be. No common stability constant is needed for lists of increasing size.""")
+graduate()
+consequence('476 477 478',r"""For a fixed extended reference solution cover its graph by a bounded neighborhood with the preceding estimates, enlarging the approximation ball first. Up to first exit, if the vector fields differ by at most \(\epsilon\) there and have Lipschitz bound \(C\), the distance from equal initial data satisfies
+\[
+ D(\tau)\le \epsilon|\tau|+
+ C\left|\int_0^\tau D(r)\,dr\right|
+ \quad\Longrightarrow\quad D(\tau)\le\epsilon|\tau|e^{C|\tau|}.
+\]
+Iterate the integral inequality, bounding ordered integration volumes by \(|\tau|^j/j!\). For small enough \(\epsilon\) this prevents exit. Local extension covers the required compact interval in both directions.""")
+consequence('473 474 476 477 478',r"""The clock derivatives have a common positive lower bound on that neighborhood. Thus the inverse clocks converge uniformly by the mean value inequality, with the endpoint extension ensuring coverage. Strong continuity of rotations is uniform on compact sets of vectors by finite nets. Returning to \(t,z\) gives uniform graph convergence. The pair tensor also converges uniformly since \(kz,d,u_b,L_b\) do. In particular the product \(\alpha\mathcal P_b\) tends to zero on the approximate solutions.""")
+consequence('472 474 477 478 482 484 485',r"""There are only finitely many curves at level \(n\). Choose one admissible sum, with slack for both tests, so its exact centers from their respective \(q_j(0)\) obey on \([-n,n]\)
+\[
+ \sup_t\|z_j(t)-q_j(t)\|_{\mathcal X}<1/n,\qquad
+ \sup_t\|\alpha\mathcal P_b(t,z_j(t))\|<1/n^2 .
+\]
+The tensor norm is the Hilbert tensor norm. The next calculation explains the different tolerances. The centers used here follow the exact auxiliary equation of the chosen sum. Substituting the original trial paths directly into the quantum evolution would leave an uncontrolled first-order term.""")
+
+section('Move the packet to the vacuum')
+school()
+consequence('418 421 438 465 479 480 482',r"""Center the coordinates on the wave we expect to see. The reference packet becomes the empty state in these coordinates. We can sort the resulting error by how many quanta it creates from the empty state. The parts with zero, one and two quanta play different roles.""")
+graduate()
+define(r"""Write \(\Omega\) for the unit Fock vacuum. With \(z\in\mathcal X\) use the Weyl displacement
+\[
+ \mathscr D_z=W_h(-\mathrm i z/h),\qquad
+ \Psi_z=\mathscr D_z\Omega
+   =e^{-\|z\|^2/(2h)}\bigoplus_{m\ge0}
+       (z/\sqrt h)^{\otimes m}/\sqrt{m!}.
+\]
+All vectors here are in common coordinates. For the time being work at a fixed level and suppress \(t\). Put \(T_z=\mathscr D_z^* T_b\mathscr D_z\).""")
+consequence('418 421 428 438 479 480',r"""The Weyl product with phase \(-h\,{\rm Im}\langle f,g\rangle\) gives
+\[
+ \mathscr D_z^* W_h(f)\mathscr D_z=
+       e^{2\mathrm i{\rm Re}\langle f,z\rangle} W_h(f),\qquad
+ T_z=\exp\left(\sum_f\lambda_f W_h(f)\right).
+\]
+In particular the phase has the sign used in the classical coefficient. The conjugate pair rule makes \(T_z\) positive. Put \(\mu_z=\langle\Omega,T_z\Omega\rangle\), a real scalar.""")
+consequence('417 421 438 439 442 465 479 482',r"""Since \(A_h\Psi_z=\sqrt k z\otimes\Psi_z\), the adjoint acting back gives \(\sqrt h\,a^\dagger(kz)T_b\Psi_z\). Its domain follows from the displaced-word graph estimate, or from the particle-number bound below after undoing the displacement. Conjugating creation adds the scalar \(\langle z,kz\rangle/\sqrt h\). Therefore
+\[
+ \boxed{\mathscr D_z^*K_b\Psi_z
+    =\gamma_t\big(d+\sqrt h\,a^\dagger(p)\big)T_z\Omega.}
+\]
+We need a norm approximation of \(T_z\Omega\) strong enough to allow the creation operator in this identity.""")
+
+section('Bound every displaced word')
+school()
+consequence('421 438 439 479 480 481',r"""Multiplying phase operators adds their displacements but also contributes a phase. We keep track of both effects. An exponential includes products of all lengths. The factorial in its series keeps the sum of the error bounds finite.""")
+graduate()
+define(r"""For the number operator \(N\), multiplication by the sector index, use \(\|\psi\|_+=\|(N+1)^{1/2}\psi\|\). For a word \(f_1,\ldots,f_j\) put \(F=\sum_r f_r\), \(S=\sum_r\|f_r\|\) and \(\theta=-\sum_{r<s}{\rm Im}\langle f_r,f_s\rangle\). Let \(\Pi_m\) project onto sector \(m\).""")
+consequence('418 428 479 480 481',r"""The ordered product \(W_h(f_1)\cdots W_h(f_j)\Omega\) has sector \(m\) equal to
+\[
+ e^{\mathrm i h\theta-h\|F\|^2/2}
+ \frac{(\mathrm i\sqrt h F)^{\otimes m}}{\sqrt{m!}} .
+\]
+Since \(\|F\|\le S,\ |\theta|\le S^2/2\), the scalar differs from one by at most \(\min(2,h S^2)\) using the exponential along the line segment. Keep the vacuum component exactly. In sectors one and two replacing the scalar by one costs at most \(C h^{3/2} S^3\) in the plus norm. For sector two use \(\min(2,h S^2)\le 2\sqrt h S\).""")
+consequence('421 439 480 481',r"""Set \(x=h\|F\|^2\). The squared plus norm from sectors \(m\ge3\) is
+\[
+ e^{-x}\sum_{m\ge3}(m+1)x^m/m!\ \le\ C x^3 .
+\]
+For \(x\le1\), use \(m+1\le m(m-1)(m-2)\) on this tail and sum the third factorial moment. For \(x\ge1\), use the full sum \(1+x\le 2x^3\). This proves the same error order for the remaining sectors. Finally \(\|a^\dagger(p)\psi\|\le\|p\|\|\psi\|_+\) by symmetric projection of each tensor. Thus no norm estimate here requires an upper cutoff on particle count.""")
+
+section('Sum the one and two quantum terms')
+school()
+consequence('439 473 476 480 481 482',r"""There are two ways a product can supply two quanta. Both can come from one factor, or one can come from each of two factors. Counting only one of these possibilities would change the curvature needed to guide the packet.""")
+graduate()
+define(r"""For each fixed sum take \(M_r=\sup_{|t|\le n}\sum_f |c_f(t)|\|f\|^r\) for \(r=0,1,2,3\), using weight one for \(r=0\). Write \(u=u_b(t,z)\) and \(L_b=L_b(t,z)\). A vector and a symmetric pair in a Fock sum stand for components in sectors one and two.""")
+consequence('439 473 476 480 481',r"""At length \(j\), first use word weights \(\prod_r\lambda_{f_r}\) without the factorial. Summing \(\mathrm i F\) with those weights gives \(j b^{j-1}u\). For the tensor square the result is
+\[
+ j b^{j-1}L_b + j(j-1)b^{j-2}u^{\otimes2}.
+\]
+Omit terms with too few slots. Indeed each selected slot contributes one derivative, or both derivatives when the slots agree. The unused slots each sum to \(b\). Summing with \(1/j!\) gives
+\[
+ T_z\Omega=\mu_z\Omega+e^b\sqrt h\,u+
+      \frac{h e^b}{\sqrt2}(L_b+u^{\otimes2})+\mathcal E,\qquad
+ \|\mathcal E\|_+\le C_n h^{3/2}.
+\]""")
+consequence('439 480 481 482 485',r"""For absolute convergence use \(S^3\le j^2\sum_r\|f_r\|^3\). The total error constant is bounded by a universal factor times
+\[
+ M_3\sum_{j\ge1}j^3 M_0^{j-1}/j!
+       =M_3(1+3M_0+M_0^2)e^{M_0}.
+\]
+This also justifies termwise summation in the plus norm, including the lower sectors. The same argument with \(S^2\) bounds \(|\mu_z-e^b|\) by \(h M_2(1+M_0)e^{M_0}\). We retain \(\mu_z\) exactly in the phase because a scalar error of order \(h\) can accumulate a finite angle.""")
+
+section('Match the force and the pair tensor')
+school()
+consequence('473 474 481 482 483 484',r"""After moving the packet to the origin, one part of the Hamiltonian changes its phase. Another moves its center. A third can change its shape. Matching the phase and motion exactly leaves a small shape error and a still smaller remainder.""")
+graduate()
+consequence('473 474 479 481 482',r"""Use \(a^\dagger(p)u=(p\otimes u+u\otimes p)/\sqrt2\) on sector one. In the identity for the displaced generator, replacing \(\mu_z\) by \(e^b\) only in the creation term costs \(O_n(h^{3/2})\) since \(p\) stays bounded on the center curves. On the scalar term retain the exact expectation. For \(0<h\le1\) this gives
+\[
+ \begin{aligned}
+ \mathscr D_z^*K_b\Psi_z
+    &=\gamma_t d\mu_z\Omega+\sqrt h\,\alpha(p+d u)\\
+    &\quad +\frac{h\alpha}{\sqrt2}\mathcal P_b + r_h,\qquad
+ \|r_h\|\le C_n h^{3/2}.
+ \end{aligned}
+\]
+Indeed applying the creation term to sector two costs at most a constant times \(h^{3/2}\) by the plus estimate. The remaining constants depend only on bounds for \(\gamma_t,d,p\) and the four absolute moments. These constants may grow with \(n\).""")
+figure('path-sectors','473 474 481 482 483 484',r"""\textbf{Terms after displacement.} The displayed powers precede division by \(h\) in the evolution estimate. The coefficient of the pair term can be made arbitrarily small at each level. Checks 473, 474 and 481 through 484.""",r"""
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+\foreach \y/\name/\v/\c/\act in {3/vacuum/1/sea/{choose phase},2/one quantum/{\sqrt h}/sea/{follow center},1/two quanta/h/rust/{control curvature},0/remainder/{h^{3/2}}/ink/{bound the norm}}{
+\node[anchor=east]at(0,\y){\name};
+\draw[thick,\c,-{Stealth}](.18,\y)--(1.72,\y);
+\node[draw=\c,rounded corners,minimum width=1.65cm,minimum height=.69cm,text=\c]at(2.7,\y){\(\v\)};
+\draw[thick,\c,-{Stealth}](3.68,\y)--(5.22,\y);
+\node[anchor=west,text=\c]at(5.33,\y){\act};}
+\end{tikzpicture}""")
+consequence('473 474 482 484',r"""The center equation controls the sector of size \(\sqrt h\). The pure barred tensor controls the sector of size \(h\). Its contribution would generally survive division by \(h\) even when all static energy tests pass.""")
+
+section('Follow one state for the whole interval')
+school()
+consequence('462 482 483 484',r"""We have an explicit moving packet and a bound on how badly it misses the quantum equation at each time. Since the exact evolution preserves length, it cannot amplify an error already made. Adding the errors over the entire interval bounds the distance from the exact state.""")
+graduate()
+consequence('479 482 483',r"""Let \(z(t)\) be an exact auxiliary center from the chosen sum. For a real phase \(S(t)\) put \(\Phi(t)=e^{\mathrm i S(t)/h}\Psi_{z(t)}\), \(S(0)=0\). Differentiate the normalized coherent series. After displacement,
+\[
+ e^{-\mathrm i S/h}\mathscr D_z^*\mathrm i h\dot\Phi=
+ (-\dot S-{\rm Im}\langle z,\dot z\rangle)\Omega+
+                  \mathrm i\sqrt h\,\dot z .
+\]
+Indeed normalization subtracts \({\rm Re}\langle z,\dot z\rangle/h\) from the scalar in the ordinary derivative, and displacement of the creation term adds \(\langle z,\dot z\rangle/h\). The series and its derivative converge locally in norm by factorial decay. Choose
+\[
+ \dot S=-{\rm Im}\langle z,\dot z\rangle-\gamma_t d\mu_z .
+\]
+The scalar and one-particle sectors now cancel to the displayed accuracy by the exact center equation.""")
+consequence('419 462 478 482 483 484',r"""The remaining residual is at most \(h\|\alpha\mathcal P_b\|/\sqrt2+C_n h^{3/2}\). These coherent states lie in the operator domains by the creation estimate. The exact solution from \(\Psi_{z(0)}\) is strong. Differentiate the squared norm of the difference. The self-adjoint term has zero real contribution, leaving at most twice the norm times the residual divided by \(h\). Integrate, regularizing the norm by adding a positive constant under its square root and then sending it to zero. For either time direction this yields
+\[
+ \boxed{\|Y_h(t,0)\Psi_{z(0)}-\Phi(t)\|
+ \le |t|\left(\frac{\sup\|\alpha\mathcal P_b\|}{\sqrt2}
+                         + C_n\sqrt h\right).}
+\]
+The supremum can be taken along the one center on the interval. No measurement or replacement of the state takes place.""")
+
+section('Make the two limits work together')
+school()
+consequence('465 476 478 481 482 484 485',r"""A complicated list may need a far smaller quantum scale than a short one. We wait until the scale is small enough for the whole list. The previous rule for changing levels uses the largest probe size. A very weak extra sine lets us set that size explicitly while keeping the important derivatives under control.""")
+graduate()
+define(r"""The previous schedule uses \(M_0\) at level \(n\), \(P_n=\max_f\|f\|\) including zero, and
+\[
+ A_n=e^{M_0}(1+M_0)(1+P_n),\qquad
+ s_n=(n\max_{j\le n} A_j)^{-2}.
+\]
+Use the largest \(n\) with \(h\le s_n\), or one when none exists. Thus \(n(h)\to\infty\).""")
+consequence('460 476 478 481 482 484 485',r"""Here is an explicit way to keep that schedule. After the strict center and pair tests at level \(n\), choose a fixed nonzero rational step probe \(f_*\) on a bounded band away from zero. Add
+\[
+ P^{-5}\sin(2P\,{\rm Re}\langle f_*,v\rangle)
+\]
+to \(b\) for a sufficiently large integer \(P\). The added sum is paired and vanishes at zero. Its derivatives of order \(r\le 3\) have bounds of order \(P^{r-5}\) on that fixed level, also with the needed graph weights on the gradient. The static and trajectory tests persist by their strict margins and the clock stability proof. The two new probe norms are \(P\|f_*\|\), eventually larger than any old one. Their contributions to \(M_r\) are \(P^{r-5}\|f_*\|^r\).""")
+consequence('465 478 481 482 484 485',r"""Consequently one common \(C_n\) in the packet bound works for all sufficiently large \(P\). The center graphs stay bounded and the moments stay bounded independently of \(P\). Take \(P\) so large that \(C_n/(nA_n)\le 1/n^2\). For \(h\le s_n\) this gives \(C_n\sqrt h\le1/n^2\). For all sufficiently small \(h\), the norm error for every entry throughout \([-n,n]\) is at most \(2/n\). Equivalently one could slow the schedule explicitly. The extra sine here is a disclosed choice of coefficients implementing that delay within the original rule.""")
+
+section('Read out the evolving state')
+school()
+consequence('454 468 478 484 485 486 487 488',r"""The true state is close to one moving packet all the way through the run. A phase measurement on that packet is sharply concentrated near the reading on its center. The center in turn stays near the classical wave. Adding these three errors gives the result.""")
+graduate()
+consequence('452 453 462 468 472 478 484 485 488',r"""Choose the entry of level \(n=n(h)\) as above. Use its initial center once,
+\[
+ \psi_h=I_0^*\Psi_{q_j(0)},\quad
+ \phi_h(t)=I_t U_h(t,0)\psi_h,\quad z_h(t)=z_j(t).
+\]
+The index \(j\) now denotes that entry. On each fixed interval \([-T,T]\) the selected window eventually covers it. The auxiliary centers start at \(q_j(0)\) and \(\sup\|z_h-V\|_{\mathcal X}\to0\) by the two approximation bounds and convergence of the retained entries. The packet estimate gives
+\[
+ \sup_{|t|\le T}\|\phi_h(t)-e^{\mathrm i S(t)/h}\Psi_{z_h(t)}\|\le2/n .
+\]
+This estimate concerns a coherent packet at the nearby center \(z_h(t)\). It need not hold at \(V(t)\) itself.""")
+consequence('421 451 454 468 479 484 485 486',r"""Set \(g=\mathsf F_t f\) and \(\lambda_t=e^{2\mathrm i{\rm Re}\langle f,Z(t)\rangle}\). The pairing gives \(\lambda_t=e^{2\mathrm i{\rm Re}\langle g,V(t)\rangle}\). The Weyl expectation on a coherent state equals its center phase times \(e^{-h\|g\|^2/2}\). Subtracting the center phase from the operator therefore costs \(\sqrt{2(1-e^{-h\|g\|^2/2})}\le\sqrt h\|g\|\) in vector norm. Thus
+\[
+ \boxed{\|(W_h(g)-\lambda_t)\phi_h(t)\|\le
+     4/n+\|g\|(\sqrt h+2\|z_h(t)-V(t)\|).}
+\]
+The local bound on \(\mathsf F_t\) proves the uniform assertion, also for probes that vary with time within the ball.""")
+consequence('454 486 487',r"""Conjugate every reading back to time zero by its exact propagator. Replace factors in an ordered product by their scalars starting at the right. Earlier factors in the written product have norm one, so the errors add. This proves convergence for every fixed finite number of time arguments, regardless of their order. It is a statement about operator products without intermediate state updates.""")
+
+section('Recover a complete classical history')
+school()
+consequence('410 412 471 486 487 488 490',r"""At no time do we ask the experimenter to reset the wave. For example we can follow a ring radius or the reconstructed radial geometry. We first approximate the desired reading by a finite collection of phase readings, then improve the accuracy. Which approximation to use depends on the regularity bounds.""")
+graduate()
+consequence('416 451 471 486 487 488 490',r"""On a fixed time window take all profiles in the compact trial class, evaluated at all the times in that window. Their image \((t,Z)\) is compact. The Fourier map of the two pairs is injective. Time and \(Z\) therefore recover the profiles continuously on this image by the compact-to-Hausdorff inverse theorem. In particular static functions of these profiles that are continuous in the stated topology can be tested.""")
+consequence('410 412 413 422 470 471 486 487 490',r"""For a real continuous reading \(A(t,Z)\) on this image, choose a real paired phase polynomial \(A_\epsilon\) with uniform error below \(\epsilon\), using time polynomials and original phase probes. Time distinguishes distinct times, and a scaled real inner product followed by a phase separates distinct amplitudes. The real approximation theorem applies. Replace phases by \(\pi_t(W(f))\), denoting the bounded self-adjoint result by \(\widehat A_{\epsilon,h}(t)\). The finite coefficient sums are bounded on the interval. The vector estimate gives
+\[
+ \limsup_{h\downarrow0}\sup_{|t|\le T}
+ \|(\widehat A_{\epsilon,h}(t)-A(t,Z(t)))U_h(t,0)\psi_h\|
+ \le\epsilon .
+\]
+The squared norm is the mean squared deviation about the classical value. Send \(\epsilon\downarrow0\) after this limit. The radial scale, the radius at a fixed label and \(y\) at that label satisfy this continuity condition by the lift and integrating factor estimates.""")
+consequence('467 470 471 488 490',r"""The full time-dependent limit is a solution of the nonlinear residual equations, either by the chosen target or by the compactness argument with uniqueness. This uses the full radial reconstruction, including its dependence on the current. The same preparations work on every fixed window of a complete path. There is no estimate here taking \(T\to\infty\) at fixed \(h\).""")
+assume(r"""The readout construction gives an iterated limit. Convergence for arbitrary unbounded operator representatives of the metric is \textbf{NOT COMPUTED}.""")
+
+section('A counterexample with the exact initial center')
+school()
+consequence('465 466 469 474 482 484 485 489',r"""Can agreement on the energy alone be trusted? We can keep every earlier energy tolerance and arrange that a nonempty packet barely moves on the rotating display. Einstein's equation requires it to move. This gives a direct test of why the selection rule matters.""")
+graduate()
+consequence('415 424 437 458 459 467 469 489',r"""Take a nonzero smooth compact stretch on an interior annulus, with all other profiles zero at \(t=0\). Denote its amplitude by \(v\). Put \(I=\tfrac14\int\rho(\partial_\rho X_1)^2d\rho>0\). At zero time \(C_0=1,\ \gamma_0=3\), and \(d(v)=2I\). The current is zero. Integrating the radial equation gives
+\[
+ \mathcal G_0(xv)=4I x^2+2(1-e^{-I x^2}),\qquad
+ \left.\frac d{dx}\mathcal G_0(xv)\right|_{x=1}
+    =4I(2+e^{-I})>0 .
+\]
+A stationary rotating path would require this derivative to equal \(2{\rm Im}\langle 0,v\rangle=0\). Thus \(V(t)=v\) fails the equation already at the initial time.""")
+consequence('469 473 474 475 476 477 478 482 484 485 489',r"""For a separate admissible sequence use only the constant curve \(q(t)=v\) on every level. It is separated from zero without any perturbation. Its \(v,kv\) are in \(\mathcal X\) by smooth compact support and the low-frequency estimate. The projection in the interpolation proof uses these two vectors directly. They can be approximated in graph norm by step probes. Now \(u_*=-kv/d\) and \(L_*^{\rm pair}=(kv)^{\otimes2}/d^2\) cancel both velocity and pair term. Stability, phase summation and the same schedule apply unchanged, starting exactly from \(v\) for every \(h\).""")
+consequence('454 465 466 468 484 485 486 489',r"""The original energy tests still pass. The limiting physical center of this evolution is \(C_t^{-1}v\). Any regular Einstein solution through these data has a different rotating derivative at zero. If such a solution exists on an interval, a scaled probe separates the two paths at a nearby time. Even without assuming such existence, the limiting path violates the displayed equation. This refutes automatic Einstein motion for this exact-center preparation. It does not exclude recovery by other nearby preparations for these same sums or establish existence of a complete nonzero solution.""")
+
+section('What the construction selects')
+school()
+consequence('469 472 478 484 485 486 488 489',r"""Two starting waves that look the same to a fixed instrument can still be very different quantum states. The extra component can help distinguish the preparations when it is large compared with \(\sqrt h\). That is why the proof specifies how the starting state is prepared.""")
+graduate()
+consequence('418 421 472 479 486 488 489',r"""For unit coherent packets, summing their inner products by sector gives
+\[
+ |\langle\Psi_v,\Psi_w\rangle|
+       =\exp[-\|v-w\|^2/(2h)] .
+\]
+A center error tending to zero controls bounded phase probes initially. It does not control the norm distance up to phase unless it is \(o(\sqrt h)\). Our additional components are small in graph norm but can be much larger than \(\sqrt h\). The proof gives a recovery sequence, meaning a choice of preparations for which convergence holds. It does not assert stability for all preparations with the same macroscopic initial data.""")
+figure('path-contrast','421 472 479 486 489',r"""\textbf{Initial overlap.} The horizontal coordinate is center separation divided by the packet scale. The vertical coordinate is absolute overlap. This graph follows from the coherent series, independently of the nonlinear evolution. Checks 421, 472, 479, 486 and 489.""",r"""
+\begin{tikzpicture}[x=2.35cm,y=3.05cm,font=\sffamily\small]
+\draw[slate,-{Stealth}](0,0)--(4.35,0)node[right]{\(\|v-w\|/\sqrt h\)};
+\draw[slate,-{Stealth}](0,0)--(0,1.2)node[above right]{absolute overlap};
+\foreach \y/\lab in {1/1,.5/{1/2}}{
+\draw[slate!30](0,\y)--(4,\y);\node[left]at(0,\y){\(\lab\)};}
+\foreach \x in {0,1,2,3,4}{\node[below]at(\x,0){\(\x\)};}
+\draw[sea,very thick,domain=0:4,samples=90] plot(\x,{exp(-.5*\x*\x)});
+\end{tikzpicture}""")
+consequence('461 462 463 467 478 484 490',r"""As controls, the vacuum is an exact solution for every level. With \(b=0\) in the free problem the phase multiplication on each particle sends any coherent packet exactly along the linear transfer. Neither control proves the interacting result. The interaction proof relies on the screened trial paths, derivative interpolation and level schedule.""")
+assume(r"""Recovery by other nearby preparations for the counterexample coefficients, exact-center convergence for the positive construction on all data and global nonlinear existence for general initial profiles are \textbf{NOT COMPUTED}.""")
+
+section('Tests of trajectory convergence')
+school()
+consequence('467 468 469 470 471 472 473 474 475 476 477 478 479 480 481 482 483 484 485 486 487 488 489 490',r"""The checks test the formulas used in the argument. For example we independently expand products in which two quanta come from the same factor or different factors. We also test the sign of the phase and the nonzero slope in the counterexample. The proofs handle the infinite sums and time intervals.""")
+graduate()
+path_topics=['Hamilton equation and normalization','State and probe pairing',
+ 'Static ripple and initial slope','Radial first variation',
+ 'Compact test estimates','Orthogonal separation',
+ 'Product derivatives','Force and pair cancellation',
+ 'Real Taylor correction','Phase derivatives',
+ 'Clock change and rotation','Perturbation estimates',
+ 'Displacement and phase sign','Ordered Weyl words',
+ 'Sector sums and tails','Pair creation tensor',
+ 'Coherent scalar phase','Integrated error',
+ 'Probe moments and schedule','Phase readout',
+ 'Ordered products','Residual comparison',
+ 'Stationary counterexample','Free control and deviations']
+table([('Check','Test','Per language')]+[(str(i),path_topics[i-467],format(counts['rust'][i],',')) for i in range(467,491)],[computed([i]) for i in range(467,491)])
+source('Local comparison '+path_commit,'Checks 467 through 490 and rerun of 1 through 466',r"""Each of six implementations ran """+format(sum(counts['rust'][i] for i in range(467,491)),',')+r""" new comparisons and """+format(sum(counts['rust'].values()),',')+r""" overall using the same exact integer program. Separate Wolfram tests include symbolic derivatives, the radial variation, factorial sums, clock factors and the initial slope. The counts exclude the symbolic work.""")
+assume(r"""Numerical construction of all trial lists, simulation of a complete nonzero spacetime and a practical rate in \(h\) are \textbf{NOT COMPUTED}.""")
+
+section('Provenance of the trajectory result')
+school()
+consequence('465 466 469 470 472 474 482 484 488 489',r"""I first asked whether the earlier energy test determined motion. A change of slope with little change of height showed why a proof needs more information. I used the same freedom twice, first to follow trial paths selected by the Einstein equations and then to build a second model that fails them.""")
+graduate()
+level('Lineage and assumptions')
+source('Previous revision and verified calculation snapshot','Parent '+path_parent+' and twelve-path calculation object '+path_commit,r"""The parent is \texttt{"""+path_parent+r"""}. The calculation object is \texttt{"""+path_commit+r"""}. Checks 408 through 426 give the nonlinear radial energy and coherent estimates. Checks 427 through 446 give the ordered form comparison. Checks 447 through 466 give the transported Hilbert spaces, rotating generator and energy test. The new proof uses the same positive removal ordering. It selects the previously free sums, including a weak sine for the level schedule, and chooses specific initial preparations.""")
+define(r"""The target is \(Z\) in the moving ring frame and \(V=C_tZ\) after rotation. The retained trial is \(v_n\), its separated polynomial approximation is \(q_j\), and \(z_h\) solves the selected center equation. The log coefficient \(b\) is distinct from the radial metric logarithm. \(L_b\) is its pure barred second derivative and \(L_*^{\rm pair}\) is a target tensor. \(S\) is the scalar packet phase in the evolution estimate. In the word bound it denotes only the sum of probe norms.""")
+level('Review and reproduction')
+source('Independent review history','Checks 467 through 490 and activity record',r"""Review distinguished barred derivatives from unbarred ones, mean squared deviation from variance, and linked finite samples from independent variables. I expanded the real Taylor polynomial to specify which conjugate term contributes, restricted initial selection to the common box of bounds, clarified the graph domain and repeated all six runs. I specified odd derivative approximants at the axis and a single factorial weight for each word length. I narrowed the counterexample to the exact-center packet tested. An earlier wording could have excluded all nearby preparations without proof. The activity record contains assignments and replies for /root/terminology, /root/record\_audit and /root/master\_audit.""")
+source('Local execution','Project root, scripts/verify.sh and scripts/documents.py',r"""Run \texttt{source my-venv/bin/activate} and \texttt{make verify}. The emitter \texttt{checks/program.py} supplies Rust via Cargo, C via CMake, C++, Python, Ruby and the installed Wolfram kernel. Use \texttt{python scripts/documents.py --write}, \texttt{make build} and \texttt{make check}. No time stepping was used.""")
+path_part=body[:]
+path_pages=page_count(path_part)
+assert path_pages==25
 
 volume_pages={names[0]:gravity_ranges(87+extra_pages),names[1]:gravity_ranges(169)}
 def volume_headings(name):
@@ -11600,6 +12087,7 @@ def volume_headings(name):
     starts[(250 if name==names[0] else 334)+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages]='Moving frame / Positive Lambda'
     starts[(250 if name==names[0] else 334)+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages]='Quantum selection / Positive Lambda'
     starts[(250 if name==names[0] else 334)+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages+quant_pages]='Hilbert spaces / Positive Lambda'
+    starts[(250 if name==names[0] else 334)+extra_pages+cylinder_pages+sharp_pages+field_pages+finite_pages+floor_pages+ground_pages+frame_pages+quant_pages+fiber_pages]='Trajectory limit / Positive Lambda'
     return starts
 
 def gravity_guide(name):
@@ -11718,6 +12206,6 @@ master_guide=gravity_guide(names[1])
 assert page_count(proposal)==page_count(master)==84
 assert page_count(proposal_guide)==page_count(master_guide)==2
 assert page_count(gravity_comparison)==3 and page_count(gravity_chapters)==160
-finish([proposal+lambda_part+proposal_guide+gravity_chapters+gravity_comparison+cylinder_part+sharp_part+field_part+finite_part+floor_part+ground_part+frame_part+quant_part+fiber_part,
-        master+sum(prior_studies,[])+gravity_chapters+master_guide+gravity_comparison+lambda_part+cylinder_part+sharp_part+field_part+finite_part+floor_part+ground_part+frame_part+quant_part+fiber_part,
+finish([proposal+lambda_part+proposal_guide+gravity_chapters+gravity_comparison+cylinder_part+sharp_part+field_part+finite_part+floor_part+ground_part+frame_part+quant_part+fiber_part+path_part,
+        master+sum(prior_studies,[])+gravity_chapters+master_guide+gravity_comparison+lambda_part+cylinder_part+sharp_part+field_part+finite_part+floor_part+ground_part+frame_part+quant_part+fiber_part+path_part,
         *prior_studies,*gravity_parts])

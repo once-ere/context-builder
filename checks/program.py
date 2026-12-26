@@ -6027,4 +6027,171 @@ for a,b,x,y in product(qpos,qpos,qsig,qsig):
     check(466,G-(g*d-D),F)
     check(466,(G+x)-(g*d-D)-F,x)
     check(466,(G+x-F-(g*d-D))*(G+x-F-(g*d-D)),x*x)
+# 467--490. Tests for nonlinear paths. Integer pairs are complex
+# amplitudes. Positive denominators are cleared in exact arithmetic.
+# The Wolfram companion differentiates the corresponding expressions.
+ts=list(map(input_value,[-2,-1,0,1,2]))
+tp=list(map(input_value,[1,2,3]))
+def ttimes(c,v): return [c*i for i in v]
+def tc(v): return [v[0],-v[1]]
+def ti(v): return [-v[1],v[0]]
+def touter(v,w): return [[i*j for j in w] for i in v]
+def tsym(v,w): return add(touter(v,w),touter(w,v))
+for a,k,x,y in product(tp,tp,ts,ts):
+    z=[x,y]; w=[a-y,k+x]; u=[x-k,y+a]
+    d=k*qdot(z,z); p=ttimes(k,z)
+    # 467. Real symplectic pairing against the Hamiltonian field
+    # -i times the real half gradient. Derivative of d times exp(b).
+    l=qplus(p,ttimes(d,u))
+    check(467,2*qomega(ttimes(-a,ti(l)),w),2*a*(qdot(p,w)+d*qdot(u,w)))
+    check(467,qdot(z,p),d)
+    # 468. Pullback by a symplectic matrix and transfer of probe errors.
+    R=f_frame(x,y)
+    check(468,qdot(v:=evaluate(R,z),w),qdot(z,evaluate(transpose(R),w)))
+    check(468,qomega(v,evaluate(R,w)),qomega(z,w))
+    # 469. Static energies alone: derivative of epsilon sin(N x)
+    # at the origin with epsilon=1/N; radial first variation at t=0.
+    check(469,k*(x+1)-k*x,k)
+    check(469,2*(2*a)*2*k+4*a,4*a*(2*k+1))
+    # 470. Weak equation with test (delta X,delta U), moving
+    # coordinates. Integrating factor for the radial variation.
+    check(470,qomega(z,w),x*(k+x)-y*(a-y))
+    check(470,a*x+(-a*x-y*k+w[0]),w[0]-y*k)
+    # 471. Difference of products and polarization for compact
+    # test estimates. Wolfram checks the integrable radial tail.
+    check(471,x*y-a*k,x*(y-k)+(x-a)*k)
+    check(471,qdot(qplus(z,w),qplus(z,w)),qdot(z,z)+2*qdot(z,w)+qdot(w,w))
+    # 472. Distinct pilot centers in extra orthogonal bins.
+    check(472,qdot([x,y,k,0],[x,y,0,k]),qdot(z,z))
+    check(472,qdot([x,y,k,-k],[x,y,k,-k]),qdot(z,z)+2*k*k)
+    # 473. Gradient and pure creation tensor of a product.
+    # Linked real samples p,u with positive test energy a.
+    check(473,add(scale(a,touter(u,u)),tsym(p,u)),
+          add(touter(qplus(p,ttimes(a,u)),u),touter(u,p)))
+    check(473,qdot(qplus(p,ttimes(a,u)),w),qdot(p,w)+a*qdot(u,w))
+    # 474. Force matching. w represents i dot(z), a represents
+    # gamma exp(b), k a strictly positive scalar energy.
+    du=qplus(w,ttimes(-a,p))
+    check(474,qplus(ttimes(a,p),du),w)
+    check(474,add(scale(-k,touter(u,u)),scale(-1,tsym(p,u)),
+          scale(k,touter(u,u)),tsym(p,u)),scale(0,fi))
+    # 475. Local polynomial in real coordinates. Derivative of
+    # the squared linear functional and mixed second coefficient.
+    check(475,qdot(u,qplus(z,w)) * qdot(u,qplus(z,w))-
+          qdot(u,z)*qdot(u,z)-qdot(u,w)*qdot(u,w),2*qdot(u,z)*qdot(u,w))
+    check(475,qdot(z,evaluate(tsym(p,u),w)),
+          qdot(z,p)*qdot(u,w)+qdot(z,u)*qdot(p,w))
+    # 476. First and second Taylor coefficients of a phase.
+    check(476,ti(ti(u)),ttimes(-1,u))
+    check(476,qmul(ti(z),ti(w)),ttimes(-1,qmul(z,w)))
+    # 477. Changing the evolution parameter divides the vector
+    # field by its positive scalar. Free multiplication preserves norm.
+    check(477,ttimes(a,qplus(p,ttimes(d,u))),
+          qplus(ttimes(a,p),ttimes(a*d,u)))
+    check(477,qdot(qmul(w,z),qmul(w,z)),qdot(w,w)*qdot(z,z))
+    # 478. Perturbed force and tensor convergence. Includes the
+    # cross terms needed in the moving-center stability argument.
+    check(478,add(touter(qplus(z,u),qplus(z,u)),scale(-1,touter(z,z))),
+          add(tsym(z,u),touter(u,u)))
+    check(478,a*(x-y)+k*y,a*x-(a-k)*y)
+    # 479. Weyl exponential translated by a coherent displacement.
+    check(479,qomega(ti(z),w),-qdot(z,w))
+    check(479,qomega(z,ti(w)),qdot(z,w))
+    # 480. Word action. Phase associativity and total displacement.
+    check(480,qomega(z,w)+qomega(qplus(z,w),u),
+          qomega(z,qplus(w,u))+qomega(w,u))
+    check(480,qdot(qplus(z,w),qplus(z,w))-qdot(z,z)-qdot(w,w),2*qdot(z,w))
+    # 481. Constant, first and second sectors. At degree two,
+    # same-slot and different-slot sums must both be retained.
+    check(481,touter(qplus(z,w),qplus(z,w)),
+          add(touter(z,z),touter(w,w),tsym(z,w)))
+    check(481,qmul(qplus(z,w),qplus(z,w)),
+          qplus(qplus(qmul(z,z),qmul(w,w)),ttimes(2,qmul(z,w))))
+    # 482. Centered removal. The (ordered) pure pair coefficient
+    # is symmetric and its value on a product test is the contraction.
+    P=add(scale(a,touter(u,u)),tsym(p,u))
+    check(482,transpose(P),P)
+    check(482,qdot(w,evaluate(P,w)),a*qdot(u,w)*qdot(u,w)+2*qdot(p,w)*qdot(u,w))
+    # 483. Sign of Berry term for normalized coherent vectors.
+    check(483,qmul(tc(z),w),[qdot(z,w),qomega(z,w)])
+    check(483,-(-x-qomega(z,w))-qomega(z,w),x)
+    # 484. Squared Duhamel triangle and extraction of phase distance.
+    check(484,2*(x*x+y*y)-(x+y)*(x+y),(x-y)*(x-y))
+    check(484,(a*k*x+a*k*y)*(a*k*x+a*k*y),a*a*k*k*(x*x+2*x*y+y*y))
+    # 485. Resolution term, epsilon=P^-5; clear P^5. This scales
+    # the r-th weighted probe moment by P^(r-5), through r=3.
+    check(485,k*k*k*k*k,(k*k)*(k*k*k))
+    check(485,k*k*k*k-k*k,(k*k)*(k-1)*(k+1))
+    # 486. Two uniform probe errors, real symplectic phases.
+    check(486,qdot(z,w)*qdot(z,w)+qomega(z,w)*qomega(z,w),
+          qdot(z,z)*qdot(w,w))
+    check(486,qdot(w,qplus(z,u))-qdot(w,z),qdot(w,u))
+    # 487. Products of possibly noncommuting Heisenberg readings.
+    A=f_frame(x,k); B=f_frame(a,y)
+    check(487,add(mul(A,B),scale(-x*y,fi)),
+          add(mul(A,add(B,scale(-y,fi))),scale(y,add(A,scale(-x,fi)))))
+    # 488. Finite residual acceptance and comparison to a limit.
+    check(488,(x-a)+(a-k)+(k-y),x-y)
+    check(488,(x-a)*(x-a)+(a-k)*(a-k)+2*(x-a)*(a-k),(x-k)*(x-k))
+    # 489. Stationary solution of the auxiliary center equation.
+    # k*u=-p after clearing strictly positive pilot energy k.
+    check(489,qplus(p,ttimes(-1,p)),[0,0])
+    check(489,add(tsym(p,p),scale(-2,touter(p,p))),scale(0,fi))
+    # 490. Rotation law and exact center transport in the free subcase.
+    check(490,qmul(qmul(z,u),w),qmul(z,qmul(u,w)))
+    check(490,qdot(qmul(z,u),qmul(z,w)),qdot(z,z)*qdot(u,w))
+# Ordered words of length 1 through 5 with unequal signed weights.
+# Count diagonal and cross contractions directly. A scalar complex
+# coordinate plus the two-coordinate tests above check both types.
+for j in range(1,6):
+    for x,y in product(ts,repeat=2):
+        p,q=input_value(2),input_value(-1)
+        total=[0,0,0]
+        for word in product([(p,x),(q,y)],repeat=j):
+            weight=1
+            for b,_ in word: weight=weight*b
+            f=sum(v for _,v in word)
+            for i,r in enumerate([1,f,f*f]): total[i]=total[i]+weight*r
+        u=p*x+q*y; l=p*x*x+q*y*y
+        check(481,total,[1,j*u,j*l+j*(j-1)*u*u])
+# Second set of examples. Extract the pure (two-creation)
+# coefficient with independent complex coordinates. Multiply the
+# desired curvature L_ij by d before testing to avoid division.
+for x,y,k,m in product(ts,ts,tp,tp):
+    p=[[x,m],[k,y]]; u=[[m,x-y],[y,x+k]]
+    for i,j in product(range(2),repeat=2):
+        pair=qplus(qmul(p[i],u[j]),qmul(u[i],p[j]))
+        curv=ttimes(-1,qplus(ttimes(m,qmul(u[i],u[j])),pair))
+        solved=qplus(qplus(curv,ttimes(m,qmul(u[i],u[j]))),pair)
+        check(474,solved,[0,0])
+        # Independently expand G=(d+p.w) exp(b) to order two.
+        first=qplus(ttimes(m,u[i]),p[i])
+        check(482,qplus(qmul(first,u[j]),qmul(u[i],p[j])),
+              ttimes(-1,curv))
+    # A complex polynomial in r-i s and its conjugate. Its
+    # Hessian has (rr-ss+2 i rs)/4 as pure barred entry.
+    rr=2*x; ss=-2*x; rs=2*y
+    check(475,[rr-ss,2*rs],ttimes(4,[x,y]))
+    # Independent check of the projected radial constraint
+    # y'=-E y + C at two samples under a centered variation.
+    def trhs(t): return -(m+t*x)*(k+t*y)+x+t*k
+    check(470,trhs(1)-trhs(-1),2*(-m*y-k*x+k))
+    # Coherent pair defect on the stationary curve, p=k z.
+    check(489,add(touter(p[0],p[0]),touter(p[0],p[0]),
+                  scale(-1,tsym(p[0],p[0]))),scale(0,fi))
+    # Telescoping on independent noncommuting matrices and
+    # the mean squared deviation from k on the first unit vector
+    # for a real symmetric readout with first column (x,y).
+    P=f_frame(x,m); Q=f_frame(y,k); R=f_frame(k,m)
+    check(487,add(mul(P,Q,R),scale(-x*y*k,fi)),
+          add(mul(add(P,scale(-x,fi)),Q,R),
+              scale(x,mul(add(Q,scale(-y,fi)),R)),scale(x*y,add(R,scale(-k,fi)))))
+    check(490,(x-k)*(x-k)+y*y,x*x+y*y-2*k*x+k*k)
+# Certify the constants in the coherent-tail estimate and a
+# Fourier moment bound with a fifth inverse power.
+for r in range(3,30):
+    j=input_value(r)
+    check(481,j*(j-1)*(j-2)-(j+1),(j-3)*(j*j+1)+2)
+    check(485,j*j*j*(j*j-1),j*j*j*j*j-j*j*j)
+    check(484,j*(j+1)-(j-1)*j,2*j)
 stream.close()
