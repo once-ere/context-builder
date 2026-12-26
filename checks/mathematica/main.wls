@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,536];
+  counts=ConstantArray[0,558];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,536}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,558}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -3952,5 +3952,81 @@ Module[{t,a,b,x,y,p},
  p=Det[{{a t^2,t(x+I y)},{t(x-I y),b t^2}}];
  require[Simplify[Limit[p/t^2,t->0]==-x^2-y^2]];
  require[FullSimplify[-x^2-y^2<0,Element[{x,y},Reals]&&x^2+y^2>0]]];
+(* 537--541. Direct analytic tests on the initial ball, vacuum
+   energy Hessian, oscillator factors, integrability and lapse jets. Here h means H. *)
+Module[{a,b,c,d,h,t,m,n,f,x,y,z,p,q,r,g,w,s,u,v,j,k},
+ require[FullSimplify[Pi^(n-1) r^(2n-2)/(n-1)!/(Pi^n r^(2n)/n!)==n/(Pi r^2),
+       Element[n,Integers]&&n>=1&&r>0]];
+ require[Integrate[x,{x,-1,1}]==0];
+ f[t_]:=2a(1-Exp[-t^2 (b+a^(-4)p^2)/4])+2h(1-Exp[t q/2-t^2 c])t p;
+ require[Simplify[(D[f[t],{t,2}]/.t->0)==a b+a^(-3)p^2-2h p q,a>0]];
+ require[FullSimplify[a b+a^(-3)p^2-2h p q+(1+a^3 h^2)q^2==
+    a b+a^(-3)(p-a^3 h q)^2+q^2,a>0]];
+ w=x g[x]-g'[x];v=-g''[x]+x^2 g[x];
+ require[Expand[-D[w,{x,2}]+x^2 w-(x v-D[v,x])-2 w]===0];
+ require[FullSimplify[Product[2(m+k),{k,1,9}]==2^9 (m+9)!/m!,Element[m,Integers]&&m>=0]];
+ require[FullSimplify[Integrate[r/(1+r^2/d)^2,{r,0,Infinity},Assumptions->d>0]==d/2,d>0]];
+ require[Integrate[r/(1+r^2)^(9/8),{r,0,Infinity}]==4];
+ require[FullSimplify[(D[(1-Exp[u[t]]) j[t],{t,2}])==
+  (1-Exp[u[t]])j''[t]-Exp[u[t]](2 u'[t]j'[t]+(u''[t]+u'[t]^2)j[t])]];
+ require[FullSimplify[D[Exp[u[t]],{t,3}]==Exp[u[t]](u'[t]^3+3u'[t]u''[t]+u'''[t])]]];
+(* 542--547. Current response, energy stability, slicing and
+   time grids. Check the inverse, not merely symplectic volume. Here h means epsilon_h. *)
+Module[{a,b,c,d,h,t,n,x,y,z,p,q,r,g,u,v,l,k,j,m,w,e,s,f,o,mat},
+ g=ArcTan[h x]/h;
+ require[FullSimplify[{D[g,x],D[g,{x,2}],D[g,{x,3}]}==
+     {1/(1+h^2 x^2),-2h^2 x/(1+h^2 x^2)^2,
+     (-2h^2+6h^4 x^2)/(1+h^2 x^2)^3},h>0&&Element[x,Reals]]];
+ j={{0,1},{-1,0}};m={{a,b},{b,c}};w=DiagonalMatrix[{d,0}];l=j.m;
+ require[Simplify[Transpose[l].(m+w)+(m+w).l=={{2b d,c d},{c d,0}}]];
+ require[Simplify[Transpose[l].j+j.l==ConstantArray[0,{2,2}]]];
+ mat={{a,b},{c,d}};
+ require[Simplify[mat.Inverse[mat]==IdentityMatrix[2],a d!=b c]];
+ require[FullSimplify[Det[DiagonalMatrix[{Sqrt[n],1}].mat]==Sqrt[n] Det[mat],n>0]];
+ require[FullSimplify[n^(5+1/2) r^2 (n+1/r)==n^(-3/4)+n^(-6)/.r->n^(-25/4),n>0]];
+ require[Limit[n^(1/2+5/8-2),n->Infinity]==0]];
+(* 548--551. Quadratic wave packet: kinetic term, ordering,
+   transport of complex width, variance and vacuum projection. From here h means hbar/C*. *)
+Module[{x,q,p,h,a,b,c,s,t,k,z,w,u,v,f,g,d,e,r,m,xi,y},
+ f=Exp[I(p (x-q)+z (x-q)^2/2)/h];
+ require[FullSimplify[-h^2 D[f,{x,2}]/f==(p+z(x-q))^2-I h z]];
+ require[FullSimplify[-I h ((x-q)D[f,x]+D[(x-q)f,x])/(2f)==(x-q)(p+z(x-q))-I h/2]];
+ require[Simplify[(D[v[t]/u[t],t]/.{v'[t]->-a u[t]-b v[t],u'[t]->b u[t]+c v[t]})==
+   -a-2b v[t]/u[t]-c (v[t]/u[t])^2]];
+ require[FullSimplify[ComplexExpand[Im[(c+I d)/(a+I b)]]==(a d-b c)/(a^2+b^2),
+    Element[{a,b,c,d},Reals]&&a^2+b^2>0]];
+ require[FullSimplify[Integrate[Exp[-x^2/h]x^2/Sqrt[Pi h],{x,-Infinity,Infinity},
+    Assumptions->h>0]==h/2,h>0]];
+ require[FullSimplify[Integrate[Exp[-x^2/h+I xi x]/Sqrt[Pi h],{x,-Infinity,Infinity},
+    Assumptions->h>0&&Element[xi,Reals]]==Exp[-h xi^2/4],h>0&&Element[xi,Reals]]];
+ (* Vacuum disk complement. For the squeezed packet, a one-dimensional
+    centered Gaussian with variance s^2 has this exponential moment. *)
+ require[FullSimplify[Integrate[Exp[x^2/(4s^2)] Exp[-x^2/(2s^2)]/(Sqrt[2Pi]s),
+     {x,-Infinity,Infinity},Assumptions->s>0]==Sqrt[2],s>0]];
+ require[FullSimplify[Integrate[Exp[-r^2/(2h)]r/h,{r,d,Infinity},
+    Assumptions->h>0&&d>0]==Exp[-d^2/(2h)],h>0&&d>0]];
+ require[FullSimplify[Integrate[(1-t)^2/2,{t,0,1}]==1/6]]];
+(* 552--558. Second and fourth moments on the extra coordinates,
+   mixed remainder, Duhamel error, chart and nonlinear shear test. *)
+Module[{n,k,h,x,r,v,m,d,s,t,y,q,b,a,g,z,f,pair},
+ Do[require[Integrate[x^k Exp[-x],{x,0,Infinity}]==k!],{k,0,4}];
+ Do[require[FullSimplify[Integrate[x^(-1-k),{x,n,Infinity},Assumptions->n>0]==n^(-k)/k,n>0]],
+     {k,{10,11,12}}];
+ require[FullSimplify[Integrate[Integrate[2x y,{x,0,1}],{y,0,1}]==1/2]];
+ require[FullSimplify[(x+y)^2-x^2==2x y+y^2]];
+ require[FullSimplify[ComplexExpand[Abs[Exp[I x]-1]^2]==2-2Cos[x],Element[x,Reals]]];
+ require[Simplify[2-2Cos[x]==4Sin[x/2]^2]];
+ require[FullSimplify[Abs[(a+x)/(b+y)-a/b]==Abs[b x-a y]/Abs[b (b+y)],
+      Element[{a,b,x,y},Reals]&&b>0&&b+y>0]];
+ require[FullSimplify[-a Exp[-b]r^2 q^2<0,a>0&&r>0&&Element[{b,q},Reals]&&q!=0]];
+ require[FullSimplify[Sum[2^(-3k/4),{k,1,Infinity}]==1/(2^(3/4)-1)]];
+ (* Powers are checked as functions, independently of the emitter. *)
+ h=n^(-14);
+ Do[require[FullSimplify[pair[[1]]==n^pair[[2]],n>0]];
+    require[Limit[pair[[1]],n->Infinity]==0],
+    {pair,{{(n^3)^(5/8)n^-2,-1/8},{Sqrt[n]h^(1/4),-3},
+      {Sqrt[h]n^(5/8)n^3,-27/8},{h^(-9/8)(n^3)^(-6),-9/4},
+      {h^(-1/2)n^-2 Sqrt[n^-11],-1/2},{Sqrt[n^-10],-5},
+      {n^(3/2)n^-2,-1/2},{h^(-1/8)n^(-2),-1/4}}}]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

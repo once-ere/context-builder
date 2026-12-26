@@ -26,7 +26,7 @@
 
 **Deduction / Checks 63, 96, 97, 98, 99, 100, 101, 102, 103, 104, 105**  For cases 1–10 and 12, the Loom grating model supplies eleven outcomes in one nonlocal, driven probe theory, using invariant sectors and controlled limits. Compactification occurs on a defect. No local relativistic completion is asserted.
 
-**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Fixed Planck scale” for the two spatial limits. “Zero Lambda” marks controls.
+**Source**  **Eight gravity studies.** Use “Positive Lambda” for the revision and “Trajectory recovery” for the new initial preparation and its hypotheses. “Zero Lambda” marks controls.
 
 ### How to use the evidence
 
@@ -14706,3 +14706,626 @@ A smooth momentum test supported where this is negative has nonzero derivative o
 **Source**  I strengthened the annulus identity and ball recurrence, tested forced inclusion and clarified the norm test. I checked the exponential inequality by curvature and the phase sum by an explicit table. I corrected the conditioning to leave both coordinates of the selected mode free, specified the meaning of the mode index and distinguished input and reading coordinates. I distinguished current from response, clarified the time condition, corrected two test comments and extended the transpose sign check to every nonzero complex coherence. I aligned the volume caption and ledger, separated the integrator record from assumptions and clarified the dependence on the vacuum rule, the active modes, squared magnitudes and probability bounds. I specified the compressed matrix element, unified the propagator notation, separated field and mode indices and made extensions at chart failure explicit. The activity record contains assignments and replies for /root/terminology, /root/record_audit and /root/master_audit.
 
 **Source**  From the project root run `source my-venv/bin/activate` and `make verify`. The integer emitter `checks/program.py` supplies Rust via Cargo build and run with `checks/rust/Cargo.toml`, C via CMake, C++, Python, Ruby and the local Wolfram kernel. Then use `python scripts/documents.py --write`, `make build` and `make check`.
+
+<a id="gravity-509"></a>
+
+**Trajectory recovery / Positive Lambda**
+
+## 509  Recover a moving nonlinear cylinder
+
+### For Advanced Placement students
+
+**Deduction / Checks 507, 522, 526, 537, 544, 547, 554, 555, 558**  Give the initial fields and momenta. Make one small random change to those numbers, then let the quantum system run. No later adjustment is allowed. I prove that the predictions approach the nonlinear Einstein solution for a class of smooth waves, including a shear pulse that creates stretch. The random change shrinks to zero. It lets the proof control the effect of empty oscillators along an entire time interval.
+
+### For first-year graduate students
+
+**Deduction / Checks 491, 494, 513, 522, 524, 526, 537, 544, 545, 547, 549, 550, 553, 554, 555, 556**  **Trajectory theorem.** On the expanding open cylinder with $\Lambda>0$ use exactly the preceding Hamiltonian with positive empty-mode inclusion probabilities, $\mathbb K_h(t)$ after spatial removal, $h=\hbar/C_*$. For any fixed classical solution $u$ on a compact interval $I\ni0$ satisfying the smoothness and energy hypotheses below, use the initial ensemble defined next. Write $\Psi_h(t)$ for a member evolved by the full $U(t,0)$. For every $B<\infty,\ B\ge0$,
+
+$$
+\boxed{\mathbb E_{\rm in}\sup_{t\in I,\,\|f\|_2\le B}
+ \| (e^{\mathrm i\widehat X_h(f)}-e^{\mathrm i(f,u(t))})
+                   \Psi_h(t)\|^2=O_{I,u,B}(n^{-3/4}).}
+$$
+
+Here $n=\lfloor h^{-1/14}\rfloor$ for $0<h\le1$. The norm on states is the Fock norm. The expectation concerns the single initial draw. The supremum is measurable by separability and strong continuity. The theorem also gives convergence in probability. We prove concentration of bounded geometric readings separately.
+
+**Assumption**  This theorem uses a family of preparations centered in mean at the prescribed data. The earlier open question for the single undisplaced coherent vector, extension to all regular intervals and control of unbounded metric moments are **NOT COMPUTED**. No trajectory or short-time approximation to a trajectory is supplied to the quantum law.
+
+## 510  Choose the preparation before the experiment
+
+### For Advanced Placement students
+
+**Deduction / Checks 508, 513, 522, 537, 547, 555**  Draw a point uniformly from a small ball. Each direction represents a possible error in the starting wave. The ball penalizes steep changes in shape. Use the point once, including when comparing several clock times. Keep every draw, even those in the exceptional set of the proof.
+
+### For first-year graduate students
+
+**Definition**  Use the real plane variables $u=(q,p)=((\phi,xQ),(p_1,xp_2))$, $d\mu=d^2x/(2\pi)$. Let $P_n$ here select the first $n$ of the preceding alternating scalar and arrow modes $e_j$ on each slot. Write $E$ for the energy norm space with
+
+$$
+\|v\|_E^2=\|v_q\|_2^2+\|\nabla v_q\|_2^2+\|v_p\|_2^2.
+$$
+
+Choose $w$ uniformly by volume in $\{w=P_n w:\|w\|_E\le\rho\}$, $\rho=n^{-2}$. Set
+
+$$
+\Psi_h(0)=\psi_h(u(0)+w),\qquad \Psi_h(t)=U(t,0)\Psi_h(0).
+$$
+
+The normalized exponential vector $\psi_h(q,p)$ has label $(q+\mathrm i p)/\sqrt{2h}$. All coefficients of the given fields enter, even beyond $n$.
+
+**Deduction / Checks 508, 513, 524, 526, 537, 555**  The density operator obtained by averaging the input projectors has trace one. Its canonical means equal the prescribed data by symmetry. A probe $f$ pairs with both slots and its variance is at most $(h/2+\rho^2)\|f\|_2^2$ by the coherent variance and the ball radius. Unitary evolution commutes with this averaging of projectors. There is no spatial truncation of the Hamiltonian.
+
+![launch ball](figures/launch-ball.png)
+
+**Initial spread.** A two-dimensional section in energy coordinates. Opposite displacements balance. The outer circle is a reference scale. Checks 537, 547 and 555.
+
+## 511  Fix the equation and the hypotheses
+
+### For Advanced Placement students
+
+**Deduction / Checks 493, 494, 519, 525, 538, 544**  The classical wave and the quantum rule share the same geometry. The quantum rule limits the energy contributed by the current. To compare nearby classical waves we use a positive quadratic expression. Its extra term is only a measuring device.
+
+### For first-year graduate students
+
+**Definition**  Keep $H=L_*\sqrt{\Lambda/3}>0,\ a=e^{Ht},\ h=\hbar/C_*$, $C_*=2\pi\ell L_*^2/(16\pi G)$. With $r=|x|$ and the plane strain $Dq=(\nabla\phi,D_1(xQ))$ defined above, write
+
+$$
+\begin{aligned}
+ 4e&=|\nabla\phi|^2+e^{2\phi}r^2(Q')^2+a^{-4}(p_1^2+e^{-2\phi}r^2p_2^2),\\
+ j&=p_1(1+r\phi')+r^3p_2Q',\quad J=\int e\,d\mu,\quad
+ N=\exp(\phi/2-\int_r^\infty s e(s)\,ds),\\
+ D_t&=2H\int(1-N)j\,d\mu,\quad K_t=2a(1-e^{-J})+D_t,\\
+ k_{t,h}&=2a(1-e^{-J})+h^{-1/8}\arctan(h^{1/8}D_t).
+ \end{aligned}
+$$
+
+The full generator is $\mathcal T^*M_{k_{t,h}}\mathcal T$ on the list readings, with the previously specified $s_j=1/((j+1)^2 b_j)>0$. Let $\mathcal J(q,p)=(p,-q)$. The target obeys $\dot u=\mathcal J\nabla K_t(u)$ with gradient in the real plane pairing.
+
+**Assumption**  Use a regular interval as defined for the initial value theorem, with $u\in C^1(I;\mathcal Y_{60,60})$. This weighted norm measures $q,Dq,p$ and their plane derivatives through order 60 with weight $(1+r^2)^{30}$. Require constants $m_0\ge0,\ c>0$ such that on real smooth rapidly decreasing equivariant variations
+
+$$
+S_t[v,v]+m_0\|v_q\|_2^2\ge c\|v\|_E^2,\qquad S_t=K_t''(u(t)).
+$$
+
+Primes on functionals denote field derivatives. This is a lower bound on a classical second variation along the solution. It adds no mass to either evolution.
+
+## 512  Exhibit genuinely nonlinear data
+
+### For Advanced Placement students
+
+**Deduction / Checks 506, 507, 538, 541, 558**  A small but fixed shear can change the other polarization, even if every momentum starts at zero. Keep the shear fixed as the quantum scale shrinks. This test distinguishes the nonlinear motion from the equations obtained by dropping products of small waves.
+
+### For first-year graduate students
+
+**Deduction / Checks 491, 492, 493, 494, 519, 538, 541**  At zero, $e$ begins at degree two, $j$ begins with $p_1$ and $N-1$ begins with $\phi/2$. Hence
+
+$$
+K_t''(0)[v,v]=a\|\nabla v_q\|_2^2+a^{-3}\|v_p\|_2^2
+                      -2H\int v_\phi v_{p_1}\,d\mu.
+$$
+
+Complete the square in $v_{p_1}$ using $a^{-3}(v_{p_1}-a^3 H v_\phi)^2$. Taking $m_0=1+H^2\max_{[-1,1]}a^3$ suffices there. By density the bounded forms below extend to $E$. The continuity estimate below preserves a positive margin in a neighborhood of zero.
+
+**Deduction / Checks 497, 498, 499, 502, 503, 506, 538, 541, 558**  Take even smooth compactly supported radial profiles with sufficiently small high norms. To obtain the required regularity, repeat the earlier convolution existence proof at order and weight $63,63$. In the differentiated product estimates one factor of each pair has order at most 32, leaving two derivatives for the supremum estimate. The top transport and strain terms have the same symmetric cancellation. Derivatives of the weight are bounded by constants times the weight. On a fixed norm ball the resulting energy derivative and the supremum of the shape velocity have bounds independent of smoothing. The first-exit argument gives a common short interval. The one-step smoothing errors cost one derivative and one weight, and the equation one further derivative. The comparison at $61,62$ gives a Cauchy sequence there with residual $O(1/k)$ at smoothing level $k$. The integral equation then gives a continuous derivative at $60,62$. Shorten the interval to preserve the chart and the energy margin.
+
+**Deduction / Checks 494, 507, 538, 558**  In particular take $q=(0,xQ)$, $p=0$ and a fixed nonconstant such $Q$. The full equations give $\dot p_1(0,r)=-a e^{-J}r^2(Q')^2$. This source is strictly negative wherever $rQ'\ne0$. A nonnegative smooth test overlapping that region detects a nonconstant phase at sufficiently short times.
+
+## 513  Measure the cost of one high mode
+
+### For Advanced Placement students
+
+**Deduction / Checks 520, 521, 522, 539, 552**  The proof needs both sides of a size estimate. High modes have expensive derivatives. That expense also makes a high empty mode very unlikely to join a reading. Counting only which modes begin occupied would miss this second effect.
+
+### For first-year graduate students
+
+**Deduction / Checks 492, 520, 521, 522, 539**  For $A=-\Delta+|x|^2$ the $j$-th spatial mode has eigenvalue $\nu_j=4k+2l+2$ for degree $k$ and angular index $l=0,1$, so $\nu_j\asymp j$. Here $\asymp$ means bounds both ways by positive constant multiples. The functions are polynomials times a Gaussian. Put $L_i^\pm=x_i\mp\partial_i$. They shift the eigenvalue by $\pm2$, have each other as adjoint and satisfy $L_i^- L_i^+=A_i+1$, where $A_i=-\partial_i^2+x_i^2$. The products of one-dimensional raised Gaussians span every polynomial times the Gaussian by their distinct leading monomials. They are orthogonal by the two symmetric $A_i$. On the component with degrees $m_1,m_2$, $2(m_1+m_2+1)=\nu_j$, and nine raises on axis $i$ multiply squared norm by $\prod_{k'=1}^9 2(m_i+k')$.
+
+**Deduction / Checks 492, 520, 521, 522, 539, 552**  In $x_i^3\partial_i^6 e_j$ the projection onto eigenvalue $\nu_j+18$ is $2^{-9}(L_i^+)^9 e_j$. All other words have a lowering step. Sum the squared norms over the two axes and vector components. One degree is at least half the total in each product. Orthogonality after raising gives a lower bound $c j^9$ for that sum. The starred norm in $b_j$ controls the weighted sixth derivatives by the strain identity with the weight commuted through $D$. Conversely every word of length at most nine on this eigenspace costs at most $C j^{9/2}$. Thus
+
+$$
+b_j\asymp j^{9/2},\qquad \boxed{s_j^2\le C j^{-13}.}
+$$
+
+The weight cubed in length contributes three powers of position. The same argument covers the end of the list after a single member of a degree pair.
+
+## 514  Control spatial scales on the plane
+
+### For Advanced Placement students
+
+**Deduction / Checks 498, 520, 539, 540**  A list whose highest index is $d$ limits how fast a wave can oscillate and how far it can spread. We need estimates for a sum of shapes. Using orthogonality before adding their sizes saves a factor that would otherwise grow with the list.
+
+### For first-year graduate students
+
+**Deduction / Checks 492, 498, 520, 539, 540**  Write $\|\,\|_2$ for the plane norm. On the first $d$ modes any word of length $k$ in coordinates and derivatives has norm at most $C_k d^{k/2}$. Indeed expand into raising and lowering words. Each fixed word shifts the total degree by a fixed amount, preserving orthogonality between different totals. This argument still works after one derivative with the bound expressed in terms of the norm of that derivative, since its degrees are still $O(d)$. Consequently, for $v=P_d v$,
+
+$$
+\|v_q\|_\infty\le C d^{1/16}\|v\|_E,\qquad
+ \|v_p\|_1+\|r\nabla v_q\|_2+\|r v_p\|_2\le C\sqrt d\,\|v\|_E .
+$$
+
+For the first use Fourier inversion with $H^{9/8}$, interpolating between $H^1$ and $H^2$ by Hölder's inequality. For the second use Cauchy–Schwarz with $1+r^2/d$, whose reciprocal has squared norm $d/2$. Also $\|v_q\|_{C^1}+\|v_p\|_{C^1}\le C d^{3/2}\|v\|_E$ by the order-three estimate.
+
+**Deduction / Checks 491, 498, 520, 539, 540, 545**  For the reference wave and its time derivative the error of $P_d$ is $O(d^{-20})$ in $\mathcal Y_{5,3}$, uniformly on $I$. Indeed applying $A^{28}$ uses at most 56 derivatives and powers of position. Moving it onto the input gives coefficients bounded by $C j^{-28}$. Sum against the $Cj^{9/2}$ bound. Finite weighted regularity suffices by smooth approximation. In particular all projections of the reference have uniform low weighted bounds. Throughout, constants may depend on $I,u,H$, never on a draw or a growing dimension.
+
+## 515  Bound the Hessian before projecting
+
+### For Advanced Placement students
+
+**Deduction / Checks 493, 494, 499, 538, 540, 541**  A change to the outer rings affects a whole inner disk. Its contribution to an average depends on the size of that disk. Counting the disk first gives a bound that works for arbitrarily fine changes to the wave.
+
+### For first-year graduate students
+
+**Deduction / Checks 492, 493, 494, 498, 499, 538, 540, 541**  Here $U_*$ denotes a smooth base field bounded in $\mathcal Y_{5,3}$, and $v,w'$ are variations of unit $E$ norm. All differentials in this paragraph are taken at $U_*$. Set $T f=\int_r^\infty s f(s)\,ds,\ \ell_N=\phi/2-Te$, so $N=e^{\ell_N}$. The disk of radius $s$ has norm of its indicator $s/\sqrt2$. The triangle inequality gives
+
+$$
+\|Tf\|_2\le 2^{-1/2}\|r f\|_1,\quad
+ \|Tf\|_\infty\le\|f\|_1,\quad \|rTf\|_\infty\le\|r f\|_1 .
+$$
+
+In particular $\|(1+r)e'[v]\|_1+\|e''[v,w']\|_1\le C$. Each first variation contains a decaying background factor, and each second variation at most two $L^2$ variation factors. The other factors are bounded, including the needed weighted background derivatives. Hence $\ell_N'[v]$ is bounded in $L^2$, $\ell_N''[v,w']$ in supremum norm.
+
+**Deduction / Checks 491, 493, 494, 498, 499, 538, 540, 541**  The current $j=p\cdot(b+x\cdot\nabla q-Pq)$ uses $b=(1,0,0)$, $P={\rm diag}(0,1,1)$. Its first variation is bounded in $L^2$, its second in $L^1$ after division by $1+r$. In the second derivative of $\int(1-N)j$ pair $j''$ with $1-N$, which has bounded $(1+r)$ multiple, and $j'$ with $N\ell_N'$. Finally pair $N(\ell_N''+\ell_N'\ell_N')$ with $j$ using $j\in L^1\cap L^\infty$. The same estimates bound first derivatives and the exponential of the total energy. This proves bounded first and second derivatives of both energy parts as forms on $E$ at such bases.
+
+## 516  Estimate the third derivative on growing lists
+
+### For Advanced Placement students
+
+**Deduction / Checks 540, 541, 542, 543**  The second derivative measures how the force changes. We need that change to remain controlled near a smooth wave, even for waves built from many more modes. A third derivative estimates how quickly the second derivative can change.
+
+### For first-year graduate students
+
+**Deduction / Checks 498, 499, 538, 540, 541, 542**  The preceding form bounds are locally Lipschitz in the base in $\mathcal Y_{5,3}$. Subtract products one factor at a time, using the same weighted bounds for the difference and the exponential mean value formula. A time derivative along $u$ also has the same bounds, replacing one background factor by its time derivative or differentiating $a$. Thus $S_t,\dot S_t$ are bounded on $E$, and the small-data continuity used earlier holds.
+
+**Deduction / Checks 493, 498, 519, 540, 541, 542, 543**  Take $n\le d\le n^3$ and a field in the first $d$ modes within $C_0\rho$ in $E$ of $P_d u(t)$, for any fixed $C_0$. The energy norm, $\|\phi\|_\infty,\ \|p\|_1,\ \|r\nabla q\|_2$ stay bounded by the list estimates, since $\sqrt d\,\rho\to0$. For unit $E$ directions in that space, derivatives of $e$ of orders $k=0,1,2,3$ have $L^1$ bounds $C d^{k/16}$. In each term use two slope or momentum factors in $L^2$ and each varied exponential factor in supremum norm. The same powers hold for $N$ in supremum norm by the chain rule. The current is bounded in $L^1$, and both its first and second derivatives cost at most $C\sqrt d$ there. Its third derivative is zero. Consequently the third derivatives of $D_t$ and of the even part cost at most
+
+$$
+C d^{1/2+2/16}= C d^{5/8}
+$$
+
+in the norm on trilinear forms. The term with three derivatives on $N$ costs only $C d^{3/16}$.
+
+## 517  Keep the current response in the comparison
+
+### For Advanced Placement students
+
+**Deduction / Checks 519, 524, 541, 542, 543, 545**  The current rule slightly changes the rate at which the fields evolve at a small quantum scale. Ignoring that change in the quantum phase can give a large error. Instead, use the changed energy when building the comparison packet. Estimate the smaller error in its center separately.
+
+### For first-year graduate students
+
+**Deduction / Checks 519, 540, 541, 542, 543**  Integrating the third derivative along the short segment to the projected base costs $O(d^{5/8}\rho)=O(n^{-1/8})$ or less. Thus first and second derivatives of each part are uniformly bounded throughout those neighborhoods. Put $\eta=h^{1/4}$. For $g_h(x)=\arctan(\sqrt\eta\,x)/\sqrt\eta$,
+
+$$
+g_h'=(1+\eta x^2)^{-1},\quad
+ g_h''=\frac{-2\eta x}{(1+\eta x^2)^2},\quad
+ g_h'''=\frac{-2\eta+6\eta^2 x^2}{(1+\eta x^2)^3}.
+$$
+
+Since $D_t$ is bounded there, $g_h-\mathrm{id}$ and its first three derivatives are $O(\eta)$, using integration for order zero. Thus $k_{t,h}'''$ costs at most $C d^{5/8}$ and its Hessian stays bounded. In particular, writing $E_d=P_d E$ with inherited norm, at $z$ in this neighborhood,
+
+$$
+\begin{aligned}
+ \|(k_{t,h}'-K_t')(P_d u)\|_{E_d^*}&\le C\eta,\\
+ \|k_{t,h}''(z)-S_t\|_{E_d\times E_d}
+ &\le C(d^{5/8}\rho+\eta+d^{-20}).
+ \end{aligned}
+$$
+
+Here the star on $E_d$ denotes the dual norm. The reference term uses continuity in the weighted norm at $P_d u$.
+
+**Deduction / Checks 539, 540, 541, 543, 545**  In particular for $d=n$, $\eta\le n^{-7/2}$. The extra factor for converting an energy derivative into a Hamiltonian velocity is at most $C\sqrt n$. Indeed a momentum derivative is measured in $L^2$ and its output in $H^1$ on the first $n$ modes. A shape derivative is measured in the dual of that finite $H^1$ space and its output in $L^2$. Both assertions follow from the one-derivative list bound and duality.
+
+## 518  Bound the comparison flow uniformly
+
+### For Advanced Placement students
+
+**Deduction / Checks 538, 541, 543, 544, 545**  The fastest oscillations exchange shape and momentum many times. Estimating the two equations separately can turn those oscillations into a false prediction of rapid growth. Differentiating a single quadratic energy cancels the fast exchange.
+
+### For first-year graduate students
+
+**Deduction / Checks 538, 541, 543, 544**  On $E_n$ let $S_{t,n}$ be the matrix of $S_t$ in the plane pairing, restricted to both slots. Let $T_n(t,s)$ now denote the linear evolution $\dot v=\mathcal J S_{t,n}v$. This notation is local to the proof. Differentiate the stability form
+
+$$
+\frac d{dt}\{S_t[v,v]+m_0\|v_q\|_2^2\}
+ =\dot S_t[v,v]+2m_0(v_q,(S_{t,n}v)_p).
+$$
+
+Indeed $(S_{t,n}v,\mathcal J S_{t,n}v)=0$, and the momentum slot on the right has $L^2$ norm bounded by $C\|v\|_E$ by testing in that slot. Comparison with the positive form gives uniform $E$ bounds on $T_n(t,s)$ and its inverse on $I^2$, by integrating the resulting scalar differential inequality in both directions.
+
+**Deduction / Checks 491, 494, 539, 541, 543, 544, 545**  For the proof alone let $z(t;w)$ solve Hamilton's equations on $E_n$ for $k_{t,h}$ restricted to that space, starting at $P_nu(0)+w$. The projected reference $P_nu(t)$ has velocity $\mathcal J P_n\nabla K_t(u)$. Its residual for the comparison equation is $O(\sqrt n(\eta+n^{-20}))=O(n^{-3})$ in $E$. On the $C_0\rho$ neighborhood the comparison velocity derivative differs from $\mathcal J S_{t,n}$ by
+
+$$
+C\sqrt n(n^{5/8}\rho+\eta+n^{-20})=O(n^{-7/8})
+$$
+
+as an upper bound. This estimate uses the unmodified Hessian only to bound the flow. The packet will use the exact restricted $k_{t,h}$.
+
+## 519  Track all the displaced centers at once
+
+### For Advanced Placement students
+
+**Deduction / Checks 537, 543, 544, 545, 547**  All the starting points in the small ball must work with the same estimates. Compare the centers with the desired motion, then compare how much two nearby centers separate. The second comparison controls the chance of hitting a tiny disk later.
+
+### For first-year graduate students
+
+**Deduction / Checks 537, 543, 544, 545**  Variation of constants about $T_n$, with the derivative error integrated along straight segments, gives until the first exit
+
+$$
+\|z-P_nu\|_E\le C_I(\rho+|I|O(n^{-3})
+                        +|I|O_{C_0}(n^{-7/8}) C_0\rho).
+$$
+
+Choose $C_0>2C_I+2$, then $n$ sufficiently large. The bound excludes exit. Smooth finite-dimensional local existence continues to both endpoints since the center stays bounded. Differentiating the finite integral equation with respect to $w$ gives the variational flow, by subtracting difference quotients and using continuity of the derivative. Denote that linear flow along $z$ by $F_n(t,s;w)$. The same integral comparison, with zero forcing and initial matrix one, yields
+
+$$
+\sup_{s,t,w}\|F_n(t,s;w)-T_n(t,s)\|_{E\to E}\le C n^{-7/8},
+ \qquad \partial_w z(t;w)=F_n(t,0;w).
+$$
+
+Indeed the integral on the right is bounded by $C|I|n^{-7/8}\sup\|F_n\|$, absorbed for large $n$.
+
+**Deduction / Checks 539, 540, 543, 545, 547**  Write $\pi_j$ for the coordinate pair $(q_{[j]},p_{[j]})$. The velocity difference from $P_n\dot u$ is bounded by $C(\sqrt n\,\rho+n^{-3})$ in $E$. Hence deterministic bounds
+
+$$
+V_j=\sup_I|\pi_j\dot u|+C(\sqrt n\,\rho+n^{-3}),\qquad
+ |\pi_j\dot z|\le V_j,\quad \sum_{j\le n}V_j\le C
+$$
+
+hold for every draw by summable reference coefficients. These speeds are used only to estimate probabilities.
+
+## 520  Estimate a small disk at one time
+
+### For Advanced Placement students
+
+**Deduction / Checks 537, 545, 546, 547**  Each oscillator has a plane of two numbers, shape and momentum. We want the chance that both numbers are tiny at the same time. Cut the original ball into parallel sheets, one sheet for each choice of all but two suitable directions. An area estimate on each sheet gives the probability.
+
+### For first-year graduate students
+
+**Deduction / Checks 537, 539, 544, 545, 546**  Fix $t\in I$ and $1\le j\le n$. Put $T=T_n(t,0)$ and let $\iota_j$ insert a single pair. Use the two-plane parametrized by $R=T^{-1}\iota_j$ and its $E$-orthogonal complement. The columns of $R$ have $E$ norms at most $C\sqrt n,C$, respectively. The area element in the parameter $b'\in\mathbb R^2$ is therefore at most $C\sqrt n\,d^2 b'$. On each affine sheet $w=w_\perp+R b'$,
+
+$$
+\|\partial_{b'}(\pi_j z(t;w))-1_2\|
+  =\|\pi_j(F_n-T)R\|\le C n^{-7/8}\sqrt n=o(1).
+$$
+
+Here $1_2$ is the identity. The section of the starting ball is convex. Integration on a segment gives a lower distance bound of half the parameter distance. Thus the preimage of a disk of radius $r_0$ has parameter diameter at most $4r_0$, hence area at most $16\pi r_0^2$.
+
+**Deduction / Checks 537, 546, 547**  Divide the resulting volume by that of the starting ball. With $V_k^{\rm ball}(\rho)$ the Euclidean ball volume in dimension $k$, including $V_0^{\rm ball}=1$,
+
+$$
+\Pr_{\rm in}(|\pi_j z(t;w)|\le r_0)
+ \le C \sqrt n\, r_0^2
+ \frac{V_{2n-2}^{\rm ball}(\rho)}{V_{2n}^{\rm ball}(\rho)}
+ = C\sqrt n\, r_0^2\frac{n}{\pi\rho^2}.
+$$
+
+We used the volume formula from the freezing proof. Controlling only the determinant of the full phase flow would not bound the area on these sheets.
+
+## 521  Avoid the vacuum disks throughout the interval
+
+### For Advanced Placement students
+
+**Deduction / Checks 545, 546, 547, 550**  A point that moves with bounded speed cannot cross a small disk between two close observations without appearing in a slightly larger disk at one observation. Use more observations for faster oscillators. The grid estimates a probability. Nobody measures or changes the quantum state on this grid.
+
+### For first-year graduate students
+
+**Deduction / Checks 537, 545, 546, 547, 549, 550**  Set $R_h=\sqrt h\,n^{3/4}\asymp n^{-25/4}$. For coordinate $j$ take a deterministic time grid of at most $2+|I|V_j/R_h$ points with spacing at most $R_h/V_j$, using one point for zero speed. An encounter with radius $R_h$ implies a grid value within $2R_h$. Therefore
+
+$$
+\boxed{\Pr_{\rm in}(\exists\,t\in I,\ j\le n:
+           |\pi_j z(t;w)|\le R_h)
+ \le C n^{11/2}R_h^2(n+R_h^{-1})=O(n^{-3/4}).}
+$$
+
+The two powers on the right are $n^{-6}$ and $n^{-3/4}$. The complement will be called the good event. Its definition uses an auxiliary trajectory, but no preparation is conditioned on it. All estimates on it below are uniform in the draw and time.
+
+![launch grid](figures/launch-grid.png)
+
+**One oscillator plane.** A sample path enters the small disk. The adjacent grid point is in the larger disk because its path distance from the encounter is at most $R_h$. The drawing illustrates the bound. Checks 545 through 547 and 550.
+
+## 522  Build an exact quadratic packet for comparison
+
+### For Advanced Placement students
+
+**Deduction / Checks 508, 509, 548, 549, 551, 554**  The center of the comparison packet moves under the nonlinear force. The surrounding cloud can tilt and squeeze. A quadratic energy makes this changing cloud exactly calculable. It also adds a constant to the quantum energy, which must be included when comparing wave functions.
+
+### For first-year graduate students
+
+**Definition**  At $z=z(t;w)$ let $P_2(t,\zeta)$ denote the Taylor polynomial through degree two of $k_{t,h}$ on $E_n$, with Hessian matrix $G_t$ in the real mode coordinates. Here $P_2(t,\zeta)$ is a scalar polynomial, distinct from projections $P_n$. Let $\mathcal A_n$ be the ordinary coherent state compression without inclusion factors on the first $n$ modes. Put $A_2(t)=\mathcal A_n(P_2)$ acting on rapidly decreasing Schrödinger functions.
+
+**Deduction / Checks 508, 509, 510, 548, 549, 551**  For the packet $g_{Q,P'}$ of the initial value proof, the integral kernel of $\mathcal A_n(e^{\mathrm i(\xi\cdot Q+\theta\cdot P')})$ uses the momentum integral to set the second position equal to $x+h\theta$. Completing the square in $Q$ gives
+
+$$
+e^{-h(|\xi|^2+|\theta|^2)/4}
+ e^{\mathrm i\xi\cdot(x+h\theta/2)}\psi(x+h\theta).
+$$
+
+Fourier inversion is justified on Schwartz test functions. Differentiating at zero between such functions gives symmetric ordering of the polynomial in $\widehat q=x,\widehat p=-\mathrm i h\nabla$, plus $h\,{\rm tr}(G_t)/4$ times the identity for $P_2$. Indeed the transform of Schwartz vectors is rapidly decreasing by multiplication with the translated Gaussian and integration by parts. The differentiated scalar factor adds $h/2$ to each diagonal second moment.
+
+**Deduction / Checks 544, 545, 548, 549, 551**  Write $F=F_n(t,0;w)$. Then $\dot F=\mathcal J G_t F$ and $F^{\mathsf T}\mathcal J F=\mathcal J$ by differentiation. The following construction solves the quadratic equation exactly on the single comparison vector. It requires no assumption about propagation of a Gaussian by the nonlinear Hamiltonian.
+
+## 523  Verify the squeezed state and its spread
+
+### For Advanced Placement students
+
+**Deduction / Checks 548, 549, 550, 551**  Two matrices track the shape of the packet. A conserved identity keeps its width positive. This gives an upper bound on the standard deviation of each coordinate reading even when the packet becomes tilted.
+
+### For first-year graduate students
+
+**Deduction / Checks 508, 545, 548, 549, 551**  Block $G_t=\left(\begin{smallmatrix}A&B\\ B^{\mathsf T}&C\end{smallmatrix}\right)$ locally and write $\binom{X}{Y}=F\binom{1}{\mathrm i1}$ with identity matrices. Symplecticity gives $X^{\mathsf T}Y=Y^{\mathsf T}X,\ X^*Y-Y^*X=2\mathrm i1$. Thus $X$ has zero kernel and $Z=YX^{-1}$ is symmetric with ${\rm Im}\,Z=(XX^*)^{-1}>0$. Put $z=(Q,P')$, $v=x-Q$. The normalized active factor $\psi_h(P_n u(0)+w)$ on the first $n$ modes evolves under $A_2$ into
+
+$$
+\Phi(t,x)=c(t)\exp[\mathrm i(P'\cdot v+v^{\mathsf T}Zv/2)/h].
+$$
+
+Use the original coherent prefactor at zero, including its phase. Substitution of $(\widehat p-P')\Phi=Zv\Phi$ gives the linear equations $\dot z=\mathcal J\nabla k_{t,h}|_{E_n}(z)$, the quadratic equation
+$\dot Z=-A-BZ-ZB^{\mathsf T}-ZCZ$
+from $\dot X,\dot Y$, and
+
+$$
+\mathrm i h\,\dot c/c=k_{t,h}(z)-P'\cdot\dot Q
+ +h\,{\rm tr}(G_t)/4-\mathrm i h\,{\rm tr}(B+CZ)/2 .
+$$
+
+This scalar equation has a nonzero solution. Symmetric ordering and integration by parts conserve the norm.
+
+**Deduction / Checks 508, 513, 545, 548, 549, 550**  For real $f$ the centered linear observable acting on $\Phi$ is $(f_q+Z f_p)\cdot v$. Its variance is $(h/2)|F^{\mathsf T}f|^2$ since the position covariance is $hXX^*/2$ and $ZX=Y$. The phase expectation is Gaussian with that variance by inserting the translated packet in the preceding formula and integrating the Gaussian in $v$. The ordinary coherent reading of $\Phi$ thus has mean $z$ and covariance
+
+$$
+\Sigma=(h/2)(FF^{\mathsf T}+1).
+$$
+
+In particular $\|\Sigma\|\le C h n$ since $\|F\|_{2\to2}\le C\sqrt n$ by the energy norm comparison.
+
+## 524  Control the vacuum on both sides
+
+### For Advanced Placement students
+
+**Deduction / Checks 522, 523, 524, 549, 550, 551**  The comparison packet rarely looks empty in any of its first $n$ modes on the good event. That fact must hold in two different tests. A vacuum factor may act before the energy is applied, or it may act on what comes out.
+
+### For first-year graduate students
+
+**Deduction / Checks 509, 522, 545, 547, 549, 550**  Let $\mathcal C_n$ denote the ordinary coherent transform of these $n$ modes, so $\mathcal A_n(P)=\mathcal C_n^*M_P\mathcal C_n$. For $\zeta$ drawn from $|\mathcal C_n\Phi|^2$ in the coherent measure write $\delta=\zeta-z$. For each fixed $k\ge2$,
+
+$$
+(\mathbb E\|\delta\|_E^k)^{1/k}\le C_k\sqrt h\,n .
+$$
+
+Indeed the covariance trace in energy coordinates is $O(h n^2)$ by applying $F$ and the identity to the $2n$ coordinate vectors, each of $E$ norm at most $C\sqrt n$. Diagonalize this covariance and apply the triangle inequality in $L^{k/2}$ to the sum of squares. Since this bound is $O(n^{-6})$, the event $\|\delta\|_E>\rho$ costs $O(n^{-M})$ for every fixed $M$, by choosing $k$ large enough.
+
+**Deduction / Checks 522, 547, 548, 549, 550, 551**  Let $Z_j$ project onto vacuum in mode $j$. For any unit vector in its range, the coherent transform has the vacuum factor there. Its squared mass outside $|\pi_j\zeta|\le R_h/2$ is $\exp[-R_h^2/(8h)]$. Inside the disk on the good event the packet must move at least $R_h/2$ from its mean in that pair. One coordinate deviates by at least $R_h/(2\sqrt2)$. Its variance is at most $Chn$, so the disk probability is at most $C e^{-c\sqrt n}$, using $\mathbb E e^{X^2/(4\sigma^2)}=\sqrt2$ for a centered normal of variance $\sigma^2>0$. Splitting the inner product at the disk and applying Cauchy–Schwarz gives
+
+$$
+\|Z_j\Phi\|+\|Z_j A_2\Phi\|\le C_M n^{-M}
+ \quad(j\le n,\ M>0).
+$$
+
+For the second term insert $P_2$ in the integral. Its fourth moment is uniformly bounded by the energy derivative and packet estimates. Hölder's inequality absorbs the extra factor inside the disk.
+
+## 525  Estimate the error in the first modes
+
+### For Advanced Placement students
+
+**Deduction / Checks 522, 523, 524, 550, 551, 554**  The rule includes every occupied mode and can include extra empty modes. First keep track of every possible reading beyond $n$, while ignoring its value in the energy. Then estimate what changes when we put those values back.
+
+### For first-year graduate students
+
+**Definition**  Use $\Xi=\Phi\otimes\Omega_{>n}$, where $\Omega_{>n}$ is vacuum on all later modes. Write $B_*=\prod_{j\le n} B_j$ with $B_j=1-(1-s_j)Z_j$. Let $\mathcal C_{>n}$ denote the full inclusion transform on the remaining modes.
+
+**Deduction / Checks 522, 523, 524, 526, 550**  On the branch containing all first $n$ modes the full transform factors as
+
+$$
+(\mathcal C_n B_*)\otimes\mathcal C_{>n}.
+$$
+
+This follows on number vectors from the list products and then by density.
+
+**Deduction / Checks 522, 523, 524, 526, 550, 551, 554**  The norm of $\mathcal T\Xi$ on branches missing any first mode is bounded by $(\sum_{j\le n}\|Z_j\Phi\|^2)^{1/2}$, by the omitted-effect formula. It remains smaller than any inverse power after applying the multiplier of bound $C_I h^{-1/8}$ and compressing. On the full first branch, replacing $B_*\Phi$ by $\Phi$ costs as little by telescoping contractions. For a multiplier $P_2$ of the first coordinates only, this replaced input compresses to $B_* A_2\Phi\otimes\Omega_{>n}$ by isometry on the tail. Dropping the output $B_*$ costs at most $\sum_{j\le n}\|Z_j A_2\Phi\|$. All these bounds hold on the good event.
+
+**Deduction / Checks 542, 543, 549, 550, 551, 554**  With later coordinates set to zero, Taylor's formula on $\|\delta\|_E\le\rho$ gives error at most $C n^{5/8}\|\delta\|_E^3$. Outside use the multiplier bound and polynomial moments. Thus the root mean square error divided by $h$ is at most
+
+$$
+C h^{-1}n^{5/8}(\sqrt h\,n)^3+O(n^{-M})=O(n^{-27/8}).
+$$
+
+This estimates the compressed vector error by contraction. We still owe the estimate for the actual later readings.
+
+## 526  Count every extra empty mode
+
+### For Advanced Placement students
+
+**Deduction / Checks 522, 523, 539, 549, 552, 553**  There is no last possible oscillator. A particular reading does have a last one if it uses any extra modes. Group the readings by this last index. This counts isolated high indices even when all the nearby ones are missing.
+
+### For first-year graduate students
+
+**Deduction / Checks 522, 523, 524, 539, 549, 552**  After the input replacement, the tail reading $v$ is independent of $\zeta$. For each $j>n$ it includes a vacuum pair with probability $s_j^2$, independently. Given inclusion its two coordinates are independent centered normals of variance $h$. Let $d$ denote the largest included tail index, taking $d=0$ if there is none. Then
+
+$$
+\Pr(d=l)\le C l^{-13}\ (l>n),\qquad
+ \Pr(d>D)\le C D^{-12}\ (D\ge n).
+$$
+
+Conditional on $d=l$, lower tail flags retain their independent laws. Their count $N_*$ has $\mathbb E e^{N_*}\le\exp[({\rm e}-1)\sum s_j^2]$ by the product formula. The energy norm of a pair is bounded by $C\sqrt l$ times its magnitude. Conditioning on the flags, applying the triangle inequality, then using the count moments gives
+
+$$
+(\mathbb E[\|v\|_E^k\mid d=l])^{1/k}\le C_k\sqrt{h l}.
+$$
+
+For $l\le n^3$ this is $O(n^{-11/2})$, so the conditional probability of $\|v\|_E>\rho$ is smaller than any inverse power, uniformly in this range.
+
+![launch tail](figures/launch-tail.png)
+
+**A possible tail.** The rightmost filled point is the largest extra index. The earlier flags remain free and the higher ones are absent. Checks 522, 523, 539 and 552.
+
+## 527  Control the tail after division by Planck scale
+
+### For Advanced Placement students
+
+**Deduction / Checks 519, 524, 542, 543, 552, 553, 554**  The equation divides the energy error by a tiny number. Small probability alone might be insufficient. For the most distant modes use the energy bound. For all the others use smoothness of the reference solution to remove the dangerous first-order term.
+
+### For first-year graduate students
+
+**Deduction / Checks 524, 539, 542, 543, 552, 553**  On $d>n^3$, the difference between the full symbol and its restriction to the first $n$ modes has root mean square contribution divided by $h$ at most
+
+$$
+C h^{-9/8}\Pr(d>n^3)^{1/2}\le C h^{-9/8} n^{-18}
+ =O(n^{-9/4}).
+$$
+
+For $n<d\le n^3$ discard in this error estimate the events $\|v\|_E>\rho$ or $\|\delta\|_E>\rho$ at arbitrary inverse power cost, using the same cap. The segment from $\zeta$ to $\zeta+v$ lies within $C_0'\rho$ of $P_d u$ in $E$ by center control and the reference tail. Thus the uniform Hessian bound applies along it and along segments to $P_d u$.
+
+**Deduction / Checks 494, 539, 541, 542, 543, 545, 552, 553, 554**  The linear term at the reference obeys
+
+$$
+|K_t'(u)[v]|=|(-\mathcal J\dot u,v)|\le C n^{-20}\|v\|_E ,
+$$
+
+because $v$ has no first modes. Replacing this derivative by $k_{t,h}'(P_d u)$ costs $C(d^{-20}+\eta)\|v\|_E$. The rest costs $C(\rho+\|v\|_E)\|v\|_E$. For this term multiply the symbol difference by the indicator of $n<d\le n^3,\ \|v\|_E\le\rho,\ \|\delta\|_E\le\rho$. Its root mean square contribution under the full product law, divided by $h$, is bounded by
+
+$$
+C h^{-1/2}\rho\Big(\sum_{l>n} l^{-12}\Big)^{1/2}
+  +C\Big(\sum_{l>n}l^{-11}\Big)^{1/2}
+ \le C(n^{-1/2}+n^{-5}).
+$$
+
+We used second and fourth conditional moments and comparison of sums with integrals. At $d=0$ the difference is exactly zero. No spatial cutoff has been imposed on the exact generator.
+
+## 528  Return to the exact nonlinear evolution
+
+### For Advanced Placement students
+
+**Deduction / Checks 525, 526, 537, 550, 551, 553, 554, 555**  An error made early in a unitary evolution keeps its size when carried to a later time. Add up the local errors along the comparison packet. We now have enough accuracy even after dividing by the quantum scale. The exact state runs from the initial data without any corrections.
+
+### For first-year graduate students
+
+**Deduction / Checks 524, 525, 526, 548, 550, 551, 552, 553, 554**  Combining the branch and tail bounds gives on the good event
+
+$$
+\sup_I h^{-1}\|\mathbb K_h(t)\Xi(t)-
+              (A_2(t)\Phi(t))\otimes\Omega_{>n}\|\le C n^{-1/2}.
+$$
+
+The derivative of the packet is known exactly. Differentiate $U(t,s)\Xi(s)$ with respect to $s$ and integrate from zero to $t$. Strong differentiability of the exact evolution and norm differentiability of the finite Gaussian justify the product rule. This yields
+
+$$
+\sup_{t\in I}\|U(t,0)\Xi(0)-\Xi(t)\|\le C|I| n^{-1/2}.
+$$
+
+This argument compares one solution vector, with both time directions allowed. It uses the fixed-scale operator directly.
+
+**Deduction / Checks 508, 509, 537, 539, 540, 554, 555**  The actual initial state includes the unprojected tail of $u(0)$. Its overlap with $\Xi(0)$ is $\exp(-\|(1-P_n)u(0)\|_2^2/(4h))$ by factorization. Thus the initial norm difference is $O(h^{-1/2}n^{-20})$, unchanged by exact propagation. We have proved
+
+$$
+\boxed{\sup_I\|\Psi_h(t)-\Xi(t)\|\le C n^{-1/2}}
+$$
+
+on the good event. The classical paths used to prove this inequality occur only in the comparison vector. Neither the full Hamiltonian nor the initial rule consults them.
+
+## 529  Prove convergence for every bounded set of probes
+
+### For Advanced Placement students
+
+**Deduction / Checks 513, 537, 547, 549, 554, 555, 557**  Test any weighted sum of fields and momenta by taking its phase on the unit circle. The largest error of all such tests with bounded weights becomes small. The same initial draw works for all times. Rare draws contribute at most four times their probability to the mean squared error.
+
+### For first-year graduate students
+
+**Deduction / Checks 508, 513, 537, 545, 547, 549, 554, 555**  Use the self-adjoint linear observable $\widehat X_h(f)$ defined by the phase translations above. On $\Xi$, for $\|f\|_2\le B$ the mean is $(f,z)$ and variance at most $C B^2 h n$, including the tail vacuum. The spectral inequality $|e^{\mathrm i x}-e^{\mathrm i y}|\le |x-y|$ gives a vector error at most $C B(\sqrt{hn}+\rho+n^{-20})$ against $e^{\mathrm i(f,u(t))}$. Replacing the state costs twice its norm error. Squaring and integrating the supremum thus gives
+
+$$
+C_{I,u,B}(n^{-1}+hn+\rho^2+n^{-40})+4\Pr_{\rm in}({\rm bad})
+ \le C'_{I,u,B}n^{-3/4}.
+$$
+
+This proves the stated theorem. In the evolved density operator the mean squared phase discrepancy at each time and probe is bounded by the same quantity. Its phase expectation error is bounded by the square root by Cauchy–Schwarz.
+
+**Deduction / Checks 487, 513, 525, 547, 554, 555, 557, 558**  A finite product of Heisenberg phases also converges. Conjugate each by $U(t,0)$ at its own time and replace the rightmost remaining operator first. The other factors have norm one, so for $m$ factors the bound on the squared discrepancy increases by at most $m^2$. No intervening measurements are included. Moreover along $h_k=2^{-14k}$ the bad-event probabilities have summable upper bounds. The probability of any bad event after index $K$ tends to zero by summing the tail. Almost every such sequence of pure preparations therefore works eventually on this interval, with errors tending to zero. No independence across scales is needed.
+
+## 530  Recover the geometry on regular slices
+
+### For Advanced Placement students
+
+**Deduction / Checks 493, 514, 537, 547, 550, 552, 554, 556**  Rebuild distances and clock rates from the field readings at any chosen time. The readings may sometimes fail to define a metric in our coordinates. We bound the probability of that failure and keep the assigned value on every failed reading.
+
+### For first-year graduate students
+
+**Deduction / Checks 522, 524, 539, 540, 545, 547, 549, 550, 552, 554, 556**  Under the full transform on a good draw, compare $\Psi_h$ with $\Xi$. Probabilities differ by at most $2\|\Psi_h-\Xi\|$ for any event, by isometry and Cauchy–Schwarz. Replacing the transformed $\Xi$ by the all-first branch with $B_*$ dropped costs smaller than any inverse power in norm. In that product reading, the probability of any included tail mode is $O(n^{-12})$. Except for that event and the rare large $\delta$, the field differs from $P_nu$ by $O(\rho)$ in $E$ in the first modes. Its $C^1$ error is $O(n^{3/2}\rho)=O(n^{-1/2})$ plus the reference tail. Its momentum $L^1$ error and its $r$-weighted slope error in $L^2$ tend to zero by the list estimates.
+
+**Deduction / Checks 491, 493, 498, 499, 506, 514, 540, 541, 556**  Consequently $e,j$ converge in $L^1$ on these readings by product differences and the uniform shape bound. So $I_r=\int_0^r s e(s)ds,\ J,N$ and
+
+$$
+y=e^{-I_r}\left(1+(H/a)\int_0^r s e^{I_s+\phi(s)/2}j(s)\,ds\right)
+$$
+
+converge uniformly in radius, including the end. The positive margin on $y$ persists, controlling $a e^{\phi/2}/y$. The axis formula for the arrow controls $Q$ at the axis too. On each compact radial interval the shift $2Hx(1-N)$ also converges uniformly. Thus the probability of chart failure tends to zero uniformly in the chosen time, averaged over the preparation. Any bounded measurable reading continuous in these local metric quantities and time along the regular graph converges in mean square by compactness and the exceptional probability bound. Fix a bounded extension on failures, for example zero. Compression gives vector convergence in initial mean square. This concerns separate time marginals.
+
+## 531  Read the scope of the limit
+
+### For Advanced Placement students
+
+**Deduction / Checks 507, 524, 537, 547, 553, 554, 555, 558**  The shear pulse is fixed. Its nonlinear effect does not shrink with the quantum scale. Only the imprecision of the starting state shrinks. A single rule prepares the state from the initial wave and evolves it. No classical movie is stored in a quantum label.
+
+### For first-year graduate students
+
+**Deduction / Checks 507, 513, 538, 547, 553, 554, 555, 558**  For the shear example the classical stretch-momentum test has zero initial value and strictly negative derivative. Choose a fixed sufficiently short positive time for which its phase differs from one. The theorem forces the quantum phase expectation in the ensemble to approach this different value. The same conclusion holds in probability for individual initial draws. The proof admits both polarizations and keeps $\Lambda>0$ in the force, response and energy estimate. It does not send the pulse amplitude to zero.
+
+![launch rates](figures/launch-rates.png)
+
+**Error powers.** The horizontal variable is $n$. Curves show the indicated powers alone, with constants suppressed. One bounds probability, the other a norm on the good event. These are analytic rates, independent of numerical time stepping. Checks 547 and 551 through 555.
+
+**Assumption**  A trajectory theorem for every undisplaced coherent vector, for arbitrary large regular data without the Hessian condition, or for unbounded energy expectations is **NOT COMPUTED**. The proof retains the basis, inclusion probabilities and bounded current response. It supplies no new uniqueness claim for the quantization.
+
+## 532  Check the propagation estimates
+
+### For Advanced Placement students
+
+**Deduction / Checks 537, 538, 539, 540, 541, 542, 543, 544, 545, 546, 547, 548, 549, 550, 551, 552, 553, 554, 555, 556, 557, 558**  The checks test the algebra of the proof. They include the mixed term in the energy, the two coordinates in the probability estimate, the spread of the quantum packet and the powers of the errors after time evolution. The limiting arguments are analytical.
+
+### For first-year graduate students
+
+| Check | Algebra tested | Per language |
+|---|---|---|
+| 537 | Centered input variance | 458 |
+| 538 | Vacuum Hessian and mass | 225 |
+| 539 | Nine raises and tail power | 377 |
+| 540 | Weights and scale | 458 |
+| 541 | Lapse variations | 225 |
+| 542 | Third derivatives | 458 |
+| 543 | Bounded response | 458 |
+| 544 | Energy cancellation | 1,808 |
+| 545 | Flow comparison | 908 |
+| 546 | Two-dimensional slicing | 1,133 |
+| 547 | Grid and encounter powers | 233 |
+| 548 | Symplectic packet transport | 1,350 |
+| 549 | Reading covariance | 233 |
+| 550 | Vacuum projections | 2,033 |
+| 551 | Quadratic shift and remainder | 683 |
+| 552 | Largest-index tails | 233 |
+| 553 | Mixed tail remainder | 241 |
+| 554 | Unitary comparison | 458 |
+| 555 | Phase estimates | 233 |
+| 556 | Metric quotient and rate | 233 |
+| 557 | Ordered products | 908 |
+| 558 | Shear and summability | 458 |
+
+**Source**  The common integer program gave 13,804 new comparisons per language and 731,946 overall. Additional Wolfram tests include the symbolic vacuum Hessian, derivative of the complex width ratio in one dimension, Gaussian integrals and error powers. No time integrator was used.
+
+**Assumption**  A numerical simulation of the full quantum dynamics or comparison with observations is **NOT COMPUTED**.
+
+## 533  Provenance of the trajectory theorem
+
+### For Advanced Placement students
+
+**Deduction / Checks 512, 524, 526, 536, 537, 547, 554, 555, 558**  The earlier initial value theorem refined a Hamiltonian acting on finitely many modes as the quantum scale decreased. The later construction removed the external spatial approximations but compared readings on a fixed input without following its motion. The new estimate follows the latter evolution in time for a specified initial ensemble.
+
+### For first-year graduate students
+
+### Construction and symbols
+
+**Source**  Parent `07b8ab475bc4a5fd55af7b762459f27e087dd603`.<br>Calculation object `1eb9da147263cbe1c5f3bf365c3ecca560c23fed`. Checks 491 through 514 give the open equations, local existence method and probes. Checks 519 through 536 give the law with positive empty-mode inclusion probabilities and static comparison. The preparation, avoidance argument and tail comparison here are new deductions in this edition. The auxiliary equations only estimate the exact time evolution.
+
+**Definition**  Here $P_n$ selects oscillator indices, $P_2(t,\zeta)$ is a Taylor polynomial, $\mathcal J$ is the canonical rotation and $J$ the radial integral. $w$ denotes an initial displacement, $xQ$ the shear arrow. $E$ names a norm space and $\mathbb E_{\rm in}$ an average over inputs. $T_n$ transports variations and $\mathcal T$ gives the full quantum readings. The symbol $H$ is the expansion rate, $h$ the quantum scale. The oscillator label $j$ is distinct from the current $j(r)$.
+
+### Review and reproduction
+
+**Source**  I used explicit real and imaginary parts after a complex simplification failed. I separated the vacuum normalization from a general diagonal test and added direct checks for the ordering shift and squeezed marginal. I specified the highest mode, variations, field velocity, logarithm of the lapse, normalized active packet and standard deviations. I aligned the metric test with its quotient calculation and distinguished static readings from propagation. I recorded the list factorization as a deduction, linked the summability test and clarified the tail average and its retained event, the Hessian hypothesis and the initial value comparison. The activity record contains assignments and replies by /root/terminology, /root/record_audit and /root/master_audit.
+
+**Source**  In the project root run `source my-venv/bin/activate` and `make verify`. The integer program from `checks/program.py` feeds Rust via Cargo build and run with `checks/rust/Cargo.toml`, C via CMake, C++, Python, Ruby and the local Wolfram kernel. Then run `python scripts/documents.py --write`, `make build` and `make check`.

@@ -6539,4 +6539,132 @@ for x,y,a,b in product(ts,ts,tp,tp):
     check(532,pt[1][1]*pt[2][2]-pt[1][2]*pt[2][1],a*a*b*b-x*x*y*y)
     amp=[a,x]
     check(532,qmul(amp,[a,-x]),[a*a+x*x,0])
+# 537--558. Propagation with the positive inclusion amplitudes.
+# As in the preceding checks, executable equalities use signed integers
+# in every language. Clear positive denominators before evaluating.
+# The symbolic script independently checks derivatives and inequalities.
+for x,y,a,b in product(ts,ts,tp,tp):
+    # 537. Two symmetrically displaced centers have unchanged mean.
+    # The mean square picks up precisely the displacement variance.
+    check(537,[(x+a)+(x-a),(x+a)*(x+a)+(x-a)*(x-a)],
+          [2*x,2*x*x+2*a*a])
+    # 538. Vacuum Hessian, including the mixed term. Complete the
+    # square in p with a positive extra mass on the shape slot.
+    check(538,(1+a*a)*x*x-2*a*b*x*y+b*b*y*y,x*x+(a*x-b*y)*(a*x-b*y))
+    # 539. Top term in a nine-step raising word. The sum of the
+    # Cartesian numbers fixes the total excitation.
+    check(539,2*(a+b+1),(2*a+1)+(2*b+1))
+    # 540. Dilation in two dimensions in the weighted L1 estimate.
+    # (1+r^2/D)^2, then a product of squared norms.
+    check(540,(b+x*x)*(b+x*x),b*b+2*b*x*x+x*x*x*x)
+    check(540,(a*x+b*y)*(a*x+b*y)+(a*y-b*x)*(a*y-b*x),
+          (a*a+b*b)*(x*x+y*y))
+    # 541. Differentiate (1-N)j twice. In the jet at one
+    # parameter, N', N'', j', j'' have factorial denominators.
+    # N=N0 exp(x t+y t^2/2), j=a+b t+x t^2/2, N0=b.
+    first=[1-b,-2*b*x,-b*(x*x+y)]
+    second=[a,2*b,x]
+    check(541,2*first[0]*second[2]+first[1]*second[1]+2*first[2]*second[0],
+          2*((1-b)*x-2*b*b*x-b*(x*x+y)*a))
+    # 542. Cubic variation of a product and exponential along a line.
+    check(542,(x+y)*(x+y)*(x+y),x*x*x+3*x*x*y+3*x*y*y+y*y*y)
+    check(542,(x*x+y)*x+2*x*y+a,x*x*x+3*x*y+a)
+    # 543. k derivatives. g'(x)-1 and the numerator of g'''(x) with powers one and
+    # three of 1+a*x^2 cleared, where a stands for h^(1/4).
+    den=1+a*x*x
+    check(543,[1-den,-2*a*den+8*a*a*x*x],
+          [-a*x*x,-2*a+6*a*a*x*x])
+    # 544. Cancellation of the principal Hessian in the symplectic
+    # energy derivative, with only the mass cross term left.
+    S=[[a,x],[x,b]]
+    J0=[[0,1],[-1,0]]
+    L=mul(J0,S)
+    check(544,add(mul(transpose(L),S),mul(S,L)),[[0,0],[0,0]])
+    mass=diag([b,0])
+    check(544,add(mul(transpose(L),mass),mul(mass,L)),[[2*b*x,b*b],[b*b,0]])
+    # 545. Forced first variation. Two transports with distinct
+    # generators, derivative of T(t,r)S(r,s) in r.
+    T=[[1,x],[0,1]];V=[[1,0],[y,1]]
+    D0=[[b,y],[x,a]]
+    check(545,add(scale(-1,mul(T,L,V)),mul(T,D0,V)),
+          mul(T,add(D0,scale(-1,L)),V))
+    # 546. Area scaling under two projected directions and a
+    # perturbation of a right inverse. Test left/right order.
+    check(546,mul(T,[[1,-x],[0,1]]),diag([1,1]))
+    check(546,(a*x)*(b*y)-(a*y)*(b*x+a),-a*a*y)
+    # 547. If elapsed time is at most R/v, an encounter implies
+    # distance <=2R at a grid point. Square and take the slack.
+    check(547,2*(x*x+y*y)-(x+y)*(x+y),(x-y)*(x-y))
+    # 548. Gaussian transport: symplectic form is invariant under
+    # the infinitesimal flow. Translation has the correct sign.
+    check(548,add(mul(transpose(L),J0),mul(J0,L)),[[0,0],[0,0]])
+    check(548,mul(J0,[[x],[y]]),[[y],[-x]])
+    # 549. Husimi covariance is the transported covariance plus
+    # the independent kernel variance, with h/2 taken out.
+    M=mul(T,V);C0=add(mul(M,transpose(M)),diag([1,1]))
+    check(549,mul([[a,b]],C0,[[a],[b]])[0][0],
+          (a*(1+x*y)+b*y)*(a*(1+x*y)+b*y)+(a*x+b)*(a*x+b)+a*a+b*b)
+    # 550. First test the sandwich with arbitrary diagonal factors
+    # a,b. Separately test the omitted weight for vacuum amplitudes
+    # a/c and b/c after clearing c^2=a^2+b^2.
+    B=diag([a,b]);Z=diag([1,0])
+    check(550,mul(B,S,B),[[a*a*a,a*b*x],[a*b*x,b*b*b]])
+    check(550,mul(Z,diag([0,y]),Z),[[0,0],[0,0]])
+    check(550,(a*a+b*b)*x*x-a*a*x*x,b*b*x*x)
+    # 551. Third-order remainder at a translated argument. The
+    # scalar ordering shift for a quadratic is h*trace(S)/4.
+    check(551,(x+y)*(x+y)*(x+y)-x*x*x-3*x*x*y-3*x*y*y,y*y*y)
+    check(551,trace(add(S,scale(-1,diag([a,b])))),0)
+    # Four equiprobable signs give independent centered increments
+    # of variance b^2 = h/2. twice_energy is twice the quadratic.
+    def twice_energy(u,v):
+        return a*u*u+2*x*u*v+b*v*v
+    check(551,sum(twice_energy(x+i*b,y+j*b) for i,j in product([-1,1],repeat=2))
+          -4*twice_energy(x,y),4*b*b*trace(S))
+    # 552. Extra vacuum coordinates are independent. The maximum
+    # event selects its own coordinate and excludes all later ones.
+    d=a*a+b*b
+    check(552,d*d-b*b*b*b,a*a*d+a*a*b*b)
+    # 553. Linear tail plus the mixed and pure quadratic changes.
+    check(553,(x+y)*(x+y)-x*x,2*x*y+y*y)
+    # 554. Projection of a constant multiplier on the tail is a
+    # scalar identity. Unitary variation preserves squared length.
+    check(554,a*a*y+b*b*y,d*y)
+    check(554,(a*x-b*y)*(a*x-b*y)+(b*x+a*y)*(b*x+a*y),d*(x*x+y*y))
+    # 555. Squared phase errors on a packet and a norm remainder.
+    check(555,2*(x*x+y*y)-(x+y)*(x+y),(x-y)*(x-y))
+    # 556. Chart margin at the two ends, after clearing denominators.
+    check(556,(a+x)*b-a*(b+y),b*x-a*y)
+    # 557. Difference between two chronological products. No
+    # intermediate projection or commutation.
+    check(557,add(mul(T,V),scale(-1,mul(S,D0))),
+          add(mul(add(T,scale(-1,S)),V),mul(S,add(V,scale(-1,D0)))))
+    # 558. Shear source is strictly negative at nonzero slope
+    # for positive coefficients. At zero shear it vanishes.
+    check(558,[-a*b*x*x,-a*b*(x-x)*(x-x)],[-(a*x)*(b*x),0])
+# 539. Raising norm recurrence for both oscillator axes. The j^-13
+# inclusion bound uses the squared raising norm of order j^9, giving
+# b_j at least order j^(9/2) and s_j^2 at most order j^-13.
+for m in range(16):
+    c=input_value(1)
+    for k in range(1,10):
+        c=c*(2*(input_value(m)+k))
+        check(539,c,input_value((2**k)*fixed_fact(m+k)//fixed_fact(m)))
+# Power bookkeeping. Units are 1/16 in the exponent of n. Here
+# sqrt(h) is order n^-7, E radius n^-2, R=sqrt(h)*n^(3/4).
+root=input_value(-112);radius=input_value(-32);disk=root+12
+for k in range(1,9):
+    t=input_value(k)
+    for i,c,w in [
+        (537,2*root,-224),(539,2*(-32-72),-208),
+        (540,8+2*1,10),(542,3*10+radius,-2),
+        (543,8-56,-48),(544,8+10+radius,-14),
+        (545,8+radius,-24),(546,16-2*radius+8,88),
+        (547,88+disk,-12),(549,root+16,-96),
+        (550,2*disk-2*root-16,8),(551,root+48+10,-54),
+        (552,-6*3*16-2*root+28,-36),
+        (553,-root+radius-88,-8),(553,(-12+2)*8,-80),
+        (554,-root+radius-88,-8),(555,88+disk,-12),(556,radius+24,-8),
+        (557,88+disk+8,-4),(558,88+disk,-12)]:
+        check(i,c*t,input_value(w*k))
 stream.close()
