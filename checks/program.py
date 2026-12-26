@@ -6886,4 +6886,112 @@ for omit,x,y in [(True,0,0),(False,2,-1),(False,1,1)]:
 for t in tp:
     check(583,[t*(12-64),t*(4-64),t*8*(spread+64)],
            [t*(-52),t*(-60),t*(-1120)])
+# 585--605. Every regular center. One integer program for six
+# interpreters. Use matrix units and exact rational numerators, with
+# separate integrations and limit checks in the local Wolfram kernel.
+for x,y,a,b in product(ts,ts,tp,tp):
+    # 585. Axis-compatible shear. The stretch source is minus the
+    # squared strain, independent of the sign of the shear.
+    check(585,[-(a*x)*(a*x),(-a*x)*(-a*x)],[-a*a*x*x,a*a*x*x])
+    # 586. An empty input and one excited output carry precisely one
+    # factor s. The symmetric difference removes the even powers.
+    U=[[x,a],[a,y]];V=[[b,y],[y,x]]
+    den=a+b;B0=diag([a,den])
+    check(586,mul(B0,U,B0)[1][0],den*U[1][0]*a)
+    check(586,(a+b*x+y*x*x)-(a-b*x+y*x*x),2*b*x)
+    # 587. Heat kernel times taper: square the two Gaussian factors
+    # using the change (out,in) -> (out,in-out). Test cross terms.
+    check(587,(x-y)*(x-y)+a*x*x,(a+1)*x*x-2*x*y+y*y)
+    # 588. Matrix commutator and weighted principal pairing.
+    W=diag([a*a,b*b]);M=[[x,b*b],[a*a,y]]
+    check(588,mul(W,M),transpose(mul(W,M)))
+    check(588,bracket(U,V),matrix(2,lambda i,j:sum(
+        U[i][k]*V[k][j]-V[i][k]*U[k][j] for k in range(2))))
+    # 589. Gradient of a quadratic after a nonsymmetric filter.
+    S=[[a,b],[x,y]];v=[[x],[b]];w=[[a],[y]]
+    check(589,mul(transpose(w),transpose(S),U,S,v),
+          mul(transpose(mul(S,v)),U,mul(S,w)))
+    # 590. Signed drift derivative (denominator cleared).
+    check(590,(1+a*x*x)*y-y,a*x*x*y)
+    # 591. Scale selection: C sqrt(L) <= L/2 for L>=4 C^2.
+    # Take sqrt(L)=2a+b and compare differences after doubling.
+    check(591,(2*a+b)*(2*a+b)-2*a*(2*a+b),b*(2*a+b))
+    # 592. The two Cartesian components of the normalized Gaussian
+    # coordinate. Remove the squared dilation a^2+b^2 for a rotation.
+    check(592,(x*a-y*b)*(x*a-y*b)+(y*a+x*b)*(y*a+x*b),
+          (x*x+y*y)*(a*a+b*b))
+    # 593. Positive commuting weights. Pythagorean triples are
+    # samples of the two scalar weights c/z and d/z.
+    c=(a+b)*(a+b)-a*a;d=2*a*(a+b);z=(a+b)*(a+b)+a*a
+    C=diag([c,d]);D=diag([d,c]);eye2=diag([1,1])
+    check(593,add(mul(C,C),mul(D,D)),scale(z*z,eye2))
+    HH=add(mul(C,U,C),mul(D,V,D))
+    check(593,HH,transpose(HH))
+    # 594. Preservation of a difference under an
+    # isometry with the common denominator removed.
+    check(594,(c*(x-y))*(c*(x-y))+(d*(x-y))*(d*(x-y)),
+          z*z*(x-y)*(x-y))
+    # 595. The moving annihilator has residual velocity given by a
+    # difference of first derivatives. Check a cubic and a quartic.
+    check(595,[(x+y)*(x+y)-x*x,(x+y)*(x+y)*(x+y)-x*x*x],
+          [2*x*y+y*y,3*x*x*y+3*x*y*y+y*y*y])
+    # 596. Full commutator product rule in the required order.
+    check(596,bracket(mul(S,U,V),W),add(mul(S,U,bracket(V,W)),
+          mul(S,bracket(U,W),V),mul(bracket(S,W),U,V)))
+    # 597. Hilbert-Schmidt estimate after summing two coordinates.
+    check(597,(a*a+b*b)*(x*x+y*y)-(a*x+b*y)*(a*x+b*y),(a*y-b*x)*(a*y-b*x))
+    # 598. Jensen for the cube at nonnegative arguments X,Y.
+    X=x*x;Y=y*y
+    check(598,4*(X*X*X+Y*Y*Y)-(X+Y)*(X+Y)*(X+Y),3*(X-Y)*(X-Y)*(X+Y))
+    # 599. Norm of the diagonal defect. (1-C)^2 <= D^2.
+    check(599,d*d-(z-c)*(z-c),2*c*(z-c))
+    # 600. H C - C A = -C A D^2 + D K D C, without assuming A,K
+    # commute with the weights. Compare with denominators cleared.
+    check(600,add(mul(HH,C),scale(-1,mul(C,U,scale(z*z,eye2)))),
+          add(scale(-1,mul(C,U,D,D)),mul(D,V,D,C)))
+    # 601. The sixth reading moment on the unit exceptional set.
+    check(601,(a+1)*(a+1)*(a+1)-1,a*(a*a+3*a+3))
+    # 602. Phase and energy comparison by exact telescoping.
+    check(602,add(mul(U,V),scale(-1,mul(S,W))),
+          add(mul(U,add(V,scale(-1,W))),mul(add(U,scale(-1,S)),W)))
+    # 603. Radial reconstruction y=e^{-I}(1+current integral).
+    check(603,(x+a)*(1+y+b)-x*(1+y),a*(1+y)+(x+a)*b)
+    # 604. The three high diagonal entries approach the same charge.
+    check(604,(x+a)-(x+b)-(x+y)+z,z-x+a-b-y)
+    # 605. Momentum derivative: commutator with the generator
+    # on vacuum. Momentum divided by i sqrt(h/2) is skew symmetric.
+    P0=[[0,-1],[1,0]]
+    check(605,bracket(P0,mul(B0,U,B0))[0][0],-2*a*den*U[1][0])
+    # Vacuum commutator with the linear position term for the phase
+    # W=exp(i p). The off-diagonal phase elements are +x,-x after
+    # scaling. The position matrix has one factor of the weight a/den.
+    check(605,bracket([[y,x],[-x,b]],[[0,a],[a,0]])[0][0],2*x*a)
+# The anti-Wick product formula in the unnormalized monomial basis.
+# A(alpha^r conjugate(alpha)^s) = a^r (a*)^s. Compare the
+# integral matrix coefficient with the product rule for a power of a.
+for k in range(9):
+    m=input_value(k)
+    check(598,(m+1)*(m+2)*(m+3),m*(m-1)*(m-2)+9*m*(m-1)+18*m+6)
+    check(599,m*(2*k+2),2*m*m+2*m)
+def any_falling(n,k):
+    p=input_value(1)
+    for j in range(k):p=p*input_value(n-j)
+    return p
+for r,s,k in product(range(4),range(5),range(8)):
+    # Angular cancellation fixes the row k+s-r. Its radial integral
+    # divided by the monomial Gram weight is the following ratio.
+    row=k+s-r
+    check(592,any_falling(k+s,r),
+          input_value(fixed_fact(k+s)//fixed_fact(row)) if row>=0 else 0)
+    for order in range(1,4):
+        # [a^order,A] after commuting each a to the right. The
+        # binomial coefficient counts the positions differentiated.
+        actual=any_falling(k+s,r+order)-any_falling(k,order)*any_falling(k-order+s,r)
+        expected=sum(single_binomial(order,i)*any_falling(s,i)*
+             any_falling(k,order-i)*any_falling(k-order+s,r)
+             for i in range(1,min(s,order)+1))
+        check(595 if order==1 else 596,actual,expected)
+# 601. Powers of h in eighths, before absorbing subpower constants.
+for v in tp:
+    check(601,[v*(12-1-8),v*(12-1-8-1),v*(12-1-4),v*(8-1-4)],[3*v,2*v,7*v,3*v])
 stream.close()

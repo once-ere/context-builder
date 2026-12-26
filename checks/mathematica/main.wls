@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,584];
+  counts=ConstantArray[0,605];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,584}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,605}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -4121,5 +4121,73 @@ Module[{n,h,w,r,u,c,d,a,b,x,f,t,v,k,p,l,j,i},
  require[FullSimplify[(a+x)/(b+t)-a/b==(b x-a t)/(b(b+t)),b>0&&b+t>0]];
  require[Limit[D[Exp[-t x^2],x]/x,x->0]==-2t];
  require[FullSimplify[2a Exp[-b-c]x-2a Exp[-b]x>0,a>0&&c>0&&x<0&&Element[b,Reals]]]];
+(* 585,586,605. Nonconstant shear Q=delta Exp[-r^2/2], f_0 positive.
+   Standard real readout x has variance h, while the canonical vacuum
+   quadrature has variance h/2. The off-diagonal entry has one s. *)
+Module[{r,x,h,d,s,a,b,c,j,t,v,p,m,k,u,z,y,f},
+ require[FullSimplify[r D[d Exp[-r^2/2],r]==-d r^2 Exp[-r^2/2]]];
+ require[FullSimplify[Integrate[r^5 Exp[-3 r^2/2],{r,0,Infinity}]==8/27]];
+ require[FullSimplify[Integrate[r^5 Exp[-r^2],{r,0,Infinity}]==1]];
+ require[FullSimplify[Integrate[x^2 Exp[-x^2/(2h)]/Sqrt[2Pi h],
+              {x,-Infinity,Infinity},Assumptions->h>0]==h,h>0]];
+ v=DiagonalMatrix[{s,1}];p=I Sqrt[h/2]{{0,-1},{1,0}};
+ m=v.{{a,b+I c},{b-I c,d}}.v;
+ require[FullSimplify[((p.m-m.p)/(I h))[[1,1]]==-Sqrt[2/h]s b,h>0]];
+ require[FullSimplify[Sqrt[2/h]h/Sqrt[2h]==1,h>0]];
+ (* W translates the vacuum argument by h. Integrate the two
+    first-level overlaps and the squared error from 1+i p. *)
+ Do[require[FullSimplify[Integrate[Sqrt[2/h](x+j h) Exp[-(x^2+(x+h)^2)/(2h)]/
+     Sqrt[Pi h],{x,-Infinity,Infinity},Assumptions->h>0]==
+     (2j-1)Sqrt[h/2] Exp[-h/4],h>0]],{j,0,1}];
+ require[Limit[(2+h/2-2(1+h/2)Exp[-h/4])/h^2,h->0]==3/16];
+ require[Limit[(Exp[-h/4]-1)/h,h->0]==-1/4]];
+(* 587--591. Gaussian kernels in dimension two, derivative commutation,
+   adjoint filtering, current multiplier, logarithmic schedule. *)
+Module[{r,b,x,y,u,w,k,g,t,z,a,c,e,q,l,j,f,d},
+ k=b^2/(4Pi)Exp[-b^2 r^2/4];
+ require[Integrate[2Pi r k,{r,0,Infinity},Assumptions->b>0]===1];
+ require[FullSimplify[Integrate[2Pi r k^2,{r,0,Infinity},Assumptions->b>0]==b^2/(8Pi),b>0]];
+ require[FullSimplify[Integrate[2Pi r Exp[-2r^2/b^2],{r,0,Infinity},Assumptions->b>0]==Pi b^2/2,b>0]];
+ require[FullSimplify[D[k,r]==-b^2 r k/2]];
+ require[FullSimplify[D[Exp[-x^2/b^2]f[x],x]==Exp[-x^2/b^2](f'[x]-2x f[x]/b^2)]];
+ require[Expand[D[w[x]u[x]^2,x]-w'[x]u[x]^2-2w[x]u[x]u'[x]]===0];
+ g={{a,c},{u,w}};z={x,y};e={{x,0},{0,y}};
+ require[Simplify[D[(g.z).(g.z)/2,{{x,y}}]==Transpose[g].g.z]];
+ require[FullSimplify[D[ArcTan[t x]/t,x]==1/(1+t^2 x^2),t>0]];
+ require[FullSimplify[D[ArcTan[t x]/t,{x,2}]==-2x t^2/(1+t^2 x^2)^2,t>0]];
+ require[FullSimplify[D[ArcTan[t x]/t,{x,3}]==2t^2(3t^2 x^2-1)/(1+t^2 x^2)^3,t>0]];
+ require[Limit[Exp[c (1+Sqrt[l])-l],l->Infinity,Assumptions->c>0]===0]];
+(* 592--596. Coherent radial integrals, two-channel compression,
+   exact commutators on polynomial inputs through third order. *)
+Module[{m,k,n,j,r,x,y,c,d,u,a,g,h,z,p,t,b,f,op,w,l},
+ Do[require[Integrate[2r^(2k+1) Exp[-r^2],{r,0,Infinity}]==k!],{k,0,11}];
+ c=DiagonalMatrix[{Cos[x],Cos[y]}];d=DiagonalMatrix[{Sin[x],Sin[y]}];
+ a={{b,p},{p,h}};g={{x,r},{r,t}};u=c.a.c+d.g.d;
+ require[FullSimplify[c.c+d.d==IdentityMatrix[2]]];
+ require[FullSimplify[u.c-c.a==-c.a.d.d+d.g.d.c]];
+ require[Simplify[Transpose[u]==u]];
+ require[Expand[(x-y)z+x(y-z)-y(x-z)]===0];
+ op[f_]:=D[x^4 f,{x,2}];
+ Do[require[Expand[D[op[x^n],{x,k}]-op[D[x^n,{x,k}]]-
+       Sum[Binomial[k,j]D[D[x^4,{x,j}]D[x^n,{x,k-j}],{x,2}],{j,1,k}]]===0],
+         {n,0,7},{k,1,3}]];
+(* 597--604. Summed contraction, Gaussian sixth moment, weighted
+   occupation, filter bounds, error powers, phases and connected charge. *)
+Module[{n,a,b,c,d,q,f,t,h,x,y,p,z,l,m,r,u},
+ require[Expand[(a^2+b^2)(x^2+y^2)-(a x+b y)^2-(a y-b x)^2]===0];
+ require[Expand[(n+1)(n+2)(n+3)-n(n-1)(n-2)-9n(n-1)-18n-6]===0];
+ require[FullSimplify[D[x-1+Exp[-x],x]>=0,x>=0]];
+ require[FullSimplify[(1-Exp[-x/2])^2<=1-Exp[-x],x>=0]];
+ require[FullSimplify[Limit[(1-Exp[-h^4 (1+x)/2])/h^4,h->0]==(1+x)/2,x>0]];
+ require[FullSimplify[Limit[Exp[-h^4(1+2n)],n->Infinity,Assumptions->h>0]==0]];
+ Do[require[FullSimplify[p[[1]]==h^p[[2]],h>0]];
+    require[Limit[p[[1]],h->0,Direction->"FromAbove"]===0],
+    {p,{{Sqrt[h^4/h],3/2},{h^(-9/8) Sqrt[h^3],3/8},
+        {h^(-1/8)h^(3/8),1/4},{h^(-1/8)h^(3/2)/Sqrt[h],7/8},{h^(-1/8)h/Sqrt[h],3/8}}}];
+ require[FullSimplify[ComplexExpand[Abs[Exp[I x]-Exp[I y]]^2]==4Sin[(x-y)/2]^2,
+                      Element[{x,y},Reals]]];
+ require[Together[(x+a)/(y+b)-x/y-(a y-x b)/(y(y+b))]===0];
+ require[FullSimplify[2a-2a-2a+2a (1-c)==-2a c]];
+ require[FullSimplify[Exp[-x]a+(1-Exp[-x])b>0,x>0&&a>0&&b>0]]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

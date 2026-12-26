@@ -53,7 +53,8 @@
       "sha256": "ff2ad6c06e7e1fb3d60b72c8b8435be60441bd302713ca88ce1a4f04c0010247"
     }
   },
-  "calculation_commit": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+  "calculation_commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+  "single_calculation_commit": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
   "launch_calculation_commit": "1eb9da147263cbe1c5f3bf365c3ecca560c23fed",
   "fixed_calculation_commit": "e009f95af8b5a3ff87bbf08a0750376557ce1bba",
   "slice_calculation_commit": "81f09be1c297a7a952a10a0a2dd1ce9bbc76e9c9",
@@ -84,11 +85,11 @@
   "prior_calculation_commit": "4a732facdc5c5d1ca1e042735cbffffc63f28afa",
   "sources": {
     "checks/c/CMakeLists.txt": "ae78c9ac873314a2288f48f3a86158bbfe7deb97a7132b7191a48dcec77951b5",
-    "checks/c/main.c": "807a6f64029a655fbff49b6cd7c77f9e87802e13c029e1155c48c2fe5b5840aa",
+    "checks/c/main.c": "522a7d7edd04fa0d3db2307c6da51b925eb3186b69ca856c4c15d8bdbc22099d",
     "checks/cpp/main.cpp": "20cfbe2da4fa90df5df373e993253a28c33b5b2fb921db20245b825e90861e4f",
-    "checks/evidence/run.txt": "10cad63f8656a32c70a5686784228c8033a71d9fa5f2bd088cd29e428c2873cf",
-    "checks/mathematica/main.wls": "6e57302fabb85d7b5d25153763ee9534785915c9d78127ab329da5b7c01665e7",
-    "checks/program.py": "6f491b0e0c73987227a09a0f449816c0e8b65f95a7617a5cb7d8083bbf49ca53",
+    "checks/evidence/run.txt": "867df2306498791f9f328d5b851954f824cbddfc54a25ee5b2bbe576add05043",
+    "checks/mathematica/main.wls": "4f4fbc31efd4d35cde576ea05f26c9d34e96c0f09be41ea8ef642e7182d819b9",
+    "checks/program.py": "d0aa3d3c17121faa6485ead59596df3da2e9db1555b1328bfa84090c32599f7c",
     "checks/python/main.py": "3f4211b130abaed42f353e9eb76ad977487c231d29fe44d8c2e47e11a140c028",
     "checks/ruby/main.rb": "695c77d49a06080a7a6c6683841a0821095ecb9481810887577d0e9dca67db98",
     "checks/rust/Cargo.lock": "da31357580b782f0a0ab790e5621ad5abcba26d63f27d953d4c1c928a1af728e",
@@ -681,7 +682,28 @@
     "581": 228,
     "582": 903,
     "583": 237,
-    "584": 225
+    "584": 225,
+    "585": 450,
+    "586": 450,
+    "587": 225,
+    "588": 1800,
+    "589": 225,
+    "590": 225,
+    "591": 225,
+    "592": 385,
+    "593": 1800,
+    "594": 225,
+    "595": 610,
+    "596": 1220,
+    "597": 225,
+    "598": 234,
+    "599": 234,
+    "600": 900,
+    "601": 237,
+    "602": 900,
+    "603": 225,
+    "604": 225,
+    "605": 450
   },
   "documents": {
     "context-proposed": [
@@ -810,10 +832,10 @@
       },
       {
         "page": 1,
-        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Undisplaced input” for the fixed coherent states and their hypotheses. “Zero Lambda” marks controls.",
+        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Regular intervals” for the revised quantization and its scope. “Zero Lambda” marks controls.",
         "status": "cited",
         "reference": "Integration of the gravity studies",
-        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–565 and master 352–649. Undisplaced input begins on 534 and 618"
+        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–591 and master 352–675. The regular interval theorem begins on 566 and 650"
       },
       {
         "page": 1,
@@ -36614,6 +36636,1594 @@
         "status": "cited",
         "reference": "Local execution",
         "source_page": "Makefile, scripts/verify.sh and scripts/documents.py"
+      },
+      {
+        "page": 566,
+        "text": "Start with any wave that has a regular Einstein evolution. Pick one packet centered exactly at those initial fields. This includes starting an entire polarization at zero. Use the same quantum rule for every input. A pointer measuring a weighted sum of fields and momenta then approaches the Einstein pointer as the quantum scale decreases. Pick any closed finite stretch of regular evolution starting at the initial slice, forwards or backwards.",
+        "status": "computed",
+        "checks": [
+          491,
+          498,
+          503,
+          508,
+          513,
+          585,
+          593,
+          600,
+          601,
+          602,
+          603
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 566,
+        "text": "I change how the energy is made into an operator. One part treats empty and occupied modes by the same field measurement. A second part keeps the earlier energy operator, which still acts on arbitrarily fine excitations. The two parts generate a single evolution. The change matters even for the first response of an empty mode.",
+        "status": "computed",
+        "checks": [
+          522,
+          524,
+          586,
+          593,
+          600,
+          604,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 566,
+        "text": "\\textbf{Regular interval theorem for a revised quantization.} Fix \\(\\Lambda>0\\). There is one family of full space unitary propagators \\(V_h(t,s)\\) specified below. For every fixed admissible center \\(u_0\\), every compact regular interval \\(I\\ni0\\) of its nonlinear Einstein solution \\(u\\), and every finite \\(B\\ge0\\), put \\(\\Psi_h(t)=V_h(t,0)\\psi_h(u_0)\\). Then\n\\[\n \\boxed{\\lim_{h\\downarrow0}\\ \\sup_{t\\in I,\\ \\|f\\|_2\\le B}\n \\|(e^{\\mathrm i\\widehat X_h(f)}-e^{\\mathrm i(f,u(t))})\\Psi_h(t)\\|=0.}\n\\]\nThe same evolution recovers ordered phase products, bounded continuous geometric readings and the instantaneous energy in vector norm. The classical comparison is only a proof device. No trajectory enters the generator or preparation.",
+        "status": "computed",
+        "checks": [
+          491,
+          498,
+          503,
+          508,
+          513,
+          524,
+          585,
+          589,
+          593,
+          595,
+          598,
+          600,
+          601,
+          602,
+          603
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 566,
+        "text": "For the unchanged positive-inclusion Hamiltonian, convergence of phase values in this generality is \\textbf{NOT COMPUTED}. Global classical existence, a uniform limit over unbounded times or varying initial data, and uniqueness of the quantization are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 567,
+        "text": "A coherent packet has a center and a built-in width. As \\(h\\) decreases, we hold the initial center fixed and the initial width shrinks. A regular interval ends before the coordinates or fields lose the properties needed to solve Einstein's equations. The proof allows any such interval. Its error constants can grow as the interval grows.",
+        "status": "computed",
+        "checks": [
+          491,
+          498,
+          506,
+          508,
+          513,
+          585,
+          602
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 567,
+        "text": "Use the marked open cylinder, end clock and regular axis. Put \\(H=L_*\\sqrt{\\Lambda/3}>0,\\ a=e^{Ht},\\ C_*=2\\pi\\ell L_*^2/(16\\pi G),\\ h=\\hbar/C_*\\) with Newton constant \\(G\\), length unit \\(L_*\\) and axial period \\(\\ell\\). Use \\(r=|x|,\\ d\\mu=d^2x/(2\\pi)\\). The real one-slot space \\(\\mathcal V\\) consists of the radial scalar and equivariant arrow in \\(L^2(d\\mu)\\). Let \\(u=(q,p)=((\\phi,xQ),(p_1,xp_2))\\). Write \\(\\mathcal J(q,p)=(p,-q)\\) and \\((f,u)\\) for the real integrated pairing.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 567,
+        "text": "As above, \\(\\mathcal Y_{m,l}\\) measures \\(q,Dq,p\\) through order \\(m\\) in plane \\(L^2\\) with weight \\((1+r^2)^{l/2}\\). The strain \\(Dq\\) consists of \\(\\nabla\\phi\\) and \\((\\partial_1w_1-\\partial_2w_2,\\partial_2w_1+\\partial_1w_2)\\) for \\(w=xQ\\). Use the sum of squared component norms under a square root. Use \\(*\\) as shorthand for \\(\\mathcal Y_{5,3}\\). Regularity means \\(u\\in C(I;\\mathcal Y_{6,3})\\cap C^1(I;*)\\), the stated axis and end conditions, and \\(\\inf_{I,r} y>0\\) including the end. A center is admissible here when it gives such a solution.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 567,
+        "text": "The regular solution is unique by the weighted difference estimate. Take the normalized exponential vector on symmetric Fock space with label \\((q_0+\\mathrm i p_0)/\\sqrt{2h}\\), without displacement or conditioning. The probe \\(\\widehat X_h(f)\\) is the canonical real linear field with momentum \\(-\\mathrm i h\\partial_x\\) in a position coordinate. A square-integrable label alone need not specify even a finite slope energy. A scalar disk indicator, for example, has a boundary measure as its gradient. There is no regular target for that label in this sense.",
+        "status": "computed",
+        "checks": [
+          498,
+          503,
+          506,
+          508,
+          513,
+          585,
+          602
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 568,
+        "text": "The lapse \\(N\\), which sets the clock rate at an inner ring, depends on the energy of rings farther out. Evaluate those spatial integrals at one time. Reversing the momenta separates the energy into a part that stays the same and a part that changes sign. Both quantum terms below use the same rule for this sign-changing part.",
+        "status": "computed",
+        "checks": [
+          491,
+          493,
+          494,
+          519,
+          585,
+          590
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 568,
+        "text": "The end reduction gives, using primes for radius derivatives,\n\\[\n \\begin{aligned}\n 4e&=(\\phi')^2+r^2e^{2\\phi}(Q')^2+a^{-4}(p_1^2+r^2e^{-2\\phi}p_2^2),\\\\\n j&=p_1(1+r\\phi')+r^3 p_2 Q',\\quad I_r=\\int_0^r v e(v)\\,dv,\\quad J=I_\\infty,\\\\\n N&=e^{\\phi/2+I_r-J},\\qquad D_t=2H\\int (1-N)j\\,d\\mu,\\\\\n y&=e^{-I_r}\\left(1+(H/a)\\int_0^r v e^{I_v+\\phi(v)/2}j(v)\\,dv\\right),\\\\\n K_t&=2a(1-e^{-J})+D_t,\\qquad \\dot u=\\mathcal J\\nabla K_t(u).\n \\end{aligned}\n\\]\nHere \\(D_t\\) is the current contribution, distinct from the strain \\(Dq\\). The gradient uses the plane pairing. On regular slices this is the nonlinear reduced Einstein system.",
+        "status": "computed",
+        "checks": [
+          296,
+          297,
+          313,
+          491,
+          493,
+          494,
+          519,
+          585,
+          590,
+          603
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 568,
+        "text": "Use the same bounded response in both quantum terms,\n\\[\n k_{t,h}=2a(1-e^{-J})+h^{-1/8}\\arctan(h^{1/8} D_t).\n\\]\nUse its algebraic extension on all readings even when \\(y\\) loses positivity.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 568,
+        "text": "For \\(0<h\\le1\\) on fixed \\(I\\), \\(|k_{t,h}|\\le C_I h^{-1/8}\\). On bounded sets of \\(*\\), \\(k_{t,h}-K_t=O_I(h^{1/4})\\) also in first derivative norm. Indeed the current multiplier is \\(1/(1+h^{1/4}D_t^2)\\). Integrate its difference from one for the value and use the radial bounds for the derivative.",
+        "status": "computed",
+        "checks": [
+          519,
+          524,
+          543,
+          560,
+          590
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 569,
+        "text": "Prepare shear alone. A stretch mode has both position and momentum zero, yet its momentum starts changing. The earlier proof required each speed to be bounded by a constant times the size of the corresponding mode. No finite constant works here.",
+        "status": "computed",
+        "checks": [
+          494,
+          507,
+          535,
+          565,
+          585,
+          586
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 569,
+        "text": "Take \\(Q=\\delta e^{-r^2/2},\\ \\phi=p_1=p_2=0\\) with \\(\\delta\\ne0\\). These rapidly decreasing data have \\(y=e^{-I_r}>0\\) with a positive end value. The local existence argument by smoothing applies directly since the data have every weighted order used there. The shear arrow occupies just the lowest arrow mode. At zero time\n\\[\n J=\\delta^2/4,\\qquad \\dot p_1=-a e^{-J}\\delta^2 r^4 e^{-r^2}.\n\\]\nIndeed the strain is \\(r Q'=-\\delta r^2e^{-r^2/2}\\), and \\(\\int_0^\\infty r^5e^{-r^2}\\,dr=1\\). With normalized stretch mode \\(e_1=\\sqrt2 e^{-r^2/2}\\) the momentum slope is\n\\[\n \\boxed{F=(e_1,\\dot p_1)=-\\tfrac{8\\sqrt2}{27} a e^{-J}\\delta^2<0.}\n\\]\nHere \\(\\int_0^\\infty r^5 e^{-3r^2/2}\\,dr=8/27\\). This is a nonlinear signal at fixed amplitude.",
+        "status": "computed",
+        "checks": [
+          491,
+          494,
+          507,
+          520,
+          535,
+          558,
+          585,
+          586
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 569,
+        "text": "Let \\(\\widehat p\\) probe this scalar mode. Write \\(\\mathbb K_h\\) for the earlier positive-inclusion operator. In its original rule each occupied mode is read, while an empty mode is included with amplitude \\(s_j=1/((j+1)^2 b_j)\\), \\(b_j=1+\\|(e_j,0)\\|_*+\\|(0,e_j)\\|_*\\). Thus \\(0<s_1<1\\). We next prove that the limiting initial slope of the expectation of \\(e^{\\mathrm i\\widehat p}\\) for that operator is \\(\\mathrm i s_1F\\), whereas the classical slope is \\(\\mathrm i F\\).",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          524,
+          565,
+          585,
+          586,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 570,
+        "text": "The input of the chosen oscillator is empty. Its first excited output is always read. The empty side contributes exactly one inclusion amplitude. Squaring that amplitude would give the wrong slope.",
+        "status": "computed",
+        "checks": [
+          522,
+          527,
+          528,
+          586,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 570,
+        "text": "Write \\(\\psi\\) for the input and \\(\\psi_1\\) for the same vector with one quantum in mode one instead of vacuum. For the other modes let \\(v\\) have their original product reading. The mean squared error from the prepared fields is \\(O(h)\\) in \\(*\\) by the one-mode estimate, the single nonzero coherent amplitude and \\(\\sum b_j s_j<\\infty\\). For the selected included mode use independent centered real normal coordinates \\(X,Y\\) of variance \\(h\\), independent also of \\(v\\). Put \\(k=k_{0,h}\\). The coherent integral gives\n\\[\n \\langle\\psi_1,\\mathbb K_h\\psi\\rangle\n  =s_1\\mathbb E\\left[\\frac{X+\\mathrm iY}{\\sqrt{2h}}\\,\n              k(v+(Xe_1,Ye_1))\\right].\n\\]\nThus the vacuum form for the momentum derivative is\n\\[\n \\frac{\\langle[\\widehat p,\\mathbb K_h]\\rangle}{\\mathrm i h}\n =-\\sqrt{2/h}\\,{\\rm Re}\\langle\\psi_1,\\mathbb K_h\\psi\\rangle\n =-s_1\\mathbb E[(X/h) k(v+(Xe_1,Ye_1))]\\ \\longrightarrow\\ s_1F .\n\\]\nThe commutator is a form on the input. It requires no domain assertion for the evolved momentum.",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          523,
+          524,
+          527,
+          528,
+          536,
+          585,
+          586,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 570,
+        "text": "To justify the limit, subtract the reading at \\(-X\\) and divide the difference by two. Outside a fixed neighborhood of the other fields the bound costs \\(O(h^{-1/8}h^{-1/2}h)=O(h^{3/8})\\) by independence. Large \\(X,Y\\) cost arbitrarily high powers by Gaussian moments. Inside, integrate the directional derivative between the two readings. With \\(X=\\sqrt h\\,x\\) the resulting factor is \\(x^2\\) of mean one. The derivative is uniformly bounded there and converges in probability to \\(-F\\) by the radial bounds. Truncate \\(x^2\\) and then remove the truncation by integrability.",
+        "status": "computed",
+        "checks": [
+          493,
+          499,
+          524,
+          528,
+          586,
+          590,
+          601,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 571,
+        "text": "The initial rate is a useful diagnostic. A sequence of small wiggles can shrink uniformly even if its slope at zero stays fixed. The diagnostic rules out one stronger conclusion for the old law. It does not decide whether the older phase values converge.",
+        "status": "computed",
+        "checks": [
+          513,
+          536,
+          585,
+          586,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 571,
+        "text": "For \\(W=e^{\\mathrm i\\widehat p}\\) the derivative of the evolved expectation at zero is \\(\\langle[W,\\mathbb K_h]\\rangle/(\\mathrm i h)\\). On the selected vacuum\n\\[\n \\|(W^{\\pm1}-1\\mp\\mathrm i\\widehat p)\\psi\\|^2\n =2+h/2-2(1+h/2)e^{-h/4}=O(h^2).\n\\]\nThis follows by translating the real Gaussian by \\(\\pm h\\). Subtract the scalar \\(K_0(u_0)\\) from the Hamiltonian in the commutator. The earlier static estimate for Schwartz data gives \\(\\|(\\mathbb K_h-K_0(u_0))\\psi\\|=o(1)\\). Hence the remainder in the derivative is \\(o(1)\\). The slope is indeed \\(\\mathrm i s_1F\\) in the limit. This excludes \\(C^1\\) recovery of that expectation under the unchanged generator. Uniform value convergence alone allows this behavior, as \\(h\\sin(t/h)\\) shows.",
+        "status": "computed",
+        "checks": [
+          508,
+          513,
+          524,
+          525,
+          536,
+          586,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 571,
+        "text": "\\textbf{Initial slope divided by \\(\\mathrm i F\\).} The vertical scale is normalized. The diagonal varies only \\(s_1\\) for comparison. The prescribed law uses one fixed value. The Einstein value and the revised limit are one. Checks 522, 585, 586 and 605.",
+        "figure": "regular-slope",
+        "tikz": "\\begin{tikzpicture}[x=5cm,y=2.8cm,font=\\sffamily\\small]\n\\draw[slate,->](0,0)--(1.13,0) node[right]{amplitude \\(s\\)};\n\\draw[slate,->](0,0)--(0,1.18);\n\\draw[sea,very thick](0,1)--(1,1)node[right]{Einstein and revised};\n\\draw[rust,thick](0,0)--(1,1);\n\\node[rust,anchor=west]at(.62,.47){earlier law};\n\\foreach \\t in {0,.5,1}{\\draw[slate](\\t,0)--(\\t,-.03)node[below]{\\t};}\n\\foreach \\t in {.5,1}{\\draw[slate](0,\\t)--(-.015,\\t)node[left]{\\t};}\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          522,
+          585,
+          586,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 572,
+        "text": "Use a smooth reading of all the fields for packets of moderate oscillator energy. Give the earlier reading more weight for very fine excitations. Both computations enter the energy at the current time. Nobody measures the evolving wave or chooses a branch of a future path.",
+        "status": "computed",
+        "checks": [
+          522,
+          524,
+          585,
+          587,
+          593,
+          600,
+          604
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 572,
+        "text": "On the previous real oscillator basis \\((e_j)\\) write \\(A=-\\Delta+r^2\\), \\(Ae_j=\\nu_j e_j\\), \\(\\nu_j=4k+2l+2\\) at \\(j=2k+l+1,\\ l=0,1\\). On a number vector of occupations \\(m_j\\) use the positive diagonal operator\n\\[\n R=1+d\\Gamma(A)=1+\\sum_j\\nu_j m_j,\\quad\n C=e^{-h^4R/2},\\qquad D_h=(1-C^2)^{1/2}.\n\\]\nHere \\(d\\Gamma(A)\\) sums the one-particle energies. These are oscillator weights, distinct from the gravitational charge. Define the revised law by\n\\[\n \\boxed{\\mathbb H_h(t)=C\\mathbb A_h(t)C+D_h\\mathbb K_h(t)D_h.}\n\\]\nThe first operator uses the ordinary coherent reading smoothed as specified next. The second uses the earlier full list reading. Both use \\(k_{t,h}\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 572,
+        "text": "The map \\(\\xi\\mapsto(C\\xi,D_h\\xi)\\) is isometric since \\(C^2+D_h^2=1\\). Compress the direct sum of the two operators by it. These weights are positive contractions, with both strictly positive on every finite number vector. The power four is a choice that makes the change small on regular packets even after dividing by \\(h\\).",
+        "status": "computed",
+        "checks": [
+          523,
+          524,
+          525,
+          593,
+          600
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 572,
+        "text": "\\textbf{One Hamiltonian.} The second weight in each row is the adjoint on return. Add the results before solving the evolution equation. Checks 524, 593, 600 and 604.",
+        "figure": "regular-law",
+        "tikz": "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\sffamily\\small]\n\\node(psi)at(0,0){\\(\\xi\\)};\n\\node(out)at(10,0){\\(\\mathbb H_h\\xi\\)};\n\\foreach \\y/\\f/\\co/\\lab in {.65/C/mist/{ordinary reading \\(\\mathbb A_h\\)},-.65/D_h/sand/{list reading \\(\\mathbb K_h\\)}}{\n\\node[fill=\\co,draw=slate,rounded corners,minimum width=4.2cm,minimum height=.83cm](m)at(5,\\y){\\lab};\n\\draw[ink,->](psi)--node[above]{\\(\\f\\)}(m.west);\n\\draw[ink,->](m.east)--node[above]{\\(\\f\\)}(out);}\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          524,
+          593,
+          600,
+          604
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 573,
+        "text": "Every oscillator contributes two noisy numbers to the first reading. An infinite collection of such numbers is too rough to substitute directly in the energy. First take weighted sums using a smoothing kernel. We prove that the result is an actual field with derivatives.",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          587,
+          592,
+          594
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 573,
+        "text": "Use independent complex coordinates \\(\\alpha_j\\) on the countable product of \\(e^{-|\\alpha|^2}d^2\\alpha/\\pi\\). Write the product measure as \\(\\gamma\\). Send a normalized number vector to \\(\\prod_j\\bar\\alpha_j^{m_j}/\\sqrt{m_j!}\\) and call the resulting map \\(\\mathcal G\\). Put \\(\\zeta_{q,j}+\\mathrm i\\zeta_{p,j}=\\sqrt{2h}\\alpha_j\\). These are coordinate readings on the product space. For \\(b\\ge1\\) set\n\\[\n S_b=\\chi_b J_b,\\quad \\chi_b(x)=e^{-|x|^2/b^2},\\quad\n J_b f(x)=\\int \\frac{b^2}{4\\pi}e^{-b^2|x-y|^2/4}f(y)\\,d^2y.\n\\]\nUse this same operator on each slot. Here \\(J_b\\) is heat convolution, distinct from the scalar energy \\(J\\), and \\(b\\) is a width parameter distinct from \\(b_j\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 573,
+        "text": "Polar integration gives the squared monomial norms \\(m!\\) and orthogonality, so \\(\\mathcal G\\) extends isometrically. The raw coordinate sequence almost surely has infinite squared norm, since independent events \\(|\\alpha_j|>1\\) occur infinitely often by the product rule. Yet the kernel of \\(S_b\\) is rapidly decreasing in both variables for each \\(b\\). In ordinary plane measure its squared integral is\n\\[\n \\left(\\int e^{-2|x|^2/b^2}d^2x\\right)\n \\left(\\int (b^2/(4\\pi))^2 e^{-b^2|y|^2/2}d^2y\\right)=b^4/16 .\n\\]\nThe normalization of the plane pairing cancels between input and output. The map preserves both symmetry types. The Fourier multiplier of \\(J_b\\) and the taper are strictly positive, so no mode is removed.",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          520,
+          587,
+          592,
+          594
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 574,
+        "text": "At any fixed quantum scale we can send the size of the computing list to infinity. Reordering that list does not change the answer. The first energy reading still has an intrinsic blur and taper. The second admits arbitrarily fine occupied waves without that blur.",
+        "status": "computed",
+        "checks": [
+          523,
+          524,
+          526,
+          587,
+          592,
+          593,
+          594
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 574,
+        "text": "For any fixed orders \\(m,l\\), \\(S_b,S_b^*:L^2\\to\\mathcal Y_{m,l}\\) on the paired slots have Hilbert--Schmidt norms bounded by polynomials in \\(b\\). This means the sum of squared images of an orthonormal basis is finite. Apply the output derivatives and weights to the kernel and use Parseval in the input variable. Substituting \\(x/b,b(y-x)\\) leaves fixed polynomial Gaussian integrals with coefficients bounded by powers of \\(b\\). This also works with \\(x,y\\) exchanged and after applying \\(A\\) in the input. In particular \\(\\sum_j\\nu_j\\|S_b e_j\\|_*^2\\) is polynomially bounded, summing both slot placements here and below.",
+        "status": "computed",
+        "checks": [
+          491,
+          498,
+          520,
+          587,
+          592,
+          594,
+          599
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 574,
+        "text": "Thus \\(S_b\\zeta\\) exists as a mean square limit in \\(*\\) under \\(\\gamma\\). The cost of an omitted set in mean square is \\(h\\) times the sum of squared column norms there. Use a measurable representative, which is also defined almost surely for every \\(|\\mathcal G\\xi|^2d\\gamma\\). With \\(b=b(h)\\) below, set\n\\[\n \\mathbb A_h(t)=\\mathcal G^* M_{k_{t,h}(S_b\\zeta)}\\mathcal G .\n\\]\nFor any finite lists exhausting the coordinates, convergence in probability of the fields gives convergence in probability of the symbol uniformly on compact times by joint continuity. Indeed every subsequence has an almost surely convergent further subsequence, on which compactness in time gives the assertion. The uniform bound implies convergence in squared norm against each integrable density by truncation. The same proof allows approximation of the smoothing kernel in Hilbert--Schmidt norm into \\(*\\).",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          524,
+          587,
+          592,
+          594
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 574,
+        "text": "Also truncate \\(R\\) to \\(1+\\sum_{j\\in F}\\nu_j m_j\\) on the same finite list \\(F\\). The two bounded weights converge strongly by eventual equality on finite number vectors and the common bound. Together with the earlier list limit this gives strong convergence of the revised generators locally uniformly in time. The limit is bounded self-adjoint, strongly continuous by dominated convergence, with norm at most \\(2a+\\pi h^{-1/8}/2\\). Iterating the integral equation for \\(\\mathrm i h\\partial_t V_h=\\mathbb H_h V_h\\) gives a unitary propagator by the factorial bound and reversal. Integrating the generator difference on the compact image of each evolved vector gives strong convergence of the unitaries locally uniformly in both times, using finite nets and the common bound.",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          526,
+          593,
+          594
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 575,
+        "text": "A sharper reading costs more derivatives. We let the resolution improve very slowly so the quantum uncertainty wins even after allowing for growth of errors. The rule uses the quantum scale alone. Its slow rate makes this an existence proof.",
+        "status": "computed",
+        "checks": [
+          503,
+          587,
+          590,
+          591,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 575,
+        "text": "Use natural logarithms. For all \\(h>0\\) choose\n\\[\n L_h=\\log\\log(e^{\\rm e}+1/h),\\qquad b=b(h)=\\sqrt{L_h}.\n\\]\nThe inner constant is Euler's number to its own power. In estimates let \\(P_b\\) denote any quantity bounded above by \\(c\\exp(cb)\\) and \\(M_b\\) any quantity bounded above by \\(\\exp(c\\exp(cb))\\) with \\(c\\ge1\\) independent of \\(h\\) and temporary mode dimension. These symbols denote positive bounds, unrelated to projections and graph norms above. Constants may increase at each use.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 575,
+        "text": "Each class is stable under fixed sums, products and powers with positive fixed exponents. Both are subpower in \\(1/h\\), since\n\\[\n \\frac{\\log M_b}{\\log(1/h)}\\le\n C\\exp(C\\sqrt{L_h}-L_h)\\longrightarrow0.\n\\]\nHere and below an upper bound such as \\(h^{s-o(1)}\\) means \\(O(h^{s-\\varepsilon})\\) for every fixed \\(\\varepsilon>0\\). The weighted classical comparison will use uniform bounds on fixed balls. Only the quantum estimates and auxiliary extensions need the larger classes.",
+        "status": "computed",
+        "checks": [
+          587,
+          590,
+          591,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 575,
+        "text": "\\textbf{Resolution choice.} The graph uses \\(L_h\\) as horizontal coordinate. The square root grows without bound but slower than the diagonal. Checks 587, 590 and 591.",
+        "figure": "regular-scale",
+        "tikz": "\\begin{tikzpicture}[x=.83cm,y=.31cm,font=\\sffamily\\small]\n\\draw[slate,->](0,0)--(10,0)node[right]{\\(L_h\\)};\n\\draw[slate,->](0,0)--(0,10)node[right]{scale};\n\\draw[slate,dashed](1,1)--(9,9)node[right]{\\(L_h\\)};\n\\draw[sea,very thick,domain=1:9,samples=70]plot(\\x,{sqrt(\\x)})node[right]{\\(b(h)\\)};\n\\foreach \\x in {1,4,9}{\\draw[slate](\\x,-.2)--(\\x,.2)node[below=3pt]{\\x};}\n\\foreach \\y in {1,3,9}{\\draw[slate](-.08,\\y)--(.08,\\y)node[left=2pt]{\\y};}\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          587,
+          590,
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 576,
+        "text": "We need stability independent of resolution. Heat averaging reaches arbitrarily far, with very little weight at large distances. Its average distance decreases at exactly the rate needed to offset a derivative on the averaging kernel.",
+        "status": "computed",
+        "checks": [
+          497,
+          501,
+          502,
+          503,
+          587,
+          588,
+          589
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 576,
+        "text": "Here are the changes to the earlier smoothed velocity estimate. For each fixed weight \\(w_l=(1+|x|^2)^{l/2}\\),\n\\[\n \\frac{w_l(x)}{w_l(y)}\\le C_l(1+|x-y|)^l,\\quad\n \\left|\\frac{w_l(x)}{w_l(y)}-1\\right|\\le C_l|x-y|(1+|x-y|)^l.\n\\]\nUse the triangle inequality and integrate the gradient of the weight on the segment. The heat density has moments of order \\(k\\ge0\\) bounded by \\(C_k b^{-k}\\). Its first absolute derivative has the corresponding bounds \\(C_k b^{1-k}\\) by scaling. Derivatives of order \\(k\\) on the taper cost \\(C_k b^{-k}\\). Hence \\(S_b=\\chi_b J_b\\) and \\(S_b^*=J_b\\chi_b\\) are uniformly bounded on each fixed weighted space and converge strongly to identity there by density and translation continuity.",
+        "status": "computed",
+        "checks": [
+          498,
+          500,
+          501,
+          502,
+          587,
+          588,
+          589
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 576,
+        "text": "For bounded Lipschitz matrices \\(W\\), the convolution commutator with \\(W\\) and the weighted difference \\(w_l J_b w_l^{-1}-J_b\\) cost \\(O(1/b)\\) in \\(L^2\\) by the kernel bounds. Either followed on its right by a derivative costs \\(O(1)\\) by integration by parts. Indeed differentiating the difference or ratio costs at most a polynomial in distance, and differentiating the kernel gains the small distance factor from the undifferentiated difference. The outer commutator costs \\(O(1/b)\\) against \\(O(b)\\) for the inner derivative.",
+        "status": "computed",
+        "checks": [
+          497,
+          498,
+          501,
+          502,
+          503,
+          587,
+          588
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 576,
+        "text": "All the lifted product bounds now hold with \\(S_b\\) in place of the compact blur. In particular the lifted principal terms are \\(S_b^* C_i S_b\\partial_i\\), with coefficients evaluated on the smoothed fields. For the symmetrizer \\(W\\), commuting once and writing \\(Z=S_b Z_\\alpha\\) gives \\(2(Z,WC_i\\partial_i Z)=-(Z,\\partial_i(WC_i)Z)\\) by symmetry, up to the separately bounded commutator and taper terms in the original pairing. Thus the same weighted difference inequality applies on fixed balls. This uses the hyperbolic symmetrizer, without a positivity assumption on the Hamiltonian Hessian.",
+        "status": "computed",
+        "checks": [
+          496,
+          497,
+          498,
+          502,
+          503,
+          588,
+          589
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 577,
+        "text": "To estimate rare readings, temporarily replace the energy by a smooth function that becomes zero for very large fields. This helps bound derivatives. Later we estimate the cost of undoing this replacement on the evolving packet. The actual generator already specified contains no such cap.",
+        "status": "computed",
+        "checks": [
+          493,
+          499,
+          589,
+          590,
+          591,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 577,
+        "text": "Choose smooth \\(0\\le\\theta\\le1\\) with \\(\\theta=1\\) on \\([0,1]\\) and \\(\\theta=0\\) on \\([4,\\infty)\\). Define\n\\[\n g(t,w)=\\theta(\\|w\\|_*^2/b^2)\\,k_{t,h}(w),\\quad\n G_t(v)=g(t,S_b v),\\qquad\n \\mathbb B_h(t)=\\mathcal G^*M_{g(t,S_b\\zeta)}\\mathcal G.\n\\]\nHere \\(G_t\\) is a scalar function, distinct from Newton's constant. The symbol \\(\\mathbb B_h\\) denotes the auxiliary operator only. Let \\(\\Phi\\) solve its quantum equation from the same coherent input.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 577,
+        "text": "On \\(|t|\\le b\\), take the first three field derivatives of \\(g\\) as bounded multilinear forms on \\(*\\). Their norms and the value are bounded by \\(P_b\\), uniformly for \\(0<h\\le1\\). Indeed inside the cap, \\(q,p\\) and slopes are bounded in supremum and weighted square norm by \\(Cb\\). Spatial exponentials \\(e^{\\pm2\\phi}\\) and \\(a^{\\pm1}\\) cost at most \\(P_b\\). For \\(e,j\\) and their first three derivatives use the radial product estimates in \\(L^1\\), with at most two differentiated factors in \\(L^2\\), a weight for radius, and the remaining factors in supremum. A lone momentum is integrable by the weight. Tail integration gives supremum bounds. In differentiating \\(N\\), its undifferentiated exponential costs only \\(e^{\\|\\phi\\|_\\infty/2}\\) since the tail energy is nonnegative. Similarly \\(e^{-J}\\le1\\). This avoids a second exponential in the derivative bounds.",
+        "status": "computed",
+        "checks": [
+          493,
+          498,
+          499,
+          519,
+          543,
+          587,
+          589,
+          590,
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 577,
+        "text": "The arctangent response is bounded in magnitude by \\(|D_t|\\) and has uniformly bounded first three scalar derivatives by differentiation. Derivatives of the cutoff cost fixed powers of \\(b^{-1}\\) on its transition annulus. These estimates also give a global Lipschitz bound \\(P_b\\) for the plane gradient of \\(G_t\\) by the two occurrences of \\(S_b\\) in the Hessian.",
+        "status": "computed",
+        "checks": [
+          519,
+          543,
+          590,
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 578,
+        "text": "For the comparison, start a classical calculation at exactly the prescribed wave. We already know its equation before seeing the wave. Compare it with Einstein's equation until the first possible large error. The error estimate prevents that first departure on any chosen regular interval.",
+        "status": "computed",
+        "checks": [
+          503,
+          506,
+          589,
+          590,
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 578,
+        "text": "Let \\(\\dot v=\\mathcal J\\nabla G_t(v),\\ v(0)=u_0\\). For fixed \\(h\\) a bounded globally Lipschitz velocity on compact times gives existence and uniqueness by iteration. Its values lie in every fixed weighted order by the kernel estimates. More precisely the adjoint of \\(S_b\\) on a functional in \\(\\mathcal Y_{5,3}'\\), the dual of \\(*\\), has bounded norm into each such order, polynomial in \\(b\\). Apply the functional to the kernel as a function of its output variable and use the squared kernel estimates in the input variable with its derivatives and weights. Thus \\(v-u_0\\) also has that regularity.",
+        "status": "computed",
+        "checks": [
+          491,
+          494,
+          498,
+          499,
+          503,
+          587,
+          589,
+          590,
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 578,
+        "text": "Stop at the first \\(\\|v-u\\|_*=1\\) in each direction on \\(I\\). While inside, \\(\\|S_bv\\|_*\\) is uniformly bounded. For small \\(h\\) the cap is inactive. The equation becomes\n\\[\n \\dot v=S_b^*\\mathcal B_t(S_b v)+r_h,\\quad\n \\mathcal B_t=\\mathcal J\\nabla K_t,\\qquad\n \\|r_h\\|_*\\le P_b h^{1/4}.\n\\]\nIndeed the chain rule gives the adjoint, which commutes with \\(\\mathcal J\\). Use the dual derivative bound on the response difference. The Einstein reference has residual \\(r_b^0=\\mathcal B_t(u)-S_b^*\\mathcal B_t(S_bu)\\to0\\) uniformly in \\(*\\). Use strong convergence on the compact image at order six, continuity to order five, and the same argument on the output.",
+        "status": "computed",
+        "checks": [
+          494,
+          499,
+          500,
+          501,
+          503,
+          506,
+          587,
+          588,
+          589,
+          590,
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 578,
+        "text": "The weighted inequality at order five gives\n\\[\n \\sup_{I_{\\rm stop}}\\|v-u\\|_*\n \\le C_{I,u}\\big(P_b h^{1/4}+\\sup_I\\|r_b^0\\|_*\\big)\\to0 .\n\\]\nThe reference supplies the extra derivative. The forcing is bounded in the lifted norm, including the shape slot for the time derivative of the symmetrizer. Hence no first exit occurs, and \\(S_bv\\to u\\) uniformly in \\(*\\) on all of \\(I\\). No lower bound on individual mode sizes enters.",
+        "status": "computed",
+        "checks": [
+          497,
+          502,
+          503,
+          506,
+          588,
+          589,
+          590,
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 579,
+        "text": "Use a finite list while differentiating the packet. We need estimates that do not charge the same amount for every oscillator. Once we have those estimates, the list can grow indefinitely at a fixed quantum scale.",
+        "status": "computed",
+        "checks": [
+          508,
+          524,
+          526,
+          587,
+          589,
+          592,
+          594,
+          595
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 579,
+        "text": "In the next estimates use the first \\(m\\) oscillator modes, with projection \\(P_m\\) on both slots. Replace \\(S_b\\) by \\(S_bP_m\\) in the ordinary quantum terms and in \\(G_t\\), and denote the resulting objects by a subscript \\(m\\). Use \\(v_m(0)=u_0\\). Leave the unused quantum factors in their original coherent state. For every \\(j\\) write \\(a_j\\) for ordinary annihilation with lowering weight \\(\\sqrt{k}\\) at level \\(k\\), \\(N_j=a_j^*a_j\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 579,
+        "text": "At fixed \\(h\\), \\(v_m\\to v\\) uniformly on compact times in the plane norm. Indeed \\(\\|S_b(1-P_m)\\|_{2\\to *}\\to0\\) by the squared column sum. Apply the chain rule to the gradient difference on bounded balls and integrate the Lipschitz inequality. Also \\(S_b P_m v_m\\to S_b v\\) uniformly in \\(*\\). The corresponding capped evolutions converge strongly, uniformly on compact times, by the same argument as for the uncapped reading.",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          524,
+          526,
+          587,
+          589,
+          592,
+          594
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 579,
+        "text": "The finite capped symbol is smooth with compact support in the active variables, since \\(S_bP_m\\) is injective there and the field cap has bounded radius. On a compact time interval its coherent integral has a rapidly decreasing smooth kernel, uniformly with any fixed polynomial weights and derivatives for fixed \\(m,h\\). This follows directly from the Gaussian position kernels on a bounded set of centers. Its time integral on the evolved vector therefore lies in every active number moment domain by the integral equation. The initial packet does too. The differentiations below are valid there, by the same kernel argument for continuity in the graph norms. We need no uniform kernel bound as \\(m\\) grows.",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          510,
+          511,
+          587,
+          590,
+          592,
+          595
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 580,
+        "text": "Subtracting the center from the lowering operator gives zero on the initial packet in every mode. The change of this centered operator depends on a difference of forces. This cancellation still works when the center is exactly zero in some modes.",
+        "status": "computed",
+        "checks": [
+          508,
+          511,
+          586,
+          592,
+          595,
+          596
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 580,
+        "text": "In this calculation write \\(z_j=(v_{m,q,j}+\\mathrm i v_{m,p,j})/\\sqrt{2h}\\), \\(L_j=a_j-z_j\\), and \\(T(F)=\\mathcal G^*M_F\\mathcal G\\) for ordinary coherent compression. Use \\(G=G_{t,m}(\\zeta)\\) as a local symbol here. Thus \\(\\mathbb B_{h,m}=T(G)\\). Set \\(\\partial_{\\bar\\alpha_j}=(\\partial_{\\Re\\alpha_j}+\\mathrm i\\partial_{\\Im\\alpha_j})/2\\), where \\(\\Re,\\Im\\) denote the real and imaginary parts.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 580,
+        "text": "In the weighted coherent representation \\(a_j=\\partial_{\\bar\\alpha_j}\\) on antiholomorphic polynomials and creation multiplies by \\(\\bar\\alpha_j\\). Integration by parts in the Gaussian weight gives\n\\[\n [a_j,T(G)]=T(\\partial_{\\bar\\alpha_j}G),\\qquad\n \\partial_{\\bar\\alpha_j}G=\\sqrt{h/2}\\,(\\partial_{q_j}+\\mathrm i\\partial_{p_j})G .\n\\]\nThe derivative of the weight gives \\(-\\alpha_j\\). Moving this term to the other side gives \\(+\\alpha_j\\), exactly the conjugated creation factor on the test side. The polynomial test extends by active number truncation. The classical equation gives \\(\\mathrm i h\\,\\dot z_j=(\\partial_{\\bar\\alpha_j}G)(z)\\), including the sign of the momentum force.",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          511,
+          592,
+          595,
+          596
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 580,
+        "text": "For \\(\\mathcal D O=\\partial_tO+[O,\\mathbb B_{h,m}]/(\\mathrm i h)\\) we obtain\n\\[\n \\mathcal D L_j=(\\mathrm i h)^{-1}\n       T(\\partial_{\\bar\\alpha_j}G-(\\partial_{\\bar\\alpha_j}G)(z)).\n\\]\nCommuting a further \\(L_i\\) with this right side just differentiates the symbol once more. The earlier list compression changes the first lowering weight. We use the ordinary identity only for the auxiliary equation.",
+        "status": "computed",
+        "checks": [
+          508,
+          511,
+          566,
+          586,
+          592,
+          595,
+          596
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 581,
+        "text": "Adding a fixed noise allowance per mode would cost infinity. Instead charge each mode for the squared size of its image after smoothing. The total is finite. The same sum also pays for derivatives of the measured force.",
+        "status": "computed",
+        "checks": [
+          509,
+          587,
+          592,
+          595,
+          597,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 581,
+        "text": "For an active vector \\(\\xi\\) let \\(E_d(\\xi)=\\sum_{k=0}^d\\sum_{j_1,\\dots,j_k}\\|L_{j_1}\\cdots L_{j_k}\\xi\\|^2\\), using all ordered active indices and the empty word. Put \\(\\Delta=S_bP_m(\\zeta-v_m)\\). Take \\(w_j^2\\) to be the sum of squared \\(*\\) norms of the two images of mode \\(j\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 581,
+        "text": "In the ordinary reading,\n\\[\n \\int\\|\\Delta\\|_*^{2d}|\\mathcal G\\xi|^2d\\gamma\n \\le P_b h^d E_d(\\xi),\\qquad d=1,3 .\n\\]\nDiagonalize the real positive Gram matrix of \\(S_bP_m\\) on the paired real variables. Its trace is \\(\\sum_{j\\le m}w_j^2\\le P_b\\). By convexity, the \\(d\\)-th power of the weighted sum of squares is bounded by the trace to power \\(d-1\\) times the weighted sum of the \\(2d\\)-th powers. Each real unit direction is the real part of a unit complex coordinate after a unitary change, with factor \\(\\sqrt{2h}\\). Translation to the center and unitary rotation preserve the sum of squared word norms, now using ordinary annihilators in translated coordinates. This follows by tensoring the unitary matrix on each index and by the coherent translation formula, first on exponential vectors then by the Gaussian integral or conjugation on the number domains.",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          511,
+          587,
+          592,
+          597,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 581,
+        "text": "Bound the real component by the complex modulus. On number \\(k\\) the \\(2d\\)-th modulus moment is \\((k+d)!/k!\\) by radial integration. Angular integration removes cross terms in this coordinate. For \\(d=1\\) this is \\(k+1\\). For \\(d=3\\) it equals\n\\[\n k(k-1)(k-2)+9k(k-1)+18k+6 .\n\\]\nThese falling factorials are squared norms of repeated lowering. Integrate out the other coordinates by isometry. This proves the claimed bound with a dimension independent constant.",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          592,
+          597,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 582,
+        "text": "Keep products of up to three centered lowering operators. They control a sixth power of the measured error. This higher power makes very unusual outcomes cheap enough to handle even after dividing by the quantum scale in the evolution equation.",
+        "status": "computed",
+        "checks": [
+          587,
+          590,
+          591,
+          595,
+          596,
+          597,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 582,
+        "text": "For an ordered word \\(L_{j_1}\\cdots L_{j_k}\\), \\(1\\le k\\le3\\), expand \\(\\mathcal D\\) by the product rule. Move each differentiated symbol to the left. Each nonempty subset of positions \\(S\\) occurs once, with the undifferentiated letters on the right in their original order. For a singleton the symbol is the difference in the preceding formula. For \\(|S|\\ge2\\) it is\n\\[\n (\\mathrm i h)^{-1} T\\left(\\left(\\prod_{\\ell\\in S}\\partial_{\\bar\\alpha_{j_\\ell}}\\right) G\\right)\n\\]\nwhere the product means successive derivatives of the one function. Indeed the rightmost position in the subset was differentiated by \\(\\mathcal D\\), and each earlier selected letter contributed a commutator.",
+        "status": "computed",
+        "checks": [
+          511,
+          587,
+          590,
+          592,
+          595,
+          596,
+          597,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 582,
+        "text": "Before compression the singleton difference divided by \\(h\\) is bounded by \\(P_b h^{-1/2} w_j\\|\\Delta\\|_*\\) by the Hessian bound on \\(g\\). For \\(d=|S|\\ge2\\) the bound is \\(P_b h^{d/2-1}\\prod_{\\ell\\in S}w_{j_\\ell}\\). Square, sum over differentiated indices and use isometric compression. On any remaining word vector \\(\\xi\\), the singleton costs at most \\(P_b E_1(\\xi)\\) by the first reading estimate. Larger subsets cost at most \\(P_b\\|\\xi\\|^2\\). Summation over the other indices is bounded by \\(P_b E_3(\\Phi_m)\\).",
+        "status": "computed",
+        "checks": [
+          509,
+          587,
+          590,
+          595,
+          596,
+          597,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 582,
+        "text": "The common generator contributes zero to each squared norm derivative by symmetry. Cauchy--Schwarz gives \\(|\\dot E_3|\\le P_b E_3\\) on the evolving active state. Every nonempty word annihilates the input. Thus, uniformly for \\(|t|\\le b\\),\n\\[\n E_3(\\Phi_m(t))\\le e^{2bP_b}\\le M_b,\\qquad\n \\mathbb E_{\\Phi_m(t)}\\|\\Delta\\|_*^6\\le h^3 M_b .\n\\]\nThe inactive coherent factors are understood. The expectation uses a single vector at the stated time.",
+        "status": "computed",
+        "checks": [
+          525,
+          591,
+          595,
+          596,
+          597,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 583,
+        "text": "To compare the two quantum readings we must know how much of the packet reaches very high oscillator energies. Count the quanta with a weight increasing with mode number. The starting value is finite for every regular wave. The rate of increase has a bound independent of the computing list.",
+        "status": "computed",
+        "checks": [
+          520,
+          587,
+          592,
+          594,
+          595,
+          598,
+          599
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 583,
+        "text": "Let the sum in \\(R\\) include the entire space, also for \\(\\Phi_m\\). On the input\n\\[\n \\langle R\\rangle=1+\\frac{1}{2h}\\sum_j\\nu_j(|q_{0,j}|^2+|p_{0,j}|^2)=O_{u_0}(1/h).\n\\]\nIndeed the sum is the squared gradient and radius-weighted plane norm of both fields by the oscillator form, finite by regularity. This identity follows first by integration by parts on smooth rapidly decreasing fields and Parseval, then by approximation in the form norm. The inactive contribution is constant.",
+        "status": "computed",
+        "checks": [
+          491,
+          498,
+          508,
+          520,
+          539,
+          587,
+          595,
+          599
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 583,
+        "text": "Commuting \\(a_j\\) through the finite evolution contributes the derivative symbol divided by \\(\\mathrm i h\\), now with no center subtraction. Its norm is at most \\(P_b w_j/\\sqrt h\\). Integrate using unitarity, then take the column norm after multiplication by \\(\\sqrt{\\nu_j}\\). Since \\(\\sum_j\\nu_j w_j^2\\le P_b\\),\n\\[\n \\sup_{|t|\\le b}\\|R^{1/2}\\Phi_m(t)\\|\\le P_b(1+\\|u_0\\|_*)h^{-1/2}.\n\\]\nPass to \\(\\Phi\\) by the nonnegative number series. The same lower semicontinuity gives the centered word bounds, testing first on finite number components and finitely many indices, since \\(v_m\\to v\\).",
+        "status": "computed",
+        "checks": [
+          511,
+          525,
+          587,
+          590,
+          591,
+          595,
+          597,
+          599
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 583,
+        "text": "At each time take a subsequence along which \\(\\mathcal G\\Phi_m\\to\\mathcal G\\Phi\\) and \\(S_bP_m\\zeta\\to S_b\\zeta\\) almost surely by squared norm convergence. Fatou's inequality and \\(S_bP_m v_m\\to S_bv\\) give\n\\[\n \\mathbb E_\\Phi\\|S_b\\zeta-S_bv\\|_*^6\\le h^3 M_b .\n\\]\nThe bounds are uniform in time. The subsequence only proves an inequality for the unique limit, without selecting inputs or observation times.",
+        "status": "computed",
+        "checks": [
+          509,
+          587,
+          592,
+          594,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 584,
+        "text": "The comparison packet almost always gives readings far inside the cap. There is a second problem. The energy operator can move a packet into different oscillator levels. To handle this, compare the exact packet with a weighted comparison packet. This puts every small factor on a vector whose size we control.",
+        "status": "computed",
+        "checks": [
+          524,
+          526,
+          593,
+          598,
+          599,
+          600,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 584,
+        "text": "On \\(I\\), \\(S_b v\\) stays bounded in \\(*\\). For small \\(h\\) the cap differs from one only if \\(\\|S_b\\zeta-S_bv\\|_*\\ge1\\). The probability is at most \\(h^3 M_b\\). The original response is bounded by \\(C_I h^{-1/8}\\). Therefore\n\\[\n \\sup_I\\|(\\mathbb A_h-\\mathbb B_h)\\Phi\\|\n \\le C_I h^{-1/8} h^{3/2}\\sqrt{M_b}.\n\\]\nThe square root comes from compression. The cutoff has now served its only purpose.",
+        "status": "computed",
+        "checks": [
+          524,
+          587,
+          589,
+          591,
+          594,
+          598,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 584,
+        "text": "By the scalar inequalities \\((1-C)^2\\le D_h^2\\le h^4R\\),\n\\[\n \\|(1-C)\\Phi\\|\\le\\|D_h\\Phi\\|\\le h^{3/2-o(1)}.\n\\]\nUse the exact identity\n\\[\n \\boxed{\\mathbb H_h C-C\\mathbb B_h\n =C(\\mathbb A_h-\\mathbb B_h)\n -C\\mathbb A_h D_h^2+D_h\\mathbb K_h D_h C.}\n\\]\nIndeed \\(C^2=1-D_h^2\\). The two weights commute with each other. They need not commute with either Hamiltonian. Both \\(\\|D_h^2\\Phi\\|\\) and \\(\\|D_h C\\Phi\\|\\) are at most \\(\\|D_h\\Phi\\|\\). Thus\n\\[\n \\sup_I h^{-1}\\|(\\mathbb H_h C-C\\mathbb B_h)\\Phi\\|\n          \\le h^{3/8-o(1)} .\n\\]\nEstimating only \\((1-C)\\Phi\\) would not by itself justify a bound on \\((1-C)\\mathbb A_h\\Phi\\).",
+        "status": "computed",
+        "checks": [
+          524,
+          591,
+          593,
+          599,
+          600,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 585,
+        "text": "Move an error from the time it occurs to the final observation time. Unitary evolution preserves its length. Add all these transported errors and the errors at the two endpoints. The same argument works backwards. It never replaces the actual packet at an intermediate time.",
+        "status": "computed",
+        "checks": [
+          525,
+          526,
+          591,
+          599,
+          600,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 585,
+        "text": "Differentiate \\(V_h(t,s)C\\Phi(s)\\) in \\(s\\). At fixed \\(h\\) the Hamiltonians are bounded and strongly continuous and \\(C\\) is constant. The derivative is\n\\[\n \\frac{\\mathrm i}{h} V_h(t,s)\n       (\\mathbb H_h(s) C-C\\mathbb B_h(s))\\Phi(s).\n\\]\nIntegrate over the segment from zero to \\(t\\). The initial vector is exactly \\(\\Phi(0)=\\psi_h(u_0)\\) for both evolutions. Endpoint differences between \\(\\Phi\\) and \\(C\\Phi\\) cost at most \\(h^{3/2-o(1)}\\) each. Thus\n\\[\n \\boxed{\\sup_{t\\in I}\\|\\Psi_h(t)-\\Phi(t)\\|\\le h^{3/8-o(1)}.}\n\\]\nThis is a comparison between two quantum evolutions. It does not supply a rate for the classical spatial approximation with only the stated regularity. Since \\(b\\to\\infty\\), any fixed compact regular interval eventually lies inside \\([-b,b]\\).",
+        "status": "computed",
+        "checks": [
+          508,
+          524,
+          525,
+          526,
+          591,
+          593,
+          599,
+          600,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 585,
+        "text": "\\textbf{Powers left after each estimate.} Lengths show exponents of \\(h\\) before subpower losses. The smaller positive exponent gives the weaker bound. Energy transfer excludes classical approximation error. These are estimates, independent of a numerical time simulation. Checks 524, 591 and 598 through 602.",
+        "figure": "regular-errors",
+        "tikz": "\\begin{tikzpicture}[x=4cm,y=.65cm,font=\\sffamily\\small]\n\\foreach \\y/\\v/\\lab/\\p in {3/1.5/weight error/{3/2},2/1.375/{residual on \\(\\Phi\\)}/{11/8},1/.375/vector error/{3/8},0/.25/energy transfer/{1/4}}{\n\\node[anchor=east]at(0,\\y){\\lab};\n\\fill[sea](0,\\y-.22)rectangle(\\v,\\y+.22);\n\\node[anchor=west]at(\\v,\\y){\\(\\p\\)};}\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          524,
+          591,
+          598,
+          599,
+          600,
+          601,
+          602
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 586,
+        "text": "There are three sources of error in a pointer. They are the displacement of the comparison center from the Einstein wave, the spread around that center and the difference of the two quantum evolutions. Each goes to zero. Multiplying several pointers adds at most the sum of their errors.",
+        "status": "computed",
+        "checks": [
+          508,
+          513,
+          591,
+          598,
+          600,
+          601,
+          602
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 586,
+        "text": "For a unit real pair \\(f\\), the centered canonical field is \\(\\sqrt{h/2}\\) times an annihilator in a unit complex direction plus its adjoint, both centered at \\(v\\). The adjoint squared norm adds one by the canonical commutator. Thus on \\(\\Phi\\) the centered field costs at most \\(C\\sqrt{h M_b}\\). Use spectral integration of \\(|e^{\\mathrm i x}-e^{\\mathrm i y}|\\le|x-y|\\) and the vector comparison. Uniformly for \\(\\|f\\|_2\\le B\\),\n\\[\n \\|(e^{\\mathrm i\\widehat X_h(f)}-e^{\\mathrm i(f,u)})\\Psi_h\\|\n \\le B(\\|v-u\\|_2+C\\sqrt{h M_b})+2\\|\\Psi_h-\\Phi\\|.\n\\]\nThis proves the theorem. Conjugate each probe by \\(V_h(t,0)\\) at its own time. Replacing the rightmost remaining operator first by its scalar proves the same limit for every fixed finite ordered product on the input. There are no intervening measurements.",
+        "status": "computed",
+        "checks": [
+          508,
+          513,
+          589,
+          591,
+          595,
+          597,
+          598,
+          601,
+          602
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 586,
+        "text": "In fact the energy itself concentrates. The Lipschitz bound for \\(g\\) and the sixth moment give \\(\\|(\\mathbb B_h-g(t,S_bv))\\Phi\\|\\le h^{1/2-o(1)}\\). The cap is inactive at \\(S_bv\\), and \\(g(t,S_bv)\\to K_t(u)\\) uniformly. With \\(\\kappa=K_t(u(t))\\) write\n\\[\n (\\mathbb H_h-\\kappa)\\Psi_h=\n (\\mathbb H_h-\\kappa)(\\Psi_h-C\\Phi)\n +(\\mathbb H_h C-C\\mathbb B_h)\\Phi+C(\\mathbb B_h-\\kappa)\\Phi.\n\\]\nThe first term costs at most \\(h^{1/4-o(1)}\\) on \\(I\\) by the full operator bound. The last two tend uniformly to zero as proved above. This is instantaneous energy recovery even though the Hamiltonian depends on time.",
+        "status": "computed",
+        "checks": [
+          493,
+          499,
+          519,
+          524,
+          589,
+          590,
+          591,
+          598,
+          600,
+          601,
+          602
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 587,
+        "text": "The full measurement has two possible types of reading. Keep both, including outcomes that fail the coordinate test. A failure gets a bounded value such as zero. Near a regular Einstein wave the coordinates work, and the probability of exceptional readings tends to zero.",
+        "status": "computed",
+        "checks": [
+          493,
+          514,
+          593,
+          598,
+          599,
+          601,
+          603
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 587,
+        "text": "Use the isometry \\(\\xi\\mapsto(\\mathcal G C\\xi,\\mathcal T D_h\\xi)\\), where \\(\\mathcal T\\) denotes the earlier list transform. Feed \\(S_b\\zeta\\) or the finite list field into the same classical reconstruction. The norm distance of the transformed \\(\\Psi_h\\) from \\((\\mathcal G\\Phi,0)\\) is at most\n\\[\n \\|\\Psi_h-\\Phi\\|+\\|(1-C)\\Phi\\|+\\|D_h\\Phi\\|.\n\\]\nProbabilities of any event differ by at most twice that bound. For the latter vector the measured fields converge to \\(u(t)\\) in \\(*\\) in probability uniformly in the choice of time, by the sixth moment and \\(S_b v\\to u\\). Hence the full readings do so too.",
+        "status": "computed",
+        "checks": [
+          523,
+          524,
+          587,
+          592,
+          593,
+          598,
+          599,
+          601,
+          603
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 587,
+        "text": "On a neighborhood of the compact classical graph, the weighted derivative estimates control \\(e,j\\) in \\(L^1\\), \\(I_r,J,y,N\\) uniformly including the end, and the shift \\(2Hx(1-N)\\) locally uniformly. The positive lower margin of \\(y\\) controls the ratio \\(a e^{\\phi/2}/y\\) by subtraction over a common denominator. The derivative of the arrow gives \\(Q\\) at the axis. Hence chart failure has probability tending uniformly to zero. A bounded measurable reading continuous in time and these local metric variables at every point of the graph converges in mean square by compactness. Assign any bounded measurable extension on failure. Compression gives the same limit in vector norm. These probability statements concern separate time marginals.",
+        "status": "computed",
+        "checks": [
+          491,
+          493,
+          498,
+          499,
+          506,
+          514,
+          589,
+          603
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 587,
+        "text": "Uniform convergence of measured histories under repeated interventions and convergence of unbounded metric moments are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 588,
+        "text": "Return to the empty stretch oscillator. We must calculate its initial rate directly, since convergence of the pointer alone cannot give the rate. The revised generator gives the full Einstein slope for this test.",
+        "status": "computed",
+        "checks": [
+          508,
+          513,
+          585,
+          586,
+          599,
+          601,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 588,
+        "text": "Take the same pure shear example, input \\(\\psi\\) and \\(W=e^{\\mathrm i\\widehat p}\\). Each of \\(\\psi,W\\psi,W^*\\psi\\) has \\(\\langle R\\rangle=O(h^{-1})\\) because translation changes only the first scalar coordinate by \\(\\mp h\\) on the translated states. In matrix elements between these vectors replace \\(\\mathbb H_h\\) by \\(\\mathbb A_h\\). Expanding the two sides of \\(C\\mathbb A_h C\\) around identity and bounding \\(D_h\\) on the external vectors costs \\(O(h^{3/2}h^{-1/8})\\). Thus even after division by \\(h\\) the change is \\(O(h^{3/8})\\).",
+        "status": "computed",
+        "checks": [
+          508,
+          513,
+          520,
+          524,
+          585,
+          586,
+          593,
+          599,
+          601,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 588,
+        "text": "For \\(\\mathbb A_h\\) the ordinary coherent reading of the input consists of independent normals of variance \\(h\\) around its fields, by completing the square. Its smoothed error about \\(S_bu_0\\) has mean square \\(h\\sum w_j^2\\le hP_b\\). Also \\(S_bu_0\\to u_0\\). On a fixed neighborhood the energy is uniformly Lipschitz. Outside, the noise probability is \\(O(hP_b)\\), so the squared symbol bound \\(C h^{-1/4}\\) still gives vanishing contribution. Hence \\(\\|(\\mathbb A_h-K_0(u_0))\\psi\\|\\to0\\).",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          513,
+          524,
+          585,
+          586,
+          587,
+          590,
+          591,
+          592,
+          601,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 588,
+        "text": "Apply the earlier symmetric difference calculation with inclusion amplitude one, the other modes smoothed and the chosen direction \\(S_b e_1\\to e_1\\) in \\(*\\). The exceptional contribution is bounded by \\(C h^{3/8} P_b\\). The direction norms stay bounded, so the same derivative limit applies. The phase remainder estimate then gives\n\\[\n \\lim_{h\\downarrow0}\\left.\\frac{d}{dt}\n  \\langle\\Psi_h(t),W\\Psi_h(t)\\rangle\\right|_{t=0}=\\mathrm i F.\n\\]\nThis calculation concerns the specified probe and input.",
+        "status": "computed",
+        "checks": [
+          508,
+          513,
+          585,
+          586,
+          587,
+          590,
+          592,
+          601,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 589,
+        "text": "Hold the quantum scale fixed. Add one quantum to each of two increasingly fine stretch modes. Compare the energy change of adding both with the sum of the two individual changes. The difference stays nonzero. The revised generator continues to couple fine excitations even where the first reading is very smooth.",
+        "status": "computed",
+        "checks": [
+          529,
+          530,
+          531,
+          593,
+          604
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 589,
+        "text": "Let \\(E_0,E_i,E_j,E_{ij}\\) be diagonal entries of \\(\\mathbb H_h(t)\\) in vacuum, one excitation in either of two successive scalar degrees, and one in each. Fix \\(h>0,t\\). On each excited vector \\(C^2\\le e^{-h^4(1+\\min(\\nu_i,\\nu_j))}\\to0\\). The bounded ordinary term drops out in the limit, and \\(D_h^2\\to1\\) on those vectors. For the list term the earlier gradient estimate gives \\(J\\to\\infty\\) in probability. Indeed a selected occupied position has a bounded density and gradient projection coefficient growing like \\(\\sqrt{\\nu_i}\\) for mode \\(i\\). Conditioning on the other modes leaves an interval of length \\(O_M(\\nu_i^{-1/2})\\) for \\(J\\le M\\). Use the selected index in each experiment. The current averages to zero by reversal. Thus all three excited energies tend to \\(2a\\).",
+        "status": "computed",
+        "checks": [
+          519,
+          522,
+          523,
+          524,
+          529,
+          530,
+          531,
+          587,
+          592,
+          593,
+          604
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 589,
+        "text": "Let \\(c_{\\rm ord},c_{\\rm list}\\) be the two vacuum averages of \\(e^{-J}\\) in the ordinary smoothed and earlier list laws respectively. Both are strictly positive by almost sure finiteness of the energy. Momentum reversal again removes the current. Consequently\n\\[\n \\boxed{\\lim_{i,j\\to\\infty}(E_{ij}-E_i-E_j+E_0)\n =-2a\\big(e^{-h^4} c_{\\rm ord}+(1-e^{-h^4})c_{\\rm list}\\big)<0.}\n\\]\nAn additive sum of separate mode energies would give zero. This connected difference includes the revised vacuum value. The limit holds at fixed \\(h\\), separately from the trajectory limit.",
+        "status": "computed",
+        "checks": [
+          519,
+          522,
+          523,
+          529,
+          531,
+          534,
+          587,
+          592,
+          593,
+          604
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 589,
+        "text": "The oscillator weights, two readings, intrinsic heat scale, taper and bounded current response are quantization choices. Independence of those choices and a derivation of them from Einstein gravity alone are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 590,
+        "text": "The checks test the identities behind the proof. For example, the two weights give total probability one. Changing the order of multiplication in the comparison could spoil the cancellation, so we test matrices whose products depend on order. The limiting arguments are analytical.",
+        "status": "computed",
+        "checks": [
+          585,
+          586,
+          587,
+          588,
+          589,
+          590,
+          591,
+          592,
+          593,
+          594,
+          595,
+          596,
+          597,
+          598,
+          599,
+          600,
+          601,
+          602,
+          603,
+          604,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 590,
+        "text": "585 / Shear strain and force / 450",
+        "status": "computed",
+        "checks": [
+          585
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "586 / First inclusion amplitude / 450",
+        "status": "computed",
+        "checks": [
+          586
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "587 / Heat kernel and taper / 225",
+        "status": "computed",
+        "checks": [
+          587
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "588 / Weighted principal pairing / 1,800",
+        "status": "computed",
+        "checks": [
+          588
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "589 / Adjoint force / 225",
+        "status": "computed",
+        "checks": [
+          589
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "590 / Current response / 225",
+        "status": "computed",
+        "checks": [
+          590
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "591 / Subpower scale / 225",
+        "status": "computed",
+        "checks": [
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "592 / Gaussian monomials / 385",
+        "status": "computed",
+        "checks": [
+          592
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "593 / Two weights and symmetry / 1,800",
+        "status": "computed",
+        "checks": [
+          593
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "594 / Isometric comparison / 225",
+        "status": "computed",
+        "checks": [
+          594
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "595 / Moving annihilator / 610",
+        "status": "computed",
+        "checks": [
+          595
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "596 / Ordered product rule / 1,220",
+        "status": "computed",
+        "checks": [
+          596
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "597 / Squared column sum / 225",
+        "status": "computed",
+        "checks": [
+          597
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "598 / Sixth reading moment / 234",
+        "status": "computed",
+        "checks": [
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "599 / Oscillator weight / 234",
+        "status": "computed",
+        "checks": [
+          599
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "600 / Generator comparison / 900",
+        "status": "computed",
+        "checks": [
+          600
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "601 / Error powers / 237",
+        "status": "computed",
+        "checks": [
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "602 / Phase and energy products / 900",
+        "status": "computed",
+        "checks": [
+          602
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "603 / Radial reconstruction / 225",
+        "status": "computed",
+        "checks": [
+          603
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "604 / Connected charge / 225",
+        "status": "computed",
+        "checks": [
+          604
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "605 / Momentum and phase slopes / 450",
+        "status": "computed",
+        "checks": [
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 590,
+        "text": "The shared integer program gave 11,470 new comparisons and 758,184 in total per language. Separate Wolfram tests include Gaussian integrals, the shear force, the phase translation, the heat kernel norm, the current derivatives, ordered commutators and error limits. The samples test algebra. They do not quantify over all states or times. No time integrator was used.",
+        "status": "cited",
+        "reference": "Calculation object 00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "source_page": "Checks 585 through 605 and rerun of 1 through 584"
+      },
+      {
+        "page": 590,
+        "text": "Simulation of a particular wave and observational tests are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 591,
+        "text": "An earlier rule recovered regular waves as a finite resolution was refined. Another rule kept arbitrarily fine interactions at fixed quantum scale. Its single-packet proof required special initial shapes and short times. Here I combined two energy readings, proved the ordinary packet estimate in infinite dimension and checked both the empty-mode slope and the fine-mode interaction.",
+        "status": "computed",
+        "checks": [
+          503,
+          512,
+          518,
+          524,
+          526,
+          559,
+          565,
+          585,
+          593,
+          600,
+          604,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 591,
+        "text": "Parent \\texttt{6095fa912da7c90214b692766d52016d12b557a1}.\\newline Calculation object \\texttt{00d516923d1fcca4308c3be7bbba6cddb3b92239}. Checks 491 through 514 supply the reduced equations, stability argument and probes. Checks 519 through 536 supply the positive-inclusion law and fine-mode test. Checks 559 through 584 treat the earlier restricted preparation. The revised law, slope comparison and proof for every regular center are deductions here. The first reading has an intrinsic spatial scale even after external computing lists are removed.",
+        "status": "cited",
+        "reference": "Prior edition and local calculation object",
+        "source_page": "Parent 6095fa912da7c90214b692766d52016d12b557a1 and snapshot 00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 591,
+        "text": "Here \\(A\\) is the spatial oscillator, \\(\\mathbb A_h\\) the ordinary energy reading, \\(\\mathbb B_h\\) its capped comparison, \\(\\mathbb K_h\\) the earlier quantum law, \\(\\mathbb H_h\\) the revised one and \\(K_t\\) the classical Hamiltonian. \\(C,D_h\\) are the two weights, \\(C_*\\) the action unit, \\(D_t\\) the signed current contribution and \\(Dq\\) the strain. \\(R\\) counts weighted quanta plus one. \\(b\\) is a resolution parameter and \\(B\\) a probe bound.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 591,
+        "text": "I distinguished a nonzero label from certain occupation, identified the lapse, specified the squared monomial norm and the heat multiplier, and included truncation of the oscillator weights. I clarified the cutoff, Gaussian derivative sign and residual on \\(\\Phi\\). I specified the fixed initial center and both kernel orders, added the lowering reference and classified the absence of time integration as a run fact. I separated the two slope tests, checked the phase overlaps and both exceptional powers, and aligned the product and weight comments with the programs. The activity record contains assignments and replies by /root/terminology, /root/record\\_audit and /root/master\\_audit.",
+        "status": "cited",
+        "reference": "Correction record",
+        "source_page": "Checks 585 through 605 and independent review replies"
+      },
+      {
+        "page": 591,
+        "text": "Run \\texttt{source my-venv/bin/activate} and \\texttt{make verify} at the root. The integer program from \\texttt{checks/program.py} feeds Rust via Cargo build and run with \\texttt{checks/rust/Cargo.toml}, C via CMake, C++, Python, Ruby and the local Wolfram kernel. Then run \\texttt{python scripts/documents.py --write}, \\texttt{make build} and \\texttt{make check}.",
+        "status": "cited",
+        "reference": "Local execution",
+        "source_page": "Makefile, scripts/verify.sh and scripts/documents.py"
       }
     ],
     "MASTER-provenance": [
@@ -37119,10 +38729,10 @@
       },
       {
         "page": 6,
-        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Undisplaced input” for the fixed coherent states and their hypotheses. “Zero Lambda” marks controls.",
+        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Regular intervals” for the revised quantization and its scope. “Zero Lambda” marks controls.",
         "status": "cited",
         "reference": "Integration of the gravity studies",
-        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–565 and master 352–649. Undisplaced input begins on 534 and 618"
+        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–591 and master 352–675. The regular interval theorem begins on 566 and 650"
       },
       {
         "page": 6,
@@ -77161,6 +78771,1594 @@
         "status": "cited",
         "reference": "Local execution",
         "source_page": "Makefile, scripts/verify.sh and scripts/documents.py"
+      },
+      {
+        "page": 650,
+        "text": "Start with any wave that has a regular Einstein evolution. Pick one packet centered exactly at those initial fields. This includes starting an entire polarization at zero. Use the same quantum rule for every input. A pointer measuring a weighted sum of fields and momenta then approaches the Einstein pointer as the quantum scale decreases. Pick any closed finite stretch of regular evolution starting at the initial slice, forwards or backwards.",
+        "status": "computed",
+        "checks": [
+          491,
+          498,
+          503,
+          508,
+          513,
+          585,
+          593,
+          600,
+          601,
+          602,
+          603
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 650,
+        "text": "I change how the energy is made into an operator. One part treats empty and occupied modes by the same field measurement. A second part keeps the earlier energy operator, which still acts on arbitrarily fine excitations. The two parts generate a single evolution. The change matters even for the first response of an empty mode.",
+        "status": "computed",
+        "checks": [
+          522,
+          524,
+          586,
+          593,
+          600,
+          604,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 650,
+        "text": "\\textbf{Regular interval theorem for a revised quantization.} Fix \\(\\Lambda>0\\). There is one family of full space unitary propagators \\(V_h(t,s)\\) specified below. For every fixed admissible center \\(u_0\\), every compact regular interval \\(I\\ni0\\) of its nonlinear Einstein solution \\(u\\), and every finite \\(B\\ge0\\), put \\(\\Psi_h(t)=V_h(t,0)\\psi_h(u_0)\\). Then\n\\[\n \\boxed{\\lim_{h\\downarrow0}\\ \\sup_{t\\in I,\\ \\|f\\|_2\\le B}\n \\|(e^{\\mathrm i\\widehat X_h(f)}-e^{\\mathrm i(f,u(t))})\\Psi_h(t)\\|=0.}\n\\]\nThe same evolution recovers ordered phase products, bounded continuous geometric readings and the instantaneous energy in vector norm. The classical comparison is only a proof device. No trajectory enters the generator or preparation.",
+        "status": "computed",
+        "checks": [
+          491,
+          498,
+          503,
+          508,
+          513,
+          524,
+          585,
+          589,
+          593,
+          595,
+          598,
+          600,
+          601,
+          602,
+          603
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 650,
+        "text": "For the unchanged positive-inclusion Hamiltonian, convergence of phase values in this generality is \\textbf{NOT COMPUTED}. Global classical existence, a uniform limit over unbounded times or varying initial data, and uniqueness of the quantization are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 651,
+        "text": "A coherent packet has a center and a built-in width. As \\(h\\) decreases, we hold the initial center fixed and the initial width shrinks. A regular interval ends before the coordinates or fields lose the properties needed to solve Einstein's equations. The proof allows any such interval. Its error constants can grow as the interval grows.",
+        "status": "computed",
+        "checks": [
+          491,
+          498,
+          506,
+          508,
+          513,
+          585,
+          602
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 651,
+        "text": "Use the marked open cylinder, end clock and regular axis. Put \\(H=L_*\\sqrt{\\Lambda/3}>0,\\ a=e^{Ht},\\ C_*=2\\pi\\ell L_*^2/(16\\pi G),\\ h=\\hbar/C_*\\) with Newton constant \\(G\\), length unit \\(L_*\\) and axial period \\(\\ell\\). Use \\(r=|x|,\\ d\\mu=d^2x/(2\\pi)\\). The real one-slot space \\(\\mathcal V\\) consists of the radial scalar and equivariant arrow in \\(L^2(d\\mu)\\). Let \\(u=(q,p)=((\\phi,xQ),(p_1,xp_2))\\). Write \\(\\mathcal J(q,p)=(p,-q)\\) and \\((f,u)\\) for the real integrated pairing.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 651,
+        "text": "As above, \\(\\mathcal Y_{m,l}\\) measures \\(q,Dq,p\\) through order \\(m\\) in plane \\(L^2\\) with weight \\((1+r^2)^{l/2}\\). The strain \\(Dq\\) consists of \\(\\nabla\\phi\\) and \\((\\partial_1w_1-\\partial_2w_2,\\partial_2w_1+\\partial_1w_2)\\) for \\(w=xQ\\). Use the sum of squared component norms under a square root. Use \\(*\\) as shorthand for \\(\\mathcal Y_{5,3}\\). Regularity means \\(u\\in C(I;\\mathcal Y_{6,3})\\cap C^1(I;*)\\), the stated axis and end conditions, and \\(\\inf_{I,r} y>0\\) including the end. A center is admissible here when it gives such a solution.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 651,
+        "text": "The regular solution is unique by the weighted difference estimate. Take the normalized exponential vector on symmetric Fock space with label \\((q_0+\\mathrm i p_0)/\\sqrt{2h}\\), without displacement or conditioning. The probe \\(\\widehat X_h(f)\\) is the canonical real linear field with momentum \\(-\\mathrm i h\\partial_x\\) in a position coordinate. A square-integrable label alone need not specify even a finite slope energy. A scalar disk indicator, for example, has a boundary measure as its gradient. There is no regular target for that label in this sense.",
+        "status": "computed",
+        "checks": [
+          498,
+          503,
+          506,
+          508,
+          513,
+          585,
+          602
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 652,
+        "text": "The lapse \\(N\\), which sets the clock rate at an inner ring, depends on the energy of rings farther out. Evaluate those spatial integrals at one time. Reversing the momenta separates the energy into a part that stays the same and a part that changes sign. Both quantum terms below use the same rule for this sign-changing part.",
+        "status": "computed",
+        "checks": [
+          491,
+          493,
+          494,
+          519,
+          585,
+          590
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 652,
+        "text": "The end reduction gives, using primes for radius derivatives,\n\\[\n \\begin{aligned}\n 4e&=(\\phi')^2+r^2e^{2\\phi}(Q')^2+a^{-4}(p_1^2+r^2e^{-2\\phi}p_2^2),\\\\\n j&=p_1(1+r\\phi')+r^3 p_2 Q',\\quad I_r=\\int_0^r v e(v)\\,dv,\\quad J=I_\\infty,\\\\\n N&=e^{\\phi/2+I_r-J},\\qquad D_t=2H\\int (1-N)j\\,d\\mu,\\\\\n y&=e^{-I_r}\\left(1+(H/a)\\int_0^r v e^{I_v+\\phi(v)/2}j(v)\\,dv\\right),\\\\\n K_t&=2a(1-e^{-J})+D_t,\\qquad \\dot u=\\mathcal J\\nabla K_t(u).\n \\end{aligned}\n\\]\nHere \\(D_t\\) is the current contribution, distinct from the strain \\(Dq\\). The gradient uses the plane pairing. On regular slices this is the nonlinear reduced Einstein system.",
+        "status": "computed",
+        "checks": [
+          296,
+          297,
+          313,
+          491,
+          493,
+          494,
+          519,
+          585,
+          590,
+          603
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 652,
+        "text": "Use the same bounded response in both quantum terms,\n\\[\n k_{t,h}=2a(1-e^{-J})+h^{-1/8}\\arctan(h^{1/8} D_t).\n\\]\nUse its algebraic extension on all readings even when \\(y\\) loses positivity.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 652,
+        "text": "For \\(0<h\\le1\\) on fixed \\(I\\), \\(|k_{t,h}|\\le C_I h^{-1/8}\\). On bounded sets of \\(*\\), \\(k_{t,h}-K_t=O_I(h^{1/4})\\) also in first derivative norm. Indeed the current multiplier is \\(1/(1+h^{1/4}D_t^2)\\). Integrate its difference from one for the value and use the radial bounds for the derivative.",
+        "status": "computed",
+        "checks": [
+          519,
+          524,
+          543,
+          560,
+          590
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 653,
+        "text": "Prepare shear alone. A stretch mode has both position and momentum zero, yet its momentum starts changing. The earlier proof required each speed to be bounded by a constant times the size of the corresponding mode. No finite constant works here.",
+        "status": "computed",
+        "checks": [
+          494,
+          507,
+          535,
+          565,
+          585,
+          586
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 653,
+        "text": "Take \\(Q=\\delta e^{-r^2/2},\\ \\phi=p_1=p_2=0\\) with \\(\\delta\\ne0\\). These rapidly decreasing data have \\(y=e^{-I_r}>0\\) with a positive end value. The local existence argument by smoothing applies directly since the data have every weighted order used there. The shear arrow occupies just the lowest arrow mode. At zero time\n\\[\n J=\\delta^2/4,\\qquad \\dot p_1=-a e^{-J}\\delta^2 r^4 e^{-r^2}.\n\\]\nIndeed the strain is \\(r Q'=-\\delta r^2e^{-r^2/2}\\), and \\(\\int_0^\\infty r^5e^{-r^2}\\,dr=1\\). With normalized stretch mode \\(e_1=\\sqrt2 e^{-r^2/2}\\) the momentum slope is\n\\[\n \\boxed{F=(e_1,\\dot p_1)=-\\tfrac{8\\sqrt2}{27} a e^{-J}\\delta^2<0.}\n\\]\nHere \\(\\int_0^\\infty r^5 e^{-3r^2/2}\\,dr=8/27\\). This is a nonlinear signal at fixed amplitude.",
+        "status": "computed",
+        "checks": [
+          491,
+          494,
+          507,
+          520,
+          535,
+          558,
+          585,
+          586
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 653,
+        "text": "Let \\(\\widehat p\\) probe this scalar mode. Write \\(\\mathbb K_h\\) for the earlier positive-inclusion operator. In its original rule each occupied mode is read, while an empty mode is included with amplitude \\(s_j=1/((j+1)^2 b_j)\\), \\(b_j=1+\\|(e_j,0)\\|_*+\\|(0,e_j)\\|_*\\). Thus \\(0<s_1<1\\). We next prove that the limiting initial slope of the expectation of \\(e^{\\mathrm i\\widehat p}\\) for that operator is \\(\\mathrm i s_1F\\), whereas the classical slope is \\(\\mathrm i F\\).",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          524,
+          565,
+          585,
+          586,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 654,
+        "text": "The input of the chosen oscillator is empty. Its first excited output is always read. The empty side contributes exactly one inclusion amplitude. Squaring that amplitude would give the wrong slope.",
+        "status": "computed",
+        "checks": [
+          522,
+          527,
+          528,
+          586,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 654,
+        "text": "Write \\(\\psi\\) for the input and \\(\\psi_1\\) for the same vector with one quantum in mode one instead of vacuum. For the other modes let \\(v\\) have their original product reading. The mean squared error from the prepared fields is \\(O(h)\\) in \\(*\\) by the one-mode estimate, the single nonzero coherent amplitude and \\(\\sum b_j s_j<\\infty\\). For the selected included mode use independent centered real normal coordinates \\(X,Y\\) of variance \\(h\\), independent also of \\(v\\). Put \\(k=k_{0,h}\\). The coherent integral gives\n\\[\n \\langle\\psi_1,\\mathbb K_h\\psi\\rangle\n  =s_1\\mathbb E\\left[\\frac{X+\\mathrm iY}{\\sqrt{2h}}\\,\n              k(v+(Xe_1,Ye_1))\\right].\n\\]\nThus the vacuum form for the momentum derivative is\n\\[\n \\frac{\\langle[\\widehat p,\\mathbb K_h]\\rangle}{\\mathrm i h}\n =-\\sqrt{2/h}\\,{\\rm Re}\\langle\\psi_1,\\mathbb K_h\\psi\\rangle\n =-s_1\\mathbb E[(X/h) k(v+(Xe_1,Ye_1))]\\ \\longrightarrow\\ s_1F .\n\\]\nThe commutator is a form on the input. It requires no domain assertion for the evolved momentum.",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          523,
+          524,
+          527,
+          528,
+          536,
+          585,
+          586,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 654,
+        "text": "To justify the limit, subtract the reading at \\(-X\\) and divide the difference by two. Outside a fixed neighborhood of the other fields the bound costs \\(O(h^{-1/8}h^{-1/2}h)=O(h^{3/8})\\) by independence. Large \\(X,Y\\) cost arbitrarily high powers by Gaussian moments. Inside, integrate the directional derivative between the two readings. With \\(X=\\sqrt h\\,x\\) the resulting factor is \\(x^2\\) of mean one. The derivative is uniformly bounded there and converges in probability to \\(-F\\) by the radial bounds. Truncate \\(x^2\\) and then remove the truncation by integrability.",
+        "status": "computed",
+        "checks": [
+          493,
+          499,
+          524,
+          528,
+          586,
+          590,
+          601,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 655,
+        "text": "The initial rate is a useful diagnostic. A sequence of small wiggles can shrink uniformly even if its slope at zero stays fixed. The diagnostic rules out one stronger conclusion for the old law. It does not decide whether the older phase values converge.",
+        "status": "computed",
+        "checks": [
+          513,
+          536,
+          585,
+          586,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 655,
+        "text": "For \\(W=e^{\\mathrm i\\widehat p}\\) the derivative of the evolved expectation at zero is \\(\\langle[W,\\mathbb K_h]\\rangle/(\\mathrm i h)\\). On the selected vacuum\n\\[\n \\|(W^{\\pm1}-1\\mp\\mathrm i\\widehat p)\\psi\\|^2\n =2+h/2-2(1+h/2)e^{-h/4}=O(h^2).\n\\]\nThis follows by translating the real Gaussian by \\(\\pm h\\). Subtract the scalar \\(K_0(u_0)\\) from the Hamiltonian in the commutator. The earlier static estimate for Schwartz data gives \\(\\|(\\mathbb K_h-K_0(u_0))\\psi\\|=o(1)\\). Hence the remainder in the derivative is \\(o(1)\\). The slope is indeed \\(\\mathrm i s_1F\\) in the limit. This excludes \\(C^1\\) recovery of that expectation under the unchanged generator. Uniform value convergence alone allows this behavior, as \\(h\\sin(t/h)\\) shows.",
+        "status": "computed",
+        "checks": [
+          508,
+          513,
+          524,
+          525,
+          536,
+          586,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 655,
+        "text": "\\textbf{Initial slope divided by \\(\\mathrm i F\\).} The vertical scale is normalized. The diagonal varies only \\(s_1\\) for comparison. The prescribed law uses one fixed value. The Einstein value and the revised limit are one. Checks 522, 585, 586 and 605.",
+        "figure": "regular-slope",
+        "tikz": "\\begin{tikzpicture}[x=5cm,y=2.8cm,font=\\sffamily\\small]\n\\draw[slate,->](0,0)--(1.13,0) node[right]{amplitude \\(s\\)};\n\\draw[slate,->](0,0)--(0,1.18);\n\\draw[sea,very thick](0,1)--(1,1)node[right]{Einstein and revised};\n\\draw[rust,thick](0,0)--(1,1);\n\\node[rust,anchor=west]at(.62,.47){earlier law};\n\\foreach \\t in {0,.5,1}{\\draw[slate](\\t,0)--(\\t,-.03)node[below]{\\t};}\n\\foreach \\t in {.5,1}{\\draw[slate](0,\\t)--(-.015,\\t)node[left]{\\t};}\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          522,
+          585,
+          586,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 656,
+        "text": "Use a smooth reading of all the fields for packets of moderate oscillator energy. Give the earlier reading more weight for very fine excitations. Both computations enter the energy at the current time. Nobody measures the evolving wave or chooses a branch of a future path.",
+        "status": "computed",
+        "checks": [
+          522,
+          524,
+          585,
+          587,
+          593,
+          600,
+          604
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 656,
+        "text": "On the previous real oscillator basis \\((e_j)\\) write \\(A=-\\Delta+r^2\\), \\(Ae_j=\\nu_j e_j\\), \\(\\nu_j=4k+2l+2\\) at \\(j=2k+l+1,\\ l=0,1\\). On a number vector of occupations \\(m_j\\) use the positive diagonal operator\n\\[\n R=1+d\\Gamma(A)=1+\\sum_j\\nu_j m_j,\\quad\n C=e^{-h^4R/2},\\qquad D_h=(1-C^2)^{1/2}.\n\\]\nHere \\(d\\Gamma(A)\\) sums the one-particle energies. These are oscillator weights, distinct from the gravitational charge. Define the revised law by\n\\[\n \\boxed{\\mathbb H_h(t)=C\\mathbb A_h(t)C+D_h\\mathbb K_h(t)D_h.}\n\\]\nThe first operator uses the ordinary coherent reading smoothed as specified next. The second uses the earlier full list reading. Both use \\(k_{t,h}\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 656,
+        "text": "The map \\(\\xi\\mapsto(C\\xi,D_h\\xi)\\) is isometric since \\(C^2+D_h^2=1\\). Compress the direct sum of the two operators by it. These weights are positive contractions, with both strictly positive on every finite number vector. The power four is a choice that makes the change small on regular packets even after dividing by \\(h\\).",
+        "status": "computed",
+        "checks": [
+          523,
+          524,
+          525,
+          593,
+          600
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 656,
+        "text": "\\textbf{One Hamiltonian.} The second weight in each row is the adjoint on return. Add the results before solving the evolution equation. Checks 524, 593, 600 and 604.",
+        "figure": "regular-law",
+        "tikz": "\\begin{tikzpicture}[x=1cm,y=1cm,font=\\sffamily\\small]\n\\node(psi)at(0,0){\\(\\xi\\)};\n\\node(out)at(10,0){\\(\\mathbb H_h\\xi\\)};\n\\foreach \\y/\\f/\\co/\\lab in {.65/C/mist/{ordinary reading \\(\\mathbb A_h\\)},-.65/D_h/sand/{list reading \\(\\mathbb K_h\\)}}{\n\\node[fill=\\co,draw=slate,rounded corners,minimum width=4.2cm,minimum height=.83cm](m)at(5,\\y){\\lab};\n\\draw[ink,->](psi)--node[above]{\\(\\f\\)}(m.west);\n\\draw[ink,->](m.east)--node[above]{\\(\\f\\)}(out);}\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          524,
+          593,
+          600,
+          604
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 657,
+        "text": "Every oscillator contributes two noisy numbers to the first reading. An infinite collection of such numbers is too rough to substitute directly in the energy. First take weighted sums using a smoothing kernel. We prove that the result is an actual field with derivatives.",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          587,
+          592,
+          594
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 657,
+        "text": "Use independent complex coordinates \\(\\alpha_j\\) on the countable product of \\(e^{-|\\alpha|^2}d^2\\alpha/\\pi\\). Write the product measure as \\(\\gamma\\). Send a normalized number vector to \\(\\prod_j\\bar\\alpha_j^{m_j}/\\sqrt{m_j!}\\) and call the resulting map \\(\\mathcal G\\). Put \\(\\zeta_{q,j}+\\mathrm i\\zeta_{p,j}=\\sqrt{2h}\\alpha_j\\). These are coordinate readings on the product space. For \\(b\\ge1\\) set\n\\[\n S_b=\\chi_b J_b,\\quad \\chi_b(x)=e^{-|x|^2/b^2},\\quad\n J_b f(x)=\\int \\frac{b^2}{4\\pi}e^{-b^2|x-y|^2/4}f(y)\\,d^2y.\n\\]\nUse this same operator on each slot. Here \\(J_b\\) is heat convolution, distinct from the scalar energy \\(J\\), and \\(b\\) is a width parameter distinct from \\(b_j\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 657,
+        "text": "Polar integration gives the squared monomial norms \\(m!\\) and orthogonality, so \\(\\mathcal G\\) extends isometrically. The raw coordinate sequence almost surely has infinite squared norm, since independent events \\(|\\alpha_j|>1\\) occur infinitely often by the product rule. Yet the kernel of \\(S_b\\) is rapidly decreasing in both variables for each \\(b\\). In ordinary plane measure its squared integral is\n\\[\n \\left(\\int e^{-2|x|^2/b^2}d^2x\\right)\n \\left(\\int (b^2/(4\\pi))^2 e^{-b^2|y|^2/2}d^2y\\right)=b^4/16 .\n\\]\nThe normalization of the plane pairing cancels between input and output. The map preserves both symmetry types. The Fourier multiplier of \\(J_b\\) and the taper are strictly positive, so no mode is removed.",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          520,
+          587,
+          592,
+          594
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 658,
+        "text": "At any fixed quantum scale we can send the size of the computing list to infinity. Reordering that list does not change the answer. The first energy reading still has an intrinsic blur and taper. The second admits arbitrarily fine occupied waves without that blur.",
+        "status": "computed",
+        "checks": [
+          523,
+          524,
+          526,
+          587,
+          592,
+          593,
+          594
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 658,
+        "text": "For any fixed orders \\(m,l\\), \\(S_b,S_b^*:L^2\\to\\mathcal Y_{m,l}\\) on the paired slots have Hilbert--Schmidt norms bounded by polynomials in \\(b\\). This means the sum of squared images of an orthonormal basis is finite. Apply the output derivatives and weights to the kernel and use Parseval in the input variable. Substituting \\(x/b,b(y-x)\\) leaves fixed polynomial Gaussian integrals with coefficients bounded by powers of \\(b\\). This also works with \\(x,y\\) exchanged and after applying \\(A\\) in the input. In particular \\(\\sum_j\\nu_j\\|S_b e_j\\|_*^2\\) is polynomially bounded, summing both slot placements here and below.",
+        "status": "computed",
+        "checks": [
+          491,
+          498,
+          520,
+          587,
+          592,
+          594,
+          599
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 658,
+        "text": "Thus \\(S_b\\zeta\\) exists as a mean square limit in \\(*\\) under \\(\\gamma\\). The cost of an omitted set in mean square is \\(h\\) times the sum of squared column norms there. Use a measurable representative, which is also defined almost surely for every \\(|\\mathcal G\\xi|^2d\\gamma\\). With \\(b=b(h)\\) below, set\n\\[\n \\mathbb A_h(t)=\\mathcal G^* M_{k_{t,h}(S_b\\zeta)}\\mathcal G .\n\\]\nFor any finite lists exhausting the coordinates, convergence in probability of the fields gives convergence in probability of the symbol uniformly on compact times by joint continuity. Indeed every subsequence has an almost surely convergent further subsequence, on which compactness in time gives the assertion. The uniform bound implies convergence in squared norm against each integrable density by truncation. The same proof allows approximation of the smoothing kernel in Hilbert--Schmidt norm into \\(*\\).",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          524,
+          587,
+          592,
+          594
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 658,
+        "text": "Also truncate \\(R\\) to \\(1+\\sum_{j\\in F}\\nu_j m_j\\) on the same finite list \\(F\\). The two bounded weights converge strongly by eventual equality on finite number vectors and the common bound. Together with the earlier list limit this gives strong convergence of the revised generators locally uniformly in time. The limit is bounded self-adjoint, strongly continuous by dominated convergence, with norm at most \\(2a+\\pi h^{-1/8}/2\\). Iterating the integral equation for \\(\\mathrm i h\\partial_t V_h=\\mathbb H_h V_h\\) gives a unitary propagator by the factorial bound and reversal. Integrating the generator difference on the compact image of each evolved vector gives strong convergence of the unitaries locally uniformly in both times, using finite nets and the common bound.",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          526,
+          593,
+          594
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 659,
+        "text": "A sharper reading costs more derivatives. We let the resolution improve very slowly so the quantum uncertainty wins even after allowing for growth of errors. The rule uses the quantum scale alone. Its slow rate makes this an existence proof.",
+        "status": "computed",
+        "checks": [
+          503,
+          587,
+          590,
+          591,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 659,
+        "text": "Use natural logarithms. For all \\(h>0\\) choose\n\\[\n L_h=\\log\\log(e^{\\rm e}+1/h),\\qquad b=b(h)=\\sqrt{L_h}.\n\\]\nThe inner constant is Euler's number to its own power. In estimates let \\(P_b\\) denote any quantity bounded above by \\(c\\exp(cb)\\) and \\(M_b\\) any quantity bounded above by \\(\\exp(c\\exp(cb))\\) with \\(c\\ge1\\) independent of \\(h\\) and temporary mode dimension. These symbols denote positive bounds, unrelated to projections and graph norms above. Constants may increase at each use.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 659,
+        "text": "Each class is stable under fixed sums, products and powers with positive fixed exponents. Both are subpower in \\(1/h\\), since\n\\[\n \\frac{\\log M_b}{\\log(1/h)}\\le\n C\\exp(C\\sqrt{L_h}-L_h)\\longrightarrow0.\n\\]\nHere and below an upper bound such as \\(h^{s-o(1)}\\) means \\(O(h^{s-\\varepsilon})\\) for every fixed \\(\\varepsilon>0\\). The weighted classical comparison will use uniform bounds on fixed balls. Only the quantum estimates and auxiliary extensions need the larger classes.",
+        "status": "computed",
+        "checks": [
+          587,
+          590,
+          591,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 659,
+        "text": "\\textbf{Resolution choice.} The graph uses \\(L_h\\) as horizontal coordinate. The square root grows without bound but slower than the diagonal. Checks 587, 590 and 591.",
+        "figure": "regular-scale",
+        "tikz": "\\begin{tikzpicture}[x=.83cm,y=.31cm,font=\\sffamily\\small]\n\\draw[slate,->](0,0)--(10,0)node[right]{\\(L_h\\)};\n\\draw[slate,->](0,0)--(0,10)node[right]{scale};\n\\draw[slate,dashed](1,1)--(9,9)node[right]{\\(L_h\\)};\n\\draw[sea,very thick,domain=1:9,samples=70]plot(\\x,{sqrt(\\x)})node[right]{\\(b(h)\\)};\n\\foreach \\x in {1,4,9}{\\draw[slate](\\x,-.2)--(\\x,.2)node[below=3pt]{\\x};}\n\\foreach \\y in {1,3,9}{\\draw[slate](-.08,\\y)--(.08,\\y)node[left=2pt]{\\y};}\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          587,
+          590,
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 660,
+        "text": "We need stability independent of resolution. Heat averaging reaches arbitrarily far, with very little weight at large distances. Its average distance decreases at exactly the rate needed to offset a derivative on the averaging kernel.",
+        "status": "computed",
+        "checks": [
+          497,
+          501,
+          502,
+          503,
+          587,
+          588,
+          589
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 660,
+        "text": "Here are the changes to the earlier smoothed velocity estimate. For each fixed weight \\(w_l=(1+|x|^2)^{l/2}\\),\n\\[\n \\frac{w_l(x)}{w_l(y)}\\le C_l(1+|x-y|)^l,\\quad\n \\left|\\frac{w_l(x)}{w_l(y)}-1\\right|\\le C_l|x-y|(1+|x-y|)^l.\n\\]\nUse the triangle inequality and integrate the gradient of the weight on the segment. The heat density has moments of order \\(k\\ge0\\) bounded by \\(C_k b^{-k}\\). Its first absolute derivative has the corresponding bounds \\(C_k b^{1-k}\\) by scaling. Derivatives of order \\(k\\) on the taper cost \\(C_k b^{-k}\\). Hence \\(S_b=\\chi_b J_b\\) and \\(S_b^*=J_b\\chi_b\\) are uniformly bounded on each fixed weighted space and converge strongly to identity there by density and translation continuity.",
+        "status": "computed",
+        "checks": [
+          498,
+          500,
+          501,
+          502,
+          587,
+          588,
+          589
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 660,
+        "text": "For bounded Lipschitz matrices \\(W\\), the convolution commutator with \\(W\\) and the weighted difference \\(w_l J_b w_l^{-1}-J_b\\) cost \\(O(1/b)\\) in \\(L^2\\) by the kernel bounds. Either followed on its right by a derivative costs \\(O(1)\\) by integration by parts. Indeed differentiating the difference or ratio costs at most a polynomial in distance, and differentiating the kernel gains the small distance factor from the undifferentiated difference. The outer commutator costs \\(O(1/b)\\) against \\(O(b)\\) for the inner derivative.",
+        "status": "computed",
+        "checks": [
+          497,
+          498,
+          501,
+          502,
+          503,
+          587,
+          588
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 660,
+        "text": "All the lifted product bounds now hold with \\(S_b\\) in place of the compact blur. In particular the lifted principal terms are \\(S_b^* C_i S_b\\partial_i\\), with coefficients evaluated on the smoothed fields. For the symmetrizer \\(W\\), commuting once and writing \\(Z=S_b Z_\\alpha\\) gives \\(2(Z,WC_i\\partial_i Z)=-(Z,\\partial_i(WC_i)Z)\\) by symmetry, up to the separately bounded commutator and taper terms in the original pairing. Thus the same weighted difference inequality applies on fixed balls. This uses the hyperbolic symmetrizer, without a positivity assumption on the Hamiltonian Hessian.",
+        "status": "computed",
+        "checks": [
+          496,
+          497,
+          498,
+          502,
+          503,
+          588,
+          589
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 661,
+        "text": "To estimate rare readings, temporarily replace the energy by a smooth function that becomes zero for very large fields. This helps bound derivatives. Later we estimate the cost of undoing this replacement on the evolving packet. The actual generator already specified contains no such cap.",
+        "status": "computed",
+        "checks": [
+          493,
+          499,
+          589,
+          590,
+          591,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 661,
+        "text": "Choose smooth \\(0\\le\\theta\\le1\\) with \\(\\theta=1\\) on \\([0,1]\\) and \\(\\theta=0\\) on \\([4,\\infty)\\). Define\n\\[\n g(t,w)=\\theta(\\|w\\|_*^2/b^2)\\,k_{t,h}(w),\\quad\n G_t(v)=g(t,S_b v),\\qquad\n \\mathbb B_h(t)=\\mathcal G^*M_{g(t,S_b\\zeta)}\\mathcal G.\n\\]\nHere \\(G_t\\) is a scalar function, distinct from Newton's constant. The symbol \\(\\mathbb B_h\\) denotes the auxiliary operator only. Let \\(\\Phi\\) solve its quantum equation from the same coherent input.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 661,
+        "text": "On \\(|t|\\le b\\), take the first three field derivatives of \\(g\\) as bounded multilinear forms on \\(*\\). Their norms and the value are bounded by \\(P_b\\), uniformly for \\(0<h\\le1\\). Indeed inside the cap, \\(q,p\\) and slopes are bounded in supremum and weighted square norm by \\(Cb\\). Spatial exponentials \\(e^{\\pm2\\phi}\\) and \\(a^{\\pm1}\\) cost at most \\(P_b\\). For \\(e,j\\) and their first three derivatives use the radial product estimates in \\(L^1\\), with at most two differentiated factors in \\(L^2\\), a weight for radius, and the remaining factors in supremum. A lone momentum is integrable by the weight. Tail integration gives supremum bounds. In differentiating \\(N\\), its undifferentiated exponential costs only \\(e^{\\|\\phi\\|_\\infty/2}\\) since the tail energy is nonnegative. Similarly \\(e^{-J}\\le1\\). This avoids a second exponential in the derivative bounds.",
+        "status": "computed",
+        "checks": [
+          493,
+          498,
+          499,
+          519,
+          543,
+          587,
+          589,
+          590,
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 661,
+        "text": "The arctangent response is bounded in magnitude by \\(|D_t|\\) and has uniformly bounded first three scalar derivatives by differentiation. Derivatives of the cutoff cost fixed powers of \\(b^{-1}\\) on its transition annulus. These estimates also give a global Lipschitz bound \\(P_b\\) for the plane gradient of \\(G_t\\) by the two occurrences of \\(S_b\\) in the Hessian.",
+        "status": "computed",
+        "checks": [
+          519,
+          543,
+          590,
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 662,
+        "text": "For the comparison, start a classical calculation at exactly the prescribed wave. We already know its equation before seeing the wave. Compare it with Einstein's equation until the first possible large error. The error estimate prevents that first departure on any chosen regular interval.",
+        "status": "computed",
+        "checks": [
+          503,
+          506,
+          589,
+          590,
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 662,
+        "text": "Let \\(\\dot v=\\mathcal J\\nabla G_t(v),\\ v(0)=u_0\\). For fixed \\(h\\) a bounded globally Lipschitz velocity on compact times gives existence and uniqueness by iteration. Its values lie in every fixed weighted order by the kernel estimates. More precisely the adjoint of \\(S_b\\) on a functional in \\(\\mathcal Y_{5,3}'\\), the dual of \\(*\\), has bounded norm into each such order, polynomial in \\(b\\). Apply the functional to the kernel as a function of its output variable and use the squared kernel estimates in the input variable with its derivatives and weights. Thus \\(v-u_0\\) also has that regularity.",
+        "status": "computed",
+        "checks": [
+          491,
+          494,
+          498,
+          499,
+          503,
+          587,
+          589,
+          590,
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 662,
+        "text": "Stop at the first \\(\\|v-u\\|_*=1\\) in each direction on \\(I\\). While inside, \\(\\|S_bv\\|_*\\) is uniformly bounded. For small \\(h\\) the cap is inactive. The equation becomes\n\\[\n \\dot v=S_b^*\\mathcal B_t(S_b v)+r_h,\\quad\n \\mathcal B_t=\\mathcal J\\nabla K_t,\\qquad\n \\|r_h\\|_*\\le P_b h^{1/4}.\n\\]\nIndeed the chain rule gives the adjoint, which commutes with \\(\\mathcal J\\). Use the dual derivative bound on the response difference. The Einstein reference has residual \\(r_b^0=\\mathcal B_t(u)-S_b^*\\mathcal B_t(S_bu)\\to0\\) uniformly in \\(*\\). Use strong convergence on the compact image at order six, continuity to order five, and the same argument on the output.",
+        "status": "computed",
+        "checks": [
+          494,
+          499,
+          500,
+          501,
+          503,
+          506,
+          587,
+          588,
+          589,
+          590,
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 662,
+        "text": "The weighted inequality at order five gives\n\\[\n \\sup_{I_{\\rm stop}}\\|v-u\\|_*\n \\le C_{I,u}\\big(P_b h^{1/4}+\\sup_I\\|r_b^0\\|_*\\big)\\to0 .\n\\]\nThe reference supplies the extra derivative. The forcing is bounded in the lifted norm, including the shape slot for the time derivative of the symmetrizer. Hence no first exit occurs, and \\(S_bv\\to u\\) uniformly in \\(*\\) on all of \\(I\\). No lower bound on individual mode sizes enters.",
+        "status": "computed",
+        "checks": [
+          497,
+          502,
+          503,
+          506,
+          588,
+          589,
+          590,
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 663,
+        "text": "Use a finite list while differentiating the packet. We need estimates that do not charge the same amount for every oscillator. Once we have those estimates, the list can grow indefinitely at a fixed quantum scale.",
+        "status": "computed",
+        "checks": [
+          508,
+          524,
+          526,
+          587,
+          589,
+          592,
+          594,
+          595
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 663,
+        "text": "In the next estimates use the first \\(m\\) oscillator modes, with projection \\(P_m\\) on both slots. Replace \\(S_b\\) by \\(S_bP_m\\) in the ordinary quantum terms and in \\(G_t\\), and denote the resulting objects by a subscript \\(m\\). Use \\(v_m(0)=u_0\\). Leave the unused quantum factors in their original coherent state. For every \\(j\\) write \\(a_j\\) for ordinary annihilation with lowering weight \\(\\sqrt{k}\\) at level \\(k\\), \\(N_j=a_j^*a_j\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 663,
+        "text": "At fixed \\(h\\), \\(v_m\\to v\\) uniformly on compact times in the plane norm. Indeed \\(\\|S_b(1-P_m)\\|_{2\\to *}\\to0\\) by the squared column sum. Apply the chain rule to the gradient difference on bounded balls and integrate the Lipschitz inequality. Also \\(S_b P_m v_m\\to S_b v\\) uniformly in \\(*\\). The corresponding capped evolutions converge strongly, uniformly on compact times, by the same argument as for the uncapped reading.",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          524,
+          526,
+          587,
+          589,
+          592,
+          594
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 663,
+        "text": "The finite capped symbol is smooth with compact support in the active variables, since \\(S_bP_m\\) is injective there and the field cap has bounded radius. On a compact time interval its coherent integral has a rapidly decreasing smooth kernel, uniformly with any fixed polynomial weights and derivatives for fixed \\(m,h\\). This follows directly from the Gaussian position kernels on a bounded set of centers. Its time integral on the evolved vector therefore lies in every active number moment domain by the integral equation. The initial packet does too. The differentiations below are valid there, by the same kernel argument for continuity in the graph norms. We need no uniform kernel bound as \\(m\\) grows.",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          510,
+          511,
+          587,
+          590,
+          592,
+          595
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 664,
+        "text": "Subtracting the center from the lowering operator gives zero on the initial packet in every mode. The change of this centered operator depends on a difference of forces. This cancellation still works when the center is exactly zero in some modes.",
+        "status": "computed",
+        "checks": [
+          508,
+          511,
+          586,
+          592,
+          595,
+          596
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 664,
+        "text": "In this calculation write \\(z_j=(v_{m,q,j}+\\mathrm i v_{m,p,j})/\\sqrt{2h}\\), \\(L_j=a_j-z_j\\), and \\(T(F)=\\mathcal G^*M_F\\mathcal G\\) for ordinary coherent compression. Use \\(G=G_{t,m}(\\zeta)\\) as a local symbol here. Thus \\(\\mathbb B_{h,m}=T(G)\\). Set \\(\\partial_{\\bar\\alpha_j}=(\\partial_{\\Re\\alpha_j}+\\mathrm i\\partial_{\\Im\\alpha_j})/2\\), where \\(\\Re,\\Im\\) denote the real and imaginary parts.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 664,
+        "text": "In the weighted coherent representation \\(a_j=\\partial_{\\bar\\alpha_j}\\) on antiholomorphic polynomials and creation multiplies by \\(\\bar\\alpha_j\\). Integration by parts in the Gaussian weight gives\n\\[\n [a_j,T(G)]=T(\\partial_{\\bar\\alpha_j}G),\\qquad\n \\partial_{\\bar\\alpha_j}G=\\sqrt{h/2}\\,(\\partial_{q_j}+\\mathrm i\\partial_{p_j})G .\n\\]\nThe derivative of the weight gives \\(-\\alpha_j\\). Moving this term to the other side gives \\(+\\alpha_j\\), exactly the conjugated creation factor on the test side. The polynomial test extends by active number truncation. The classical equation gives \\(\\mathrm i h\\,\\dot z_j=(\\partial_{\\bar\\alpha_j}G)(z)\\), including the sign of the momentum force.",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          511,
+          592,
+          595,
+          596
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 664,
+        "text": "For \\(\\mathcal D O=\\partial_tO+[O,\\mathbb B_{h,m}]/(\\mathrm i h)\\) we obtain\n\\[\n \\mathcal D L_j=(\\mathrm i h)^{-1}\n       T(\\partial_{\\bar\\alpha_j}G-(\\partial_{\\bar\\alpha_j}G)(z)).\n\\]\nCommuting a further \\(L_i\\) with this right side just differentiates the symbol once more. The earlier list compression changes the first lowering weight. We use the ordinary identity only for the auxiliary equation.",
+        "status": "computed",
+        "checks": [
+          508,
+          511,
+          566,
+          586,
+          592,
+          595,
+          596
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 665,
+        "text": "Adding a fixed noise allowance per mode would cost infinity. Instead charge each mode for the squared size of its image after smoothing. The total is finite. The same sum also pays for derivatives of the measured force.",
+        "status": "computed",
+        "checks": [
+          509,
+          587,
+          592,
+          595,
+          597,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 665,
+        "text": "For an active vector \\(\\xi\\) let \\(E_d(\\xi)=\\sum_{k=0}^d\\sum_{j_1,\\dots,j_k}\\|L_{j_1}\\cdots L_{j_k}\\xi\\|^2\\), using all ordered active indices and the empty word. Put \\(\\Delta=S_bP_m(\\zeta-v_m)\\). Take \\(w_j^2\\) to be the sum of squared \\(*\\) norms of the two images of mode \\(j\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 665,
+        "text": "In the ordinary reading,\n\\[\n \\int\\|\\Delta\\|_*^{2d}|\\mathcal G\\xi|^2d\\gamma\n \\le P_b h^d E_d(\\xi),\\qquad d=1,3 .\n\\]\nDiagonalize the real positive Gram matrix of \\(S_bP_m\\) on the paired real variables. Its trace is \\(\\sum_{j\\le m}w_j^2\\le P_b\\). By convexity, the \\(d\\)-th power of the weighted sum of squares is bounded by the trace to power \\(d-1\\) times the weighted sum of the \\(2d\\)-th powers. Each real unit direction is the real part of a unit complex coordinate after a unitary change, with factor \\(\\sqrt{2h}\\). Translation to the center and unitary rotation preserve the sum of squared word norms, now using ordinary annihilators in translated coordinates. This follows by tensoring the unitary matrix on each index and by the coherent translation formula, first on exponential vectors then by the Gaussian integral or conjugation on the number domains.",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          511,
+          587,
+          592,
+          597,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 665,
+        "text": "Bound the real component by the complex modulus. On number \\(k\\) the \\(2d\\)-th modulus moment is \\((k+d)!/k!\\) by radial integration. Angular integration removes cross terms in this coordinate. For \\(d=1\\) this is \\(k+1\\). For \\(d=3\\) it equals\n\\[\n k(k-1)(k-2)+9k(k-1)+18k+6 .\n\\]\nThese falling factorials are squared norms of repeated lowering. Integrate out the other coordinates by isometry. This proves the claimed bound with a dimension independent constant.",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          592,
+          597,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 666,
+        "text": "Keep products of up to three centered lowering operators. They control a sixth power of the measured error. This higher power makes very unusual outcomes cheap enough to handle even after dividing by the quantum scale in the evolution equation.",
+        "status": "computed",
+        "checks": [
+          587,
+          590,
+          591,
+          595,
+          596,
+          597,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 666,
+        "text": "For an ordered word \\(L_{j_1}\\cdots L_{j_k}\\), \\(1\\le k\\le3\\), expand \\(\\mathcal D\\) by the product rule. Move each differentiated symbol to the left. Each nonempty subset of positions \\(S\\) occurs once, with the undifferentiated letters on the right in their original order. For a singleton the symbol is the difference in the preceding formula. For \\(|S|\\ge2\\) it is\n\\[\n (\\mathrm i h)^{-1} T\\left(\\left(\\prod_{\\ell\\in S}\\partial_{\\bar\\alpha_{j_\\ell}}\\right) G\\right)\n\\]\nwhere the product means successive derivatives of the one function. Indeed the rightmost position in the subset was differentiated by \\(\\mathcal D\\), and each earlier selected letter contributed a commutator.",
+        "status": "computed",
+        "checks": [
+          511,
+          587,
+          590,
+          592,
+          595,
+          596,
+          597,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 666,
+        "text": "Before compression the singleton difference divided by \\(h\\) is bounded by \\(P_b h^{-1/2} w_j\\|\\Delta\\|_*\\) by the Hessian bound on \\(g\\). For \\(d=|S|\\ge2\\) the bound is \\(P_b h^{d/2-1}\\prod_{\\ell\\in S}w_{j_\\ell}\\). Square, sum over differentiated indices and use isometric compression. On any remaining word vector \\(\\xi\\), the singleton costs at most \\(P_b E_1(\\xi)\\) by the first reading estimate. Larger subsets cost at most \\(P_b\\|\\xi\\|^2\\). Summation over the other indices is bounded by \\(P_b E_3(\\Phi_m)\\).",
+        "status": "computed",
+        "checks": [
+          509,
+          587,
+          590,
+          595,
+          596,
+          597,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 666,
+        "text": "The common generator contributes zero to each squared norm derivative by symmetry. Cauchy--Schwarz gives \\(|\\dot E_3|\\le P_b E_3\\) on the evolving active state. Every nonempty word annihilates the input. Thus, uniformly for \\(|t|\\le b\\),\n\\[\n E_3(\\Phi_m(t))\\le e^{2bP_b}\\le M_b,\\qquad\n \\mathbb E_{\\Phi_m(t)}\\|\\Delta\\|_*^6\\le h^3 M_b .\n\\]\nThe inactive coherent factors are understood. The expectation uses a single vector at the stated time.",
+        "status": "computed",
+        "checks": [
+          525,
+          591,
+          595,
+          596,
+          597,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 667,
+        "text": "To compare the two quantum readings we must know how much of the packet reaches very high oscillator energies. Count the quanta with a weight increasing with mode number. The starting value is finite for every regular wave. The rate of increase has a bound independent of the computing list.",
+        "status": "computed",
+        "checks": [
+          520,
+          587,
+          592,
+          594,
+          595,
+          598,
+          599
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 667,
+        "text": "Let the sum in \\(R\\) include the entire space, also for \\(\\Phi_m\\). On the input\n\\[\n \\langle R\\rangle=1+\\frac{1}{2h}\\sum_j\\nu_j(|q_{0,j}|^2+|p_{0,j}|^2)=O_{u_0}(1/h).\n\\]\nIndeed the sum is the squared gradient and radius-weighted plane norm of both fields by the oscillator form, finite by regularity. This identity follows first by integration by parts on smooth rapidly decreasing fields and Parseval, then by approximation in the form norm. The inactive contribution is constant.",
+        "status": "computed",
+        "checks": [
+          491,
+          498,
+          508,
+          520,
+          539,
+          587,
+          595,
+          599
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 667,
+        "text": "Commuting \\(a_j\\) through the finite evolution contributes the derivative symbol divided by \\(\\mathrm i h\\), now with no center subtraction. Its norm is at most \\(P_b w_j/\\sqrt h\\). Integrate using unitarity, then take the column norm after multiplication by \\(\\sqrt{\\nu_j}\\). Since \\(\\sum_j\\nu_j w_j^2\\le P_b\\),\n\\[\n \\sup_{|t|\\le b}\\|R^{1/2}\\Phi_m(t)\\|\\le P_b(1+\\|u_0\\|_*)h^{-1/2}.\n\\]\nPass to \\(\\Phi\\) by the nonnegative number series. The same lower semicontinuity gives the centered word bounds, testing first on finite number components and finitely many indices, since \\(v_m\\to v\\).",
+        "status": "computed",
+        "checks": [
+          511,
+          525,
+          587,
+          590,
+          591,
+          595,
+          597,
+          599
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 667,
+        "text": "At each time take a subsequence along which \\(\\mathcal G\\Phi_m\\to\\mathcal G\\Phi\\) and \\(S_bP_m\\zeta\\to S_b\\zeta\\) almost surely by squared norm convergence. Fatou's inequality and \\(S_bP_m v_m\\to S_bv\\) give\n\\[\n \\mathbb E_\\Phi\\|S_b\\zeta-S_bv\\|_*^6\\le h^3 M_b .\n\\]\nThe bounds are uniform in time. The subsequence only proves an inequality for the unique limit, without selecting inputs or observation times.",
+        "status": "computed",
+        "checks": [
+          509,
+          587,
+          592,
+          594,
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 668,
+        "text": "The comparison packet almost always gives readings far inside the cap. There is a second problem. The energy operator can move a packet into different oscillator levels. To handle this, compare the exact packet with a weighted comparison packet. This puts every small factor on a vector whose size we control.",
+        "status": "computed",
+        "checks": [
+          524,
+          526,
+          593,
+          598,
+          599,
+          600,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 668,
+        "text": "On \\(I\\), \\(S_b v\\) stays bounded in \\(*\\). For small \\(h\\) the cap differs from one only if \\(\\|S_b\\zeta-S_bv\\|_*\\ge1\\). The probability is at most \\(h^3 M_b\\). The original response is bounded by \\(C_I h^{-1/8}\\). Therefore\n\\[\n \\sup_I\\|(\\mathbb A_h-\\mathbb B_h)\\Phi\\|\n \\le C_I h^{-1/8} h^{3/2}\\sqrt{M_b}.\n\\]\nThe square root comes from compression. The cutoff has now served its only purpose.",
+        "status": "computed",
+        "checks": [
+          524,
+          587,
+          589,
+          591,
+          594,
+          598,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 668,
+        "text": "By the scalar inequalities \\((1-C)^2\\le D_h^2\\le h^4R\\),\n\\[\n \\|(1-C)\\Phi\\|\\le\\|D_h\\Phi\\|\\le h^{3/2-o(1)}.\n\\]\nUse the exact identity\n\\[\n \\boxed{\\mathbb H_h C-C\\mathbb B_h\n =C(\\mathbb A_h-\\mathbb B_h)\n -C\\mathbb A_h D_h^2+D_h\\mathbb K_h D_h C.}\n\\]\nIndeed \\(C^2=1-D_h^2\\). The two weights commute with each other. They need not commute with either Hamiltonian. Both \\(\\|D_h^2\\Phi\\|\\) and \\(\\|D_h C\\Phi\\|\\) are at most \\(\\|D_h\\Phi\\|\\). Thus\n\\[\n \\sup_I h^{-1}\\|(\\mathbb H_h C-C\\mathbb B_h)\\Phi\\|\n          \\le h^{3/8-o(1)} .\n\\]\nEstimating only \\((1-C)\\Phi\\) would not by itself justify a bound on \\((1-C)\\mathbb A_h\\Phi\\).",
+        "status": "computed",
+        "checks": [
+          524,
+          591,
+          593,
+          599,
+          600,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 669,
+        "text": "Move an error from the time it occurs to the final observation time. Unitary evolution preserves its length. Add all these transported errors and the errors at the two endpoints. The same argument works backwards. It never replaces the actual packet at an intermediate time.",
+        "status": "computed",
+        "checks": [
+          525,
+          526,
+          591,
+          599,
+          600,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 669,
+        "text": "Differentiate \\(V_h(t,s)C\\Phi(s)\\) in \\(s\\). At fixed \\(h\\) the Hamiltonians are bounded and strongly continuous and \\(C\\) is constant. The derivative is\n\\[\n \\frac{\\mathrm i}{h} V_h(t,s)\n       (\\mathbb H_h(s) C-C\\mathbb B_h(s))\\Phi(s).\n\\]\nIntegrate over the segment from zero to \\(t\\). The initial vector is exactly \\(\\Phi(0)=\\psi_h(u_0)\\) for both evolutions. Endpoint differences between \\(\\Phi\\) and \\(C\\Phi\\) cost at most \\(h^{3/2-o(1)}\\) each. Thus\n\\[\n \\boxed{\\sup_{t\\in I}\\|\\Psi_h(t)-\\Phi(t)\\|\\le h^{3/8-o(1)}.}\n\\]\nThis is a comparison between two quantum evolutions. It does not supply a rate for the classical spatial approximation with only the stated regularity. Since \\(b\\to\\infty\\), any fixed compact regular interval eventually lies inside \\([-b,b]\\).",
+        "status": "computed",
+        "checks": [
+          508,
+          524,
+          525,
+          526,
+          591,
+          593,
+          599,
+          600,
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 669,
+        "text": "\\textbf{Powers left after each estimate.} Lengths show exponents of \\(h\\) before subpower losses. The smaller positive exponent gives the weaker bound. Energy transfer excludes classical approximation error. These are estimates, independent of a numerical time simulation. Checks 524, 591 and 598 through 602.",
+        "figure": "regular-errors",
+        "tikz": "\\begin{tikzpicture}[x=4cm,y=.65cm,font=\\sffamily\\small]\n\\foreach \\y/\\v/\\lab/\\p in {3/1.5/weight error/{3/2},2/1.375/{residual on \\(\\Phi\\)}/{11/8},1/.375/vector error/{3/8},0/.25/energy transfer/{1/4}}{\n\\node[anchor=east]at(0,\\y){\\lab};\n\\fill[sea](0,\\y-.22)rectangle(\\v,\\y+.22);\n\\node[anchor=west]at(\\v,\\y){\\(\\p\\)};}\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          524,
+          591,
+          598,
+          599,
+          600,
+          601,
+          602
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 670,
+        "text": "There are three sources of error in a pointer. They are the displacement of the comparison center from the Einstein wave, the spread around that center and the difference of the two quantum evolutions. Each goes to zero. Multiplying several pointers adds at most the sum of their errors.",
+        "status": "computed",
+        "checks": [
+          508,
+          513,
+          591,
+          598,
+          600,
+          601,
+          602
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 670,
+        "text": "For a unit real pair \\(f\\), the centered canonical field is \\(\\sqrt{h/2}\\) times an annihilator in a unit complex direction plus its adjoint, both centered at \\(v\\). The adjoint squared norm adds one by the canonical commutator. Thus on \\(\\Phi\\) the centered field costs at most \\(C\\sqrt{h M_b}\\). Use spectral integration of \\(|e^{\\mathrm i x}-e^{\\mathrm i y}|\\le|x-y|\\) and the vector comparison. Uniformly for \\(\\|f\\|_2\\le B\\),\n\\[\n \\|(e^{\\mathrm i\\widehat X_h(f)}-e^{\\mathrm i(f,u)})\\Psi_h\\|\n \\le B(\\|v-u\\|_2+C\\sqrt{h M_b})+2\\|\\Psi_h-\\Phi\\|.\n\\]\nThis proves the theorem. Conjugate each probe by \\(V_h(t,0)\\) at its own time. Replacing the rightmost remaining operator first by its scalar proves the same limit for every fixed finite ordered product on the input. There are no intervening measurements.",
+        "status": "computed",
+        "checks": [
+          508,
+          513,
+          589,
+          591,
+          595,
+          597,
+          598,
+          601,
+          602
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 670,
+        "text": "In fact the energy itself concentrates. The Lipschitz bound for \\(g\\) and the sixth moment give \\(\\|(\\mathbb B_h-g(t,S_bv))\\Phi\\|\\le h^{1/2-o(1)}\\). The cap is inactive at \\(S_bv\\), and \\(g(t,S_bv)\\to K_t(u)\\) uniformly. With \\(\\kappa=K_t(u(t))\\) write\n\\[\n (\\mathbb H_h-\\kappa)\\Psi_h=\n (\\mathbb H_h-\\kappa)(\\Psi_h-C\\Phi)\n +(\\mathbb H_h C-C\\mathbb B_h)\\Phi+C(\\mathbb B_h-\\kappa)\\Phi.\n\\]\nThe first term costs at most \\(h^{1/4-o(1)}\\) on \\(I\\) by the full operator bound. The last two tend uniformly to zero as proved above. This is instantaneous energy recovery even though the Hamiltonian depends on time.",
+        "status": "computed",
+        "checks": [
+          493,
+          499,
+          519,
+          524,
+          589,
+          590,
+          591,
+          598,
+          600,
+          601,
+          602
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 671,
+        "text": "The full measurement has two possible types of reading. Keep both, including outcomes that fail the coordinate test. A failure gets a bounded value such as zero. Near a regular Einstein wave the coordinates work, and the probability of exceptional readings tends to zero.",
+        "status": "computed",
+        "checks": [
+          493,
+          514,
+          593,
+          598,
+          599,
+          601,
+          603
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 671,
+        "text": "Use the isometry \\(\\xi\\mapsto(\\mathcal G C\\xi,\\mathcal T D_h\\xi)\\), where \\(\\mathcal T\\) denotes the earlier list transform. Feed \\(S_b\\zeta\\) or the finite list field into the same classical reconstruction. The norm distance of the transformed \\(\\Psi_h\\) from \\((\\mathcal G\\Phi,0)\\) is at most\n\\[\n \\|\\Psi_h-\\Phi\\|+\\|(1-C)\\Phi\\|+\\|D_h\\Phi\\|.\n\\]\nProbabilities of any event differ by at most twice that bound. For the latter vector the measured fields converge to \\(u(t)\\) in \\(*\\) in probability uniformly in the choice of time, by the sixth moment and \\(S_b v\\to u\\). Hence the full readings do so too.",
+        "status": "computed",
+        "checks": [
+          523,
+          524,
+          587,
+          592,
+          593,
+          598,
+          599,
+          601,
+          603
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 671,
+        "text": "On a neighborhood of the compact classical graph, the weighted derivative estimates control \\(e,j\\) in \\(L^1\\), \\(I_r,J,y,N\\) uniformly including the end, and the shift \\(2Hx(1-N)\\) locally uniformly. The positive lower margin of \\(y\\) controls the ratio \\(a e^{\\phi/2}/y\\) by subtraction over a common denominator. The derivative of the arrow gives \\(Q\\) at the axis. Hence chart failure has probability tending uniformly to zero. A bounded measurable reading continuous in time and these local metric variables at every point of the graph converges in mean square by compactness. Assign any bounded measurable extension on failure. Compression gives the same limit in vector norm. These probability statements concern separate time marginals.",
+        "status": "computed",
+        "checks": [
+          491,
+          493,
+          498,
+          499,
+          506,
+          514,
+          589,
+          603
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 671,
+        "text": "Uniform convergence of measured histories under repeated interventions and convergence of unbounded metric moments are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 672,
+        "text": "Return to the empty stretch oscillator. We must calculate its initial rate directly, since convergence of the pointer alone cannot give the rate. The revised generator gives the full Einstein slope for this test.",
+        "status": "computed",
+        "checks": [
+          508,
+          513,
+          585,
+          586,
+          599,
+          601,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 672,
+        "text": "Take the same pure shear example, input \\(\\psi\\) and \\(W=e^{\\mathrm i\\widehat p}\\). Each of \\(\\psi,W\\psi,W^*\\psi\\) has \\(\\langle R\\rangle=O(h^{-1})\\) because translation changes only the first scalar coordinate by \\(\\mp h\\) on the translated states. In matrix elements between these vectors replace \\(\\mathbb H_h\\) by \\(\\mathbb A_h\\). Expanding the two sides of \\(C\\mathbb A_h C\\) around identity and bounding \\(D_h\\) on the external vectors costs \\(O(h^{3/2}h^{-1/8})\\). Thus even after division by \\(h\\) the change is \\(O(h^{3/8})\\).",
+        "status": "computed",
+        "checks": [
+          508,
+          513,
+          520,
+          524,
+          585,
+          586,
+          593,
+          599,
+          601,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 672,
+        "text": "For \\(\\mathbb A_h\\) the ordinary coherent reading of the input consists of independent normals of variance \\(h\\) around its fields, by completing the square. Its smoothed error about \\(S_bu_0\\) has mean square \\(h\\sum w_j^2\\le hP_b\\). Also \\(S_bu_0\\to u_0\\). On a fixed neighborhood the energy is uniformly Lipschitz. Outside, the noise probability is \\(O(hP_b)\\), so the squared symbol bound \\(C h^{-1/4}\\) still gives vanishing contribution. Hence \\(\\|(\\mathbb A_h-K_0(u_0))\\psi\\|\\to0\\).",
+        "status": "computed",
+        "checks": [
+          508,
+          509,
+          513,
+          524,
+          585,
+          586,
+          587,
+          590,
+          591,
+          592,
+          601,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 672,
+        "text": "Apply the earlier symmetric difference calculation with inclusion amplitude one, the other modes smoothed and the chosen direction \\(S_b e_1\\to e_1\\) in \\(*\\). The exceptional contribution is bounded by \\(C h^{3/8} P_b\\). The direction norms stay bounded, so the same derivative limit applies. The phase remainder estimate then gives\n\\[\n \\lim_{h\\downarrow0}\\left.\\frac{d}{dt}\n  \\langle\\Psi_h(t),W\\Psi_h(t)\\rangle\\right|_{t=0}=\\mathrm i F.\n\\]\nThis calculation concerns the specified probe and input.",
+        "status": "computed",
+        "checks": [
+          508,
+          513,
+          585,
+          586,
+          587,
+          590,
+          592,
+          601,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 673,
+        "text": "Hold the quantum scale fixed. Add one quantum to each of two increasingly fine stretch modes. Compare the energy change of adding both with the sum of the two individual changes. The difference stays nonzero. The revised generator continues to couple fine excitations even where the first reading is very smooth.",
+        "status": "computed",
+        "checks": [
+          529,
+          530,
+          531,
+          593,
+          604
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 673,
+        "text": "Let \\(E_0,E_i,E_j,E_{ij}\\) be diagonal entries of \\(\\mathbb H_h(t)\\) in vacuum, one excitation in either of two successive scalar degrees, and one in each. Fix \\(h>0,t\\). On each excited vector \\(C^2\\le e^{-h^4(1+\\min(\\nu_i,\\nu_j))}\\to0\\). The bounded ordinary term drops out in the limit, and \\(D_h^2\\to1\\) on those vectors. For the list term the earlier gradient estimate gives \\(J\\to\\infty\\) in probability. Indeed a selected occupied position has a bounded density and gradient projection coefficient growing like \\(\\sqrt{\\nu_i}\\) for mode \\(i\\). Conditioning on the other modes leaves an interval of length \\(O_M(\\nu_i^{-1/2})\\) for \\(J\\le M\\). Use the selected index in each experiment. The current averages to zero by reversal. Thus all three excited energies tend to \\(2a\\).",
+        "status": "computed",
+        "checks": [
+          519,
+          522,
+          523,
+          524,
+          529,
+          530,
+          531,
+          587,
+          592,
+          593,
+          604
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 673,
+        "text": "Let \\(c_{\\rm ord},c_{\\rm list}\\) be the two vacuum averages of \\(e^{-J}\\) in the ordinary smoothed and earlier list laws respectively. Both are strictly positive by almost sure finiteness of the energy. Momentum reversal again removes the current. Consequently\n\\[\n \\boxed{\\lim_{i,j\\to\\infty}(E_{ij}-E_i-E_j+E_0)\n =-2a\\big(e^{-h^4} c_{\\rm ord}+(1-e^{-h^4})c_{\\rm list}\\big)<0.}\n\\]\nAn additive sum of separate mode energies would give zero. This connected difference includes the revised vacuum value. The limit holds at fixed \\(h\\), separately from the trajectory limit.",
+        "status": "computed",
+        "checks": [
+          519,
+          522,
+          523,
+          529,
+          531,
+          534,
+          587,
+          592,
+          593,
+          604
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 673,
+        "text": "The oscillator weights, two readings, intrinsic heat scale, taper and bounded current response are quantization choices. Independence of those choices and a derivation of them from Einstein gravity alone are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 674,
+        "text": "The checks test the identities behind the proof. For example, the two weights give total probability one. Changing the order of multiplication in the comparison could spoil the cancellation, so we test matrices whose products depend on order. The limiting arguments are analytical.",
+        "status": "computed",
+        "checks": [
+          585,
+          586,
+          587,
+          588,
+          589,
+          590,
+          591,
+          592,
+          593,
+          594,
+          595,
+          596,
+          597,
+          598,
+          599,
+          600,
+          601,
+          602,
+          603,
+          604,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 674,
+        "text": "585 / Shear strain and force / 450",
+        "status": "computed",
+        "checks": [
+          585
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "586 / First inclusion amplitude / 450",
+        "status": "computed",
+        "checks": [
+          586
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "587 / Heat kernel and taper / 225",
+        "status": "computed",
+        "checks": [
+          587
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "588 / Weighted principal pairing / 1,800",
+        "status": "computed",
+        "checks": [
+          588
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "589 / Adjoint force / 225",
+        "status": "computed",
+        "checks": [
+          589
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "590 / Current response / 225",
+        "status": "computed",
+        "checks": [
+          590
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "591 / Subpower scale / 225",
+        "status": "computed",
+        "checks": [
+          591
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "592 / Gaussian monomials / 385",
+        "status": "computed",
+        "checks": [
+          592
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "593 / Two weights and symmetry / 1,800",
+        "status": "computed",
+        "checks": [
+          593
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "594 / Isometric comparison / 225",
+        "status": "computed",
+        "checks": [
+          594
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "595 / Moving annihilator / 610",
+        "status": "computed",
+        "checks": [
+          595
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "596 / Ordered product rule / 1,220",
+        "status": "computed",
+        "checks": [
+          596
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "597 / Squared column sum / 225",
+        "status": "computed",
+        "checks": [
+          597
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "598 / Sixth reading moment / 234",
+        "status": "computed",
+        "checks": [
+          598
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "599 / Oscillator weight / 234",
+        "status": "computed",
+        "checks": [
+          599
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "600 / Generator comparison / 900",
+        "status": "computed",
+        "checks": [
+          600
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "601 / Error powers / 237",
+        "status": "computed",
+        "checks": [
+          601
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "602 / Phase and energy products / 900",
+        "status": "computed",
+        "checks": [
+          602
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "603 / Radial reconstruction / 225",
+        "status": "computed",
+        "checks": [
+          603
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "604 / Connected charge / 225",
+        "status": "computed",
+        "checks": [
+          604
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "605 / Momentum and phase slopes / 450",
+        "status": "computed",
+        "checks": [
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 674,
+        "text": "The shared integer program gave 11,470 new comparisons and 758,184 in total per language. Separate Wolfram tests include Gaussian integrals, the shear force, the phase translation, the heat kernel norm, the current derivatives, ordered commutators and error limits. The samples test algebra. They do not quantify over all states or times. No time integrator was used.",
+        "status": "cited",
+        "reference": "Calculation object 00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "source_page": "Checks 585 through 605 and rerun of 1 through 584"
+      },
+      {
+        "page": 674,
+        "text": "Simulation of a particular wave and observational tests are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 675,
+        "text": "An earlier rule recovered regular waves as a finite resolution was refined. Another rule kept arbitrarily fine interactions at fixed quantum scale. Its single-packet proof required special initial shapes and short times. Here I combined two energy readings, proved the ordinary packet estimate in infinite dimension and checked both the empty-mode slope and the fine-mode interaction.",
+        "status": "computed",
+        "checks": [
+          503,
+          512,
+          518,
+          524,
+          526,
+          559,
+          565,
+          585,
+          593,
+          600,
+          604,
+          605
+        ],
+        "commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 675,
+        "text": "Parent \\texttt{6095fa912da7c90214b692766d52016d12b557a1}.\\newline Calculation object \\texttt{00d516923d1fcca4308c3be7bbba6cddb3b92239}. Checks 491 through 514 supply the reduced equations, stability argument and probes. Checks 519 through 536 supply the positive-inclusion law and fine-mode test. Checks 559 through 584 treat the earlier restricted preparation. The revised law, slope comparison and proof for every regular center are deductions here. The first reading has an intrinsic spatial scale even after external computing lists are removed.",
+        "status": "cited",
+        "reference": "Prior edition and local calculation object",
+        "source_page": "Parent 6095fa912da7c90214b692766d52016d12b557a1 and snapshot 00d516923d1fcca4308c3be7bbba6cddb3b92239"
+      },
+      {
+        "page": 675,
+        "text": "Here \\(A\\) is the spatial oscillator, \\(\\mathbb A_h\\) the ordinary energy reading, \\(\\mathbb B_h\\) its capped comparison, \\(\\mathbb K_h\\) the earlier quantum law, \\(\\mathbb H_h\\) the revised one and \\(K_t\\) the classical Hamiltonian. \\(C,D_h\\) are the two weights, \\(C_*\\) the action unit, \\(D_t\\) the signed current contribution and \\(Dq\\) the strain. \\(R\\) counts weighted quanta plus one. \\(b\\) is a resolution parameter and \\(B\\) a probe bound.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 675,
+        "text": "I distinguished a nonzero label from certain occupation, identified the lapse, specified the squared monomial norm and the heat multiplier, and included truncation of the oscillator weights. I clarified the cutoff, Gaussian derivative sign and residual on \\(\\Phi\\). I specified the fixed initial center and both kernel orders, added the lowering reference and classified the absence of time integration as a run fact. I separated the two slope tests, checked the phase overlaps and both exceptional powers, and aligned the product and weight comments with the programs. The activity record contains assignments and replies by /root/terminology, /root/record\\_audit and /root/master\\_audit.",
+        "status": "cited",
+        "reference": "Correction record",
+        "source_page": "Checks 585 through 605 and independent review replies"
+      },
+      {
+        "page": 675,
+        "text": "Run \\texttt{source my-venv/bin/activate} and \\texttt{make verify} at the root. The integer program from \\texttt{checks/program.py} feeds Rust via Cargo build and run with \\texttt{checks/rust/Cargo.toml}, C via CMake, C++, Python, Ruby and the local Wolfram kernel. Then run \\texttt{python scripts/documents.py --write}, \\texttt{make build} and \\texttt{make check}.",
+        "status": "cited",
+        "reference": "Local execution",
+        "source_page": "Makefile, scripts/verify.sh and scripts/documents.py"
       }
     ],
     "quantum-gravity": [
@@ -91185,7 +94383,7 @@
         "source_page": "Repository organization",
         "section": "Context Builder",
         "page": 1,
-        "text": "A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the cylinder models on pages 268–565. The eight studies below preserve zero-Lambda controls."
+        "text": "A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the cylinder models on pages 268–591. The eight studies below preserve zero-Lambda controls."
       },
       {
         "status": "cited",
@@ -91302,23 +94500,23 @@
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Proposed context, pages 1–565 and master provenance, pages 334–649",
+        "source_page": "Proposed context, pages 1–591 and master provenance, pages 334–675",
         "section": "Reading paths",
         "page": 2,
-        "text": "**For Advanced Placement students.** Try the table on page 2, the graphs on page 4 and the two trees on page 5. Follow the square on page 26. For gravity, start with the revised model table on page 85 and the two horizons on page 87. For the quantum cylinder, start on page 268 and compare pages 288, 305, 324, 346, 362, 380, 399, 419, 439, 464, 487, 509 and 534."
+        "text": "**For Advanced Placement students.** Try the table on page 2, the graphs on page 4 and the two trees on page 5. Follow the square on page 26. For gravity, start with the revised model table on page 85 and the two horizons on page 87. For the quantum cylinder, start on page 268 and compare pages 288, 305, 324, 346, 362, 380, 399, 419, 439, 464, 487, 509, 534 and 566."
       },
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Proposed context, pages 1–565 and master provenance, pages 334–649",
+        "source_page": "Proposed context, pages 1–591 and master provenance, pages 334–675",
         "section": "Reading paths",
         "page": 2,
-        "text": "**For graduate students.** Pages 3–24 cover loops, translations and the no-go results. Pages 25–58 develop Loom and pages 59–84 give field calculations and corrections. Compare the eight positive-Lambda studies on pages 85–102 with their zero-Lambda controls on pages 103–267. The cylinder sequence covers fixed resolution (268–287), the sharp limit (288–304), the field Hamiltonian (305–323), finite-time evolution (324–345), a lower bound (346–361), prescribed binding (362–379), a moving canonical frame (380–398), tests of representation and ordering (399–418), unitary evolution between Hilbert spaces (419–438), selected trajectories and a counterexample (439–463), convergence from initial data alone (464–486), two spatial limits at fixed Planck scale (487–508), trajectory recovery with one random initial displacement under a Hessian condition (509–533), and recovery from a single undisplaced coherent state on a short interval for explicit two-polarization waves (534–565). The master records the revisions on pages 334–649."
+        "text": "**For graduate students.** Pages 3–24 cover loops, translations and the no-go results. Pages 25–58 develop Loom and pages 59–84 give field calculations and corrections. Compare the eight positive-Lambda studies on pages 85–102 with their zero-Lambda controls on pages 103–267. The cylinder sequence covers fixed resolution (268–287), the sharp limit (288–304), the field Hamiltonian (305–323), finite-time evolution (324–345), a lower bound (346–361), prescribed binding (362–379), a moving canonical frame (380–398), tests of representation and ordering (399–418), unitary evolution between Hilbert spaces (419–438), selected trajectories and a counterexample (439–463), convergence from initial data alone (464–486), two spatial limits at fixed Planck scale (487–508), trajectory recovery with one random initial displacement under a Hessian condition (509–533), undisplaced recovery for explicit two-polarization waves on a short interval (534–565), and a revised quantization for every regular center on each compact regular interval (566–591). The master records the revisions on pages 334–675."
       },
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Proposed context, pages 1–565 and master provenance, pages 334–649",
+        "source_page": "Proposed context, pages 1–591 and master provenance, pages 334–675",
         "section": "Reading paths",
         "page": 2,
         "text": "[Master provenance](docs/MASTER-provenance.md)  ·  [PDF](docs/MASTER-provenance.pdf)  ·  [LaTeX source](docs/MASTER-provenance.tex)  ·  [Claims ledger](checks/evidence/claims.json)  ·  [Recorded results](checks/evidence/run.txt)"
@@ -91821,7 +95019,7 @@
   "positive_lambda": {
     "controls_at": "292e4598e551fdb31ca0b813d7938055f88056cb",
     "calculation_commit": "f04ec9062d6c01727ce349569735bf3af5dda4df",
-    "reverified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       85,
       102
@@ -91852,7 +95050,7 @@
   "nonlinear_cylinder": {
     "parent": "10e3aa617f804d963569148c9132862b11533d5d",
     "calculation_commit": "14550ba6acebe2b0fee691e69f0f92a0b8680ef4",
-    "reverified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       268,
       287
@@ -91891,7 +95089,7 @@
   "sharp_limit": {
     "parent": "5ef1469d922dde65c35134c686fd39c53c005232",
     "calculation_commit": "499c141e58abd4d6285bc943f67894bdb1efe178",
-    "reverified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       288,
       304
@@ -91925,7 +95123,7 @@
   "field_model": {
     "parent": "856a47044dbf56646fe417bd46665ff6e0e02aef",
     "calculation_commit": "992bd2bdc40cfc06a49f12d1441e486010450d37",
-    "reverified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       305,
       323
@@ -91960,7 +95158,7 @@
   "finite_model": {
     "parent": "578c779f7ea03d9c6775ed5104ca1cf6bcbf070c",
     "calculation_commit": "5f03cc88c6dbb5c450a8e4949219d9a31f4d52c9",
-    "reverified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       324,
       345
@@ -91995,7 +95193,7 @@
   "floor_model": {
     "parent": "2b29ea7ec72a4a2faa8d9487550ba165ed9b689d",
     "calculation_commit": "bdd5e858ebf359d7c574d3772d8ff276f662ac16",
-    "reverified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       346,
       361
@@ -92026,7 +95224,7 @@
   "ground_model": {
     "parent": "83120958328cf6a3a81878cd772b3fa7b7ea0c00",
     "calculation_commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
-    "reverified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       362,
       379
@@ -92057,7 +95255,7 @@
   "frame_model": {
     "parent": "b3f076928a2a36453fcbe488a1a2c4e84f99ba52",
     "calculation_commit": "245643574453c566c7641897171caf1e0d131923",
-    "reverified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       380,
       398
@@ -92091,7 +95289,7 @@
   "quant_model": {
     "parent": "52393ddef2ad85d6678d7f490659d66f6fc8b9f4",
     "calculation_commit": "2469bbd5c58450cd134f2fca537ca6d5e8c110d8",
-    "reverified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       399,
       418
@@ -92126,7 +95324,7 @@
   "fiber_model": {
     "parent": "88718ea19176f85a0e7f2ae3b54f3b5d33f7c2e5",
     "calculation_commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
-    "reverified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       419,
       438
@@ -92161,7 +95359,7 @@
   "path_model": {
     "parent": "4b25cb478cc5a4af861a14468fa94e395909215b",
     "calculation_commit": "351588717c7cde8a480df99d4463b9282c854027",
-    "reverified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       439,
       463
@@ -92200,7 +95398,7 @@
   "slice_model": {
     "parent": "180b2e88911112515340a32faef1adcedf90c9b1",
     "calculation_commit": "81f09be1c297a7a952a10a0a2dd1ce9bbc76e9c9",
-    "reverified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       464,
       486
@@ -92239,7 +95437,7 @@
   "fixed_model": {
     "parent": "987f9792e84af73d167c11aaf84016ed8eae3938",
     "calculation_commit": "e009f95af8b5a3ff87bbf08a0750376557ce1bba",
-    "reverified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       487,
       508
@@ -92276,7 +95474,7 @@
   "launch_model": {
     "parent": "07b8ab475bc4a5fd55af7b762459f27e087dd603",
     "calculation_commit": "1eb9da147263cbe1c5f3bf365c3ecca560c23fed",
-    "reverified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       509,
       533
@@ -92313,6 +95511,7 @@
   "single_model": {
     "parent": "74807e22c7bbb78aa4e60bd4f5164d9297c517e3",
     "calculation_commit": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "reverified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "proposal_pages": [
       534,
       565
@@ -92350,9 +95549,44 @@
       "584": 225
     }
   },
+  "regular_model": {
+    "parent": "6095fa912da7c90214b692766d52016d12b557a1",
+    "calculation_commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
+    "proposal_pages": [
+      566,
+      591
+    ],
+    "master_pages": [
+      650,
+      675
+    ],
+    "checks": {
+      "585": 450,
+      "586": 450,
+      "587": 225,
+      "588": 1800,
+      "589": 225,
+      "590": 225,
+      "591": 225,
+      "592": 385,
+      "593": 1800,
+      "594": 225,
+      "595": 610,
+      "596": 1220,
+      "597": 225,
+      "598": 234,
+      "599": 234,
+      "600": 900,
+      "601": 237,
+      "602": 900,
+      "603": 225,
+      "604": 225,
+      "605": 450
+    }
+  },
   "gravity_integration": {
     "source_commit": "292e4598e551fdb31ca0b813d7938055f88056cb",
-    "verified_in": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
+    "verified_in": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
     "comparisons_per_language": 94472,
     "editions": [
       {
