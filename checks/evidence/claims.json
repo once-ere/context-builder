@@ -53,7 +53,8 @@
       "sha256": "ff2ad6c06e7e1fb3d60b72c8b8435be60441bd302713ca88ce1a4f04c0010247"
     }
   },
-  "calculation_commit": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+  "calculation_commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+  "bare_calculation_commit": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
   "regular_calculation_commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
   "single_calculation_commit": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
   "launch_calculation_commit": "1eb9da147263cbe1c5f3bf365c3ecca560c23fed",
@@ -86,11 +87,11 @@
   "prior_calculation_commit": "4a732facdc5c5d1ca1e042735cbffffc63f28afa",
   "sources": {
     "checks/c/CMakeLists.txt": "ae78c9ac873314a2288f48f3a86158bbfe7deb97a7132b7191a48dcec77951b5",
-    "checks/c/main.c": "62b93c652129907e1699b9f23e8ca5109d39ec9a0864a059fcfcee2d9260fa37",
+    "checks/c/main.c": "9dbfc1a17e20359cf6fed0d49032d34e145d1030ea4a402e18dbdda0eeb84950",
     "checks/cpp/main.cpp": "20cfbe2da4fa90df5df373e993253a28c33b5b2fb921db20245b825e90861e4f",
-    "checks/evidence/run.txt": "a92df4b9f551032afb5486378cabfb651601fef142e79a714bb71178dfb8a197",
-    "checks/mathematica/main.wls": "4e03b516bb574327992a1c00aec3aec8fc63379429892e021b6e614d51d8f86a",
-    "checks/program.py": "d77b23fe66170b6ca51ed1495872c323cae793f6c9f8c304b76a5e567db06e21",
+    "checks/evidence/run.txt": "255172bee7929cd63d175d3813a5a593f7d19302a869182db9e033f16233dd9c",
+    "checks/mathematica/main.wls": "69abdd26c1a6c9e5d118cd15ac09a1c596fc3d1651ee3f69ed36ed79524cb664",
+    "checks/program.py": "871b3d1af34b72eb31bb1d1344642319fe72e06c1680f47a9a608e706efa7464",
     "checks/python/main.py": "3f4211b130abaed42f353e9eb76ad977487c231d29fe44d8c2e47e11a140c028",
     "checks/ruby/main.rb": "695c77d49a06080a7a6c6683841a0821095ecb9481810887577d0e9dca67db98",
     "checks/rust/Cargo.lock": "da31357580b782f0a0ab790e5621ad5abcba26d63f27d953d4c1c928a1af728e",
@@ -729,7 +730,25 @@
     "627": 225,
     "628": 1350,
     "629": 900,
-    "630": 225
+    "630": 225,
+    "631": 900,
+    "632": 231,
+    "633": 225,
+    "634": 450,
+    "635": 903,
+    "636": 228,
+    "637": 225,
+    "638": 906,
+    "639": 225,
+    "640": 228,
+    "641": 231,
+    "642": 234,
+    "643": 228,
+    "644": 228,
+    "645": 228,
+    "646": 225,
+    "647": 225,
+    "648": 678
   },
   "documents": {
     "context-proposed": [
@@ -858,10 +877,10 @@
       },
       {
         "page": 1,
-        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Unchanged law” for the finite result and conditional full theorem. “Zero Lambda” marks controls.",
+        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Moment estimates” for the partial bounds under the unchanged law. “Zero Lambda” marks controls.",
         "status": "cited",
         "reference": "Integration of the gravity studies",
-        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–620 and master 352–704. The unchanged law analysis begins on 592 and 676"
+        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–646 and master 352–730. The moment estimates begin on 621 and 705"
       },
       {
         "page": 1,
@@ -40015,6 +40034,1542 @@
         "status": "cited",
         "reference": "Local execution",
         "source_page": "Makefile, scripts/verify.sh and scripts/documents.py"
+      },
+      {
+        "page": 621,
+        "text": "An oscillator can be empty or occupied. If occupied, it may contain one quantum or many. We can control the cost of turning on high modes throughout a fixed interval. Controlling the number of quanta inside them is harder. I prove the full moment estimate near the initial time on an interval whose length shrinks as more modes are kept.",
+        "status": "computed",
+        "checks": [
+          522,
+          524,
+          606,
+          607,
+          631,
+          632,
+          633,
+          643,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 621,
+        "text": "Keep the original positive-inclusion Hamiltonian for the expanding cylinder with \\(\\Lambda>0\\), and any fixed regular center \\(u_0\\) on a compact regular interval \\(I\\) containing zero. Start one undisplaced coherent state. Take \\(n=\\lfloor h^{-1/3}\\rfloor\\). These results hold without (T).\n\\begin{enumerate}\n\\item On \\(I\\), the weighted activation cost below tends to zero in every fixed positive moment, uniformly in time. For fixed \\(M\\ge0\\) the unnormalized reading of \\(1_{\\{L_2\\le M\\}}\\Phi(t)\\), with excess cost \\(L_2\\) defined below, satisfies the full moment estimate.\n\\item For every fixed positive integer \\(d\\), the exact prefix reading satisfies\n\\[\n \\sup_{t\\in I,\\ |t|\\le \\ell_n^{\\rm win}/n}\n \\int\\mathcal W^d\\,d\\mu_{h,t}\\le C_d \\exp(C_d \\ell_n^{\\rm win}),\n \\qquad 0\\le \\ell_n^{\\rm win}=o(\\log n).\n\\]\nThus the time integral on that shrinking interval tends to zero. For fixed \\(\\ell_n^{\\rm win}\\) the moments themselves are uniformly bounded.\n\\item At each fixed \\(h\\) and finite \\(n\\), the moments are finite throughout \\(I\\). The available global upper bound grows as \\(h\\) decreases.\n\\end{enumerate}",
+        "status": "computed",
+        "checks": [
+          491,
+          498,
+          508,
+          524,
+          606,
+          607,
+          608,
+          622,
+          623,
+          628,
+          629,
+          630,
+          631,
+          632,
+          633,
+          634,
+          635,
+          636,
+          637,
+          638,
+          639,
+          640,
+          641,
+          642,
+          643,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 621,
+        "text": "\\textbf{Open step.} The uniform estimate (T) on a fixed regular interval for every center is \\textbf{NOT COMPUTED}. Neither a divergent example for those initial data nor an unconditional phase theorem for them follows here. Each comparison is an estimate on the unchanged law. No history enters preparation or evolution.",
+        "status": "assumed"
+      },
+      {
+        "page": 622,
+        "text": "The first \\(n\\) modes are available. The energy still averages over every allowed way to include or omit an empty mode. The question concerns the whole distribution of readings, including rare ones. A large test value can outweigh a small probability.",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          523,
+          524,
+          606,
+          607,
+          608,
+          633,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 622,
+        "text": "Use the earlier \\(h=\\hbar/C_*\\), \\(H=L_*\\sqrt{\\Lambda/3}\\), \\(a=e^{Ht}\\), and radial measure \\(d\\mu=r\\,dr\\). The initial vector has coherent label \\(P_n(q_0+\\mathrm i p_0)/\\sqrt{2h}\\). Here \\(P_n\\) retains the first \\(n\\) spatial oscillator modes. Write \\(T_n=\\mathcal T_n\\) for their list isometry, \\(d\\gamma\\) for its measure including the omission atoms and \\(\\Phi(t)=\\Phi_{h,n}(t)\\) for the solution\n\\[\n \\mathrm i h\\dot\\Phi=K_n(t)\\Phi,\\qquad\n K_n=T_n^*M_k T_n,\\qquad\n k=2a(1-e^{-J})+h^{-1/8}\\arctan(h^{1/8}D_t).\n\\]\nTake the same energy integral \\(J\\), signed term \\(D_t\\) and amplitudes \\(s_j\\) as in the preceding chapter. This restricts the symbol before quantization. It is exactly the comparison specified in (T). Define \\(d\\mu_{h,t}=|T_n\\Phi|^2 d\\gamma\\), setting omitted and unavailable pairs to zero in the reading \\(w\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 622,
+        "text": "Let \\(\\pi_j w\\) be position and momentum in mode \\(j\\) of eigenvalue \\(\\nu_j=2j\\). For real fields use\n\\[\n X_b(w)=\\sum_{j\\le n}j^b|\\pi_j w|^2,\\qquad Z_A=2\\sqrt{X_2},\\qquad\n \\mathcal W=1+Z_A+\\exp\\big(\\sup_l\\|(P_l w)_\\phi\\|_\\infty\\big).\n\\]\nHere \\(\\phi\\) is the first shape component. The requested (T) is\n\\(\\limsup_{h\\downarrow0}\\int_I\\int\\mathcal W^d\\,d\\mu_{h,t}\\,dt<\\infty\\)\nfor every fixed positive integer \\(d\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 622,
+        "text": "The estimates use \\(h\\asymp n^{-3}\\), \\(hn^3\\le1\\), \\(\\|k\\|_\\infty\\le C_I h^{-1/8}\\) for \\(0<h\\le1\\), \\(s_j\\le C j^{-13/2}\\) and \\(\\sum j^3|\\pi_j u_0|^2<\\infty\\). Constants may depend on \\(I,u_0,H\\) and the fixed moment order.",
+        "status": "computed",
+        "checks": [
+          498,
+          520,
+          524,
+          539,
+          607,
+          617,
+          631,
+          632
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 623,
+        "text": "We may inspect a longer and longer stretch of the fast clock \\(n|t|\\), while the corresponding interval on the physical clock still gets shorter. A bound with a constant that grows exponentially in the fast clock cannot simply be repeated until we reach a fixed time.",
+        "status": "computed",
+        "checks": [
+          607,
+          632,
+          633,
+          642,
+          643,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 623,
+        "text": "For example take \\(\\ell_n^{\\rm win}=\\sqrt{\\log n}\\). The integral estimate is at most \\(2C_d n^{-1}\\ell_n^{\\rm win} e^{C_d \\ell_n^{\\rm win}}\\). Its logarithm is bounded above by \\(-\\log n+o(\\log n)\\). The proof will give a bound on the supremum over that window with growth \\(n^{o(1)}\\). It will not estimate a macroscopic interval by adding windows with freshly prepared inputs.",
+        "status": "computed",
+        "checks": [
+          607,
+          622,
+          630,
+          642,
+          643,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 623,
+        "text": "\\textbf{Two clocks.} With \\(x=\\log n\\), the fast half-width is \\(\\sqrt x\\) and the physical half-width is \\(\\sqrt x\\,e^{-x}\\). Continuous scale curves illustrate the formulas. Checks 607, 642, 644 and 645.",
+        "figure": "moment-window",
+        "tikz": "\\begin{tikzpicture}[x=1.05cm,y=1.15cm,font=\\sffamily\\small]\n\\draw[slate,->](0,0)--(6.5,0)node[right]{\\(\\log n\\)};\n\\draw[slate,->](0,0)--(0,2.85)node[above right]{half-width};\n\\foreach \\y in {1,2}{\\draw[slate](0,\\y)node[left]{\\y}--(.1,\\y);}\n\\foreach \\x in {0,2,4,6}{\\node[below]at(\\x,0){\\x};}\n\\draw[sea,very thick,domain=0:2.45,samples=81]plot({\\x*\\x},{\\x});\n\\draw[rust,very thick,domain=0:2.45,samples=81]plot({\\x*\\x},{\\x*exp(-\\x*\\x)});\n\\node[sea,right]at(4.6,1.84){fast clock};\n\\draw[rust](1.35,.3)--(2.2,.73)node[right]{physical clock};\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          607,
+          642,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 623,
+        "text": "At each \\(h\\) the full Hamiltonian still acts on infinitely many oscillators. The norm comparison of the preceding chapter transfers bounded detector expectations. It does not transfer the moment estimate. Every use of \\(\\mu_{h,t}\\) here concerns precisely the growing prefix in the question.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          524,
+          606,
+          623,
+          627,
+          631,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 624,
+        "text": "Assign an entry cost to the first quantum of each mode. To cross from empty to occupied, the Hamiltonian must use that mode's inclusion amplitude. The amplitude decreases rapidly. Once the mode is occupied, the same argument gives no discount on its next quantum.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          524,
+          631,
+          632,
+          633
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 624,
+        "text": "Let \\(\\mathcal N_j\\) count occupation and \\(E_j=1-Z_{j0}=1_{\\{\\mathcal N_j>0\\}}\\) project onto the occupied sector. Set\n\\[\n B_h=h\\sum_{j\\le n}j^3 E_j,\\qquad\n B_{>m}=h\\sum_{m<j\\le n}j^3 E_j,\\qquad m=\\lfloor\\sqrt n\\rfloor .\n\\]\nHere \\(B_h\\) measures activation, distinct from a classical velocity. For simultaneous occupation measurements on \\(\\Phi\\) use the squared number coefficients as probabilities.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 624,
+        "text": "For a specified set \\(S\\) of distinct modes the iterated commutator satisfies\n\\[\n \\left\\|\\prod_{j\\in S}{\\rm ad}_{E_j} K_n\\right\\|\n \\le 2^{|S|}\\|k\\|_\\infty\\prod_{j\\in S}s_j,\\qquad {\\rm ad}_E K=[E,K].\n\\]\nIndeed the two off-diagonal blocks for one mode connect the vacuum and its orthogonal complement. For several commutators the input and output sectors must be opposite in every selected mode. This follows by expanding in their joint projections. In each surviving block both readings must include every selected mode, since the occupied image vanishes on omission. Each vacuum factor on either side then costs exactly \\(s_j\\) in transform norm. The other factors are contractions. Sum the at most \\(2^{|S|}\\) blocks, whose signs depend on direction.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          524,
+          539,
+          631,
+          632
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 624,
+        "text": "For \\(0\\le b\\le c\\) one conjugation by \\(e^{bE_j}\\) multiplies the off-diagonal blocks by \\(e^{\\pm b}\\). Equivalently its action on matrices is\n\\[\n 1+\\sinh(b)\\,{\\rm ad}_{E_j}+(\\cosh(b)-1)\\,{\\rm ad}_{E_j}^2 .\n\\]\nA repeated commutator in the same mode retains the block restriction. This makes the product estimate applicable to many modes at once.",
+        "status": "computed",
+        "checks": [
+          522,
+          524,
+          631,
+          632
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 625,
+        "text": "The low modes have very small entry costs even if all of them turn on. For high modes we bound the exponential of the total cost, so the estimate also covers the chance that many turn on together.",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          524,
+          607,
+          631,
+          632
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 625,
+        "text": "Fix \\(c>0\\), set \\(b_j'=ch j^3\\le c\\) and apply the preceding expansion for \\(j>m\\). Summing the products over nonempty subsets gives\n\\[\n \\begin{aligned}\n \\|e^{c B_{>m}}K_ne^{-c B_{>m}}-K_n\\|\n &\\le \\|k\\|_\\infty\\left[\\prod_{j>m}^{n}\n (1+2s_j(e^{b_j'}-1))-1\\right]\\\\\n &\\le C_{I,c} h^{-1/8}h\\,m^{-5/2}.\n \\end{aligned}\n\\]\nIndeed \\(\\sum_{j>m}j^3s_j\\le C\\sum_{j>m}j^{-7/2}\\le C' m^{-5/2}\\). Divide by \\(h\\) in the evolution of \\(e^{cB_{>m}}\\Phi\\). The original self-adjoint part makes zero contribution to growth. The remaining rate is \\(O(n^{-7/8})\\), uniformly in either direction.",
+        "status": "computed",
+        "checks": [
+          522,
+          524,
+          525,
+          539,
+          631,
+          632
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 625,
+        "text": "Initially the occupations are independent Poisson variables of means \\(\\ell_j=|\\pi_j u_0|^2/(2h)\\). Thus\n\\[\n \\log\\langle e^{2cB_{>m}}\\rangle_0\n \\le\\sum_{j>m}^{n}(e^{2b_j'}-1)(1-e^{-\\ell_j})\n \\le C_c\\sum_{j>m} j^3|\\pi_j u_0|^2=o(1).\n\\]\nSince \\(0\\le B_h-B_{>m}\\le Ch m^4=O(n^{-1})\\), integration yields the weighted activation theorem\n\\[\n \\boxed{\\sup_{t\\in I}\\langle e^{c B_h}\\rangle_t\\longrightarrow1\n \\quad\\text{for every fixed }c>0.}\n\\]\nInteger moments tend to zero by the positive exponential series, and smaller real powers by the probability norm inequality. This proof uses the full length of \\(I\\).",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          607,
+          631,
+          632
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 626,
+        "text": "In mode \\(j\\) let the entry cost cover the first \\(j\\) quanta. Charge separately for everything above that level. Only this excess can defeat the estimate for the polynomial part of the test.",
+        "status": "computed",
+        "checks": [
+          522,
+          607,
+          632,
+          633,
+          640,
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 626,
+        "text": "Define the radial number costs for \\(b=3/2,2\\) by\n\\[\n A_b=h\\sum_{j\\le n} j^b\\mathcal N_j,\\qquad\n L_b=h\\sum_{j\\le n} j^b(\\mathcal N_j-j)_+ .\n\\]\nHere \\(x_+=\\max(x,0)\\). The subscript \\(b\\) distinguishes these operators from the plane oscillator \\(A\\). \\(L_b\\) is an excess occupation cost and \\(\\ell_n^{\\rm win}\\) is the width parameter on the fast clock.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 626,
+        "text": "On every number vector, \\(0\\le A_b-L_b\\le B_h\\) since the difference counts the first \\(\\min(\\mathcal N_j,j)\\) quanta at weight \\(h j^b\\). Thus for all fixed positive integer powers the uniform time-integral bounds for \\(A_b\\) and \\(L_b\\) are equivalent, by the activation theorem and \\((x+y)^d\\le 2^{d-1}(x^d+y^d)\\).",
+        "status": "computed",
+        "checks": [
+          522,
+          632,
+          633,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 626,
+        "text": "\\textbf{Splitting the count.} Divide occupation by the mode index. Below one the entire count fits under the activation allowance. Above one the excess increases linearly. Checks 632, 633 and 640.",
+        "figure": "moment-count",
+        "tikz": "\\begin{tikzpicture}[x=2.25cm,y=1.45cm,font=\\sffamily\\small]\n\\draw[slate,->](0,0)--(3.5,0)node[right]{occupation / \\(j\\)};\n\\draw[slate,->](0,0)--(0,2.5)node[above right]{count / \\(j\\)};\n\\draw[slate,dashed](1,0)--(1,1);\n\\draw[sea,very thick](0,0)--(1,1)--(3.1,1)node[right]{covered};\n\\draw[rust,very thick](0,0)--(1,0)--(3.1,2.1)node[right]{excess};\n\\foreach \\x in {0,1,2,3}{\\node[below]at(\\x,0){\\x};}\n\\foreach \\y in {1,2}{\\node[left]at(0,\\y){\\y};}\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          632,
+          633,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 627,
+        "text": "To measure only distance from the origin of each position and momentum plane, we can ignore the angles. This removes interference between different occupation numbers. The resulting rule is a mixture of simple probability laws even for an entangled state.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          608,
+          629,
+          633,
+          634,
+          639,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 627,
+        "text": "Condition the mixture on a number index \\(\\mathbf k=(k_1,\\ldots,k_n)\\) of probability \\(|\\Phi_{\\mathbf k}|^2\\). For \\(k_j>0\\) the variable \\(Y_j=|\\pi_j w|^2/(2h)\\) has gamma density \\(e^{-x}x^{k_j}/k_j!\\) on \\(x>0\\). At \\(k_j=0\\) use density \\(s_j^2 e^{-x}\\) and mass \\(1-s_j^2\\) at zero. The variables are conditionally independent by the tensor product. Indeed the angular integral pairs equal number indices, and omission requires both indices zero. Use bounded radial tests first, then monotone convergence. We use this description only on functions of the radii.",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          523,
+          608,
+          629,
+          633,
+          634,
+          639,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 627,
+        "text": "For \\(b=3/2,2\\), the conditional radial second moment and the higher moments satisfy\n\\[\n 2 A_b(\\mathbf k)\\le \\mathbb E_{\\mathbf k}X_b,\\qquad\n \\|X_b\\|_{L^d(\\mathbf k)}\n \\le 2h\\sum_{j\\le n}j^b(k_j+d)\\le C_d(1+A_b(\\mathbf k)).\n\\]\nUse the triangle inequality and the \\(d\\)th root of \\((k_j+d)!/k_j!\\le(k_j+d)^d\\). Jensen in the other direction proves that the polynomial part of (T) is equivalent to bounds for every integer power of \\(L_2\\) in the time integral. Here one may take even powers of \\(Z_A\\) since \\(Z_A^2=4X_2\\).",
+        "status": "computed",
+        "checks": [
+          607,
+          629,
+          633,
+          639,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 627,
+        "text": "Let \\(\\Phi^{\\le M}=1_{\\{L_2\\le M\\}}\\Phi\\) without normalization for fixed \\(M\\ge0\\). At fixed \\(c>0\\), the radial tilt argument gives\n\\[\n \\log\\mathbb E_{\\mathbf k} e^{c X_2}\n \\le -\\sum_j(k_j+1)\\log(1-2ch j^2)\n \\le C_c(1+A_2(\\mathbf k))\n\\]\nfor sufficiently small \\(h\\). On this component \\(A_2\\le M+B_h\\). The activation theorem therefore bounds the exponential reading moment uniformly on \\(I\\).",
+        "status": "computed",
+        "checks": [
+          607,
+          608,
+          632,
+          633,
+          639,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 628,
+        "text": "The field at a point adds contributions from many modes. Grouping the modes by powers of two shows that the weighted radius controls this sum, including every partial sum that occurs in the test.",
+        "status": "computed",
+        "checks": [
+          607,
+          617,
+          632,
+          633,
+          636,
+          639,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 628,
+        "text": "For a plane component \\(f\\) in an oscillator band \\(J_0\\le j<2J_0\\) the oscillator square identity gives\n\\(\\|r^2f\\|_2+\\|\\Delta f\\|_2\\le C J_0\\|f\\|_2\\).\nSplit the position integral at \\(\\sqrt{J_0}\\). The inside costs \\(C\\sqrt{J_0}\\|f\\|_2\\), the outside \\(C J_0^{-1/2}\\|r^2f\\|_2\\) by Cauchy--Schwarz. A Fourier disk of the same radius gives the corresponding supremum estimate by inversion. Thus\n\\[\n \\|f\\|_1+\\|f\\|_\\infty\\le C\\sqrt{J_0}\\|f\\|_2,\\quad\n \\sup_l\\|(P_l w)_\\phi\\|_\\infty\\le C\\sqrt{X_{3/2}} .\n\\]\nFor the second inequality sum over \\(J_0=2^k,\\ k\\ge0\\), using \\(\\sum_{k\\ge0}2^{-k/2}<\\infty\\) in Cauchy--Schwarz. A partial band only reduces its squared coefficient sum. The same proof bounds each component in \\(L^1\\) and supremum norm.",
+        "status": "computed",
+        "checks": [
+          520,
+          617,
+          636,
+          637
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 628,
+        "text": "Since \\(X_{3/2}\\le X_2\\), the preceding radial tilt proves\n\\[\n \\sup_{t\\in I}\\int\\mathcal W^d |T_n\\Phi^{\\le M}|^2\\,d\\gamma\\le C_{I,M,d}\n\\]\nfor every fixed \\(d\\) and small \\(h\\). Thus (T) is equivalent to the same integral condition with \\(\\Phi\\) replaced by \\(\\Phi-\\Phi^{\\le M}\\), for any one fixed \\(M\\). In both directions apply the triangle inequality to \\(\\mathcal W^{d/2}T_n\\) in space and time. This handles interference even though the shape test depends on angles. The decomposition does not project or restart the physical evolution.",
+        "status": "computed",
+        "checks": [
+          608,
+          632,
+          633,
+          636,
+          639,
+          640,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 628,
+        "text": "A bound uniform as \\(h\\downarrow0\\) for the complementary component on all of \\(I\\) is \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 629,
+        "text": "A very rare event can put many quanta in one mode. It pays just one entry charge. The following example separates two tests on possible vectors. It does not give the evolution of the initial coherent state.",
+        "status": "computed",
+        "checks": [
+          522,
+          629,
+          632,
+          633,
+          640,
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 629,
+        "text": "Set \\(h=n^{-3}\\) and form a unit vector from the vacuum with amplitude \\(\\sqrt{1-1/n}\\) and one number vector with \\(n^4\\) quanta in mode \\(n\\) and no others, with amplitude \\(1/\\sqrt n\\). Use these as comparison vectors indexed by \\(n\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 629,
+        "text": "On the rare vector the activation cost is \\(hn^3=1\\) and the number cost \\(A_2\\) is \\(hn^2 n^4=n^3\\). Angular averaging therefore gives\n\\[\n \\langle e^{c B_h}\\rangle=1+(e^c-1)/n\\longrightarrow1,\\qquad\n \\int X_2 |T_n\\Phi_{\\rm ex}|^2\\,d\\gamma\\ge 2n^2 .\n\\]\nHere \\(\\Phi_{\\rm ex}\\) denotes this superposition. The example is on the exact measurement space. Even convergence of all the activation exponentials is consistent with an unbounded quadratic reading moment on arbitrary vectors.",
+        "status": "computed",
+        "checks": [
+          522,
+          629,
+          632,
+          633,
+          640,
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 629,
+        "text": "The vectors converge in norm to the vacuum after appending the unavailable vacuum factors, since their vacuum overlap tends to one. Thus even adding norm convergence to the activation estimates would not suffice for this unbounded test. The missing estimate has to use more of the dynamics.",
+        "status": "computed",
+        "checks": [
+          606,
+          623,
+          632,
+          633,
+          640,
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 629,
+        "text": "Production of such vectors by the specified evolution from a fixed regular coherent center is \\textbf{NOT COMPUTED}. This example does not disprove (T).",
+        "status": "assumed"
+      },
+      {
+        "page": 630,
+        "text": "A second estimate controls the chance of readings extremely far from the origin. Given the occupations, the total squared radius is a sum of independent squared radii. Its square root fluctuates on a scale that does not grow with the number of occupied modes.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          607,
+          634,
+          635
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 630,
+        "text": "Use \\(r_w=\\|w\\|_2\\) for the radius of the reading vector. It is distinct from spatial radius \\(r\\). On a number vector put\n\\[\n D_{\\mathbf k}=\\sqrt{2h\\left(\\sum_j k_j+\\#\\{j:k_j>0\\}\\right)} .\n\\]\nWrite \\(D_{\\rm num}\\) for this diagonal operator, distinct from \\(D_t\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 630,
+        "text": "Let \\(b\\) count included empty modes in the conditional radial law. Its exponential moment at each fixed positive argument \\(c\\) is at most \\(\\exp((e^c-1)\\sum s_j^2)\\). Given these inclusions the squared radius divided by \\(2h\\) is gamma with integer shape \\(l=D_{\\mathbf k}^2/(2h)+b\\), by multiplying transforms. At \\(l=0\\) use zero. For \\(l>0\\) write this variable as \\(G_l\\). Then\n\\[\n \\Pr(|\\sqrt{G_l}-\\sqrt l|>x)\\le 2e^{-x^2},\\qquad x\\ge0 .\n\\]\nIndeed for a threshold \\(lv^2\\), \\(v>0\\), use the tilt \\(1-v^{-2}\\) in the appropriate tail. The bound is \\(\\exp[-l(v^2-1-2\\log v)]\\le e^{-l(v-1)^2}\\) since \\(v-1\\ge\\log v\\). The lower event is empty when \\(x\\ge\\sqrt l\\).",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          608,
+          634,
+          635,
+          639
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 630,
+        "text": "The centering shift divided by \\(\\sqrt{2h}\\) is at most \\(\\sqrt b\\). Consequently for \\(0\\le\\alpha\\sqrt h\\le1\\),\n\\[\n \\sup_{\\mathbf k}\\mathbb E_{\\mathbf k}\n \\left|e^{\\pm\\alpha(r_w-D_{\\mathbf k})}-1\\right|^2\n \\le C\\alpha^2 h.\n\\]\nUse \\(|e^x-1|\\le |x|e^{|x|}\\) and the preceding two tails. Centering by the number plus the active count keeps this bound uniform.",
+        "status": "computed",
+        "checks": [
+          634,
+          635,
+          639,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 631,
+        "text": "Giving larger readings a larger weight changes the generator. Only the difference between the two generators can increase the weighted norm. This gives a finite bound even in the far tail, where a local Taylor expansion would be unsafe.",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          634,
+          635,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 631,
+        "text": "Put \\(T_\\pm=e^{\\pm\\alpha r_w}T_n e^{\\mp\\alpha D_{\\rm num}}\\). The angular orthogonality of their columns, also for \\(T_\\pm-T_n\\), gives \\(\\|T_\\pm-T_n\\|\\le C\\alpha\\sqrt h\\). On number matrix elements the conjugated generator is\n\\[\n e^{\\alpha D_{\\rm num}}K_n e^{-\\alpha D_{\\rm num}}\n    =T_-^* M_k T_+ .\n\\]\nThe difference from \\(K_n\\) has norm at most \\(C_I h^{-1/8}\\alpha\\sqrt h\\). Divide by \\(h\\) and integrate the weighted equation. Since \\(\\mathbb E_{\\mathbf k}e^{2\\alpha r_w}\\le C e^{2\\alpha D_{\\mathbf k}}\\), one gets\n\\[\n \\int e^{2\\alpha r_w}\\,d\\mu_{h,t}\n \\le C e^{C_I\\alpha h^{-5/8}|t|}\n       \\langle e^{2\\alpha D_{\\rm num}}\\rangle_0 .\n\\]\nHere and below constants may absorb the factor two for squared norms.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          524,
+          634,
+          635
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 631,
+        "text": "The initial total number is Poisson of mean \\(\\|P_n u_0\\|_2^2/(2h)\\). On every index \\(D_{\\mathbf k}^2\\le4h\\sum k_j\\), so \\(D_{\\mathbf k}\\le1+D_{\\mathbf k}^2\\) and the Poisson series bound the last expectation by \\(e^{C\\alpha}\\) when \\(\\alpha\\sqrt h\\le1\\). On the first \\(n\\) modes \\(Z_A\\le2nr_w\\) and the Fourier disk bound gives \\(\\sup_l\\|(P_l w)_\\phi\\|_\\infty\\le C\\sqrt n\\,r_w\\). Hence for each fixed \\(d\\), with \\(\\alpha=C_d\\sqrt n\\) and small \\(h\\),\n\\[\n \\int\\mathcal W^{2d}\\,d\\mu_{h,t}\n \\le C_d n^{2d}\\exp\\!\\left(C_{I,d}\\sqrt n(1+h^{-5/8}|t|)\\right).\n\\]\nFor a fixed positive \\(h\\) and finite \\(n\\), the same argument works with constants depending on \\(\\alpha\\sqrt h\\), since the two tails give every linear exponential moment. This proves finiteness at fixed parameters.",
+        "status": "computed",
+        "checks": [
+          508,
+          525,
+          607,
+          634,
+          635,
+          636,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 632,
+        "text": "An oscillator has infinitely many levels even if we keep only a few oscillators. To differentiate rapidly growing weights, first use a finite number of levels. The estimates survive when this temporary bound is removed.",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          575,
+          635,
+          638,
+          641,
+          643
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 632,
+        "text": "For fixed \\(n,h\\) let \\(P^{[M]}\\) project onto total number at most \\(M\\). It commutes with every diagonal number weight used here. Use initial vector \\(P^{[M]}\\Phi(0)\\) and generator \\(P^{[M]}K_n P^{[M]}\\) on its range. The same applies to the bounded auxiliary generator below. For fixed parameters the solutions converge in norm uniformly on \\(I\\). Indeed insert the projection of the exact solution in the finite equation. The residual has norm at most \\(\\|K_n\\|\\|(1-P^{[M]})\\Phi(t)\\|\\), uniformly small since a continuous trajectory on \\(I\\) has compact image. Integrate the residual divided by \\(h\\) and add the discarded tail.",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          575,
+          635,
+          638,
+          641,
+          643
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 632,
+        "text": "All conjugations may therefore be taken on a finite matrix. Its weighted matrix is the corresponding compression of the displayed matrix elements, so the bounds do not depend on \\(M\\). The unweighted self-adjoint part contributes the real part of a purely imaginary quadratic form to a norm derivative and hence contributes zero. For time-dependent exponents include their ordinary derivatives before estimating. Pass to each finite sum of weighted number probabilities, then increase the number cutoff. This gives the claims for the exact vectors by positivity.",
+        "status": "computed",
+        "checks": [
+          523,
+          525,
+          575,
+          635,
+          638,
+          639,
+          640,
+          641
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 632,
+        "text": "The rough estimate applies to the original prefix without any restriction on its readings. We will use it only on an exceptional set. At times of size \\(\\ell_n^{\\rm win}/n\\) its logarithmic cost is at most\n\\[\n C_{I,d}\\big(\\sqrt n+n^{11/8}\\ell_n^{\\rm win}+\\log n\\big).\n\\]\nTo pay this cost we need a probability estimate with a strictly larger exponent in \\(n\\).",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          634,
+          635,
+          643,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 633,
+        "text": "For an estimate we compare with an energy reading turned off outside a large radius. The comparison must almost never reach that radius. We prove a probability bound strong enough to return to the original evolution even for the unbounded test.",
+        "status": "computed",
+        "checks": [
+          524,
+          607,
+          635,
+          636,
+          638,
+          642,
+          643,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 633,
+        "text": "For fixed \\(R>0\\) set \\(\\mathcal B_R=\\{X_{3/2}\\le R\\}\\) and\n\\[\n K^R=T_n^*M_{1_{\\mathcal B_R} k} T_n,\\qquad\n \\mathrm i h\\dot\\Phi^R=K^R\\Phi^R,\\qquad \\Phi^R(0)=\\Phi(0).\n\\]\nUse \\(d\\mu^R=|T_n\\Phi^R|^2d\\gamma\\). The number of available modes, the amplitudes, the initial vector and all inclusion patterns are unchanged. Only this comparison operator has the auxiliary cutoff.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 633,
+        "text": "Here use \\(m=\\lfloor n^{7/8}\\rfloor\\), distinct from the activation split. Define \\(X_{b,\\le m}\\) and \\(X_{b,>m}\\) by restricting the sum in \\(X_b\\). The event \\(\\mathcal B_R^c\\) implies\n\\[\n X_{3/2,\\le m}>R/2\n \\quad\\text{or}\\quad\n X_2>\\sqrt m\\,R/2\n\\]\nbecause \\(X_{2,>m}\\ge\\sqrt m\\,X_{3/2,>m}\\). We will control the first event by a weight on the low modes, the second by a weight on all modes. Neither estimate supposes that the list is full.",
+        "status": "computed",
+        "checks": [
+          607,
+          636,
+          638,
+          641,
+          642,
+          643,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 633,
+        "text": "\\textbf{Two tests for escape.} The shaded triangle is the allowed region. Outside it at least one coordinate exceeds half the budget. Checks 636, 638, 642 and 643.",
+        "figure": "moment-buffer",
+        "tikz": "\\begin{tikzpicture}[x=4cm,y=3.25cm,font=\\sffamily\\small]\n\\fill[mist](0,0)--(1,0)--(0,1)--cycle;\n\\draw[slate,->](0,0)--(1.36,0)node[right]{\\(X_{3/2,\\le m}/R\\)};\n\\draw[slate,->](0,0)--(0,1.28)node[above right]{\\(X_{3/2,>m}/R\\)};\n\\draw[sea,very thick](0,1)--(1,0);\n\\draw[rust,dashed](0,.5)node[left]{\\(1/2\\)}--(1.16,.5);\n\\draw[rust,dashed](.5,0)node[below]{\\(1/2\\)}--(.5,1.1);\n\\node[below]at(1,0){1};\\node[left]at(0,1){1};\n\\node[sea]at(.24,.23){inside};\n\\node[rust]at(.96,.88){outside};\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          636,
+          638,
+          642,
+          643
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 634,
+        "text": "A rotation on a real plane preserves the radius. An imaginary angle instead stretches one complex coordinate and shrinks the other. This gives a way to calculate how an exponential weight changes the energy matrix. The cutoff will always be evaluated at the original real radii.",
+        "status": "computed",
+        "checks": [
+          493,
+          524,
+          560,
+          617,
+          636,
+          637,
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 634,
+        "text": "For complex coefficient vectors continue the field formulas using ordinary algebraic products, including the squares in \\(e\\). Use absolute squares for norms such as \\(X_b\\). The fixed real parameters \\(t,h\\) do not move. With \\(q=(\\phi,W)\\), \\(p=(P,Z)\\), \\(S=(\\phi',W'-W/r)\\), write \\(j_{\\rm cur}=P+r p\\cdot S\\) for the radial current to distinguish it from a mode index. Put\n\\[\n \\begin{aligned}\n 4e&=S_0^2+e^{2\\phi}S_1^2+a^{-4}(P^2+e^{-2\\phi}Z^2),\\quad J=\\int e\\,d\\mu,\\\\\n N&=\\exp(\\phi/2-\\int_r^\\infty e(v)v\\,dv),\\qquad\n D_t=2H\\int(1-N)j_{\\rm cur}\\,d\\mu .\n \\end{aligned}\n\\]",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 634,
+        "text": "On \\(X_{3/2}\\le e^{2} R\\) the band estimate bounds \\(q,p\\) in \\(L^\\infty,L^1\\). The oscillator form bounds them in \\(H^1\\) and bounds \\(r q,r p\\) in \\(L^2\\). Thus \\(\\|e\\|_1+\\|j_{\\rm cur}\\|_1\\le C_R\\), using \\(\\|rp\\|_2\\|S\\|_2\\) for the product. Now \\(|N|\\le\\exp(\\|\\phi\\|_\\infty/2+\\|e\\|_1)\\) so \\(|D_t|\\le C_R\\). In this radius bound \\(e^{2}\\) denotes the exponential of two.",
+        "status": "computed",
+        "checks": [
+          493,
+          519,
+          524,
+          560,
+          617,
+          636,
+          637,
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 634,
+        "text": "For small enough \\(h\\), \\(|h^{1/8}D_t|\\le1/2\\) throughout the enlarged ball. The arctangent series and its first derivative converge absolutely there. The plane integrals are holomorphic in the finite coefficient variables by local domination, since the mode functions are polynomials times Gaussians. This gives a single branch containing the real symbol. We only deform angles of \\(k\\), never the indicator of the ball.",
+        "status": "computed",
+        "checks": [
+          519,
+          524,
+          560,
+          636,
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 635,
+        "text": "The weaker radius limits the height of the fields. The stronger radius pays for their second derivatives. We need an estimate using only one factor of the stronger radius. Multiplying two crude bounds for the transport term would use too much.",
+        "status": "computed",
+        "checks": [
+          493,
+          494,
+          561,
+          617,
+          618,
+          636,
+          637,
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 635,
+        "text": "Write \\(L=1+\\sqrt{X_2}\\), \\(c_h=(1+h^{1/4}D_t^2)^{-1}\\),\n\\[\n \\lambda=a e^{-J}+H c_h\\int_0^r v N j_{\\rm cur}\\,dv,\\quad\n \\beta=2H c_h(1-N),\\quad V=r\\beta .\n\\]\nThe following norm bounds hold on the enlarged complex ball. The gradient means the vector of holomorphic partial derivatives, with the Euclidean norm on that vector.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 635,
+        "text": "The oscillator square and radial inequalities of the previous chapter give\n\\[\n \\|rp\\|_\\infty+\\|r\\phi\\|_\\infty\\le C_R,\\qquad\n \\|S\\|_\\infty+\\|rS\\|_\\infty+\\|rS\\|_2+\\|S'\\|_2+\\|S/r\\|_2\\le C_R L .\n\\]\nApply them to real and imaginary parts. In particular \\(\\|r e\\|_1+\\|r e\\|_2\\le C_R L\\). Use \\(|1-N|\\le C_R(|\\phi|+\\int_r^\\infty v|e(v)|\\,dv)\\) and the disk inequality. Then\n\\[\n \\|\\beta\\|_2+\\|V\\|_\\infty+\\|\\beta'\\|_2+\\|\\lambda'\\|_\\infty\\le C_R L .\n\\]\nIndeed \\(N'=N(S_0/2+r e)\\), and \\(r j_{\\rm cur}=rP+(rp)\\cdot(rS)\\). The coefficients \\(\\lambda,\\beta\\) themselves are uniformly bounded.",
+        "status": "computed",
+        "checks": [
+          491,
+          493,
+          494,
+          561,
+          617,
+          618,
+          636,
+          637
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 635,
+        "text": "In the radial force formula of the previous chapter, use \\(c_h\\) on the current contribution, including \\(c_h HN j_{\\rm cur}\\). The terms \\(V S\\), \\(V p'\\) cost \\(C_R L\\) in \\(L^2\\). In \\(V'p=\\beta p+\\beta' rp\\) use \\(\\|rp\\|_\\infty\\). Radial multiples of \\(Vp/r\\) use \\(\\beta p\\). Terms differentiating \\(e^{2\\phi}S_1\\) use one supremum and one square norm. The same bounds apply to \\(S_1^2,Z^2,j_{\\rm cur}\\). Projection is contractive. Hence the complex gradient satisfies\n\\[\n \\|\\nabla k\\|_2\\le C_R L \\le C'_R n^{1/4},\n\\]\nwhere the last step uses \\(X_2\\le\\sqrt n X_{3/2}\\).",
+        "status": "computed",
+        "checks": [
+          493,
+          494,
+          495,
+          560,
+          561,
+          617,
+          618,
+          636,
+          637,
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 636,
+        "text": "A number state contributes one angular frequency in each plane. To find a matrix entry we need just one frequency of the multiplier. Moving the angle into the complex plane produces exactly the row and column factors in a weighted matrix.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          609,
+          628,
+          635,
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 636,
+        "text": "For \\(0\\le b_j'\\le1\\) put \\(F_b=\\sum b_j'\\mathcal N_j\\). For \\(0\\le\\eta\\le1\\) write \\(w_\\eta\\) for the pairwise rotation through imaginary angle \\(\\mathrm i\\eta b_j'\\). It sends \\(q_j+\\mathrm i p_j\\) to \\(e^{-\\eta b_j'}(q_j+\\mathrm i p_j)\\), and \\(q_j-\\mathrm i p_j\\) to \\(e^{\\eta b_j'}(q_j-\\mathrm i p_j)\\). Omitted pairs remain zero.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 636,
+        "text": "On finite number indices,\n\\[\n e^{\\eta F_b}K^R e^{-\\eta F_b}\n   =T_n^* M_{1_{\\mathcal B_R}(w)\\, k(w_\\eta)}T_n .\n\\]\nIndeed the angular factor for row \\(a_0\\), column \\(b_0\\) in one plane is \\(e^{\\mathrm i(a_0-b_0)\\theta}\\), by the antiholomorphic convention. Shifting the contour to \\(\\theta+\\mathrm i\\eta b_j'\\) multiplies this factor by \\(e^{-\\eta b_j'(a_0-b_0)}\\). Moving that factor to the other side gives the displayed positive left exponent. The two vertical sides cancel by periodicity. During all shifts \\(X_{3/2}\\) is at most \\(e^2 R\\), since the pair transformation has norm at most \\(e\\), Euler's number. At omission both levels are zero and the factor is one. The radial cutoff remains on the real variables.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          609,
+          628,
+          635,
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 636,
+        "text": "Along this path \\(\\|\\partial_\\eta w_\\eta\\|_2\\le e(\\sum (b_j')^2|\\pi_j w|^2)^{1/2}\\). Integrate the gradient bound along the segment of angles. For the two diagonal weights used next, on \\(\\mathcal B_R\\) this gives\n\\[\n \\begin{array}{ll}\n F=\\sum_{j\\le n}(j/n)^2\\mathcal N_j:\n & |k(w_\\eta)-k(w)|\\le C_R\\eta(1+X_2(w))/n,\\\\\n G=\\sum_{j\\le m}(j/m)^{3/2}\\mathcal N_j:\n & |k(w_\\eta)-k(w)|\\le C_R\\eta\\, n^{1/4}m^{-3/4}.\n \\end{array}\n\\]\nUse \\(j^4/n^4\\le j^2/n^2\\) for \\(F\\) and \\(j^3/m^3\\le j^{3/2}/m^{3/2}\\) for \\(G\\).",
+        "status": "computed",
+        "checks": [
+          636,
+          637,
+          638,
+          640,
+          641
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 637,
+        "text": "The weighted equation controls occupation probabilities. A measurement adds noise even at a known occupation. Here we calculate how much of the weight can be spent on this noise.",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          607,
+          608,
+          634,
+          639,
+          640,
+          641
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 637,
+        "text": "For \\((b,M)=(2,n)\\) or \\((3/2,m)\\) set \\(F_{b,M}=\\sum_{j\\le M}(j/M)^b\\mathcal N_j\\), equal to \\(F\\) or \\(G\\), respectively. Use \\(0<\\eta\\le\\eta_0=1/4\\). The notation \\(M\\) here denotes a prefix length.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 637,
+        "text": "Interpret positive number sums on the right as extended quadratic forms, allowing infinity. For any vector \\(\\xi\\), angular integration and the gamma formula give\n\\[\n \\int\\exp\\!\\left(\\frac{\\eta X_{b,\\le M}}{2h M^b}\\right)|T_n\\xi|^2 d\\gamma\n \\le e^{2\\eta M}\\|e^{\\eta F_{b,M}}\\xi\\|^2 .\n\\]\nThe parameter of the radial tilt in slot \\(j\\) is \\(\\eta(j/M)^b\\). Replace omitted zeros by included gamma readings for an upper bound. Apply \\(-\\log(1-x)\\le2x\\) through \\(1/2\\). In particular, for \\(F\\) one also has\n\\[\n \\int X_2 |T_n\\xi|^2d\\gamma\\le\n 2hn^2\\langle \\xi,F\\xi\\rangle+C\\|\\xi\\|^2 .\n\\]\nThe last constant covers \\(2h\\sum_{j\\le n} j^2\\).",
+        "status": "computed",
+        "checks": [
+          508,
+          607,
+          608,
+          639,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 637,
+        "text": "The initial coherent vector obeys\n\\[\n \\log\\|e^{\\eta_0 F_{b,M}}\\Phi(0)\\|^2\n =\\sum_{j\\le M}\\ell_j\\left(e^{2\\eta_0(j/M)^b}-1\\right)\n \\le \\frac{C_0}{h M^b} .\n\\]\nUse \\(e^x-1\\le2x\\) up to \\(1/2\\) and \\(\\sum j^2|\\pi_j u_0|^2<\\infty\\). Choose \\(C_0\\) common to both choices and independent of \\(R\\). Fix \\(R\\) large enough that \\(\\eta_0 R/4>C_0+2\\). All later constants may depend on this fixed choice.",
+        "status": "computed",
+        "checks": [
+          508,
+          607,
+          608,
+          639,
+          640,
+          641
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 638,
+        "text": "A fixed exponential penalty on all high occupations would cost too much. Instead let its coefficient decrease. The derivative of this coefficient has the sign needed to cancel the occupation term in the growth bound.",
+        "status": "computed",
+        "checks": [
+          525,
+          635,
+          638,
+          640,
+          641,
+          642
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 638,
+        "text": "Use \\(\\tau=|t|\\) in either direction. For \\(v=e^{\\eta(\\tau)F}\\Phi^R(\\pm\\tau)\\), differentiate its squared norm in the finite number compression. The exact angular formula and radial second moment yield\n\\[\n \\frac{d}{d\\tau}\\|v\\|^2\n \\le 2\\eta'\\langle v,Fv\\rangle+\n \\frac{C_R\\eta}{hn}\\left(\\|v\\|^2+hn^2\\langle v,Fv\\rangle\\right).\n\\]\nThe first difference in the angular formula is estimated in the quadratic form on \\(T_n v\\). Choose the moving exponent \\(\\eta(\\tau)=\\eta_0 e^{-C'_R n\\tau}\\) with \\(2C'_R>C_R\\). Drop the resulting nonpositive coefficient of \\(F\\). The integrated scalar cost is at most \\(C_R/(hn^2)\\). After removing the number cutoff,\n\\[\n \\log\\|e^{\\eta(\\tau)F}\\Phi^R(\\pm\\tau)\\|^2\\le C_R n.\n\\]\nThe floor convention gives \\(n\\le1/(hn^2)\\le 8n\\).",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          635,
+          638,
+          640,
+          641
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 638,
+        "text": "Consequently for \\(x>0\\)\n\\[\n \\mu^R(X_2>x)\\le\\min(1,\\exp(C_R n-\\eta n x/2)).\n\\]\nFor \\(x\\ge 4C_R/\\eta\\) the second term is bounded by \\(e^{-\\eta n x/4}\\) after increasing \\(C_R\\) if necessary. Integrating this tail gives\n\\[\n \\int X_2^d\\,d\\mu^R\\le C_{R,d}\\eta^{-d}.\n\\]\nUse the trivial probability bound before the threshold. On the window \\(n\\tau\\le \\ell_n^{\\rm win}=o(\\log n)\\), \\(\\eta^{-1}=n^{o(1)}\\). At a fixed nonzero time the same expression grows exponentially in \\(n\\), which limits this argument.",
+        "status": "computed",
+        "checks": [
+          607,
+          639,
+          640,
+          641,
+          642,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 639,
+        "text": "It is expensive to move the low modes outside their allowance. The remaining modes can leave only by making the stronger radius very large. We compare both probabilities with the cost of the far tail.",
+        "status": "computed",
+        "checks": [
+          607,
+          638,
+          639,
+          641,
+          642,
+          643,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 639,
+        "text": "For \\(G\\) use the constant exponent \\(\\eta_0\\). The second angular bound on the symbol gives\n\\[\n \\log\\|e^{\\eta_0 G}\\Phi^R(t)\\|^2\n \\le\\frac{C_0}{hm^{3/2}}+\n       C_R h^{-1} n^{1/4}m^{-3/4}|t|.\n\\]\nRelative to \\(1/(hm^{3/2})\\), the second term costs at most \\(C_R n^{-3/32}\\ell_n^{\\rm win}=o(1)\\). Also \\(m=o(1/(hm^{3/2}))\\). Apply the radial tilt with threshold \\(R/2\\) and the choice of \\(R\\). The probability for the low modes is at most \\(\\exp(-c n^{27/16})\\) since \\(1/(hm^{3/2})\\asymp n^{27/16}\\).",
+        "status": "computed",
+        "checks": [
+          607,
+          638,
+          639,
+          641,
+          642
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 639,
+        "text": "For the remaining modes the exponent at threshold \\(\\sqrt m R/2\\) is at most \\(C_R n-c_R\\eta n\\sqrt m\\). Here \\(\\eta n\\sqrt m=n^{23/16-o(1)}\\) uniformly on the window. Since \\(11/8<45/32<23/16\\), for large \\(n\\)\n\\[\n \\boxed{\\sup_{n|t|\\le \\ell_n^{\\rm win},\\ t\\in I}\\mu^R(\\mathcal B_R^c)\n         \\le C_R e^{-c_R n^{45/32}}.}\n\\]",
+        "status": "computed",
+        "checks": [
+          641,
+          642,
+          643,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 639,
+        "text": "\\textbf{Powers in the exponents.} The middle power is chosen strictly between the rough cost and the limiting high-mode power. The low-mode power is larger still. Checks 635 and 641 through 644.",
+        "figure": "moment-powers",
+        "tikz": "\\begin{tikzpicture}[x=.64cm,y=.78cm,font=\\sffamily\\small]\n\\draw[slate,->](42,0)--(56,0)node[right]{power};\n\\foreach \\x/\\y/\\lab/\\name in {44/1/{11/8}/{rough cost},45/-1/{45/32}/{chosen},46/2.2/{23/16}/{high limit},54/1.2/{27/16}/{low}}{\n\\draw[slate](\\x,0)--(\\x,\\y);\n\\fill[sea](\\x,0)circle(2.2pt);\n\\node[fill=white,inner sep=2pt,align=center]at(\\x,\\y){\\(\\lab\\)\\\\\\name};}\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          635,
+          641,
+          642,
+          643,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 640,
+        "text": "The comparison gives the probability of leaving the ball. An error in a state vector involves the square root of that probability. We keep the square root when adding the errors. For the largest readings we also need the rough estimate on the exact vector.",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          526,
+          635,
+          643,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 640,
+        "text": "The norm of \\((K_n-K^R)\\Phi^R\\) is at most \\(C_I h^{-1/8}\\sqrt{\\mu^R(\\mathcal B_R^c)}\\) by the list isometry. Integrate with the unitary propagator of \\(K_n\\) starting at the common initial vector. The norm difference satisfies\n\\[\n \\|\\Phi(t)-\\Phi^R(t)\\|\\le C_I h^{-9/8}|t|\n        \\sup_{|s|\\le |t|,\\ s\\in I}\\sqrt{\\mu^R_{h,s}(\\mathcal B_R^c)}\n \\le C e^{-c n^{45/32}}\n\\]\nthroughout the window. Constants in exponents may decrease. The same exponential probability bound holds for \\(\\mu_{h,t}(\\mathcal B_R^c)\\) by applying the restricted reading map to the difference.",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          526,
+          635,
+          641,
+          642,
+          643
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 640,
+        "text": "On \\(\\mathcal B_R\\), \\(\\mathcal W^d\\le C_{R,d}(1+X_2^{d/2})\\) by the band estimate and \\(X_2\\le\\sqrt n R\\). For this bounded restriction, the expectation difference costs at most \\(2C_{R,d}(1+n^{d/4})\\|\\Phi-\\Phi^R\\|\\). Use the comparison moments inside. On the exceptional set use the exact law and Cauchy--Schwarz,\n\\[\n \\int_{\\mathcal B_R^c}\\mathcal W^d\\,d\\mu_{h,t}\n \\le \\left(\\mu_{h,t}(\\mathcal B_R^c)\n              \\int\\mathcal W^{2d}\\,d\\mu_{h,t}\\right)^{1/2}=o(1).\n\\]\nThe positive logarithmic cost \\(O_{I,d}(\\sqrt n+n^{11/8} \\ell_n^{\\rm win}+\\log n)\\) is smaller than \\(c n^{45/32}\\). This proves the claimed supremum estimate and the vanishing time integral on the shrinking window. No cutoff remains in either conclusion.",
+        "status": "computed",
+        "checks": [
+          635,
+          636,
+          641,
+          642,
+          643,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 641,
+        "text": "Could one just bound the rate of change of the number part of the squared radius by a constant times its current size plus one? A high oscillator provides a test. Its position and momentum can have tiny opposite values while the restoring force is already of order one.",
+        "status": "computed",
+        "checks": [
+          508,
+          524,
+          607,
+          629,
+          640,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 641,
+        "text": "For this diagnostic only, let \\(n\\) tend to infinity through odd indices in the scalar sector, \\(h=n^{-3}\\). Set \\(v_n\\) to have the single pair \\(q_n=1/\\nu_n,\\ p_n=-1/\\nu_n\\), all others zero. Use the canonical coherent vector centered at \\(v_n\\). These centers vary with \\(h\\). Use the exact \\(K_n\\) at time zero. Denote by \\(Y=2h\\sum_{j\\le n}\\nu_j^2\\mathcal N_j=8A_2\\) the number part of the squared radius.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 641,
+        "text": "At the initial slice \\(Z_A(v_n)^2=2\\), and all fixed exponential moments of \\(Z_A(w)^2\\) are uniformly bounded for small enough \\(h\\), by the initial tilt estimate. Moreover\n\\[\n \\mathbb E_0 Z_A(w-v_n)^2\n \\le C h\\nu_n^2+C h\\sum_{j<n}\\nu_j^2 s_j^2=O(n^{-1})\n\\]\nby the coherent one-mode mean squared error bound and the empty-mode formula. In particular \\(\\langle Y\\rangle_0=2\\) by the Poisson means.",
+        "status": "computed",
+        "checks": [
+          508,
+          520,
+          522,
+          528,
+          607,
+          608,
+          617,
+          629,
+          640,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 641,
+        "text": "The plane gradient square of \\(e_n\\) is \\(n\\) in integral. Indeed the unitary dilation \\(f(r)\\mapsto e^\\tau f(e^\\tau r)\\) preserves the norm. The oscillator form on the eigenfunction is stationary at zero by its eigenvalue equation. The two terms scale by \\(e^{2\\tau},e^{-2\\tau}\\), so each gives \\(\\nu_n/2\\). At the vacuum Hessian and \\(t=0\\) the restricted quadratic symbol for this pair is\n\\[\n v(q,p)=(n q^2+p^2)/2-H q p,\\qquad\n q v_p-p v_q=(1-n)qp+H(p^2-q^2).\n\\]\nThe time derivative of \\((q^2+p^2)/2\\) at \\(p=-q\\) is \\((n-1)q^2\\). The next step checks this leading slope in the actual nonlinear generator.",
+        "status": "computed",
+        "checks": [
+          493,
+          494,
+          520,
+          561,
+          625,
+          628,
+          629,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 642,
+        "text": "The large initial slope survives the interaction terms and the measurement rule. This rules out one simple growth estimate uniform over all these vectors. A steep slope can last for a short time, so it does not by itself imply a large time integral.",
+        "status": "computed",
+        "checks": [
+          524,
+          560,
+          628,
+          629,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 642,
+        "text": "In the derivative of \\(\\langle Y\\rangle\\) at zero every empty mode contributes zero, since its number operator annihilates the initial state. Differentiating the rotation identity gives\n\\[\n \\left.\\partial_t\\langle Y\\rangle\\right|_0\n =2\\nu_n^2\\mathbb E_0[q_n(w) k_{p_n}(w)-p_n(w) k_{q_n}(w)] .\n\\]\nThe sign follows from \\(T_n e^{\\mathrm i\\theta\\mathcal N_n}\\) acting by negative rotation. At fixed \\(h,n\\) differentiation is valid on the initial vector by the gamma bounds, Gaussian initial tails and the field derivative estimates. More explicitly the two-sided radial weight estimate bounds the evolution in a fixed positive exponential number-radius norm. On this space the conjugated generators are bounded uniformly in time and strongly continuous by dominated convergence in the reading representation. The integral equation there agrees with the original one by uniqueness, so number expectations can be differentiated.",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          524,
+          525,
+          628,
+          629,
+          635,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 642,
+        "text": "On each fixed \\(Z_A\\)-ball the gradient of \\(k\\) is Lipschitz from oscillator norm to \\(L^2\\), uniformly in \\(n\\) and small \\(h\\). Indeed the product bounds for the radial force apply to differences by replacing one factor at a time. In particular \\(r\\delta e\\) costs \\(C_R Z_A(\\delta w)\\) in \\(L^1,L^2\\), \\(r\\delta j_{\\rm cur}\\) in supremum, and \\(\\delta j_{\\rm cur}\\) in \\(L^1,L^2\\) has the same bound. The tail and derivative identities give it for \\(\\delta V,\\delta V'\\) in supremum using \\(r^2\\delta e\\) there. The gradient grows at most exponentially in \\(Z_A\\) globally on real fields. The initial concentration and higher exponential moments thus replace \\(\\nabla k(w)\\) by \\(\\nabla k(v_n)\\) in mean square with error \\(o(1)\\). The factors \\(\\nu_n q_n(w),\\nu_n p_n(w)\\) converge in mean square to \\(1,-1\\).",
+        "status": "computed",
+        "checks": [
+          493,
+          494,
+          561,
+          617,
+          618,
+          619,
+          636,
+          637,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 643,
+        "text": "The wave height, the integrated slope energy and the current all get small. The second spatial derivative may stay large. The leading part of the force is exactly where that second derivative occurs.",
+        "status": "computed",
+        "checks": [
+          493,
+          494,
+          617,
+          618,
+          637,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 643,
+        "text": "Write \\(s=S_0=\\phi'\\). At \\(v_n\\), \\(\\|\\phi\\|_\\infty+\\|P\\|_1=O(n^{-1/2})\\) by the disk bounds. Also \\(\\|s\\|_2=O(n^{-1/2})\\), \\(\\|P\\|_2=1/(2n)\\), \\(\\|rP\\|_2=O(n^{-1/2})\\). Hence \\(J=O(n^{-1})\\), \\(\\|j_{\\rm cur}\\|_1=O(n^{-1/2})\\), \\(\\|\\lambda-1\\|_\\infty+\\|\\beta\\|_\\infty=o(1)\\) at time zero. Since \\(Z_A(v_n)\\) is bounded, the preceding coefficient estimates bound \\(V,V',\\lambda'\\) in supremum and \\(s,r s\\) there too.",
+        "status": "computed",
+        "checks": [
+          493,
+          494,
+          520,
+          561,
+          617,
+          618,
+          636,
+          637,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 643,
+        "text": "The scalar momentum velocity differs from \\(\\Delta\\phi\\) by \\(o(1)\\) in \\(L^2\\) before projection. Indeed the remainder uses \\((\\lambda-1)\\Delta\\phi,\\lambda's\\), the divergence of \\(VP\\) and \\(H c_h N j_{\\rm cur}\\). Use \\(\\|\\Delta\\phi\\|_2=O(1)\\), \\(\\|P'\\|_2=O(n^{-1/2})\\) and \\(\\|j_{\\rm cur}\\|_2\\le(1+\\|rs\\|_\\infty)\\|P\\|_2\\). The shape velocity tends to zero in \\(L^2\\) since \\(\\|\\beta\\|_2\\le C(\\|\\phi\\|_2+\\|r e\\|_1)=o(1)\\) by \\(\\|rs\\|_2=O(1)\\) and \\(\\|s\\|_2=o(1)\\). Thus \\(k_{q_n}(v_n)=n/\\nu_n+o(1)\\) and \\(k_{p_n}(v_n)=o(1)\\). Substitution yields\n\\[\n \\boxed{\\left.\\partial_t\\langle Y\\rangle\\right|_0=2n+o(n).}\n\\]\nThis excludes a bound \\(\\partial_t\\langle Y\\rangle\\le C(1+\\langle Y\\rangle)\\) uniform over these centers and sizes. The regularity constants of the centers are not uniform.",
+        "status": "computed",
+        "checks": [
+          493,
+          494,
+          561,
+          617,
+          618,
+          637,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 643,
+        "text": "Failure of a bound with constants allowed to depend on a single fixed regular center is \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 644,
+        "text": "A short-time estimate is useful only if its starting conditions can be supplied. Here we use the exact starting distribution twice. Assuming that this same distribution returns at each step would change the problem.",
+        "status": "computed",
+        "checks": [
+          607,
+          632,
+          633,
+          639,
+          641,
+          643,
+          644,
+          645,
+          646,
+          647,
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 644,
+        "text": "The proof pays for growth by decreasing the exponent of \\(F\\) at rate proportional to \\(n\\). On a fixed interval the final exponent is too small to exclude \\(X_2\\) of size \\(\\sqrt m\\). The low-mode estimate also loses its small ratio \\(n^{-3/32}n|t|\\). Iteration would require controlling new initial tilted norms with the initial exponent restored. The weighted activation theorem does not supply that information. The slope example explains why a direct uniform differential inequality for the bare number cost faces a separate obstacle. A uniform bound in (T) for the unnormalized component with \\(L_2>M\\) for some fixed \\(M\\) would suffice by the proved triangle inequality.",
+        "status": "computed",
+        "checks": [
+          508,
+          607,
+          632,
+          633,
+          636,
+          639,
+          640,
+          641,
+          642,
+          643,
+          644,
+          645,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 644,
+        "text": "\\textbf{Opposite signs.} For the indicated oscillator pair, the classical quadratic symbol gives initial slope \\(2(n-1)\\) for \\(\\nu_n^2(q^2+p^2)\\). The line \\(2n\\) is the leading term proved for the nonlinear generator. Only odd scalar indices are used. These are analytical guides, without simulated nonlinear data. Checks 625, 646 and 647.",
+        "figure": "moment-slope",
+        "tikz": "\\begin{tikzpicture}[x=.66cm,y=.14cm,font=\\sffamily\\small]\n\\draw[slate,->](0,0)--(12.1,0)node[right]{mode \\(n\\)};\n\\draw[slate,->](0,0)--(0,26)node[above right]{initial slope};\n\\foreach \\x in {1,3,5,7,9,11}{\\node[below]at(\\x,0){\\x};}\n\\foreach \\y in {10,20}{\\node[left]at(0,\\y){\\y};}\n\\draw[sea,very thick](1,2)--(11,22)node[right]{\\(2n\\)};\n\\draw[rust,dashed,thick](1,0)--(11,20);\n\\foreach \\x in {1,3,5,7,9,11}{\\fill[rust](\\x,{2*\\x-2})circle(2pt);}\n\\node[rust,right]at(10.9,17){\\(2(n-1)\\)};\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          625,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 644,
+        "text": "\\textbf{Remaining task.} For the unchanged law, a uniform estimate of the space and time integrals of \\(\\mathcal W^d |T_n1_{\\{L_2>M\\}}\\Phi|^2\\) for every fixed \\(d\\) and some fixed \\(M\\) is \\textbf{NOT COMPUTED}. The necessity of (T) for recovery is also \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 645,
+        "text": "The checks include the factors in a rotation, the cost of an occupied oscillator and the powers that decide whether a rare event can be ignored. The proofs handle infinitely many possible inputs. Testing examples alone cannot do that.",
+        "status": "computed",
+        "checks": [
+          631,
+          632,
+          633,
+          634,
+          635,
+          636,
+          637,
+          638,
+          639,
+          640,
+          641,
+          642,
+          643,
+          644,
+          645,
+          646,
+          647,
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 645,
+        "text": "631 / Occupation blocks / 900",
+        "status": "computed",
+        "checks": [
+          631
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "632 / Activation and powers / 231",
+        "status": "computed",
+        "checks": [
+          632
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "633 / Excess occupation / 225",
+        "status": "computed",
+        "checks": [
+          633
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "634 / Radius fluctuations / 450",
+        "status": "computed",
+        "checks": [
+          634
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "635 / Weighted generator / 903",
+        "status": "computed",
+        "checks": [
+          635
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "636 / Band estimates / 228",
+        "status": "computed",
+        "checks": [
+          636
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "637 / Transport product / 225",
+        "status": "computed",
+        "checks": [
+          637
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "638 / Angle factors / 906",
+        "status": "computed",
+        "checks": [
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "639 / Gamma tilt / 225",
+        "status": "computed",
+        "checks": [
+          639
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "640 / Radial second moment / 228",
+        "status": "computed",
+        "checks": [
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "641 / Moving exponent / 231",
+        "status": "computed",
+        "checks": [
+          641
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "642 / Two escape thresholds / 234",
+        "status": "computed",
+        "checks": [
+          642
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "643 / Norm transfer / 228",
+        "status": "computed",
+        "checks": [
+          643
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "644 / Rare-event bound / 228",
+        "status": "computed",
+        "checks": [
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "645 / Exponential and time powers / 228",
+        "status": "computed",
+        "checks": [
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "646 / Quadratic derivative / 225",
+        "status": "computed",
+        "checks": [
+          646
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "647 / Opposite signs / 225",
+        "status": "computed",
+        "checks": [
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "648 / Rare number vector / 678",
+        "status": "computed",
+        "checks": [
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 645,
+        "text": "The integer program gave 6,798 new comparisons and 777,050 total per language. The six implementations execute the same scalar operations. Additional Wolfram tests include the exponential conjugation, gamma integrals, radial eigenfunctions, angular shifts, exponent comparisons and limiting costs. These tests check algebra within the derivations. The uniform estimates are analytical. No time integrator was used.",
+        "status": "cited",
+        "reference": "Calculation object 2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "source_page": "Checks 631 through 648 and rerun of 1 through 630"
+      },
+      {
+        "page": 645,
+        "text": "Numerical evolution of a particular wave and the full fixed-interval assertion are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 646,
+        "text": "The earlier work gave a test sufficient for recovery. Here I separated the cost of entering a mode from the cost of many quanta in it. I used different weights on the lower and higher modes to bound the entire test for a short time. The comparison never replaces the physical evolution.",
+        "status": "computed",
+        "checks": [
+          524,
+          607,
+          630,
+          631,
+          632,
+          633,
+          641,
+          642,
+          643,
+          644,
+          645,
+          647,
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 646,
+        "text": "Parent \\texttt{ee5bd7ebac233cd9433e184c29ca03504cb2f807}.\\newline Calculation object \\texttt{2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d}. Checks 491 through 514 give the equations, norms and coherent input. Checks 519 through 543 fix the inclusion law and oscillator bounds. Checks 559 through 584 give the force and ordering. Checks 606 through 630 give the prefix comparison, radial identities and criterion (T). The activation bound, occupation reduction, two scale estimates and slope test are deductions here.",
+        "status": "cited",
+        "reference": "Prior edition and local calculation object",
+        "source_page": "Parent ee5bd7ebac233cd9433e184c29ca03504cb2f807 and snapshot 2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 646,
+        "text": "The symbols \\(X_b\\) are reading costs, \\(A_b,L_b\\) are number costs and \\(B_h\\) counts active modes with weights. \\(K_n\\) is the prescribed prefix generator and \\(K^R\\) an auxiliary comparison. \\(R\\) limits \\(X_{3/2}\\) only in the comparison. \\(F,G\\) are diagonal weights. \\(D_{\\rm num}\\) centers the radius and is distinct from the integrated current \\(D_t\\). \\(H\\) is the expansion rate.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 646,
+        "text": "I split a symbolic exponential inequality that did not simplify into two rational bounds. I corrected the exponent label and distinguished angular factors, the radial second moment, the derivative of half the squared radius and the two number costs. I tested both rare costs separately and specified the unnormalized component and the unbounded number sums. I clarified the one-mode error about the center and the classical slope in the plot. I aligned the check lists and separated the proved reduction from the open uniform estimate. The activity record includes assignments and replies by /root/terminology, /root/record\\_audit and /root/master\\_audit.",
+        "status": "cited",
+        "reference": "Correction record",
+        "source_page": "Local checks and independent review replies"
+      },
+      {
+        "page": 646,
+        "text": "Run \\texttt{source my-venv/bin/activate} and \\texttt{make verify} at the root. The integer program from \\texttt{checks/program.py} feeds Rust via Cargo build and run with \\texttt{checks/rust/Cargo.toml}, C via CMake, C++, Python, Ruby and the local Wolfram kernel. Then run \\texttt{python scripts/documents.py --write}, \\texttt{make build} and \\texttt{make check}.",
+        "status": "cited",
+        "reference": "Local execution",
+        "source_page": "Makefile, scripts/verify.sh and scripts/documents.py"
       }
     ],
     "MASTER-provenance": [
@@ -40520,10 +42075,10 @@
       },
       {
         "page": 6,
-        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Unchanged law” for the finite result and conditional full theorem. “Zero Lambda” marks controls.",
+        "text": "\\textbf{Eight gravity studies.} Use “Positive Lambda” for the revision and “Moment estimates” for the partial bounds under the unchanged law. “Zero Lambda” marks controls.",
         "status": "cited",
         "reference": "Integration of the gravity studies",
-        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–620 and master 352–704. The unchanged law analysis begins on 592 and 676"
+        "source_page": "Positive Lambda, proposal 85–102 and master 334–351. Cylinder models, proposal 268–646 and master 352–730. The moment estimates begin on 621 and 705"
       },
       {
         "page": 6,
@@ -83915,6 +85470,1542 @@
         "status": "cited",
         "reference": "Local execution",
         "source_page": "Makefile, scripts/verify.sh and scripts/documents.py"
+      },
+      {
+        "page": 705,
+        "text": "An oscillator can be empty or occupied. If occupied, it may contain one quantum or many. We can control the cost of turning on high modes throughout a fixed interval. Controlling the number of quanta inside them is harder. I prove the full moment estimate near the initial time on an interval whose length shrinks as more modes are kept.",
+        "status": "computed",
+        "checks": [
+          522,
+          524,
+          606,
+          607,
+          631,
+          632,
+          633,
+          643,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 705,
+        "text": "Keep the original positive-inclusion Hamiltonian for the expanding cylinder with \\(\\Lambda>0\\), and any fixed regular center \\(u_0\\) on a compact regular interval \\(I\\) containing zero. Start one undisplaced coherent state. Take \\(n=\\lfloor h^{-1/3}\\rfloor\\). These results hold without (T).\n\\begin{enumerate}\n\\item On \\(I\\), the weighted activation cost below tends to zero in every fixed positive moment, uniformly in time. For fixed \\(M\\ge0\\) the unnormalized reading of \\(1_{\\{L_2\\le M\\}}\\Phi(t)\\), with excess cost \\(L_2\\) defined below, satisfies the full moment estimate.\n\\item For every fixed positive integer \\(d\\), the exact prefix reading satisfies\n\\[\n \\sup_{t\\in I,\\ |t|\\le \\ell_n^{\\rm win}/n}\n \\int\\mathcal W^d\\,d\\mu_{h,t}\\le C_d \\exp(C_d \\ell_n^{\\rm win}),\n \\qquad 0\\le \\ell_n^{\\rm win}=o(\\log n).\n\\]\nThus the time integral on that shrinking interval tends to zero. For fixed \\(\\ell_n^{\\rm win}\\) the moments themselves are uniformly bounded.\n\\item At each fixed \\(h\\) and finite \\(n\\), the moments are finite throughout \\(I\\). The available global upper bound grows as \\(h\\) decreases.\n\\end{enumerate}",
+        "status": "computed",
+        "checks": [
+          491,
+          498,
+          508,
+          524,
+          606,
+          607,
+          608,
+          622,
+          623,
+          628,
+          629,
+          630,
+          631,
+          632,
+          633,
+          634,
+          635,
+          636,
+          637,
+          638,
+          639,
+          640,
+          641,
+          642,
+          643,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 705,
+        "text": "\\textbf{Open step.} The uniform estimate (T) on a fixed regular interval for every center is \\textbf{NOT COMPUTED}. Neither a divergent example for those initial data nor an unconditional phase theorem for them follows here. Each comparison is an estimate on the unchanged law. No history enters preparation or evolution.",
+        "status": "assumed"
+      },
+      {
+        "page": 706,
+        "text": "The first \\(n\\) modes are available. The energy still averages over every allowed way to include or omit an empty mode. The question concerns the whole distribution of readings, including rare ones. A large test value can outweigh a small probability.",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          523,
+          524,
+          606,
+          607,
+          608,
+          633,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 706,
+        "text": "Use the earlier \\(h=\\hbar/C_*\\), \\(H=L_*\\sqrt{\\Lambda/3}\\), \\(a=e^{Ht}\\), and radial measure \\(d\\mu=r\\,dr\\). The initial vector has coherent label \\(P_n(q_0+\\mathrm i p_0)/\\sqrt{2h}\\). Here \\(P_n\\) retains the first \\(n\\) spatial oscillator modes. Write \\(T_n=\\mathcal T_n\\) for their list isometry, \\(d\\gamma\\) for its measure including the omission atoms and \\(\\Phi(t)=\\Phi_{h,n}(t)\\) for the solution\n\\[\n \\mathrm i h\\dot\\Phi=K_n(t)\\Phi,\\qquad\n K_n=T_n^*M_k T_n,\\qquad\n k=2a(1-e^{-J})+h^{-1/8}\\arctan(h^{1/8}D_t).\n\\]\nTake the same energy integral \\(J\\), signed term \\(D_t\\) and amplitudes \\(s_j\\) as in the preceding chapter. This restricts the symbol before quantization. It is exactly the comparison specified in (T). Define \\(d\\mu_{h,t}=|T_n\\Phi|^2 d\\gamma\\), setting omitted and unavailable pairs to zero in the reading \\(w\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 706,
+        "text": "Let \\(\\pi_j w\\) be position and momentum in mode \\(j\\) of eigenvalue \\(\\nu_j=2j\\). For real fields use\n\\[\n X_b(w)=\\sum_{j\\le n}j^b|\\pi_j w|^2,\\qquad Z_A=2\\sqrt{X_2},\\qquad\n \\mathcal W=1+Z_A+\\exp\\big(\\sup_l\\|(P_l w)_\\phi\\|_\\infty\\big).\n\\]\nHere \\(\\phi\\) is the first shape component. The requested (T) is\n\\(\\limsup_{h\\downarrow0}\\int_I\\int\\mathcal W^d\\,d\\mu_{h,t}\\,dt<\\infty\\)\nfor every fixed positive integer \\(d\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 706,
+        "text": "The estimates use \\(h\\asymp n^{-3}\\), \\(hn^3\\le1\\), \\(\\|k\\|_\\infty\\le C_I h^{-1/8}\\) for \\(0<h\\le1\\), \\(s_j\\le C j^{-13/2}\\) and \\(\\sum j^3|\\pi_j u_0|^2<\\infty\\). Constants may depend on \\(I,u_0,H\\) and the fixed moment order.",
+        "status": "computed",
+        "checks": [
+          498,
+          520,
+          524,
+          539,
+          607,
+          617,
+          631,
+          632
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 707,
+        "text": "We may inspect a longer and longer stretch of the fast clock \\(n|t|\\), while the corresponding interval on the physical clock still gets shorter. A bound with a constant that grows exponentially in the fast clock cannot simply be repeated until we reach a fixed time.",
+        "status": "computed",
+        "checks": [
+          607,
+          632,
+          633,
+          642,
+          643,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 707,
+        "text": "For example take \\(\\ell_n^{\\rm win}=\\sqrt{\\log n}\\). The integral estimate is at most \\(2C_d n^{-1}\\ell_n^{\\rm win} e^{C_d \\ell_n^{\\rm win}}\\). Its logarithm is bounded above by \\(-\\log n+o(\\log n)\\). The proof will give a bound on the supremum over that window with growth \\(n^{o(1)}\\). It will not estimate a macroscopic interval by adding windows with freshly prepared inputs.",
+        "status": "computed",
+        "checks": [
+          607,
+          622,
+          630,
+          642,
+          643,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 707,
+        "text": "\\textbf{Two clocks.} With \\(x=\\log n\\), the fast half-width is \\(\\sqrt x\\) and the physical half-width is \\(\\sqrt x\\,e^{-x}\\). Continuous scale curves illustrate the formulas. Checks 607, 642, 644 and 645.",
+        "figure": "moment-window",
+        "tikz": "\\begin{tikzpicture}[x=1.05cm,y=1.15cm,font=\\sffamily\\small]\n\\draw[slate,->](0,0)--(6.5,0)node[right]{\\(\\log n\\)};\n\\draw[slate,->](0,0)--(0,2.85)node[above right]{half-width};\n\\foreach \\y in {1,2}{\\draw[slate](0,\\y)node[left]{\\y}--(.1,\\y);}\n\\foreach \\x in {0,2,4,6}{\\node[below]at(\\x,0){\\x};}\n\\draw[sea,very thick,domain=0:2.45,samples=81]plot({\\x*\\x},{\\x});\n\\draw[rust,very thick,domain=0:2.45,samples=81]plot({\\x*\\x},{\\x*exp(-\\x*\\x)});\n\\node[sea,right]at(4.6,1.84){fast clock};\n\\draw[rust](1.35,.3)--(2.2,.73)node[right]{physical clock};\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          607,
+          642,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 707,
+        "text": "At each \\(h\\) the full Hamiltonian still acts on infinitely many oscillators. The norm comparison of the preceding chapter transfers bounded detector expectations. It does not transfer the moment estimate. Every use of \\(\\mu_{h,t}\\) here concerns precisely the growing prefix in the question.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          524,
+          606,
+          623,
+          627,
+          631,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 708,
+        "text": "Assign an entry cost to the first quantum of each mode. To cross from empty to occupied, the Hamiltonian must use that mode's inclusion amplitude. The amplitude decreases rapidly. Once the mode is occupied, the same argument gives no discount on its next quantum.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          524,
+          631,
+          632,
+          633
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 708,
+        "text": "Let \\(\\mathcal N_j\\) count occupation and \\(E_j=1-Z_{j0}=1_{\\{\\mathcal N_j>0\\}}\\) project onto the occupied sector. Set\n\\[\n B_h=h\\sum_{j\\le n}j^3 E_j,\\qquad\n B_{>m}=h\\sum_{m<j\\le n}j^3 E_j,\\qquad m=\\lfloor\\sqrt n\\rfloor .\n\\]\nHere \\(B_h\\) measures activation, distinct from a classical velocity. For simultaneous occupation measurements on \\(\\Phi\\) use the squared number coefficients as probabilities.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 708,
+        "text": "For a specified set \\(S\\) of distinct modes the iterated commutator satisfies\n\\[\n \\left\\|\\prod_{j\\in S}{\\rm ad}_{E_j} K_n\\right\\|\n \\le 2^{|S|}\\|k\\|_\\infty\\prod_{j\\in S}s_j,\\qquad {\\rm ad}_E K=[E,K].\n\\]\nIndeed the two off-diagonal blocks for one mode connect the vacuum and its orthogonal complement. For several commutators the input and output sectors must be opposite in every selected mode. This follows by expanding in their joint projections. In each surviving block both readings must include every selected mode, since the occupied image vanishes on omission. Each vacuum factor on either side then costs exactly \\(s_j\\) in transform norm. The other factors are contractions. Sum the at most \\(2^{|S|}\\) blocks, whose signs depend on direction.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          524,
+          539,
+          631,
+          632
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 708,
+        "text": "For \\(0\\le b\\le c\\) one conjugation by \\(e^{bE_j}\\) multiplies the off-diagonal blocks by \\(e^{\\pm b}\\). Equivalently its action on matrices is\n\\[\n 1+\\sinh(b)\\,{\\rm ad}_{E_j}+(\\cosh(b)-1)\\,{\\rm ad}_{E_j}^2 .\n\\]\nA repeated commutator in the same mode retains the block restriction. This makes the product estimate applicable to many modes at once.",
+        "status": "computed",
+        "checks": [
+          522,
+          524,
+          631,
+          632
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 709,
+        "text": "The low modes have very small entry costs even if all of them turn on. For high modes we bound the exponential of the total cost, so the estimate also covers the chance that many turn on together.",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          524,
+          607,
+          631,
+          632
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 709,
+        "text": "Fix \\(c>0\\), set \\(b_j'=ch j^3\\le c\\) and apply the preceding expansion for \\(j>m\\). Summing the products over nonempty subsets gives\n\\[\n \\begin{aligned}\n \\|e^{c B_{>m}}K_ne^{-c B_{>m}}-K_n\\|\n &\\le \\|k\\|_\\infty\\left[\\prod_{j>m}^{n}\n (1+2s_j(e^{b_j'}-1))-1\\right]\\\\\n &\\le C_{I,c} h^{-1/8}h\\,m^{-5/2}.\n \\end{aligned}\n\\]\nIndeed \\(\\sum_{j>m}j^3s_j\\le C\\sum_{j>m}j^{-7/2}\\le C' m^{-5/2}\\). Divide by \\(h\\) in the evolution of \\(e^{cB_{>m}}\\Phi\\). The original self-adjoint part makes zero contribution to growth. The remaining rate is \\(O(n^{-7/8})\\), uniformly in either direction.",
+        "status": "computed",
+        "checks": [
+          522,
+          524,
+          525,
+          539,
+          631,
+          632
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 709,
+        "text": "Initially the occupations are independent Poisson variables of means \\(\\ell_j=|\\pi_j u_0|^2/(2h)\\). Thus\n\\[\n \\log\\langle e^{2cB_{>m}}\\rangle_0\n \\le\\sum_{j>m}^{n}(e^{2b_j'}-1)(1-e^{-\\ell_j})\n \\le C_c\\sum_{j>m} j^3|\\pi_j u_0|^2=o(1).\n\\]\nSince \\(0\\le B_h-B_{>m}\\le Ch m^4=O(n^{-1})\\), integration yields the weighted activation theorem\n\\[\n \\boxed{\\sup_{t\\in I}\\langle e^{c B_h}\\rangle_t\\longrightarrow1\n \\quad\\text{for every fixed }c>0.}\n\\]\nInteger moments tend to zero by the positive exponential series, and smaller real powers by the probability norm inequality. This proof uses the full length of \\(I\\).",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          607,
+          631,
+          632
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 710,
+        "text": "In mode \\(j\\) let the entry cost cover the first \\(j\\) quanta. Charge separately for everything above that level. Only this excess can defeat the estimate for the polynomial part of the test.",
+        "status": "computed",
+        "checks": [
+          522,
+          607,
+          632,
+          633,
+          640,
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 710,
+        "text": "Define the radial number costs for \\(b=3/2,2\\) by\n\\[\n A_b=h\\sum_{j\\le n} j^b\\mathcal N_j,\\qquad\n L_b=h\\sum_{j\\le n} j^b(\\mathcal N_j-j)_+ .\n\\]\nHere \\(x_+=\\max(x,0)\\). The subscript \\(b\\) distinguishes these operators from the plane oscillator \\(A\\). \\(L_b\\) is an excess occupation cost and \\(\\ell_n^{\\rm win}\\) is the width parameter on the fast clock.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 710,
+        "text": "On every number vector, \\(0\\le A_b-L_b\\le B_h\\) since the difference counts the first \\(\\min(\\mathcal N_j,j)\\) quanta at weight \\(h j^b\\). Thus for all fixed positive integer powers the uniform time-integral bounds for \\(A_b\\) and \\(L_b\\) are equivalent, by the activation theorem and \\((x+y)^d\\le 2^{d-1}(x^d+y^d)\\).",
+        "status": "computed",
+        "checks": [
+          522,
+          632,
+          633,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 710,
+        "text": "\\textbf{Splitting the count.} Divide occupation by the mode index. Below one the entire count fits under the activation allowance. Above one the excess increases linearly. Checks 632, 633 and 640.",
+        "figure": "moment-count",
+        "tikz": "\\begin{tikzpicture}[x=2.25cm,y=1.45cm,font=\\sffamily\\small]\n\\draw[slate,->](0,0)--(3.5,0)node[right]{occupation / \\(j\\)};\n\\draw[slate,->](0,0)--(0,2.5)node[above right]{count / \\(j\\)};\n\\draw[slate,dashed](1,0)--(1,1);\n\\draw[sea,very thick](0,0)--(1,1)--(3.1,1)node[right]{covered};\n\\draw[rust,very thick](0,0)--(1,0)--(3.1,2.1)node[right]{excess};\n\\foreach \\x in {0,1,2,3}{\\node[below]at(\\x,0){\\x};}\n\\foreach \\y in {1,2}{\\node[left]at(0,\\y){\\y};}\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          632,
+          633,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 711,
+        "text": "To measure only distance from the origin of each position and momentum plane, we can ignore the angles. This removes interference between different occupation numbers. The resulting rule is a mixture of simple probability laws even for an entangled state.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          608,
+          629,
+          633,
+          634,
+          639,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 711,
+        "text": "Condition the mixture on a number index \\(\\mathbf k=(k_1,\\ldots,k_n)\\) of probability \\(|\\Phi_{\\mathbf k}|^2\\). For \\(k_j>0\\) the variable \\(Y_j=|\\pi_j w|^2/(2h)\\) has gamma density \\(e^{-x}x^{k_j}/k_j!\\) on \\(x>0\\). At \\(k_j=0\\) use density \\(s_j^2 e^{-x}\\) and mass \\(1-s_j^2\\) at zero. The variables are conditionally independent by the tensor product. Indeed the angular integral pairs equal number indices, and omission requires both indices zero. Use bounded radial tests first, then monotone convergence. We use this description only on functions of the radii.",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          523,
+          608,
+          629,
+          633,
+          634,
+          639,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 711,
+        "text": "For \\(b=3/2,2\\), the conditional radial second moment and the higher moments satisfy\n\\[\n 2 A_b(\\mathbf k)\\le \\mathbb E_{\\mathbf k}X_b,\\qquad\n \\|X_b\\|_{L^d(\\mathbf k)}\n \\le 2h\\sum_{j\\le n}j^b(k_j+d)\\le C_d(1+A_b(\\mathbf k)).\n\\]\nUse the triangle inequality and the \\(d\\)th root of \\((k_j+d)!/k_j!\\le(k_j+d)^d\\). Jensen in the other direction proves that the polynomial part of (T) is equivalent to bounds for every integer power of \\(L_2\\) in the time integral. Here one may take even powers of \\(Z_A\\) since \\(Z_A^2=4X_2\\).",
+        "status": "computed",
+        "checks": [
+          607,
+          629,
+          633,
+          639,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 711,
+        "text": "Let \\(\\Phi^{\\le M}=1_{\\{L_2\\le M\\}}\\Phi\\) without normalization for fixed \\(M\\ge0\\). At fixed \\(c>0\\), the radial tilt argument gives\n\\[\n \\log\\mathbb E_{\\mathbf k} e^{c X_2}\n \\le -\\sum_j(k_j+1)\\log(1-2ch j^2)\n \\le C_c(1+A_2(\\mathbf k))\n\\]\nfor sufficiently small \\(h\\). On this component \\(A_2\\le M+B_h\\). The activation theorem therefore bounds the exponential reading moment uniformly on \\(I\\).",
+        "status": "computed",
+        "checks": [
+          607,
+          608,
+          632,
+          633,
+          639,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 712,
+        "text": "The field at a point adds contributions from many modes. Grouping the modes by powers of two shows that the weighted radius controls this sum, including every partial sum that occurs in the test.",
+        "status": "computed",
+        "checks": [
+          607,
+          617,
+          632,
+          633,
+          636,
+          639,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 712,
+        "text": "For a plane component \\(f\\) in an oscillator band \\(J_0\\le j<2J_0\\) the oscillator square identity gives\n\\(\\|r^2f\\|_2+\\|\\Delta f\\|_2\\le C J_0\\|f\\|_2\\).\nSplit the position integral at \\(\\sqrt{J_0}\\). The inside costs \\(C\\sqrt{J_0}\\|f\\|_2\\), the outside \\(C J_0^{-1/2}\\|r^2f\\|_2\\) by Cauchy--Schwarz. A Fourier disk of the same radius gives the corresponding supremum estimate by inversion. Thus\n\\[\n \\|f\\|_1+\\|f\\|_\\infty\\le C\\sqrt{J_0}\\|f\\|_2,\\quad\n \\sup_l\\|(P_l w)_\\phi\\|_\\infty\\le C\\sqrt{X_{3/2}} .\n\\]\nFor the second inequality sum over \\(J_0=2^k,\\ k\\ge0\\), using \\(\\sum_{k\\ge0}2^{-k/2}<\\infty\\) in Cauchy--Schwarz. A partial band only reduces its squared coefficient sum. The same proof bounds each component in \\(L^1\\) and supremum norm.",
+        "status": "computed",
+        "checks": [
+          520,
+          617,
+          636,
+          637
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 712,
+        "text": "Since \\(X_{3/2}\\le X_2\\), the preceding radial tilt proves\n\\[\n \\sup_{t\\in I}\\int\\mathcal W^d |T_n\\Phi^{\\le M}|^2\\,d\\gamma\\le C_{I,M,d}\n\\]\nfor every fixed \\(d\\) and small \\(h\\). Thus (T) is equivalent to the same integral condition with \\(\\Phi\\) replaced by \\(\\Phi-\\Phi^{\\le M}\\), for any one fixed \\(M\\). In both directions apply the triangle inequality to \\(\\mathcal W^{d/2}T_n\\) in space and time. This handles interference even though the shape test depends on angles. The decomposition does not project or restart the physical evolution.",
+        "status": "computed",
+        "checks": [
+          608,
+          632,
+          633,
+          636,
+          639,
+          640,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 712,
+        "text": "A bound uniform as \\(h\\downarrow0\\) for the complementary component on all of \\(I\\) is \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 713,
+        "text": "A very rare event can put many quanta in one mode. It pays just one entry charge. The following example separates two tests on possible vectors. It does not give the evolution of the initial coherent state.",
+        "status": "computed",
+        "checks": [
+          522,
+          629,
+          632,
+          633,
+          640,
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 713,
+        "text": "Set \\(h=n^{-3}\\) and form a unit vector from the vacuum with amplitude \\(\\sqrt{1-1/n}\\) and one number vector with \\(n^4\\) quanta in mode \\(n\\) and no others, with amplitude \\(1/\\sqrt n\\). Use these as comparison vectors indexed by \\(n\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 713,
+        "text": "On the rare vector the activation cost is \\(hn^3=1\\) and the number cost \\(A_2\\) is \\(hn^2 n^4=n^3\\). Angular averaging therefore gives\n\\[\n \\langle e^{c B_h}\\rangle=1+(e^c-1)/n\\longrightarrow1,\\qquad\n \\int X_2 |T_n\\Phi_{\\rm ex}|^2\\,d\\gamma\\ge 2n^2 .\n\\]\nHere \\(\\Phi_{\\rm ex}\\) denotes this superposition. The example is on the exact measurement space. Even convergence of all the activation exponentials is consistent with an unbounded quadratic reading moment on arbitrary vectors.",
+        "status": "computed",
+        "checks": [
+          522,
+          629,
+          632,
+          633,
+          640,
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 713,
+        "text": "The vectors converge in norm to the vacuum after appending the unavailable vacuum factors, since their vacuum overlap tends to one. Thus even adding norm convergence to the activation estimates would not suffice for this unbounded test. The missing estimate has to use more of the dynamics.",
+        "status": "computed",
+        "checks": [
+          606,
+          623,
+          632,
+          633,
+          640,
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 713,
+        "text": "Production of such vectors by the specified evolution from a fixed regular coherent center is \\textbf{NOT COMPUTED}. This example does not disprove (T).",
+        "status": "assumed"
+      },
+      {
+        "page": 714,
+        "text": "A second estimate controls the chance of readings extremely far from the origin. Given the occupations, the total squared radius is a sum of independent squared radii. Its square root fluctuates on a scale that does not grow with the number of occupied modes.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          607,
+          634,
+          635
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 714,
+        "text": "Use \\(r_w=\\|w\\|_2\\) for the radius of the reading vector. It is distinct from spatial radius \\(r\\). On a number vector put\n\\[\n D_{\\mathbf k}=\\sqrt{2h\\left(\\sum_j k_j+\\#\\{j:k_j>0\\}\\right)} .\n\\]\nWrite \\(D_{\\rm num}\\) for this diagonal operator, distinct from \\(D_t\\).",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 714,
+        "text": "Let \\(b\\) count included empty modes in the conditional radial law. Its exponential moment at each fixed positive argument \\(c\\) is at most \\(\\exp((e^c-1)\\sum s_j^2)\\). Given these inclusions the squared radius divided by \\(2h\\) is gamma with integer shape \\(l=D_{\\mathbf k}^2/(2h)+b\\), by multiplying transforms. At \\(l=0\\) use zero. For \\(l>0\\) write this variable as \\(G_l\\). Then\n\\[\n \\Pr(|\\sqrt{G_l}-\\sqrt l|>x)\\le 2e^{-x^2},\\qquad x\\ge0 .\n\\]\nIndeed for a threshold \\(lv^2\\), \\(v>0\\), use the tilt \\(1-v^{-2}\\) in the appropriate tail. The bound is \\(\\exp[-l(v^2-1-2\\log v)]\\le e^{-l(v-1)^2}\\) since \\(v-1\\ge\\log v\\). The lower event is empty when \\(x\\ge\\sqrt l\\).",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          608,
+          634,
+          635,
+          639
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 714,
+        "text": "The centering shift divided by \\(\\sqrt{2h}\\) is at most \\(\\sqrt b\\). Consequently for \\(0\\le\\alpha\\sqrt h\\le1\\),\n\\[\n \\sup_{\\mathbf k}\\mathbb E_{\\mathbf k}\n \\left|e^{\\pm\\alpha(r_w-D_{\\mathbf k})}-1\\right|^2\n \\le C\\alpha^2 h.\n\\]\nUse \\(|e^x-1|\\le |x|e^{|x|}\\) and the preceding two tails. Centering by the number plus the active count keeps this bound uniform.",
+        "status": "computed",
+        "checks": [
+          634,
+          635,
+          639,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 715,
+        "text": "Giving larger readings a larger weight changes the generator. Only the difference between the two generators can increase the weighted norm. This gives a finite bound even in the far tail, where a local Taylor expansion would be unsafe.",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          634,
+          635,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 715,
+        "text": "Put \\(T_\\pm=e^{\\pm\\alpha r_w}T_n e^{\\mp\\alpha D_{\\rm num}}\\). The angular orthogonality of their columns, also for \\(T_\\pm-T_n\\), gives \\(\\|T_\\pm-T_n\\|\\le C\\alpha\\sqrt h\\). On number matrix elements the conjugated generator is\n\\[\n e^{\\alpha D_{\\rm num}}K_n e^{-\\alpha D_{\\rm num}}\n    =T_-^* M_k T_+ .\n\\]\nThe difference from \\(K_n\\) has norm at most \\(C_I h^{-1/8}\\alpha\\sqrt h\\). Divide by \\(h\\) and integrate the weighted equation. Since \\(\\mathbb E_{\\mathbf k}e^{2\\alpha r_w}\\le C e^{2\\alpha D_{\\mathbf k}}\\), one gets\n\\[\n \\int e^{2\\alpha r_w}\\,d\\mu_{h,t}\n \\le C e^{C_I\\alpha h^{-5/8}|t|}\n       \\langle e^{2\\alpha D_{\\rm num}}\\rangle_0 .\n\\]\nHere and below constants may absorb the factor two for squared norms.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          524,
+          634,
+          635
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 715,
+        "text": "The initial total number is Poisson of mean \\(\\|P_n u_0\\|_2^2/(2h)\\). On every index \\(D_{\\mathbf k}^2\\le4h\\sum k_j\\), so \\(D_{\\mathbf k}\\le1+D_{\\mathbf k}^2\\) and the Poisson series bound the last expectation by \\(e^{C\\alpha}\\) when \\(\\alpha\\sqrt h\\le1\\). On the first \\(n\\) modes \\(Z_A\\le2nr_w\\) and the Fourier disk bound gives \\(\\sup_l\\|(P_l w)_\\phi\\|_\\infty\\le C\\sqrt n\\,r_w\\). Hence for each fixed \\(d\\), with \\(\\alpha=C_d\\sqrt n\\) and small \\(h\\),\n\\[\n \\int\\mathcal W^{2d}\\,d\\mu_{h,t}\n \\le C_d n^{2d}\\exp\\!\\left(C_{I,d}\\sqrt n(1+h^{-5/8}|t|)\\right).\n\\]\nFor a fixed positive \\(h\\) and finite \\(n\\), the same argument works with constants depending on \\(\\alpha\\sqrt h\\), since the two tails give every linear exponential moment. This proves finiteness at fixed parameters.",
+        "status": "computed",
+        "checks": [
+          508,
+          525,
+          607,
+          634,
+          635,
+          636,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 716,
+        "text": "An oscillator has infinitely many levels even if we keep only a few oscillators. To differentiate rapidly growing weights, first use a finite number of levels. The estimates survive when this temporary bound is removed.",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          575,
+          635,
+          638,
+          641,
+          643
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 716,
+        "text": "For fixed \\(n,h\\) let \\(P^{[M]}\\) project onto total number at most \\(M\\). It commutes with every diagonal number weight used here. Use initial vector \\(P^{[M]}\\Phi(0)\\) and generator \\(P^{[M]}K_n P^{[M]}\\) on its range. The same applies to the bounded auxiliary generator below. For fixed parameters the solutions converge in norm uniformly on \\(I\\). Indeed insert the projection of the exact solution in the finite equation. The residual has norm at most \\(\\|K_n\\|\\|(1-P^{[M]})\\Phi(t)\\|\\), uniformly small since a continuous trajectory on \\(I\\) has compact image. Integrate the residual divided by \\(h\\) and add the discarded tail.",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          575,
+          635,
+          638,
+          641,
+          643
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 716,
+        "text": "All conjugations may therefore be taken on a finite matrix. Its weighted matrix is the corresponding compression of the displayed matrix elements, so the bounds do not depend on \\(M\\). The unweighted self-adjoint part contributes the real part of a purely imaginary quadratic form to a norm derivative and hence contributes zero. For time-dependent exponents include their ordinary derivatives before estimating. Pass to each finite sum of weighted number probabilities, then increase the number cutoff. This gives the claims for the exact vectors by positivity.",
+        "status": "computed",
+        "checks": [
+          523,
+          525,
+          575,
+          635,
+          638,
+          639,
+          640,
+          641
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 716,
+        "text": "The rough estimate applies to the original prefix without any restriction on its readings. We will use it only on an exceptional set. At times of size \\(\\ell_n^{\\rm win}/n\\) its logarithmic cost is at most\n\\[\n C_{I,d}\\big(\\sqrt n+n^{11/8}\\ell_n^{\\rm win}+\\log n\\big).\n\\]\nTo pay this cost we need a probability estimate with a strictly larger exponent in \\(n\\).",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          634,
+          635,
+          643,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 717,
+        "text": "For an estimate we compare with an energy reading turned off outside a large radius. The comparison must almost never reach that radius. We prove a probability bound strong enough to return to the original evolution even for the unbounded test.",
+        "status": "computed",
+        "checks": [
+          524,
+          607,
+          635,
+          636,
+          638,
+          642,
+          643,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 717,
+        "text": "For fixed \\(R>0\\) set \\(\\mathcal B_R=\\{X_{3/2}\\le R\\}\\) and\n\\[\n K^R=T_n^*M_{1_{\\mathcal B_R} k} T_n,\\qquad\n \\mathrm i h\\dot\\Phi^R=K^R\\Phi^R,\\qquad \\Phi^R(0)=\\Phi(0).\n\\]\nUse \\(d\\mu^R=|T_n\\Phi^R|^2d\\gamma\\). The number of available modes, the amplitudes, the initial vector and all inclusion patterns are unchanged. Only this comparison operator has the auxiliary cutoff.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 717,
+        "text": "Here use \\(m=\\lfloor n^{7/8}\\rfloor\\), distinct from the activation split. Define \\(X_{b,\\le m}\\) and \\(X_{b,>m}\\) by restricting the sum in \\(X_b\\). The event \\(\\mathcal B_R^c\\) implies\n\\[\n X_{3/2,\\le m}>R/2\n \\quad\\text{or}\\quad\n X_2>\\sqrt m\\,R/2\n\\]\nbecause \\(X_{2,>m}\\ge\\sqrt m\\,X_{3/2,>m}\\). We will control the first event by a weight on the low modes, the second by a weight on all modes. Neither estimate supposes that the list is full.",
+        "status": "computed",
+        "checks": [
+          607,
+          636,
+          638,
+          641,
+          642,
+          643,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 717,
+        "text": "\\textbf{Two tests for escape.} The shaded triangle is the allowed region. Outside it at least one coordinate exceeds half the budget. Checks 636, 638, 642 and 643.",
+        "figure": "moment-buffer",
+        "tikz": "\\begin{tikzpicture}[x=4cm,y=3.25cm,font=\\sffamily\\small]\n\\fill[mist](0,0)--(1,0)--(0,1)--cycle;\n\\draw[slate,->](0,0)--(1.36,0)node[right]{\\(X_{3/2,\\le m}/R\\)};\n\\draw[slate,->](0,0)--(0,1.28)node[above right]{\\(X_{3/2,>m}/R\\)};\n\\draw[sea,very thick](0,1)--(1,0);\n\\draw[rust,dashed](0,.5)node[left]{\\(1/2\\)}--(1.16,.5);\n\\draw[rust,dashed](.5,0)node[below]{\\(1/2\\)}--(.5,1.1);\n\\node[below]at(1,0){1};\\node[left]at(0,1){1};\n\\node[sea]at(.24,.23){inside};\n\\node[rust]at(.96,.88){outside};\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          636,
+          638,
+          642,
+          643
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 718,
+        "text": "A rotation on a real plane preserves the radius. An imaginary angle instead stretches one complex coordinate and shrinks the other. This gives a way to calculate how an exponential weight changes the energy matrix. The cutoff will always be evaluated at the original real radii.",
+        "status": "computed",
+        "checks": [
+          493,
+          524,
+          560,
+          617,
+          636,
+          637,
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 718,
+        "text": "For complex coefficient vectors continue the field formulas using ordinary algebraic products, including the squares in \\(e\\). Use absolute squares for norms such as \\(X_b\\). The fixed real parameters \\(t,h\\) do not move. With \\(q=(\\phi,W)\\), \\(p=(P,Z)\\), \\(S=(\\phi',W'-W/r)\\), write \\(j_{\\rm cur}=P+r p\\cdot S\\) for the radial current to distinguish it from a mode index. Put\n\\[\n \\begin{aligned}\n 4e&=S_0^2+e^{2\\phi}S_1^2+a^{-4}(P^2+e^{-2\\phi}Z^2),\\quad J=\\int e\\,d\\mu,\\\\\n N&=\\exp(\\phi/2-\\int_r^\\infty e(v)v\\,dv),\\qquad\n D_t=2H\\int(1-N)j_{\\rm cur}\\,d\\mu .\n \\end{aligned}\n\\]",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 718,
+        "text": "On \\(X_{3/2}\\le e^{2} R\\) the band estimate bounds \\(q,p\\) in \\(L^\\infty,L^1\\). The oscillator form bounds them in \\(H^1\\) and bounds \\(r q,r p\\) in \\(L^2\\). Thus \\(\\|e\\|_1+\\|j_{\\rm cur}\\|_1\\le C_R\\), using \\(\\|rp\\|_2\\|S\\|_2\\) for the product. Now \\(|N|\\le\\exp(\\|\\phi\\|_\\infty/2+\\|e\\|_1)\\) so \\(|D_t|\\le C_R\\). In this radius bound \\(e^{2}\\) denotes the exponential of two.",
+        "status": "computed",
+        "checks": [
+          493,
+          519,
+          524,
+          560,
+          617,
+          636,
+          637,
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 718,
+        "text": "For small enough \\(h\\), \\(|h^{1/8}D_t|\\le1/2\\) throughout the enlarged ball. The arctangent series and its first derivative converge absolutely there. The plane integrals are holomorphic in the finite coefficient variables by local domination, since the mode functions are polynomials times Gaussians. This gives a single branch containing the real symbol. We only deform angles of \\(k\\), never the indicator of the ball.",
+        "status": "computed",
+        "checks": [
+          519,
+          524,
+          560,
+          636,
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 719,
+        "text": "The weaker radius limits the height of the fields. The stronger radius pays for their second derivatives. We need an estimate using only one factor of the stronger radius. Multiplying two crude bounds for the transport term would use too much.",
+        "status": "computed",
+        "checks": [
+          493,
+          494,
+          561,
+          617,
+          618,
+          636,
+          637,
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 719,
+        "text": "Write \\(L=1+\\sqrt{X_2}\\), \\(c_h=(1+h^{1/4}D_t^2)^{-1}\\),\n\\[\n \\lambda=a e^{-J}+H c_h\\int_0^r v N j_{\\rm cur}\\,dv,\\quad\n \\beta=2H c_h(1-N),\\quad V=r\\beta .\n\\]\nThe following norm bounds hold on the enlarged complex ball. The gradient means the vector of holomorphic partial derivatives, with the Euclidean norm on that vector.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 719,
+        "text": "The oscillator square and radial inequalities of the previous chapter give\n\\[\n \\|rp\\|_\\infty+\\|r\\phi\\|_\\infty\\le C_R,\\qquad\n \\|S\\|_\\infty+\\|rS\\|_\\infty+\\|rS\\|_2+\\|S'\\|_2+\\|S/r\\|_2\\le C_R L .\n\\]\nApply them to real and imaginary parts. In particular \\(\\|r e\\|_1+\\|r e\\|_2\\le C_R L\\). Use \\(|1-N|\\le C_R(|\\phi|+\\int_r^\\infty v|e(v)|\\,dv)\\) and the disk inequality. Then\n\\[\n \\|\\beta\\|_2+\\|V\\|_\\infty+\\|\\beta'\\|_2+\\|\\lambda'\\|_\\infty\\le C_R L .\n\\]\nIndeed \\(N'=N(S_0/2+r e)\\), and \\(r j_{\\rm cur}=rP+(rp)\\cdot(rS)\\). The coefficients \\(\\lambda,\\beta\\) themselves are uniformly bounded.",
+        "status": "computed",
+        "checks": [
+          491,
+          493,
+          494,
+          561,
+          617,
+          618,
+          636,
+          637
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 719,
+        "text": "In the radial force formula of the previous chapter, use \\(c_h\\) on the current contribution, including \\(c_h HN j_{\\rm cur}\\). The terms \\(V S\\), \\(V p'\\) cost \\(C_R L\\) in \\(L^2\\). In \\(V'p=\\beta p+\\beta' rp\\) use \\(\\|rp\\|_\\infty\\). Radial multiples of \\(Vp/r\\) use \\(\\beta p\\). Terms differentiating \\(e^{2\\phi}S_1\\) use one supremum and one square norm. The same bounds apply to \\(S_1^2,Z^2,j_{\\rm cur}\\). Projection is contractive. Hence the complex gradient satisfies\n\\[\n \\|\\nabla k\\|_2\\le C_R L \\le C'_R n^{1/4},\n\\]\nwhere the last step uses \\(X_2\\le\\sqrt n X_{3/2}\\).",
+        "status": "computed",
+        "checks": [
+          493,
+          494,
+          495,
+          560,
+          561,
+          617,
+          618,
+          636,
+          637,
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 720,
+        "text": "A number state contributes one angular frequency in each plane. To find a matrix entry we need just one frequency of the multiplier. Moving the angle into the complex plane produces exactly the row and column factors in a weighted matrix.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          609,
+          628,
+          635,
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 720,
+        "text": "For \\(0\\le b_j'\\le1\\) put \\(F_b=\\sum b_j'\\mathcal N_j\\). For \\(0\\le\\eta\\le1\\) write \\(w_\\eta\\) for the pairwise rotation through imaginary angle \\(\\mathrm i\\eta b_j'\\). It sends \\(q_j+\\mathrm i p_j\\) to \\(e^{-\\eta b_j'}(q_j+\\mathrm i p_j)\\), and \\(q_j-\\mathrm i p_j\\) to \\(e^{\\eta b_j'}(q_j-\\mathrm i p_j)\\). Omitted pairs remain zero.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 720,
+        "text": "On finite number indices,\n\\[\n e^{\\eta F_b}K^R e^{-\\eta F_b}\n   =T_n^* M_{1_{\\mathcal B_R}(w)\\, k(w_\\eta)}T_n .\n\\]\nIndeed the angular factor for row \\(a_0\\), column \\(b_0\\) in one plane is \\(e^{\\mathrm i(a_0-b_0)\\theta}\\), by the antiholomorphic convention. Shifting the contour to \\(\\theta+\\mathrm i\\eta b_j'\\) multiplies this factor by \\(e^{-\\eta b_j'(a_0-b_0)}\\). Moving that factor to the other side gives the displayed positive left exponent. The two vertical sides cancel by periodicity. During all shifts \\(X_{3/2}\\) is at most \\(e^2 R\\), since the pair transformation has norm at most \\(e\\), Euler's number. At omission both levels are zero and the factor is one. The radial cutoff remains on the real variables.",
+        "status": "computed",
+        "checks": [
+          522,
+          523,
+          609,
+          628,
+          635,
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 720,
+        "text": "Along this path \\(\\|\\partial_\\eta w_\\eta\\|_2\\le e(\\sum (b_j')^2|\\pi_j w|^2)^{1/2}\\). Integrate the gradient bound along the segment of angles. For the two diagonal weights used next, on \\(\\mathcal B_R\\) this gives\n\\[\n \\begin{array}{ll}\n F=\\sum_{j\\le n}(j/n)^2\\mathcal N_j:\n & |k(w_\\eta)-k(w)|\\le C_R\\eta(1+X_2(w))/n,\\\\\n G=\\sum_{j\\le m}(j/m)^{3/2}\\mathcal N_j:\n & |k(w_\\eta)-k(w)|\\le C_R\\eta\\, n^{1/4}m^{-3/4}.\n \\end{array}\n\\]\nUse \\(j^4/n^4\\le j^2/n^2\\) for \\(F\\) and \\(j^3/m^3\\le j^{3/2}/m^{3/2}\\) for \\(G\\).",
+        "status": "computed",
+        "checks": [
+          636,
+          637,
+          638,
+          640,
+          641
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 721,
+        "text": "The weighted equation controls occupation probabilities. A measurement adds noise even at a known occupation. Here we calculate how much of the weight can be spent on this noise.",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          607,
+          608,
+          634,
+          639,
+          640,
+          641
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 721,
+        "text": "For \\((b,M)=(2,n)\\) or \\((3/2,m)\\) set \\(F_{b,M}=\\sum_{j\\le M}(j/M)^b\\mathcal N_j\\), equal to \\(F\\) or \\(G\\), respectively. Use \\(0<\\eta\\le\\eta_0=1/4\\). The notation \\(M\\) here denotes a prefix length.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 721,
+        "text": "Interpret positive number sums on the right as extended quadratic forms, allowing infinity. For any vector \\(\\xi\\), angular integration and the gamma formula give\n\\[\n \\int\\exp\\!\\left(\\frac{\\eta X_{b,\\le M}}{2h M^b}\\right)|T_n\\xi|^2 d\\gamma\n \\le e^{2\\eta M}\\|e^{\\eta F_{b,M}}\\xi\\|^2 .\n\\]\nThe parameter of the radial tilt in slot \\(j\\) is \\(\\eta(j/M)^b\\). Replace omitted zeros by included gamma readings for an upper bound. Apply \\(-\\log(1-x)\\le2x\\) through \\(1/2\\). In particular, for \\(F\\) one also has\n\\[\n \\int X_2 |T_n\\xi|^2d\\gamma\\le\n 2hn^2\\langle \\xi,F\\xi\\rangle+C\\|\\xi\\|^2 .\n\\]\nThe last constant covers \\(2h\\sum_{j\\le n} j^2\\).",
+        "status": "computed",
+        "checks": [
+          508,
+          607,
+          608,
+          639,
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 721,
+        "text": "The initial coherent vector obeys\n\\[\n \\log\\|e^{\\eta_0 F_{b,M}}\\Phi(0)\\|^2\n =\\sum_{j\\le M}\\ell_j\\left(e^{2\\eta_0(j/M)^b}-1\\right)\n \\le \\frac{C_0}{h M^b} .\n\\]\nUse \\(e^x-1\\le2x\\) up to \\(1/2\\) and \\(\\sum j^2|\\pi_j u_0|^2<\\infty\\). Choose \\(C_0\\) common to both choices and independent of \\(R\\). Fix \\(R\\) large enough that \\(\\eta_0 R/4>C_0+2\\). All later constants may depend on this fixed choice.",
+        "status": "computed",
+        "checks": [
+          508,
+          607,
+          608,
+          639,
+          640,
+          641
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 722,
+        "text": "A fixed exponential penalty on all high occupations would cost too much. Instead let its coefficient decrease. The derivative of this coefficient has the sign needed to cancel the occupation term in the growth bound.",
+        "status": "computed",
+        "checks": [
+          525,
+          635,
+          638,
+          640,
+          641,
+          642
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 722,
+        "text": "Use \\(\\tau=|t|\\) in either direction. For \\(v=e^{\\eta(\\tau)F}\\Phi^R(\\pm\\tau)\\), differentiate its squared norm in the finite number compression. The exact angular formula and radial second moment yield\n\\[\n \\frac{d}{d\\tau}\\|v\\|^2\n \\le 2\\eta'\\langle v,Fv\\rangle+\n \\frac{C_R\\eta}{hn}\\left(\\|v\\|^2+hn^2\\langle v,Fv\\rangle\\right).\n\\]\nThe first difference in the angular formula is estimated in the quadratic form on \\(T_n v\\). Choose the moving exponent \\(\\eta(\\tau)=\\eta_0 e^{-C'_R n\\tau}\\) with \\(2C'_R>C_R\\). Drop the resulting nonpositive coefficient of \\(F\\). The integrated scalar cost is at most \\(C_R/(hn^2)\\). After removing the number cutoff,\n\\[\n \\log\\|e^{\\eta(\\tau)F}\\Phi^R(\\pm\\tau)\\|^2\\le C_R n.\n\\]\nThe floor convention gives \\(n\\le1/(hn^2)\\le 8n\\).",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          635,
+          638,
+          640,
+          641
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 722,
+        "text": "Consequently for \\(x>0\\)\n\\[\n \\mu^R(X_2>x)\\le\\min(1,\\exp(C_R n-\\eta n x/2)).\n\\]\nFor \\(x\\ge 4C_R/\\eta\\) the second term is bounded by \\(e^{-\\eta n x/4}\\) after increasing \\(C_R\\) if necessary. Integrating this tail gives\n\\[\n \\int X_2^d\\,d\\mu^R\\le C_{R,d}\\eta^{-d}.\n\\]\nUse the trivial probability bound before the threshold. On the window \\(n\\tau\\le \\ell_n^{\\rm win}=o(\\log n)\\), \\(\\eta^{-1}=n^{o(1)}\\). At a fixed nonzero time the same expression grows exponentially in \\(n\\), which limits this argument.",
+        "status": "computed",
+        "checks": [
+          607,
+          639,
+          640,
+          641,
+          642,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 723,
+        "text": "It is expensive to move the low modes outside their allowance. The remaining modes can leave only by making the stronger radius very large. We compare both probabilities with the cost of the far tail.",
+        "status": "computed",
+        "checks": [
+          607,
+          638,
+          639,
+          641,
+          642,
+          643,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 723,
+        "text": "For \\(G\\) use the constant exponent \\(\\eta_0\\). The second angular bound on the symbol gives\n\\[\n \\log\\|e^{\\eta_0 G}\\Phi^R(t)\\|^2\n \\le\\frac{C_0}{hm^{3/2}}+\n       C_R h^{-1} n^{1/4}m^{-3/4}|t|.\n\\]\nRelative to \\(1/(hm^{3/2})\\), the second term costs at most \\(C_R n^{-3/32}\\ell_n^{\\rm win}=o(1)\\). Also \\(m=o(1/(hm^{3/2}))\\). Apply the radial tilt with threshold \\(R/2\\) and the choice of \\(R\\). The probability for the low modes is at most \\(\\exp(-c n^{27/16})\\) since \\(1/(hm^{3/2})\\asymp n^{27/16}\\).",
+        "status": "computed",
+        "checks": [
+          607,
+          638,
+          639,
+          641,
+          642
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 723,
+        "text": "For the remaining modes the exponent at threshold \\(\\sqrt m R/2\\) is at most \\(C_R n-c_R\\eta n\\sqrt m\\). Here \\(\\eta n\\sqrt m=n^{23/16-o(1)}\\) uniformly on the window. Since \\(11/8<45/32<23/16\\), for large \\(n\\)\n\\[\n \\boxed{\\sup_{n|t|\\le \\ell_n^{\\rm win},\\ t\\in I}\\mu^R(\\mathcal B_R^c)\n         \\le C_R e^{-c_R n^{45/32}}.}\n\\]",
+        "status": "computed",
+        "checks": [
+          641,
+          642,
+          643,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 723,
+        "text": "\\textbf{Powers in the exponents.} The middle power is chosen strictly between the rough cost and the limiting high-mode power. The low-mode power is larger still. Checks 635 and 641 through 644.",
+        "figure": "moment-powers",
+        "tikz": "\\begin{tikzpicture}[x=.64cm,y=.78cm,font=\\sffamily\\small]\n\\draw[slate,->](42,0)--(56,0)node[right]{power};\n\\foreach \\x/\\y/\\lab/\\name in {44/1/{11/8}/{rough cost},45/-1/{45/32}/{chosen},46/2.2/{23/16}/{high limit},54/1.2/{27/16}/{low}}{\n\\draw[slate](\\x,0)--(\\x,\\y);\n\\fill[sea](\\x,0)circle(2.2pt);\n\\node[fill=white,inner sep=2pt,align=center]at(\\x,\\y){\\(\\lab\\)\\\\\\name};}\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          635,
+          641,
+          642,
+          643,
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 724,
+        "text": "The comparison gives the probability of leaving the ball. An error in a state vector involves the square root of that probability. We keep the square root when adding the errors. For the largest readings we also need the rough estimate on the exact vector.",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          526,
+          635,
+          643,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 724,
+        "text": "The norm of \\((K_n-K^R)\\Phi^R\\) is at most \\(C_I h^{-1/8}\\sqrt{\\mu^R(\\mathcal B_R^c)}\\) by the list isometry. Integrate with the unitary propagator of \\(K_n\\) starting at the common initial vector. The norm difference satisfies\n\\[\n \\|\\Phi(t)-\\Phi^R(t)\\|\\le C_I h^{-9/8}|t|\n        \\sup_{|s|\\le |t|,\\ s\\in I}\\sqrt{\\mu^R_{h,s}(\\mathcal B_R^c)}\n \\le C e^{-c n^{45/32}}\n\\]\nthroughout the window. Constants in exponents may decrease. The same exponential probability bound holds for \\(\\mu_{h,t}(\\mathcal B_R^c)\\) by applying the restricted reading map to the difference.",
+        "status": "computed",
+        "checks": [
+          524,
+          525,
+          526,
+          635,
+          641,
+          642,
+          643
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 724,
+        "text": "On \\(\\mathcal B_R\\), \\(\\mathcal W^d\\le C_{R,d}(1+X_2^{d/2})\\) by the band estimate and \\(X_2\\le\\sqrt n R\\). For this bounded restriction, the expectation difference costs at most \\(2C_{R,d}(1+n^{d/4})\\|\\Phi-\\Phi^R\\|\\). Use the comparison moments inside. On the exceptional set use the exact law and Cauchy--Schwarz,\n\\[\n \\int_{\\mathcal B_R^c}\\mathcal W^d\\,d\\mu_{h,t}\n \\le \\left(\\mu_{h,t}(\\mathcal B_R^c)\n              \\int\\mathcal W^{2d}\\,d\\mu_{h,t}\\right)^{1/2}=o(1).\n\\]\nThe positive logarithmic cost \\(O_{I,d}(\\sqrt n+n^{11/8} \\ell_n^{\\rm win}+\\log n)\\) is smaller than \\(c n^{45/32}\\). This proves the claimed supremum estimate and the vanishing time integral on the shrinking window. No cutoff remains in either conclusion.",
+        "status": "computed",
+        "checks": [
+          635,
+          636,
+          641,
+          642,
+          643,
+          644,
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 725,
+        "text": "Could one just bound the rate of change of the number part of the squared radius by a constant times its current size plus one? A high oscillator provides a test. Its position and momentum can have tiny opposite values while the restoring force is already of order one.",
+        "status": "computed",
+        "checks": [
+          508,
+          524,
+          607,
+          629,
+          640,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 725,
+        "text": "For this diagnostic only, let \\(n\\) tend to infinity through odd indices in the scalar sector, \\(h=n^{-3}\\). Set \\(v_n\\) to have the single pair \\(q_n=1/\\nu_n,\\ p_n=-1/\\nu_n\\), all others zero. Use the canonical coherent vector centered at \\(v_n\\). These centers vary with \\(h\\). Use the exact \\(K_n\\) at time zero. Denote by \\(Y=2h\\sum_{j\\le n}\\nu_j^2\\mathcal N_j=8A_2\\) the number part of the squared radius.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 725,
+        "text": "At the initial slice \\(Z_A(v_n)^2=2\\), and all fixed exponential moments of \\(Z_A(w)^2\\) are uniformly bounded for small enough \\(h\\), by the initial tilt estimate. Moreover\n\\[\n \\mathbb E_0 Z_A(w-v_n)^2\n \\le C h\\nu_n^2+C h\\sum_{j<n}\\nu_j^2 s_j^2=O(n^{-1})\n\\]\nby the coherent one-mode mean squared error bound and the empty-mode formula. In particular \\(\\langle Y\\rangle_0=2\\) by the Poisson means.",
+        "status": "computed",
+        "checks": [
+          508,
+          520,
+          522,
+          528,
+          607,
+          608,
+          617,
+          629,
+          640,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 725,
+        "text": "The plane gradient square of \\(e_n\\) is \\(n\\) in integral. Indeed the unitary dilation \\(f(r)\\mapsto e^\\tau f(e^\\tau r)\\) preserves the norm. The oscillator form on the eigenfunction is stationary at zero by its eigenvalue equation. The two terms scale by \\(e^{2\\tau},e^{-2\\tau}\\), so each gives \\(\\nu_n/2\\). At the vacuum Hessian and \\(t=0\\) the restricted quadratic symbol for this pair is\n\\[\n v(q,p)=(n q^2+p^2)/2-H q p,\\qquad\n q v_p-p v_q=(1-n)qp+H(p^2-q^2).\n\\]\nThe time derivative of \\((q^2+p^2)/2\\) at \\(p=-q\\) is \\((n-1)q^2\\). The next step checks this leading slope in the actual nonlinear generator.",
+        "status": "computed",
+        "checks": [
+          493,
+          494,
+          520,
+          561,
+          625,
+          628,
+          629,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 726,
+        "text": "The large initial slope survives the interaction terms and the measurement rule. This rules out one simple growth estimate uniform over all these vectors. A steep slope can last for a short time, so it does not by itself imply a large time integral.",
+        "status": "computed",
+        "checks": [
+          524,
+          560,
+          628,
+          629,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 726,
+        "text": "In the derivative of \\(\\langle Y\\rangle\\) at zero every empty mode contributes zero, since its number operator annihilates the initial state. Differentiating the rotation identity gives\n\\[\n \\left.\\partial_t\\langle Y\\rangle\\right|_0\n =2\\nu_n^2\\mathbb E_0[q_n(w) k_{p_n}(w)-p_n(w) k_{q_n}(w)] .\n\\]\nThe sign follows from \\(T_n e^{\\mathrm i\\theta\\mathcal N_n}\\) acting by negative rotation. At fixed \\(h,n\\) differentiation is valid on the initial vector by the gamma bounds, Gaussian initial tails and the field derivative estimates. More explicitly the two-sided radial weight estimate bounds the evolution in a fixed positive exponential number-radius norm. On this space the conjugated generators are bounded uniformly in time and strongly continuous by dominated convergence in the reading representation. The integral equation there agrees with the original one by uniqueness, so number expectations can be differentiated.",
+        "status": "computed",
+        "checks": [
+          508,
+          522,
+          524,
+          525,
+          628,
+          629,
+          635,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 726,
+        "text": "On each fixed \\(Z_A\\)-ball the gradient of \\(k\\) is Lipschitz from oscillator norm to \\(L^2\\), uniformly in \\(n\\) and small \\(h\\). Indeed the product bounds for the radial force apply to differences by replacing one factor at a time. In particular \\(r\\delta e\\) costs \\(C_R Z_A(\\delta w)\\) in \\(L^1,L^2\\), \\(r\\delta j_{\\rm cur}\\) in supremum, and \\(\\delta j_{\\rm cur}\\) in \\(L^1,L^2\\) has the same bound. The tail and derivative identities give it for \\(\\delta V,\\delta V'\\) in supremum using \\(r^2\\delta e\\) there. The gradient grows at most exponentially in \\(Z_A\\) globally on real fields. The initial concentration and higher exponential moments thus replace \\(\\nabla k(w)\\) by \\(\\nabla k(v_n)\\) in mean square with error \\(o(1)\\). The factors \\(\\nu_n q_n(w),\\nu_n p_n(w)\\) converge in mean square to \\(1,-1\\).",
+        "status": "computed",
+        "checks": [
+          493,
+          494,
+          561,
+          617,
+          618,
+          619,
+          636,
+          637,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 727,
+        "text": "The wave height, the integrated slope energy and the current all get small. The second spatial derivative may stay large. The leading part of the force is exactly where that second derivative occurs.",
+        "status": "computed",
+        "checks": [
+          493,
+          494,
+          617,
+          618,
+          637,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 727,
+        "text": "Write \\(s=S_0=\\phi'\\). At \\(v_n\\), \\(\\|\\phi\\|_\\infty+\\|P\\|_1=O(n^{-1/2})\\) by the disk bounds. Also \\(\\|s\\|_2=O(n^{-1/2})\\), \\(\\|P\\|_2=1/(2n)\\), \\(\\|rP\\|_2=O(n^{-1/2})\\). Hence \\(J=O(n^{-1})\\), \\(\\|j_{\\rm cur}\\|_1=O(n^{-1/2})\\), \\(\\|\\lambda-1\\|_\\infty+\\|\\beta\\|_\\infty=o(1)\\) at time zero. Since \\(Z_A(v_n)\\) is bounded, the preceding coefficient estimates bound \\(V,V',\\lambda'\\) in supremum and \\(s,r s\\) there too.",
+        "status": "computed",
+        "checks": [
+          493,
+          494,
+          520,
+          561,
+          617,
+          618,
+          636,
+          637,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 727,
+        "text": "The scalar momentum velocity differs from \\(\\Delta\\phi\\) by \\(o(1)\\) in \\(L^2\\) before projection. Indeed the remainder uses \\((\\lambda-1)\\Delta\\phi,\\lambda's\\), the divergence of \\(VP\\) and \\(H c_h N j_{\\rm cur}\\). Use \\(\\|\\Delta\\phi\\|_2=O(1)\\), \\(\\|P'\\|_2=O(n^{-1/2})\\) and \\(\\|j_{\\rm cur}\\|_2\\le(1+\\|rs\\|_\\infty)\\|P\\|_2\\). The shape velocity tends to zero in \\(L^2\\) since \\(\\|\\beta\\|_2\\le C(\\|\\phi\\|_2+\\|r e\\|_1)=o(1)\\) by \\(\\|rs\\|_2=O(1)\\) and \\(\\|s\\|_2=o(1)\\). Thus \\(k_{q_n}(v_n)=n/\\nu_n+o(1)\\) and \\(k_{p_n}(v_n)=o(1)\\). Substitution yields\n\\[\n \\boxed{\\left.\\partial_t\\langle Y\\rangle\\right|_0=2n+o(n).}\n\\]\nThis excludes a bound \\(\\partial_t\\langle Y\\rangle\\le C(1+\\langle Y\\rangle)\\) uniform over these centers and sizes. The regularity constants of the centers are not uniform.",
+        "status": "computed",
+        "checks": [
+          493,
+          494,
+          561,
+          617,
+          618,
+          637,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 727,
+        "text": "Failure of a bound with constants allowed to depend on a single fixed regular center is \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 728,
+        "text": "A short-time estimate is useful only if its starting conditions can be supplied. Here we use the exact starting distribution twice. Assuming that this same distribution returns at each step would change the problem.",
+        "status": "computed",
+        "checks": [
+          607,
+          632,
+          633,
+          639,
+          641,
+          643,
+          644,
+          645,
+          646,
+          647,
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 728,
+        "text": "The proof pays for growth by decreasing the exponent of \\(F\\) at rate proportional to \\(n\\). On a fixed interval the final exponent is too small to exclude \\(X_2\\) of size \\(\\sqrt m\\). The low-mode estimate also loses its small ratio \\(n^{-3/32}n|t|\\). Iteration would require controlling new initial tilted norms with the initial exponent restored. The weighted activation theorem does not supply that information. The slope example explains why a direct uniform differential inequality for the bare number cost faces a separate obstacle. A uniform bound in (T) for the unnormalized component with \\(L_2>M\\) for some fixed \\(M\\) would suffice by the proved triangle inequality.",
+        "status": "computed",
+        "checks": [
+          508,
+          607,
+          632,
+          633,
+          636,
+          639,
+          640,
+          641,
+          642,
+          643,
+          644,
+          645,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 728,
+        "text": "\\textbf{Opposite signs.} For the indicated oscillator pair, the classical quadratic symbol gives initial slope \\(2(n-1)\\) for \\(\\nu_n^2(q^2+p^2)\\). The line \\(2n\\) is the leading term proved for the nonlinear generator. Only odd scalar indices are used. These are analytical guides, without simulated nonlinear data. Checks 625, 646 and 647.",
+        "figure": "moment-slope",
+        "tikz": "\\begin{tikzpicture}[x=.66cm,y=.14cm,font=\\sffamily\\small]\n\\draw[slate,->](0,0)--(12.1,0)node[right]{mode \\(n\\)};\n\\draw[slate,->](0,0)--(0,26)node[above right]{initial slope};\n\\foreach \\x in {1,3,5,7,9,11}{\\node[below]at(\\x,0){\\x};}\n\\foreach \\y in {10,20}{\\node[left]at(0,\\y){\\y};}\n\\draw[sea,very thick](1,2)--(11,22)node[right]{\\(2n\\)};\n\\draw[rust,dashed,thick](1,0)--(11,20);\n\\foreach \\x in {1,3,5,7,9,11}{\\fill[rust](\\x,{2*\\x-2})circle(2pt);}\n\\node[rust,right]at(10.9,17){\\(2(n-1)\\)};\n\\end{tikzpicture}",
+        "status": "computed",
+        "checks": [
+          625,
+          646,
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 728,
+        "text": "\\textbf{Remaining task.} For the unchanged law, a uniform estimate of the space and time integrals of \\(\\mathcal W^d |T_n1_{\\{L_2>M\\}}\\Phi|^2\\) for every fixed \\(d\\) and some fixed \\(M\\) is \\textbf{NOT COMPUTED}. The necessity of (T) for recovery is also \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 729,
+        "text": "The checks include the factors in a rotation, the cost of an occupied oscillator and the powers that decide whether a rare event can be ignored. The proofs handle infinitely many possible inputs. Testing examples alone cannot do that.",
+        "status": "computed",
+        "checks": [
+          631,
+          632,
+          633,
+          634,
+          635,
+          636,
+          637,
+          638,
+          639,
+          640,
+          641,
+          642,
+          643,
+          644,
+          645,
+          646,
+          647,
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 729,
+        "text": "631 / Occupation blocks / 900",
+        "status": "computed",
+        "checks": [
+          631
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "632 / Activation and powers / 231",
+        "status": "computed",
+        "checks": [
+          632
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "633 / Excess occupation / 225",
+        "status": "computed",
+        "checks": [
+          633
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "634 / Radius fluctuations / 450",
+        "status": "computed",
+        "checks": [
+          634
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "635 / Weighted generator / 903",
+        "status": "computed",
+        "checks": [
+          635
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "636 / Band estimates / 228",
+        "status": "computed",
+        "checks": [
+          636
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "637 / Transport product / 225",
+        "status": "computed",
+        "checks": [
+          637
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "638 / Angle factors / 906",
+        "status": "computed",
+        "checks": [
+          638
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "639 / Gamma tilt / 225",
+        "status": "computed",
+        "checks": [
+          639
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "640 / Radial second moment / 228",
+        "status": "computed",
+        "checks": [
+          640
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "641 / Moving exponent / 231",
+        "status": "computed",
+        "checks": [
+          641
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "642 / Two escape thresholds / 234",
+        "status": "computed",
+        "checks": [
+          642
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "643 / Norm transfer / 228",
+        "status": "computed",
+        "checks": [
+          643
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "644 / Rare-event bound / 228",
+        "status": "computed",
+        "checks": [
+          644
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "645 / Exponential and time powers / 228",
+        "status": "computed",
+        "checks": [
+          645
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "646 / Quadratic derivative / 225",
+        "status": "computed",
+        "checks": [
+          646
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "647 / Opposite signs / 225",
+        "status": "computed",
+        "checks": [
+          647
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "648 / Rare number vector / 678",
+        "status": "computed",
+        "checks": [
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 729,
+        "text": "The integer program gave 6,798 new comparisons and 777,050 total per language. The six implementations execute the same scalar operations. Additional Wolfram tests include the exponential conjugation, gamma integrals, radial eigenfunctions, angular shifts, exponent comparisons and limiting costs. These tests check algebra within the derivations. The uniform estimates are analytical. No time integrator was used.",
+        "status": "cited",
+        "reference": "Calculation object 2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "source_page": "Checks 631 through 648 and rerun of 1 through 630"
+      },
+      {
+        "page": 729,
+        "text": "Numerical evolution of a particular wave and the full fixed-interval assertion are \\textbf{NOT COMPUTED}.",
+        "status": "assumed"
+      },
+      {
+        "page": 730,
+        "text": "The earlier work gave a test sufficient for recovery. Here I separated the cost of entering a mode from the cost of many quanta in it. I used different weights on the lower and higher modes to bound the entire test for a short time. The comparison never replaces the physical evolution.",
+        "status": "computed",
+        "checks": [
+          524,
+          607,
+          630,
+          631,
+          632,
+          633,
+          641,
+          642,
+          643,
+          644,
+          645,
+          647,
+          648
+        ],
+        "commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+        "kind": "deduction from checked identities"
+      },
+      {
+        "page": 730,
+        "text": "Parent \\texttt{ee5bd7ebac233cd9433e184c29ca03504cb2f807}.\\newline Calculation object \\texttt{2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d}. Checks 491 through 514 give the equations, norms and coherent input. Checks 519 through 543 fix the inclusion law and oscillator bounds. Checks 559 through 584 give the force and ordering. Checks 606 through 630 give the prefix comparison, radial identities and criterion (T). The activation bound, occupation reduction, two scale estimates and slope test are deductions here.",
+        "status": "cited",
+        "reference": "Prior edition and local calculation object",
+        "source_page": "Parent ee5bd7ebac233cd9433e184c29ca03504cb2f807 and snapshot 2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d"
+      },
+      {
+        "page": 730,
+        "text": "The symbols \\(X_b\\) are reading costs, \\(A_b,L_b\\) are number costs and \\(B_h\\) counts active modes with weights. \\(K_n\\) is the prescribed prefix generator and \\(K^R\\) an auxiliary comparison. \\(R\\) limits \\(X_{3/2}\\) only in the comparison. \\(F,G\\) are diagonal weights. \\(D_{\\rm num}\\) centers the radius and is distinct from the integrated current \\(D_t\\). \\(H\\) is the expansion rate.",
+        "status": "assumed",
+        "kind": "definition"
+      },
+      {
+        "page": 730,
+        "text": "I split a symbolic exponential inequality that did not simplify into two rational bounds. I corrected the exponent label and distinguished angular factors, the radial second moment, the derivative of half the squared radius and the two number costs. I tested both rare costs separately and specified the unnormalized component and the unbounded number sums. I clarified the one-mode error about the center and the classical slope in the plot. I aligned the check lists and separated the proved reduction from the open uniform estimate. The activity record includes assignments and replies by /root/terminology, /root/record\\_audit and /root/master\\_audit.",
+        "status": "cited",
+        "reference": "Correction record",
+        "source_page": "Local checks and independent review replies"
+      },
+      {
+        "page": 730,
+        "text": "Run \\texttt{source my-venv/bin/activate} and \\texttt{make verify} at the root. The integer program from \\texttt{checks/program.py} feeds Rust via Cargo build and run with \\texttt{checks/rust/Cargo.toml}, C via CMake, C++, Python, Ruby and the local Wolfram kernel. Then run \\texttt{python scripts/documents.py --write}, \\texttt{make build} and \\texttt{make check}.",
+        "status": "cited",
+        "reference": "Local execution",
+        "source_page": "Makefile, scripts/verify.sh and scripts/documents.py"
       }
     ],
     "quantum-gravity": [
@@ -97939,7 +101030,7 @@
         "source_page": "Repository organization",
         "section": "Context Builder",
         "page": 1,
-        "text": "A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the cylinder models on pages 268–620. The eight studies below preserve zero-Lambda controls."
+        "text": "A proposed research context on loops, spinors and gravitation for use with OpenAI and Anthropic models. For positive Lambda see pages 85–102 and the cylinder models on pages 268–646. The eight studies below preserve zero-Lambda controls."
       },
       {
         "status": "cited",
@@ -98056,23 +101147,23 @@
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Proposed context, pages 1–620 and master provenance, pages 334–704",
+        "source_page": "Proposed context, pages 1–646 and master provenance, pages 334–730",
         "section": "Reading paths",
         "page": 2,
-        "text": "**For Advanced Placement students.** Try the table on page 2, the graphs on page 4 and the two trees on page 5. Follow the square on page 26. For gravity, start with the revised model table on page 85 and the two horizons on page 87. For the quantum cylinder, start on page 268 and compare pages 288, 305, 324, 346, 362, 380, 399, 419, 439, 464, 487, 509, 534, 566 and 592."
+        "text": "**For Advanced Placement students.** Try the table on page 2, the graphs on page 4 and the two trees on page 5. Follow the square on page 26. For gravity, start with the revised model table on page 85 and the two horizons on page 87. For the quantum cylinder, start on page 268 and compare pages 288, 305, 324, 346, 362, 380, 399, 419, 439, 464, 487, 509, 534, 566, 592 and 621."
       },
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Proposed context, pages 1–620 and master provenance, pages 334–704",
+        "source_page": "Proposed context, pages 1–646 and master provenance, pages 334–730",
         "section": "Reading paths",
         "page": 2,
-        "text": "**For graduate students.** Pages 3–24 cover loops, translations and the no-go results. Pages 25–58 develop Loom and pages 59–84 give field calculations and corrections. Compare the eight positive-Lambda studies on pages 85–102 with their zero-Lambda controls on pages 103–267. The cylinder sequence covers fixed resolution (268–287), the sharp limit (288–304), the field Hamiltonian (305–323), finite-time evolution (324–345), a lower bound (346–361), prescribed binding (362–379), a moving canonical frame (380–398), tests of representation and ordering (399–418), unitary evolution between Hilbert spaces (419–438), selected trajectories and a counterexample (439–463), convergence from initial data alone (464–486), two spatial limits at fixed Planck scale (487–508), trajectory recovery with one random initial displacement under a Hessian condition (509–533), undisplaced recovery for explicit two-polarization waves on a short interval (534–565), a revised quantization for every regular center (566–591), and the unchanged law with a finite-mode theorem, a full vacuum result and a conditional extension to regular centers (592–620). The master records the revisions on pages 334–704."
+        "text": "**For graduate students.** Pages 3–24 cover loops, translations and the no-go results. Pages 25–58 develop Loom and pages 59–84 give field calculations and corrections. Compare the eight positive-Lambda studies on pages 85–102 with their zero-Lambda controls on pages 103–267. The cylinder sequence covers fixed resolution (268–287), the sharp limit (288–304), the field Hamiltonian (305–323), finite-time evolution (324–345), a lower bound (346–361), prescribed binding (362–379), a moving canonical frame (380–398), tests of representation and ordering (399–418), unitary evolution between Hilbert spaces (419–438), selected trajectories and a counterexample (439–463), convergence from initial data alone (464–486), two spatial limits at fixed Planck scale (487–508), trajectory recovery with one random initial displacement under a Hessian condition (509–533), undisplaced recovery for explicit two-polarization waves on a short interval (534–565), a revised quantization for every regular center (566–591), the unchanged law with a finite-mode theorem, a full vacuum result and a conditional extension to regular centers (592–620), and moment estimates for that law (621–646). The last chapter controls high-mode activation on fixed intervals and the full moment test on shrinking intervals. The master records the revisions on pages 334–730."
       },
       {
         "status": "cited",
         "reference": "Context Builder repository",
-        "source_page": "Proposed context, pages 1–620 and master provenance, pages 334–704",
+        "source_page": "Proposed context, pages 1–646 and master provenance, pages 334–730",
         "section": "Reading paths",
         "page": 2,
         "text": "[Master provenance](docs/MASTER-provenance.md)  ·  [PDF](docs/MASTER-provenance.pdf)  ·  [LaTeX source](docs/MASTER-provenance.tex)  ·  [Claims ledger](checks/evidence/claims.json)  ·  [Recorded results](checks/evidence/run.txt)"
@@ -98575,7 +101666,7 @@
   "positive_lambda": {
     "controls_at": "292e4598e551fdb31ca0b813d7938055f88056cb",
     "calculation_commit": "f04ec9062d6c01727ce349569735bf3af5dda4df",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       85,
       102
@@ -98606,7 +101697,7 @@
   "nonlinear_cylinder": {
     "parent": "10e3aa617f804d963569148c9132862b11533d5d",
     "calculation_commit": "14550ba6acebe2b0fee691e69f0f92a0b8680ef4",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       268,
       287
@@ -98645,7 +101736,7 @@
   "sharp_limit": {
     "parent": "5ef1469d922dde65c35134c686fd39c53c005232",
     "calculation_commit": "499c141e58abd4d6285bc943f67894bdb1efe178",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       288,
       304
@@ -98679,7 +101770,7 @@
   "field_model": {
     "parent": "856a47044dbf56646fe417bd46665ff6e0e02aef",
     "calculation_commit": "992bd2bdc40cfc06a49f12d1441e486010450d37",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       305,
       323
@@ -98714,7 +101805,7 @@
   "finite_model": {
     "parent": "578c779f7ea03d9c6775ed5104ca1cf6bcbf070c",
     "calculation_commit": "5f03cc88c6dbb5c450a8e4949219d9a31f4d52c9",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       324,
       345
@@ -98749,7 +101840,7 @@
   "floor_model": {
     "parent": "2b29ea7ec72a4a2faa8d9487550ba165ed9b689d",
     "calculation_commit": "bdd5e858ebf359d7c574d3772d8ff276f662ac16",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       346,
       361
@@ -98780,7 +101871,7 @@
   "ground_model": {
     "parent": "83120958328cf6a3a81878cd772b3fa7b7ea0c00",
     "calculation_commit": "7ad66690307fc311619657c3f33a03b9d3499bf4",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       362,
       379
@@ -98811,7 +101902,7 @@
   "frame_model": {
     "parent": "b3f076928a2a36453fcbe488a1a2c4e84f99ba52",
     "calculation_commit": "245643574453c566c7641897171caf1e0d131923",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       380,
       398
@@ -98845,7 +101936,7 @@
   "quant_model": {
     "parent": "52393ddef2ad85d6678d7f490659d66f6fc8b9f4",
     "calculation_commit": "2469bbd5c58450cd134f2fca537ca6d5e8c110d8",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       399,
       418
@@ -98880,7 +101971,7 @@
   "fiber_model": {
     "parent": "88718ea19176f85a0e7f2ae3b54f3b5d33f7c2e5",
     "calculation_commit": "4c9cef20e69b6e9885c7ecae6b6db67ef1c7f6b0",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       419,
       438
@@ -98915,7 +102006,7 @@
   "path_model": {
     "parent": "4b25cb478cc5a4af861a14468fa94e395909215b",
     "calculation_commit": "351588717c7cde8a480df99d4463b9282c854027",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       439,
       463
@@ -98954,7 +102045,7 @@
   "slice_model": {
     "parent": "180b2e88911112515340a32faef1adcedf90c9b1",
     "calculation_commit": "81f09be1c297a7a952a10a0a2dd1ce9bbc76e9c9",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       464,
       486
@@ -98993,7 +102084,7 @@
   "fixed_model": {
     "parent": "987f9792e84af73d167c11aaf84016ed8eae3938",
     "calculation_commit": "e009f95af8b5a3ff87bbf08a0750376557ce1bba",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       487,
       508
@@ -99030,7 +102121,7 @@
   "launch_model": {
     "parent": "07b8ab475bc4a5fd55af7b762459f27e087dd603",
     "calculation_commit": "1eb9da147263cbe1c5f3bf365c3ecca560c23fed",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       509,
       533
@@ -99067,7 +102158,7 @@
   "single_model": {
     "parent": "74807e22c7bbb78aa4e60bd4f5164d9297c517e3",
     "calculation_commit": "b23f8c6ee3c5acab5310f81dea919149d8ce0dc6",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       534,
       565
@@ -99108,7 +102199,7 @@
   "regular_model": {
     "parent": "6095fa912da7c90214b692766d52016d12b557a1",
     "calculation_commit": "00d516923d1fcca4308c3be7bbba6cddb3b92239",
-    "reverified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       566,
       591
@@ -99144,6 +102235,7 @@
   "bare_model": {
     "parent": "fcf58c4e453817e562370bdf0f803462c738b707",
     "calculation_commit": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "reverified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "proposal_pages": [
       592,
       620
@@ -99180,9 +102272,41 @@
       "630": 225
     }
   },
+  "moment_model": {
+    "parent": "ee5bd7ebac233cd9433e184c29ca03504cb2f807",
+    "calculation_commit": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
+    "proposal_pages": [
+      621,
+      646
+    ],
+    "master_pages": [
+      705,
+      730
+    ],
+    "checks": {
+      "631": 900,
+      "632": 231,
+      "633": 225,
+      "634": 450,
+      "635": 903,
+      "636": 228,
+      "637": 225,
+      "638": 906,
+      "639": 225,
+      "640": 228,
+      "641": 231,
+      "642": 234,
+      "643": 228,
+      "644": 228,
+      "645": 228,
+      "646": 225,
+      "647": 225,
+      "648": 678
+    }
+  },
   "gravity_integration": {
     "source_commit": "292e4598e551fdb31ca0b813d7938055f88056cb",
-    "verified_in": "7505d84ceb01e679d5e717eabcb278402a7b0ec5",
+    "verified_in": "2bbfec5da6e7d7a37fc69dd3ea08709e5e619b5d",
     "comparisons_per_language": 94472,
     "editions": [
       {

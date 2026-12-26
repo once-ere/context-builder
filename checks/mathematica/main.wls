@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,630];
+  counts=ConstantArray[0,648];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,630}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,648}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -4263,5 +4263,61 @@ Module[{q,p,t,n,k,s,x,y,v,u,w,z,m},
  require[Limit[n/(1+t^2 n^2),t->0]==n];
  Do[require[Integrate[x^(k+1)Exp[-x]/k!,{x,0,Infinity}]==k+1],{k,0,6}];
  require[FullSimplify[(1-t)x^2+t y^2-((1-t)x+t y)^2==t(1-t)(x-y)^2]]];
+(* 631--633. Conjugate the energy matrix by the exponential of an occupation projection. Integrate the
+   transition tail. Sum the coherent occupations and split at j. *)
+Module[{a,b,c,d,s,t,n,m,k,l,x,u,z,w,r,q},
+ require[FullSimplify[DiagonalMatrix[{1,Exp[s]}].{{a,b},{c,d}}.DiagonalMatrix[{1,Exp[-s]}]-{{a,b},{c,d}}==
+    {{0,(Exp[-s]-1)b},{(Exp[s]-1)c,0}}]];
+ require[FullSimplify[Integrate[x^(-7/2),{x,m,Infinity},Assumptions->m>0]==2/(5 m^(5/2)),m>0]];
+ require[FullSimplify[Sum[Exp[-l]l^k/k!,{k,1,Infinity}]==1-Exp[-l],l>0]];
+ require[Limit[n^(3/8)(n^(1/2))^(-5/2),n->Infinity]===0];
+ require[Limit[n^(-3)Sum[k^3,{k,1,m}]/.m->Sqrt[n],n->Infinity]===0];
+ require[FullSimplify[Min[k,m]+Max[k-m,0]==k,k>=0&&m>=0]]];
+(* 634--635. Gamma square-root tails, conjugation speed and the
+   bound for a rough moment on a time of order (log n)/n. *)
+Module[{r,t,n,m,s,v,u,d,h,z},
+ require[FullSimplify[D[v^2-1-2Log[v]-(v-1)^2,v]==2(1-1/v),v>0]];
+ require[FullSimplify[(v^2-1-2Log[v]-(v-1)^2)/.v->1]==0];
+ require[FullSimplify[Integrate[Exp[-(1-t)r],{r,0,Infinity},Assumptions->0<t<1]==1/(1-t),0<t<1]];
+ require[FullSimplify[Sqrt[n]*h^(-5/8)/n/.h->n^(-3),n>0]==n^(11/8)];
+ require[Limit[n^(11/8)Log[n]/n^(23/16),n->Infinity]==0]];
+(* 636--638. Radial bounds, product rule, and angular continuation
+   in the anti-holomorphic convention with the list atom retained. *)
+Module[{a,q,p,z,c,b,r,l,v,s,j,n,t,u,m,f,g,x,k},
+ require[FullSimplify[Integrate[r^(-3),{r,Sqrt[j],Infinity},Assumptions->j>0]==1/(2j),j>0]];
+ require[FullSimplify[Sum[(2^k)^(-1/2),{k,0,Infinity}]==1/(1-1/Sqrt[2])]];
+ require[Expand[D[r b[r]p[r],r]-r b[r]p'[r]-b[r]p[r]-r b'[r]p[r]]===0];
+ require[Expand[D[r^2 f[r]^2,r]-2r f[r]^2-2r^2 f[r] f'[r]]===0];
+ require[FullSimplify[Exp[I (b-a) (t+I s)]==Exp[s(a-b)] Exp[I (b-a)t]]];
+ require[FullSimplify[Cos[I s]+I Sin[I s]==Exp[-s]]];
+ require[FullSimplify[Cos[I s]-I Sin[I s]==Exp[s]]]];
+(* 639--645. Tilt inequalities, radial second moment, moving exponent,
+   choice of scales and two rare-event error bounds. *)
+Module[{j,k,x,n,m,h,a,b,t,s,w,l,d,r,f,g,v,z,c},
+ require[FullSimplify[D[2x+Log[1-x],x]>=0,0<=x<=1/2]];
+ (* Prove exp(x)<=1/(1-x)<=1+2x by two rational tests. *)
+ require[FullSimplify[D[-Log[1-x]-x,x]>=0,0<=x<=1/2]];
+ require[FullSimplify[1+2x>=1/(1-x),0<=x<=1/2]];
+ Do[require[FullSimplify[Integrate[r^k Exp[-r+(x r)]/k!,{r,0,Infinity},Assumptions->0<x<1]==
+                   (1-x)^(-k-1),0<x<1]],{k,0,5}];
+ require[FullSimplify[D[Exp[-a n t],t]==-a n Exp[-a n t]]];
+ require[FullSimplify[Integrate[n^2 Exp[-a n t],{t,0,Infinity},Assumptions->n>0&&a>0]==n/a,n>0&&a>0]];
+ h=n^-3;m=n^(7/8);
+ require[FullSimplify[1/(h m^(3/2))==n^(27/16)&&m^(3/4)n^(1/4)/n==n^(-3/32),n>0]];
+ require[FullSimplify[Sqrt[m]/(h n^2)==n^(23/16),n>0]];
+ require[Limit[n^4 Exp[-n^(45/32)],n->Infinity]==0];
+ require[Limit[Exp[n^(11/8)Log[n]-n^(45/32)],n->Infinity]==0];
+ require[Limit[Log[n]Exp[Sqrt[Log[n]]]/n,n->Infinity]===0];
+ require[FullSimplify[Integrate[t^k Exp[-t],{t,0,Infinity},Assumptions->k>0]==Gamma[1+k],k>0]]];
+(* 646--648. Oscillator virial identity on scalar radial modes,
+   opposite-phase slope, and sparse large occupation counterexample. *)
+Module[{q,p,j,k,r,f,v,b,z,h,n,x,t},
+ Do[f= Sqrt[2]Exp[-r^2/2] LaguerreL[k,r^2];
+   require[Integrate[r D[f,r]^2,{r,0,Infinity}]==2k+1],{k,0,4}];
+ v=(j q^2+p^2)/2-b q p;
+ require[Expand[(q D[v,p]-p D[v,q])/.p->-q]==Expand[(j-1)q^2]];
+ require[Limit[2(n-1)/n,n->Infinity]===2];
+ require[FullSimplify[(2 n^(-3)n^2 n^4)/n==2 n^2,n>0]];
+ require[Limit[(1-1/n)+Exp[t]/n,n->Infinity]==1]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

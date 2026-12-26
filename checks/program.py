@@ -7136,4 +7136,92 @@ for x,y,a,b in product(ts,ts,tp,tp):
     # two-point integral version of the Cauchy--Schwarz margin.
     check(630,(a+b)*(a*x*x+b*y*y)-(a*x+b*y)*(a*x+b*y),
           a*b*(x-y)*(x-y))
+# 631--648. Exact positive-inclusion law at n=floor(h^(-1/3)).
+# The same scalar instructions are used for all six implementations.
+# In cleared identities a,b are positive, x,y are signed.
+for x,y,a,b in product(ts,ts,tp,tp):
+    # 631. Split an energy block into the two occupation sectors.
+    # Conjugation by diag(1,a/b), common denominator a b.
+    M0=[[x,y],[y,b]]
+    check(631,add(mul(diag([b,a]),M0,diag([a,b])),scale(-a*b,M0)),
+          [[0,b*(b-a)*y],[a*(a-b)*y,0]])
+    # 632. Positive mode count for two independent Bernoulli trials
+    # a/d,b/d and formal exponential factors x and y.
+    d=a+b
+    check(632,(d+a*(x-1))*(d+b*(y-1)),
+          (d-a)*(d-b)+a*x*(d-b)+b*y*(d-a)+a*b*x*y)
+    # 633. Split a number k at the cost j, with k=a+b, j=a.
+    check(633,a*a*(a+b)-a*a*b,a*a*a)
+    # 634. Condition on inclusion. Gamma density shape k+1,
+    # quadratic comparison for the upper and lower square-root tails.
+    check(634,(a+b)*(a+b)-a*a-2*a*b,b*b)
+    check(634,(a-b)*(a-b)-a*a+2*a*b,b*b)
+    # 635. For maps T,D, check the exact two-sided weight identity
+    # with K=T^*DT. Formal weight A on number, B on readings.
+    T0=[[x,b],[a,y]];M0=diag([a,b])
+    A0=diag([a,b]);A1=diag([b,a])
+    B0=diag([b,a]);B1=diag([a,b])
+    check(635,mul(transpose(mul(B1,T0,A0)),M0,mul(B0,T0,A1)),
+          scale(a*b,mul(A0,transpose(T0),M0,T0,A1)))
+    # 636. Cauchy bounds for a plane component on one spectral block.
+    # Split into a disk and a tail. Test the weighted square margin.
+    check(636,(a*a+b*b)*(x*x+y*y)-(a*x+b*y)*(a*x+b*y),(a*y-b*x)*(a*y-b*x))
+    # 637. In V'p = beta p + beta' rp, beta=x and beta'=y.
+    check(637,b*(x+a*y),b*x+y*(a*b))
+    # 638. Pair-angle change c=q+ip -> z c, d=q-ip -> d/z,
+    # z=exp(-eta). A contributing angular monomial has c degree
+    # minus d degree equal to column occupation minus row occupation.
+    # Here test off-diagonal row/column factors after clearing denominators.
+    check(638,mul(diag([a,b]),[[x,y],[b,x]],diag([b,a])),
+          [[a*b*x,a*a*y],[b*b*b,a*b*x]])
+    # 639. For t=a/d and a unit gamma variable, the excess
+    # of its tilt (1-t)^-1 over one is t/(1-t). At zero
+    # occupation replace inclusion by x^2/d^2 and add the atom.
+    check(639,x*x*d+(d*d-x*x)*b,d*d*b+x*x*a)
+    # 640. h n^2 F is the contribution of occupied levels to X_2/2,
+    # apart from the additive one and the partial vacuum atom.
+    check(640,a*a*(b+1)-a*a,a*a*b)
+    # 641. Absorb the variable weighted number term. A differentiated
+    # weight contributes -2ab x^2 against +ab x^2 plus a scalar y.
+    check(641,-2*a*b*x*x+a*b*(x*x+y),a*b*(y-x*x))
+    # 642. On j>m the cost j^2 is j^(3/2) times sqrt(j).
+    # Take j=(a+b)^2, m=a^2, and check the surplus independently.
+    check(642,d*d*d*d-a*d*d*d,b*d*d*d)
+    # 643. Norm transfer and comparison for a rare event.
+    check(643,2*(x*x+y*y)-(x+y)*(x+y),(x-y)*(x-y))
+    # 644. Cauchy on the exceptional part and the squared moment.
+    check(644,(x*x+y*y)*(a*a+b*b)-(x*a+y*b)*(x*a+y*b),(x*b-y*a)*(x*b-y*a))
+    # 645. For positive d and nonnegative x^2, test the margin
+    # in t <= (t^2+1)/2 with t=x^2/d. This is the absorption
+    # used in controlling far exponential weights.
+    check(645,x*x*x*x+d*d-2*d*x*x,(x*x-d)*(x*x-d))
+    # 646. Virial probe for the vacuum Hessian. Frequency squared j=a,
+    # H=b. Differentiate the squared pair radius divided by two.
+    # Multiply by 2 j^2 for X_2, or 2 nu_j^2 = 8 j^2 for Z_A^2.
+    check(646,x*(y-b*x)-y*(a*x-b*y),(1-a)*x*y+b*(y*y-x*x))
+    # 647. Test a pure pair (x,-x) at frequency squared a.
+    # The H terms cancel. Check the derivative on the whole pair.
+    check(647,x*(-x-b*x)+x*(a*x+b*x),(a-1)*x*x)
+    # 648. Rare event with prob. 1/a, k=a^4, h=a^-3, j=a.
+    # Verify (2 h j^2 k)/a=2 a^2 and h j^3/a=1/a,
+    # by clearing denominators on these distinct costs.
+    k=a*a*a*a
+    check(648,[2*a*a*k,a*a*a,2*a*a*k-a*a*a],
+          [2*(a*a*a)*(a*a*a),a*(a*a),a*a*a*(2*a*a*a-1)])
+# Exponents in units of 1/16, h comparable to n^(-3).
+for x in tp:
+    check(632,[(6-20)*x,(-48+32)*x],[-14*x,-16*x])
+    check(635,(8+30-16)*x,22*x)
+    check(636,(16-12)*x,4*x)
+    # Full s=3/2 symbol difference and s=2 tangent before size factors.
+    check(638,[(4-12)*x,-2*8*x],[-8*x,-16*x])
+    check(640,(-48+3*16)*x,0)
+    check(641,[(48-32)*x,(48-16-16)*x],[16*x,16*x])
+    # Low cutoff n^(7/8). Double these exponents to handle quarters.
+    check(642,[(96-42)*x,(8+21-32)*x,(32+14)*x],[54*x,-3*x,46*x])
+    check(643,(23-22)*x,x)
+    check(644,(22-23)*x,-x)
+    check(645,(16-2*8)*x,0)
+    # Divide the rare radial expectation by n^2 in this exponent.
+    check(648,(-48+32+64-48)*x,0)
 stream.close()
