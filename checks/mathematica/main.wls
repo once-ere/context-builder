@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,558];
+  counts=ConstantArray[0,584];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,558}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,584}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -4028,5 +4028,98 @@ Module[{n,k,h,x,r,v,m,d,s,t,y,q,b,a,g,z,f,pair},
       {Sqrt[h]n^(5/8)n^3,-27/8},{h^(-9/8)(n^3)^(-6),-9/4},
       {h^(-1/2)n^-2 Sqrt[n^-11],-1/2},{Sqrt[n^-10],-5},
       {n^(3/2)n^-2,-1/2},{h^(-1/8)n^(-2),-1/4}}}]];
+(* 559--562. Direct tests of the normalized initial packet, current
+   response, radial lift, and analytic majorant in a decreasing strip. *)
+Module[{x,r,q,w,h,p,u,a,b,k,t,s,j,v,c,d,g,f,y,m,n},
+ require[Simplify[Exp[-(x-x)^2/(4h)]==1,h>0]];
+ require[FullSimplify[Limit[Exp[-n^(3/2)/16],n->Infinity]===0]];
+ require[FullSimplify[D[ArcTan[Sqrt[t] x]/Sqrt[t],x]==1/(1+t x^2),t>0]];
+ require[Expand[(a+b x)+(c-1)b x-(a+c b x)]===0];
+ require[Simplify[D[r q[r],r]-q[r]==r q'[r]]];
+ require[Simplify[(D[r^2 w[r],r])/r^2==w'[r]+2w[r]/r]];
+ require[FullSimplify[Integrate[r Exp[-r],{r,x,Infinity},Assumptions->x>0]==(1+x)Exp[-x],x>0]];
+ require[Limit[(1+1/k)^k,k->Infinity]===E];
+ require[FullSimplify[(1/k) (k+1) (1+1/k)^(k-1)==(1+1/k)^k,k>0]];
+ (* The Catalan majorant solves b=Ct/(1-A b). *)
+ f=(1-Sqrt[1-4a b t])/(2a);
+ require[FullSimplify[f(1-a f)==b t,a>0&&b>0&&0<t<1/(4a b)]]];
+(* 563--565. Generate the radial polynomial for l=0,1 from angular
+   integration. Integrate the polynomial moments of the initial data.
+   x is radius squared and t is the mixture variable. *)
+Module[{x,y,r,k,l,t,m,u,v,s,a,b,c,g,j,d},
+ Do[
+   g=Sum[(-1)^(k-j) x^j/((k-j)!j!(j+l)!),{j,0,k}];
+   require[Expand[g-(-1)^k LaguerreL[k,l,x]/(k+l)!]===0];
+   c=CoefficientList[Expand[(-1)^k LaguerreL[k,l,x]],x];
+   require[FullSimplify[Sum[c[[j+1]](j+l)! u^(k-j),{j,0,k}]==
+             (k+l)!/k! (1-u)^k]];
+   require[FullSimplify[Integrate[Cos[t]^l Cos[t]^(2k+l),{t,0,2Pi}]/(2Pi)==
+         (2k+l)!/(2^(2k+l)k!(k+l)!) ]],
+   {l,0,1},{k,0,6}];
+ require[FullSimplify[Integrate[Exp[-u x],{x,0,Infinity},Assumptions->u>0]==1/u,u>0]];
+ require[Expand[-x^2/2+y^2/2+Sqrt[2](a x-b y)-(a^2-b^2)/2+
+         (x-Sqrt[2] a)^2/2-((a^2+b^2)/2+y^2/2-Sqrt[2] b y)]===0];
+ require[FullSimplify[1/(4t)+4k t-2Sqrt[k]==(4Sqrt[k]t-1)^2/(4t),k>0&&t>0]];
+ require[Limit[(Log[(1-2t)/(1+2t)]+4t)/t^3,t->0]==-16/3];
+ require[FullSimplify[k^(l/2) (k^(-1/2))^(l-3/2) k^(-3/4)==1,k>0&&Element[l,Reals]]];
+ require[Limit[k^3 Exp[-2Sqrt[k]],k->Infinity]===0]];
+(* 566--568. Independent normalized number-basis matrix check with
+   radical entries. s is an inclusion amplitude. Keep levels 0 through 4
+   below the upper edge after composing the factors. *)
+Module[{s,x,y,d,a,b,c,t,k,m,l,u,z,r,j,p,q,w,f,g,v,n,lo,hi,keep,df},
+ lo=Table[If[j==k+1,Sqrt[k]If[k==1,s,1],0],{k,1,8},{j,1,8}];
+ hi=Transpose[lo];q=lo+hi;p=I(hi-lo);
+ r=DiagonalMatrix[{s^2,2-s^2,1,1,1,1,1,1}];
+ keep[u_]:=Take[u,5,5];
+ require[Simplify[keep[q.p-p.q-2I r]==ConstantArray[0,{5,5}]]];
+ Do[
+   (* <m|a^b abar^c|l> from angular cancellation and the radial
+      moment. Both input and output vacuum coefficients carry s. *)
+   df[b_,c_]:=If[m+b==l+c,(m+b)!/Sqrt[m!l!]If[m==0,s,1]If[l==0,s,1],0];
+   require[Simplify[(q.q+r)[[1+m,1+l]]==df[2,0]+2df[1,1]+df[0,2]]];
+   require[Simplify[(p.p+r)[[1+m,1+l]]==-df[2,0]+2df[1,1]-df[0,2]]];
+   require[Simplify[((q.p+p.q)/2)[[1+m,1+l]]==I(df[0,2]-df[2,0])]],
+    {m,0,4},{l,0,4}];
+ (* x and y stand for alpha and its conjugate with independent
+    formal derivatives. The extra ladder x-d/dy raises the index. *)
+ Do[
+   f=Nest[Function[g,Expand[x g-D[g,y]]],y^m,k];
+   require[Expand[D[f,x]-If[k==0,0,k Nest[Function[g,Expand[x g-D[g,y]]],y^m,k-1]]]===0];
+   require[Expand[y f-Nest[Function[g,Expand[x g-D[g,y]]],y^(m+1),k]-D[f,x]]===0],
+   {m,0,5},{k,0,4}]];
+(* 569--577. Algebra of graph estimates, covariance defect,
+   transport of the square, and concentration of initial words. *)
+Module[{a,b,c,x,y,j,k,r,v,e,t,l,g,m,q,p,z,f,n,s,d,u,w,op,rr},
+ u={{x,a},{b,y}};v={{a,b},{y,x}};w={{a,x},{x,b}};rr=DiagonalMatrix[{a,b}];
+ require[Expand[u.(v.w)-(u.v).w]===ConstantArray[0,{2,2}]];
+ require[Expand[(u.v).w-w.(u.v)-(u.(v.w-w.v)+(u.w-w.u).v)]===ConstantArray[0,{2,2}]];
+ require[FullSimplify[Transpose[u.v].(u.v)==Transpose[v].Transpose[u].u.v]];
+ require[FullSimplify[2x y<=x^2+y^2,Element[{x,y},Reals]]];
+ m=DiagonalMatrix[{c,0}];g=w+m;d=DiagonalMatrix[{x,y}];
+ op[a_,b_]:=a.b-b.a;
+ require[Simplify[op[w+d,g+d]+op[m,g+d]==ConstantArray[0,{2,2}]]];
+ require[Simplify[op[u,v.v]==op[u,v].v+v.op[u,v]]];
+ require[Simplify[rr.u-rr.(u-z IdentityMatrix[2])==z rr]];
+ require[Simplify[rr.u+u.rr-2u==(rr-IdentityMatrix[2]).u+u.(rr-IdentityMatrix[2])]];
+ require[Limit[n^40 Exp[-2Sqrt[(100 Log[n])^2]],n->Infinity]===0];
+ Do[require[FullSimplify[(x+2)^k-(x+1)^k<=k (x+2)^(k-1),x>=0]],{k,1,8}];
+ Do[require[FullSimplify[Integrate[x^(2k)Exp[-x^2]/Sqrt[Pi],{x,-Infinity,Infinity}]==
+   (2k)!/(4^k k!)]],{k,0,4}]];
+(* 578--584. Exact exponent ledger, mixed radial term, endpoint
+   ratio, and an actual difference of scalar forces at the axis. *)
+Module[{n,h,w,r,u,c,d,a,b,x,f,t,v,k,p,l,j,i},
+ h=n^-60;w=Sqrt[h] n^(9/2);r=n^-8;
+ Do[require[FullSimplify[i[[1]]==n^i[[2]],n>0]];
+    require[Limit[i[[1]],n->Infinity]===0],
+    {i,{{(n^12)^(5/8)r,-1/2},{n^(5/8) w^3/h,-127/8},
+        {(w/r)^4 h^(-9/8),-5/2},{(n^12)^(-6) h^(-9/8),-9/2},
+        {Sqrt[h n^12],-24},{w n^(-11/2)/Sqrt[h],-1},
+        {Sqrt[n^-10],-5},{n^(3/2)w,-24}}}];
+ Do[require[FullSimplify[Integrate[x^(-k-1),{x,n,Infinity},Assumptions->n>0]==
+              n^(-k)/k,n>0]],{k,{10,11,12}}];
+ require[Expand[(x+a)^2-x^2-a^2-2a x]===0];
+ require[FullSimplify[(a+x)/(b+t)-a/b==(b x-a t)/(b(b+t)),b>0&&b+t>0]];
+ require[Limit[D[Exp[-t x^2],x]/x,x->0]==-2t];
+ require[FullSimplify[2a Exp[-b-c]x-2a Exp[-b]x>0,a>0&&c>0&&x<0&&Element[b,Reals]]]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

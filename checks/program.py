@@ -6667,4 +6667,223 @@ for k in range(1,9):
         (554,-root+radius-88,-8),(555,88+disk,-12),(556,radius+24,-8),
         (557,88+disk+8,-4),(558,88+disk,-12)]:
         check(i,c*t,input_value(w*k))
+# 559--584. A fixed coherent input. Rules for symbols in this block
+# are local. Products are emitted to the existing six interpreters.
+# For the oscillator we use monomials with a factorial Gram matrix
+# to keep the two ladder matrices integral after clearing s=a/b.
+# Checks over all a,b also include formal polynomial tests outside
+# the physical range. The separate matrix run below has 0<s<1.
+from math import comb as single_binomial
+for x,y,a,b in product(ts,ts,tp,tp):
+    # 559. No displacement. A symmetric mixture with nonzero spread
+    # would add the square of the displacement to a second moment.
+    check(559,(x+a)*(x+a)+(x-a)*(x-a)-2*x*x,2*a*a)
+    check(559,(x+(a-a))*(x+(a-a))-x*x,0)
+    # 560. Exact multiplier g'(D) after clearing 1+eta D^2.
+    # Split lambda into the even charge and the scaled integral.
+    den=1+a*x*x
+    check(560,[den*(x+y)-y*(den-1),den-1],[den*x+y,a*x*x])
+    # 561. The radial strain of r Q is r Q'. Divergence plus
+    # the shear projection contributes two factors of 1/r.
+    check(561,[(x+a*y)-x,(x+a*y)+x],[a*y,2*x+a*y])
+    # 562. First-order analytic lift. Test the product difference.
+    # The width allocation is tested below.
+    check(562,(x+a)*(y+b)-x*y,x*b+y*a+a*b)
+    # 563. Angular growth minus the real direction and the
+    # imaginary shift. Complete the square in the shifted kernel.
+    check(563,-(x*x-y*y)+2*(a*x-b*y)-(a*a-b*b),
+          -(x-a)*(x-a)+(y-b)*(y-b))
+    # 564. Saddle identity u+1/u-2 after clearing u.
+    check(564,a*a+b*b-2*a*b,(a-b)*(a-b))
+    # 565. The integrated change costs at most half a lower
+    # coefficient on the chosen interval. Check the margin.
+    check(565,2*(a+b)-a,a+2*b)
+    # 566. R=I+(1-s^2)(Z1-Z0). Products of opposite bonds.
+    check(566,[a*a,2*b*b-a*a,3*b*b-2*b*b],
+          [b*b-(b*b-a*a),b*b+(b*b-a*a),b*b])
+    # 567. 2/h times Q^2 and the readout correction R on
+    # occupations 0,1,2. Norm factors cleared by b^2.
+    check(567,[a*a+a*a,a*a+2*b*b+(2*b*b-a*a),5*b*b+b*b],
+          [2*a*a,4*b*b,6*b*b])
+    # 568. Creation and annihilation of the auxiliary polynomial
+    # index of a coherent transform.
+    check(568,(a+1)*x-a*x,x)
+    # 569. A row of coordinate operators. After commuting, use
+    # the sum of squares inequality for reflected array entries.
+    check(569,x*x+y*y-2*x*y,(x-y)*(x-y))
+    # 570. The column norm squared and positive Gram form.
+    S=[[a,x],[x,b]];v=[[x],[y]]
+    check(570,mul(transpose(v),transpose(S),S,v),
+          mul(transpose(mul(S,v)),mul(S,v)))
+    # 571. Exact second variation with an added configuration mass
+    # which is subtracted in the generator. Hessian need not commute
+    # with the mass. D represents the diagonal correction.
+    M=diag([a,0]);D1=diag([b,x]);V=add(S,M,D1)
+    check(571,bracket(add(S,D1),V),scale(-1,bracket(M,V)))
+    # 572. Relative velocity times the two low occupation
+    # projections. Eliminate the center by zP=PX-P(X-z).
+    Z=diag([1,0]);X=[[0,a],[a,0]];I2=diag([1,1])
+    check(572,add(mul(Z,X),scale(-1,mul(Z,add(X,scale(-x,I2))))),scale(x,Z))
+    # 573. Symmetrized residual for a moving center. The
+    # unit part cancels, leaving the defective commutator.
+    R0=diag([a*a,2*b*b-a*a]);L0=add(R0,scale(-b*b,I2))
+    check(573,add(bracket(R0,S,1),scale(-2*b*b,S)),bracket(L0,S,1))
+    # 574. Derivative of V^2. Test the inner derivation as
+    # well as the product order. Here S is a test generator.
+    check(574,bracket(S,mul(V,V)),add(mul(bracket(S,V),V),mul(V,bracket(S,V))))
+    # 575. Squared-norm exchange between two adjacent number
+    # sectors cancels when their weights coincide.
+    check(575,(a*x)*y-x*(a*y),0)
+    # 576. Centering cancels a translation in a fourth power.
+    # The Gaussian moments are tested separately in Wolfram.
+    check(576,((x+a)-x)*((x+a)-x)*((x+a)-x)*((x+a)-x),a*a*a*a)
+    # 577. Four iterated decompositions of reading = compressed
+    # coordinate plus transform defect, scalar binomial control.
+    check(577,(x+y)*(x+y)*(x+y)*(x+y),
+          x*x*x*x+4*x*x*x*y+6*x*x*y*y+4*x*y*y*y+y*y*y*y)
+    # 578. Symbol minus quadratic Taylor polynomial on a cubic.
+    check(578,(x+y)*(x+y)*(x+y)-x*x*x-3*x*x*y-3*x*y*y,y*y*y)
+    # 579. Contribution of an included extra mode. Independence
+    # of disjoint coordinates gives a tensor-product weight.
+    check(579,(a*a+b*b)*(x*x+y*y),(a*x-b*y)*(a*x-b*y)+(a*y+b*x)*(a*y+b*x))
+    # 580. Mixed remainder after subtracting the pure active
+    # variation. The cross term cannot be dropped.
+    check(580,(x+y)*(x+y)-x*x-y*y,2*x*y)
+    # 581. Norm preservation of a difference. This tests
+    # multiplication by a common complex
+    # scalar a+i b, after clearing its norm.
+    check(581,(a*(x-y))*(a*(x-y))+(b*(x-y))*(b*(x-y)),(a*a+b*b)*(x-y)*(x-y))
+    # 582. Error in a product of probes, rightmost factor first.
+    check(582,add(mul(S,X),scale(-1,mul(V,R0))),
+          add(mul(S,add(X,scale(-1,R0))),mul(add(S,scale(-1,V)),R0)))
+    # 583. Metric quotient with cleared denominators and
+    # endpoint. The source terms converge separately.
+    check(583,(a+x)*b-a*(b+y),x*b-a*y)
+    # 584. Initial rate of change of scalar momentum at the axis.
+    # A factor x describes the second scalar derivative, y a
+    # shift in the common charge factor from the other polarization.
+    # This tests the difference. Wolfram tests the physical sign.
+    check(584,2*(a+y)*x-2*a*x,2*y*x)
+# Explicit ladder operators: columns are |m> scaled by sqrt(m!).
+# Work through level 6 and omit the artificial upper edge from
+# two-step identities. Projectors below are exact on the listed rows.
+for a,b0 in product(tp,tp):
+    b=a+b0
+    m=7
+    lo=matrix(m,lambda i,j:(a if j==1 else j*b) if i+1==j else 0)
+    hi=matrix(m,lambda i,j:(a if j==0 else b) if i==j+1 else 0)
+    U=add(lo,hi);W=add(hi,scale(-1,lo))
+    R=diag([a*a,2*b*b-a*a]+[b*b]*(m-2))
+    def interior(A): return [row[:5] for row in A[:5]]
+    check(566,interior(bracket(lo,hi)),interior(R))
+    check(566,interior(bracket(U,W)),interior(scale(2,R)))
+    check(566,interior(bracket(R,diag(list(range(m))))),[[0]*5 for _ in range(5)])
+    # Toeplitz q^2: only the +/-2 diagonals and the radial
+    # diagonal survive. Omission contributes zero to q^2.
+    def moment(i,j):
+        bond=(a if min(i,j)==0 else b)*b
+        if i==j:return 2*(j+1)*(a*a if not j else b*b)
+        if i==j+2:return bond
+        if i==j-2:return j*(j-1)*bond
+        return 0
+    check(567,interior(add(mul(U,U),R)),matrix(5,moment))
+    check(567,interior(add(scale(-1,mul(W,W)),R)),
+          matrix(5,lambda i,j:moment(i,j)*(1 if i==j else -1)))
+    # Pull the first two projectors through the commutator.
+    Z2=diag([1,1]+[0]*5)
+    check(572,mul(Z2,bracket(R,U),diag([1,1,1]+[0]*4)),mul(Z2,bracket(R,U)))
+    check(573,bracket(R,mul(U,U)),bracket(bracket(R,U),U,1))
+    check(574,bracket(U,bracket(W,R)),
+          add(bracket(bracket(U,W),R),bracket(W,bracket(U,R))))
+# 562. Majorant recurrence for the lost strip width. The
+# intermediate radius uses the fraction 1/(k+1) of the gap.
+# 563--564. Laguerre polynomial moments for the Gaussian mixture.
+for k in range(1,11):
+    t=input_value(k)
+    check(562,(t+1)*t-t*t,t)
+    for ell in [0,1]:
+        # Evaluate the finite binomial identity for int r dr,
+        # with (k+ell)!/k! divided out.
+        for num,den in [(5,8),(7,10),(9,16)]:
+            u=input_value(num)
+            def power(a,n):
+                val=input_value(1)
+                for _ in range(n):val=val*a
+                return val
+            # For (-1)^k L_k^ell, the normalized moment is
+            # (1-num/den)^k. Clear den^k before evaluation.
+            check(564,sum(input_value(single_binomial(k,i)*(-1)**(k+i))*power(u,k-i)
+                          *power(input_value(den),i) for i in range(k+1)),power(den-u,k))
+            for j in range(k+1):
+                check(563,input_value(single_binomial(k+ell,k-j))*input_value(fixed_fact(k-j)*fixed_fact(j+ell)),
+                      input_value(fixed_fact(k+ell)))
+# Power ledger in eighths of a power of n. sqrt(h)~n^-30,
+# sigma=sqrt(h)n^4. The propagated scale loses half a power.
+root=input_value(-240);sig=root+32;spread=sig+4
+for t in tp:
+    for test,value,expected in [
+        (569,4-32,-28),(570,8-64,-56),(571,16-64,-48),
+        (572,4-32,-28),(573,8+4-32,-20),(574,2*(8-64),-112),
+        (576,8+4-32,-20),(577,spread,-204),
+        (578,5+3*spread-2*root,-127),
+        (578,4*(spread+64)-2*root+60,-20),
+        (579,-6*12*8-2*root+60,-36),
+        (579,root+6*8,-192),(580,-root+spread-44,-8),
+        (580,-5*8,-40),(581,root+32+4-44-root,-8),
+        (582,spread,-204),(583,spread+12,-192)]:
+        check(test,t*value,t*expected)
+# 576. Translation cancels in the centered position in a coherent
+# vector. Apply creation plus annihilation to vacuum in the monomial
+# basis and compare the returning component with the Gaussian moments.
+for x in ts:
+    row=[input_value(1)]+[0]*9
+    for degree in range(1,9):
+        row=[(row[k-1] if k else 0)+((k+1)*row[k+1] if k<9 else 0)
+              +x*row[k]-x*row[k] for k in range(10)]
+        check(576,row[0],input_value(0 if degree%2 else
+              fixed_fact(degree)//(2**(degree//2)*fixed_fact(degree//2))))
+# 577. Test the actual four ordered readout differences rather than
+# relying only on the scalar binomial coefficients. At the formal point
+# (alpha,bar alpha)=(x,y), the transform on monomials has row
+# (3,5y,5y^2,...) for inclusion, (4,0,...) for omission. These are
+# the amplitudes 3/5,4/5 with denominators cleared. For momentum
+# remove its common i. All scalar and operator coordinates are
+# multiplied by 5, in units sqrt(h/2). The expansion is
+# Z A = A X + (Z A - A X). The right factors keep their order.
+for omit,x,y in [(True,0,0),(False,2,-1),(False,1,1)]:
+    x,y=map(input_value,(x,y))
+    v=[input_value(4 if omit else 3)]
+    mon=input_value(5)
+    for j in range(7):
+        mon=mon*y
+        v.append(mon)
+    down=matrix(8,lambda i,j:input_value(3 if j==1 else 5*j) if i+1==j else 0)
+    up=matrix(8,lambda i,j:input_value(3 if j==0 else 5) if i==j+1 else 0)
+    coords=[(5*(x+y),add(up,down)),(5*(y-x),add(up,scale(-1,down)))]
+    def defect(row,z,X):
+        return add(scale(z,row),scale(-1,mul(row,X)))
+    for word in product(range(2),repeat=4):
+        terms=[([v],diag([1]*8))]
+        direct=[v]
+        for i in word:
+            z,X=coords[i]
+            direct=scale(z,direct)
+            terms=[pair for row,R in terms
+                   for pair in [(defect(row,z,X),R),(row,mul(X,R))]]
+        # Four operations from degrees 0 through 3 cannot reach the
+        # first omitted degree 8. Include vacuum and the first bond.
+        check(577,add(*(mul(row,R) for row,R in terms))[0][:4],direct[0][:4])
+    # 572 and 574. Check both sides of each support with the
+    # projector cut. The commutator weight is 25 times R.
+    weight25=diag([9,41]+[25]*6)
+    for X in [add(up,down),add(up,scale(-1,down))]:
+        for code,Y,width in [(572,X,3),(574,mul(X,X),4)]:
+            cut=diag([1]*width+[0]*(8-width))
+            comm=bracket(weight25,Y)
+            check(code,mul(cut,comm,cut),comm)
+# 583. The geometric estimate uses rho=n^-8 and the C^1 loss,
+# separately from the sharper moment scale. Exponents in eighths.
+for t in tp:
+    check(583,[t*(12-64),t*(4-64),t*8*(spread+64)],
+           [t*(-52),t*(-60),t*(-1120)])
 stream.close()
