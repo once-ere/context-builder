@@ -2,14 +2,14 @@
 verify[path_String] := Module[{rows,values,counts,n=0,op,a,b},
   rows=ReadList[path,{Number,Number,Number}];
   values=ConstantArray[0,Length[rows]];
-  counts=ConstantArray[0,605];
+  counts=ConstantArray[0,630];
   Do[{op,a,b}=row;
      Switch[op,0,values[[++n]]=a,1,values[[++n]]=values[[a]]+values[[b]],
        2,values[[++n]]=values[[a]] values[[b]],
        _,If[op>=0 || values[[a]]!=values[[b]],Exit[2]]; counts[[-op]]++],
      {row,rows}];
   If[Total[counts]==0,Exit[3]];
-  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,605}]
+  Do[If[counts[[i]]>0,Print[ToString[i]<>" "<>ToString[counts[[i]]]]],{i,630}]
 ];
 (* A second derivation uses Kronecker products and exact matrix ranks, without
    consuming either the scalar instructions or their expected answers. *)
@@ -4189,5 +4189,79 @@ Module[{n,a,b,c,d,q,f,t,h,x,y,p,z,l,m,r,u},
  require[Together[(x+a)/(y+b)-x/y-(a y-x b)/(y(y+b))]===0];
  require[FullSimplify[2a-2a-2a+2a (1-c)==-2a c]];
  require[FullSimplify[Exp[-x]a+(1-Exp[-x])b>0,x>0&&a>0&&b>0]]];
+(* 606--609. Vacuum complement probability, coherent tail and
+   exponential tilt of a one-mode reading, then projection kernels. *)
+Module[{n,t,u,s,v,w,h,x,y,z,a,b,c,d,j,l,m,p,q,f,g},
+ require[FullSimplify[Integrate[x^-13,{x,n,Infinity},Assumptions->n>0]==n^-12/12,n>0]];
+ require[FullSimplify[h^(-9/8)(h^(-1/3))^-6==h^(7/8),h>0]];
+ require[FullSimplify[Sum[(2j)^2,{j,1,n}]==2n(n+1)(2n+1)/3,Element[n,Integers]&&n>0]];
+ require[FullSimplify[Sum[(l/(1-u))^j/j!,{j,0,Infinity}] Exp[-l]==Exp[l u/(1-u)],0<u<1&&l>0]];
+ Do[require[FullSimplify[Integrate[v^j Exp[-(1-u)v]/j!,{v,0,Infinity},Assumptions->0<u<1]==
+                         (1-u)^(-j-1),0<u<1]],{j,0,4}];
+ require[Together[(a-(1-s^2)b)/(1-u)+(1-s^2)b-(a-u(1-s^2)b)/(1-u)]===0];
+ require[Expand[(x^2+y^2)/2-x y-(x-y)^2/2]===0];
+ p={{s^2,s t},{s t,t^2}};
+ require[FullSimplify[p.p==p,s^2+t^2==1&&s>0&&t>0]]];
+(* 610--615. Off-range products, coordinate commutator, one-mode
+   disk cutoff and strict positivity of the normal flux coefficient. *)
+Module[{i,x,y,t,m,s,d,u,w,p,v,c,a,b,g,f,j,k,z,b0,q,n},
+ u={{1,0},{0,1},{1,1}};v=u.Inverse[Transpose[u].u].Transpose[u];
+ p=IdentityMatrix[3]-v;f=DiagonalMatrix[{x,t,y}];g=DiagonalMatrix[{a,b,c}];
+ require[Simplify[v.f.v.g.v-v.g.v.f.v==v.g.p.f.v-v.f.p.g.v]];
+ require[Expand[(x+y)^3-x^3-3x^2 y-(3x y^2+y^3)]===0];
+ require[Integrate[t^2 Exp[-t^2/4],{t,-Infinity,Infinity}]==4Sqrt[Pi]];
+ a=Table[If[j==i+1,Sqrt[i]If[i==1,s,1],0],{i,1,8},{j,1,8}];
+ b=Transpose[a];q=(a+b)/Sqrt[2];p=I(b-a)/Sqrt[2];
+ require[Simplify[Take[(q.p-p.q)/I,6,6]==DiagonalMatrix[{s^2,2-s^2,1,1,1,1}]]];
+ require[FullSimplify[Min[s^2,2-s^2,1]==s^2&&Max[s^2,2-s^2,1]<=2,0<s<1]];
+ require[Expand[D[x y,x]D[x^2+y^2,y]-D[x y,y]D[x^2+y^2,x]-2(y^2-x^2)]===0];
+ require[Simplify[(D[{x,y}f0[(x^2+y^2)/t^2],{{x,y}}]/.{x->0,y->0})==f0[0]IdentityMatrix[2],t>0]];
+ require[FullSimplify[s^2 x+(2-s^2)y+t>=s^2(x+y+t),0<s<1&&x>=0&&y>=0&&t>=0]]];
+(* 616--623. Transport, oscillator cross term and radial identities.
+   The radial density is r dr. Check both polarizations independently. *)
+Module[{x,y,r,t,a,b,c,d,f,u,p,q,w,v,l,m,s,j,e,z,g,k},
+ require[Simplify[D[f[x-a t],t]+a D[f[x-a t],x]==0]];
+ require[Expand[D[x^2 f[x] f'[x]-x f[x]^2,x]-
+       (x^2 f'[x]^2+x^2 f[x] f''[x]-f[x]^2)]===0];
+ require[Simplify[D[r^2 f[r]^2,r]==2r f[r]^2+2r^2 f[r] f'[r]]];
+ require[FullSimplify[Integrate[r/(1+r^2)^2,{r,0,Infinity}]==1/2]];
+ require[Expand[a x^2-b y^2-(a-b)x^2-b(x+y)(x-y)]===0];
+ Do[
+   require[Simplify[r (q[r](D[l[r]p[r],r]-j l[r]p[r]/r)+
+     p[r](D[l[r]q[r],r]+(1+j)l[r]q[r]/r))-D[r l[r]q[r]p[r],r]==r l'[r]p[r]q[r]]],
+   {j,0,1}];
+ require[Simplify[2r w[r]q[r]D[v[r]q[r],r]-D[r w[r]v[r]q[r]^2,r]==
+              (r w[r]v'[r]-w[r]v[r]-r w'[r]v[r])q[r]^2]];
+ require[Simplify[D[w[t](x[t]-y[t])^2,t]==w'[t](x[t]-y[t])^2+
+             2w[t](x[t]-y[t])(x'[t]-y'[t])]];
+ require[FullSimplify[D[Log[1+t/e],t]==1/(e+t),t>0&&e>0]];
+ require[Limit[Log[1+1/e],e->0,Direction->"FromAbove"]===Infinity];
+ require[FullSimplify[ComplexExpand[Abs[Exp[I x]-Exp[I y]]^2]==4Sin[(x-y)/2]^2,Element[{x,y},Reals]]]];
+(* 624--627. Initial derivative, vacuum Hessian and graph estimate
+   powers, divergent exponential tilt of an untruncated vacuum. *)
+Module[{x,y,m,p,q,h,t,a,b,c,n,r,s,j,u,v,k,z,d},
+ require[FullSimplify[D[h Sin[t/h],t]/.t->0]==1];
+ require[Integrate[r^5 Exp[-3 r^2/2],{r,0,Infinity}]==8/27];
+ require[Simplify[(D[2a(1-Exp[-t^2 x])+ArcTan[b t^2(y+t p)]/b,t]/.t->0)==0]];
+ require[Together[a^-3(p-a^3 b q)^2+q^2-(a^-3 p^2-2b p q+(1+a^3 b^2)q^2)]===0];
+ h=n^-60;z=Sqrt[h]n^(9/2);
+ Do[require[FullSimplify[k[[1]]==n^k[[2]],n>0]];
+    require[Limit[k[[1]],n->Infinity]===0],
+     {k,{{n^(5/8)z^3/h,-127/8},{h^(-9/8)(z n^8)^4,-5/2},
+        {h^(-9/8)n^-72,-9/2},{z n^(-11/2)/Sqrt[h],-1}}}];
+ require[FullSimplify[Integrate[Exp[c x-x^2/(2v)]/Sqrt[2Pi v],{x,-Infinity,Infinity},
+        Assumptions->v>0&&c>0]==Exp[c^2 v/2],v>0&&c>0]];
+ require[Limit[Exp[c j^2]/j^13,j->Infinity,Assumptions->c>0]===Infinity]];
+(* 628--630. Negative rotation on coherent readings, chord estimate,
+   positive number approximations, radial second moment and convexity. *)
+Module[{q,p,t,n,k,s,x,y,v,u,w,z,m},
+ v={q,p};u={{Cos[t],Sin[t]},{-Sin[t],Cos[t]}}.v;
+ require[FullSimplify[(u-v).(u-v)==2(1-Cos[t])v.v]];
+ require[FullSimplify[(u[[1]]-I u[[2]])==Exp[I t](q-I p),Element[{p,q,t},Reals]]];
+ require[FullSimplify[Integrate[Exp[-s] Sin[s t n]/t,{s,0,Infinity},Assumptions->t>0&&n>=0]==n/(1+t^2 n^2),n>=0&&t>0]];
+ require[FullSimplify[D[n/(1+t^2 n^2),t]<=0,n>=0&&t>0]];
+ require[Limit[n/(1+t^2 n^2),t->0]==n];
+ Do[require[Integrate[x^(k+1)Exp[-x]/k!,{x,0,Infinity}]==k+1],{k,0,6}];
+ require[FullSimplify[(1-t)x^2+t y^2-((1-t)x+t y)^2==t(1-t)(x-y)^2]]];
 (* WolframScript and a directly invoked local kernel expose different lists. *)
 verify[Last[If[Length[$ScriptCommandLine]>0,$ScriptCommandLine,$CommandLine]]];

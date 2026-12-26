@@ -6994,4 +6994,146 @@ for r,s,k in product(range(4),range(5),range(8)):
 # 601. Powers of h in eighths, before absorbing subpower constants.
 for v in tp:
     check(601,[v*(12-1-8),v*(12-1-8-1),v*(12-1-4),v*(8-1-4)],[3*v,2*v,7*v,3*v])
+# 606--627. Unchanged positive-inclusion law. Formal integer samples
+# are evaluated independently by all six interpreters. Clear the
+# common denominators of identities before emitting the operations.
+for x,y,a,b in product(ts,ts,tp,tp):
+    # 606. Coupled lists coincide on the event of no extra slot.
+    # The union bound differs from two independent trials by p q.
+    d=a+b
+    check(606,d*d-(d-a)*(d-b),a*d+b*d-a*b)
+    check(606,(x+y)-(x+0)-y,0)
+    # 607. Oscillator form and squared-column noise. nu_j=2j.
+    check(607,(2*a)*(2*a)*a,4*a*a*a)
+    # 608. Altering the vacuum coefficient from 1 to s
+    # removes (1-s^2) times the vacuum contribution on inclusion.
+    # After summing omission and inclusion the removed factor
+    # multiplies u in the numerator, u = 2 h t.
+    check(608,(x-y)+y*(1-a),x-a*y)
+    # 609. Included-included kernel and atom. For inclusion and omission amplitudes
+    # s=c/z, sqrt(1-s^2)=e/z the 2x2 vacuum block is a projection.
+    c=d*d-a*a;e=2*d*a;z=d*d+a*a
+    P0=mul([[c],[e]],[[c,e]])
+    check(609,mul(P0,P0),scale(z*z,P0))
+    # 610. Compression commutator via off-range columns. The
+    # commuting multiplication operators are diagonal. The two
+    # columns of T are orthogonal with squared lengths z^2.
+    T0=[[c,0],[e,0],[0,z]]
+    F0=diag([x,y,b]);G0=diag([b,a,y])
+    # Rotate two rows of the isometry so the compressed matrices
+    # need not commute. The new common squared length is z^4.
+    T0=mul([[c,0,-e],[0,z,0],[e,0,c]],T0)
+    Rem=add(scale(z*z*z*z,diag([1]*3)),scale(-1,mul(T0,transpose(T0))))
+    def compress(F):return mul(transpose(T0),F,T0)
+    check(610,bracket(compress(F0),compress(G0)),
+          add(compress(mul(G0,Rem,F0)),scale(-1,compress(mul(F0,Rem,G0)))))
+    # 611. Difference column and quadratic error for a cubic.
+    check(611,(x+y)*(x+y)*(x+y)-x*x*x-3*x*x*y,3*x*y*y+y*y*y)
+    # 612. R=s^2 P0+(2-s^2)P1+P_rest in physical samples 0<s=a/d<1.
+    check(612,[(a*a),(2*d*d-a*a),d*d],
+          [d*d-(d*d-a*a),d*d+(d*d-a*a),d*d])
+    # 613. Pointwise Poisson bracket f_q k_p - f_p k_q with
+    # (q,p)=(x,y), f=xy and k=a(x^2+y^2)/2+bxy.
+    check(613,y*(a*y+b*x)-x*(a*x+b*y),a*(y*y-x*x))
+    # 614. Normal flux test x_i chi(|x|^2/epsilon^2) on a polynomial
+    # cutoff piece with epsilon=1 and chi(t)=1-t. At the origin
+    # the derivative is identity. All tangential terms include x_i.
+    check(614,[1-(x*x+y*y)-2*x*x,-2*x*y],
+          [1-3*x*x-y*y,-2*y*x])
+    # 615. Lower flux mass after subtracting the vacuum minimum
+    # from every block. m_0,m_1,m_2 are nonnegative trial masses.
+    m0=x*x;m1=y*y;m2=b*b
+    check(615,a*a*m0+(2*d*d-a*a)*m1+d*d*m2-a*a*(m0+m1+m2),
+          (d*d-a*a)*(2*m1+m2))
+    # 616. Backward tube derivative for constant transport.
+    check(616,2*(x-y)*a+2*(y-x)*b,2*(x-y)*(a-b))
+    # 617. Expand the oscillator square. The Wolfram part also
+    # tests the one-dimensional integration by parts for the cross term.
+    check(617,(x-y)*(x-y),x*x+y*y-2*x*y)
+    # 618. Radial derivative of r^2 f^2 after taking f=x, f'=y.
+    check(618,2*a*x*x+2*a*a*x*y,2*a*x*(x+a*y))
+    # 619. Polarized difference of the squares in a weighted tail.
+    check(619,a*x*x-b*y*y,(a-b)*x*x+b*(x+y)*(x-y))
+    # 620. D_l and negative radial adjoint L_l. After removing the boundary
+    # derivative, the derivative of lambda remains once.
+    for ell in (0,1):
+        check(620,(-ell)*x*y+(ell+1)*y*x,x*y)
+    # 621. Relative energy differentiated coefficient and two errors.
+    check(621,(a+b)*(x-y)*(x-y)-a*(x-y)*(x-y),b*(x*x-2*x*y+y*y))
+    # 622. Logarithmic test: its derivative has magnitude at most
+    # C when |E'|<=C E. Test cleared margin with epsilon=b.
+    check(622,a*(b+x*x)-a*x*x,a*b)
+    # 623. A probe split into low and high modes. Unit phase product
+    # telescoping in the indicated order.
+    check(623,x*y-a*b,x*(y-b)+b*(x-a))
+    # 624. A derivative defect at zero is compatible with a
+    # uniformly small change of values. Test the difference of two
+    # multiples of a squared amplitude. The shear uses a>b.
+    check(624,-a*x*x+b*x*x,(b-a)*x*x)
+    # 625. At the empty slice G+m Pi_q has a completed square.
+    # a stands for the inverse kinetic coefficient.
+    check(625,(x-a*b*y)*(x-a*b*y)+a*y*y,
+          x*x-2*a*b*x*y+(a*b*b+1)*a*y*y)
+    # 626. Zero-center quadratic transport. Derive the zero linear
+    # coefficient from the symmetric difference of the Hessian form.
+    S=[[x,a],[a,y]];D0=diag([a,b]);M0=diag([1,0])
+    check(626,bracket(add(S,D0),add(S,D0,M0)),bracket(add(S,D0),M0))
+    def quad(t):return x*t*t-2*a*t*t+y*t*t
+    slope=quad(b)-quad(-b)
+    check(626,[slope,bracket(scale(slope,S),D0)],[0,[[0,0],[0,0]]])
+    # 627. Gaussian MGF in the vacuum slot. Completing the square
+    # shifts by variance b times coefficient 2a, with a the mode index.
+    check(627,-x*x+2*b*2*a*x,-(x-2*a*b)*(x-2*a*b)+4*a*a*b*b)
+# Powers in units of 1/24, n comparable with h^(-1/3).
+for t in tp:
+    check(606,[t*(-27+6*8),t*(-12+12)],[21*t,0*t])
+    check(607,[t*(24-3*8),t*(24-2*8)],[0*t,8*t])
+    check(611,[t*(12+24-24),t*(12+12-24)],[12*t,0*t])
+    # The vacuum comparison uses eighths of a power of n here.
+    check(626,[t*(0+36-44),t*(5+3*(-204)+480)],[-8*t,-127*t])
+for m in range(1,21):
+    j=input_value(m)
+    check(607,6*sum(input_value(i)*i for i in range(1,m+1)),j*(j+1)*(2*j+1))
+# 612. Modified lowering and raising in the factorial monomial basis.
+# Check all interior entries, and the absence of any off-diagonal
+# commutator. Keep the boundary at level six outside the test.
+for a,b in product(tp,tp):
+    d=a+b
+    lo=matrix(7,lambda i,j:(a if j==1 else d*j) if i+1==j else 0)
+    hi=matrix(7,lambda i,j:(a if i==1 else d) if i==j+1 else 0)
+    check(612,[row[:6] for row in bracket(add(lo,hi),add(hi,scale(-1,lo)))[:6]],
+          scale(2,diag([a*a,2*d*d-a*a]+[d*d]*4)))
+# 628--630. Use a single angle for all later modes. The plane map in
+# reading space rotates by minus this angle. Test the chord length,
+# product commutator, radial second moment and time integral bound.
+for x,y,a,b in product(ts,ts,tp,tp):
+    D=a*a+b*b
+    c=a*a-b*b
+    s=2*a*b
+    X=c*x+s*y
+    Y=c*y-s*x
+    check(628,X*X+Y*Y,D*D*(x*x+y*y))
+    check(628,(X-D*x)*(X-D*x)+(Y-D*y)*(Y-D*y),
+          2*D*(D-c)*(x*x+y*y))
+    # Rotate the two diagonal entries by a permutation at the
+    # level of multiplication operators. Keep track of order.
+    A0=diag([x,y])
+    A1=diag([y,x])
+    U0=[[0,1],[1,0]]
+    check(628,bracket(A0,U0),mul(add(A0,scale(-1,A1)),U0))
+    # 629. Imaginary part of 1/(1-i t), t=a b.
+    # With t=occupation times scale, the ratio after division
+    # by that scale is a/(1+t^2). Also test the level-zero
+    # replacement in the radial second moment. In these formal
+    # samples |c|/D is the inclusion amplitude, s/D the omission
+    # amplitude. Wolfram separately integrates the sine transform.
+    t=a*b
+    check(629,[(x+t*y)-t*(y-t*x),(y-t*x)+t*(x+t*y)],
+          [(1+t*t)*x,(1+t*t)*y])
+    check(629,[(a+1)*D*D,c*c],
+          [a*D*D+D*D,D*D-s*s])
+    # 630. Convex combination at weight a/(a+b), and the
+    # two-point integral version of the Cauchy--Schwarz margin.
+    check(630,(a+b)*(a*x*x+b*y*y)-(a*x+b*y)*(a*x+b*y),
+          a*b*(x-y)*(x-y))
 stream.close()
